@@ -43,7 +43,7 @@ code{background:#0e0c0a;border:1px solid var(--line);border-radius:6px;padding:1
 <div id="app" hidden>
 <div class="note" id="upd"></div>
 <div class="kpi" id="kpi"></div>
-<div class="tabs" id="tabs"><button data-t="ppl" class="on">👥 夥伴訂單</button><button data-t="org">🌳 組織夥伴</button><button data-t="us">🇺🇸 美國官網訂單</button><button data-t="stock">🎁 現貨・自用</button><button data-t="todo">📝 待辦</button></div>
+<div class="tabs" id="tabs"><button data-t="ppl" class="on">👥 夥伴訂單</button><button data-t="org">🌳 組織夥伴</button><button data-t="us">🇺🇸 美國官網訂單</button><button data-t="stock">🎁 現貨・自用</button><button data-t="todo">🚧 功能・待辦</button></div>
 <section id="t-ppl"><input type="search" id="q" placeholder="搜尋夥伴姓名或品項"><div class="tabs" id="flt"><button data-f="all" class="on">全部</button><button data-f="unpaid">未收款</button><button data-f="paid">已收款</button><button data-f="lucky">🎯 抽獎資格</button></div><div id="ppl"></div></section>
 <section id="t-org" hidden>
 <div class="note" id="orgAsof"></div>
@@ -57,7 +57,7 @@ code{background:#0e0c0a;border:1px solid var(--line);border-radius:6px;padding:1
 </section>
 <section id="t-us" hidden><div class="card scroll"><table id="us"></table></div></section>
 <section id="t-stock" hidden><div class="card"><h2 style="margin-top:0">🎁 現貨待認領</h2><table id="stock"></table></div><div class="card"><h2 style="margin-top:0">🌹 芸琪自用</h2><table id="self"></table></div></section>
-<section id="t-todo" hidden><div class="card"><ul id="todo"></ul><div class="note">要更新付款、到貨進度或新增夥伴，回到 Claude 對話說一聲，例如「惠君已付款」「全部集運倉到貨」。更新後夥伴的百寶箱和這裡會一起同步。</div></div></section>
+<section id="t-todo" hidden><div class="card"><h2 style="margin-top:0">🚧 百寶箱預計功能</h2><table id="road"></table></div><div class="card"><h2 style="margin-top:0">📝 待辦</h2><ul id="todo"></ul><div class="note">要更新付款、到貨進度或新增夥伴，回到 Claude 對話說一聲，例如「惠君已付款」「全部集運倉到貨」。更新後夥伴的百寶箱和這裡會一起同步。</div></div></section>
 </div>
 </main>
 <div id="toast"></div>
@@ -93,7 +93,7 @@ function render(){
  $('#us').innerHTML='<tr><th>批次</th><th>訂單號</th><th>日期</th><th class="n">金額</th><th class="n">PV</th><th>贈品／備註</th></tr>'+D.usorders.map(o=>`<tr><td>${esc(o[0])}</td><td>#${esc(o[1])}</td><td>${esc(o[2])}</td><td class="n">US$${fmt(o[3])}</td><td class="n">${fmt(o[4])}</td><td>${esc(o[5])}</td></tr>`).join('')+`<tr><td colspan="3"><b>合計</b></td><td class="n"><b>US$${fmt(usd)}</b></td><td class="n"><b>${fmt(pv)}</b></td><td></td></tr>`;
  const t=a=>a.map(x=>`<tr><td>${esc(x[0])} ×${x[1]}</td><td class="n">$${fmt(x[1]*x[2])}</td></tr>`).join('');
  $('#stock').innerHTML=t(D.stock);$('#self').innerHTML=t(D.self);
- $('#todo').innerHTML=D.notes.map(n=>`<li>${esc(n)}</li>`).join('');
+ $('#todo').innerHTML=D.notes.map(n=>`<li>${esc(n)}</li>`).join('');$('#road').innerHTML=(D.roadmap||[]).map(r=>`<tr><td><b>${esc(r[0])}</b><div class="note">${esc(r[1])}</div></td><td class="n"><span class="pill ${r[2]==='進行中'?'g':'s'}">${esc(r[2])}</span></td></tr>`).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['ppl','org','us','stock','todo'].forEach(k=>$('#t-'+k).hidden=k!==b.dataset.t)}
