@@ -37,14 +37,14 @@ code{background:#0e0c0a;border:1px solid var(--line);border-radius:6px;padding:1
 .oid{font-size:11px;color:var(--mut)}
 </style></head><body>
 <header><h1>🔐 芸琪共學圈百寶箱｜管理者後台</h1>
-<nav class="menu"><a href="yl-member.html" target="_blank" rel="noopener">🌹 共學圈百寶箱</a><a href="yl-blackfriday.html" target="_blank" rel="noopener">🛒 黑五美單頁</a><a href="https://claude.ai/artifact/X2QzGarNX9M3Wjwrkj37m9" target="_blank" rel="noopener">📋 黑五美單進度表</a><a href="https://www.youngliving.com/us/en/myaccount/orders" target="_blank" rel="noopener">🇺🇸 美國官網訂單</a><button class="btn gh" id="out" type="button" hidden>登出</button></nav></header>
+<nav class="menu"><a href="yl-member.html" target="_blank" rel="noopener">🌹 共學圈百寶箱</a><a href="yl-blackfriday.html" target="_blank" rel="noopener">🛒 黑五美單頁</a><a href="https://claude.ai/artifact/X2QzGarNX9M3Wjwrkj37m9" target="_blank" rel="noopener">📋 黑五美單進度表</a><a href="https://www.youngliving.com/us/en/myaccount/orders" target="_blank" rel="noopener"><b style="letter-spacing:.5px">US</b> 美國官網訂單</a><button class="btn gh" id="out" type="button" hidden>登出</button></nav></header>
 <main>
 <div id="login" class="card"><h2 style="margin-top:0">管理者登入</h2><div class="note">輸入管理密碼，這台裝置會記住 30 天。上方選單可直接切換到其他頁面。</div><div style="position:relative;margin-top:10px"><input type="password" id="pw" placeholder="管理密碼（大小寫要一樣）" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" style="padding-right:96px"><button type="button" id="eye" aria-label="顯示密碼" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:1px solid var(--gold2);color:var(--gold);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer">👁 顯示</button></div><button class="btn" id="go" type="button" style="width:100%;margin-top:10px">登入</button><div id="err" style="color:#ff9b9b;margin-top:8px"></div></div>
 <div id="app" hidden>
 <div class="note" id="upd"></div>
 <div id="alert" hidden style="background:rgba(142,31,43,.25);border:2px solid #c0392b;border-radius:14px;padding:12px 14px;margin:8px 0"></div>
 <div class="kpi" id="kpi"></div>
-<div class="tabs" id="tabs"><button data-t="ppl" class="on">👥 夥伴訂單</button><button data-t="org">🌳 組織夥伴</button><button data-t="us">🇺🇸 美國官網訂單</button><button data-t="stock">🎁 現貨・自用</button><button data-t="todo">🚧 功能・待辦</button></div>
+<div class="tabs" id="tabs"><button data-t="ppl" class="on">👥 夥伴訂單</button><button data-t="org">🌳 組織夥伴</button><button data-t="us"><b style="letter-spacing:.5px">US</b> 美國官網訂單</button><button data-t="stock">🎁 現貨・自用</button><button data-t="todo">🚧 功能・待辦</button></div>
 <section id="t-ppl"><input type="search" id="q" placeholder="搜尋夥伴姓名或品項"><div class="tabs" id="flt"><button data-f="all" class="on">全部</button><button data-f="unpaid">未收款</button><button data-f="paid">已收款</button><button data-f="lucky">🎯 抽獎資格</button></div><div id="ppl"></div></section>
 <section id="t-org" hidden>
 <div class="note" id="orgAsof"></div>
