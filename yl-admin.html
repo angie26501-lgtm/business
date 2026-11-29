@@ -42,6 +42,7 @@ code{background:#0e0c0a;border:1px solid var(--line);border-radius:6px;padding:1
 <div id="login" class="card"><h2 style="margin-top:0">管理者登入</h2><div class="note">輸入管理密碼，這台裝置會記住 30 天。上方選單可直接切換到其他頁面。</div><div style="position:relative;margin-top:10px"><input type="password" id="pw" placeholder="管理密碼（大小寫要一樣）" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" style="padding-right:96px"><button type="button" id="eye" aria-label="顯示密碼" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:1px solid var(--gold2);color:var(--gold);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer">👁 顯示</button></div><button class="btn" id="go" type="button" style="width:100%;margin-top:10px">登入</button><div id="err" style="color:#ff9b9b;margin-top:8px"></div></div>
 <div id="app" hidden>
 <div class="note" id="upd"></div>
+<div id="alert" hidden style="background:rgba(142,31,43,.25);border:2px solid #c0392b;border-radius:14px;padding:12px 14px;margin:8px 0"></div>
 <div class="kpi" id="kpi"></div>
 <div class="tabs" id="tabs"><button data-t="ppl" class="on">👥 夥伴訂單</button><button data-t="org">🌳 組織夥伴</button><button data-t="us">🇺🇸 美國官網訂單</button><button data-t="stock">🎁 現貨・自用</button><button data-t="todo">🚧 功能・待辦</button></div>
 <section id="t-ppl"><input type="search" id="q" placeholder="搜尋夥伴姓名或品項"><div class="tabs" id="flt"><button data-f="all" class="on">全部</button><button data-f="unpaid">未收款</button><button data-f="paid">已收款</button><button data-f="lucky">🎯 抽獎資格</button></div><div id="ppl"></div></section>
@@ -136,8 +137,14 @@ document.addEventListener('click',e=>{
  if(b.dataset.cpid)cp(b.dataset.cpid,'已複製會員編號');
  if(b.dataset.care){const n=onodes.find(x=>x.id===b.dataset.care);cp(`${n.name}您好 😊 好久沒聊了，最近還好嗎？\n悠樂芳會員資格如果一段時間沒有訂單，帳號會失效，之前的會員優惠和位置就會保留不住，有點可惜 🥲\n這個月只要一張小訂單就能顧住，需要的話我可以幫妳挑、幫妳下單 💕\n有任何問題隨時私訊我～`,'已複製 '+n.name+' 的關懷訊息')}});
 $('#oq').addEventListener('input',()=>D&&orgRender());
+function alertRender(){const O=D.org;if(!O)return;const L=[];walk(O.tree,null,n=>{if(n.mwo!==undefined)L.push(n)});L.sort((a,b)=>b.mwo-a.mwo);const a=$('#alert');if(!L.length){a.hidden=true;return}
+ const urg=L.filter(n=>n.mwo>=11);a.hidden=false;
+ a.innerHTML=`<b style="font-size:17px">⚠️ 會員即將失效提醒：${L.length} 位</b>${urg.length?`<div style="margin-top:4px">🔴 最急（已 11～12 個月沒訂單）：${urg.map(n=>`<a href="#" data-goorg="${esc(n.id)}">${esc(n.name)}（${n.mwo}月）</a>`).join('、')}</div>`:''}<div style="margin-top:4px">🟠 其他：${L.filter(n=>n.mwo<11).map(n=>`<a href="#" data-goorg="${esc(n.id)}">${esc(n.name)}（${n.mwo}月）</a>`).join('、')||'—'}</div><div class="note" style="margin-top:6px">點名字看夥伴卡，可複製關懷訊息。月數＝連續沒有訂單的月份（資料時間：${esc(O.asof)}）。</div>`;
+ const t=document.querySelector('[data-t=org]');if(t)t.innerHTML='🌳 組織夥伴 <span class="pill n">'+L.length+'</span>'}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-goorg]');if(!a)return;e.preventDefault();document.querySelector('[data-t=org]').click();orgCard(a.dataset.goorg)});
 
-function show(d){D=d;$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;render();orgRender()}
+
+function show(d){D=d;$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;render();orgRender();alertRender()}
 $('#go').onclick=async()=>{$('#err').textContent='驗證中…';try{show(await login($('#pw').value.trim()))}catch(e){$('#err').textContent='密碼不對，請再試一次'}};
 $('#eye').onclick=()=>{const i=$('#pw'),sh=i.type==='password';i.type=sh?'text':'password';$('#eye').textContent=sh?'🙈 隱藏':'👁 顯示';$('#eye').setAttribute('aria-label',sh?'隱藏密碼':'顯示密碼');i.focus()};
 $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
