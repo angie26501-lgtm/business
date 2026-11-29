@@ -44,8 +44,14 @@ code{background:#0e0c0a;border:1px solid var(--line);border-radius:6px;padding:1
 <div class="note" id="upd"></div>
 <div id="alert" hidden style="background:rgba(142,31,43,.25);border:2px solid #c0392b;border-radius:14px;padding:12px 14px;margin:8px 0"></div>
 <div class="kpi" id="kpi"></div>
-<div class="tabs" id="tabs"><button data-t="ppl" class="on">👥 夥伴訂單</button><button data-t="org">🌳 組織夥伴</button><button data-t="us"><b style="letter-spacing:.5px">US</b> 美國官網訂單</button><button data-t="stock">🎁 現貨・自用</button><button data-t="todo">🚧 功能・待辦</button></div>
+<div class="tabs" id="tabs"><button data-t="ppl" class="on">👥 夥伴訂單</button><button data-t="grp">👭 群組夥伴名單</button><button data-t="org">🌳 組織夥伴</button><button data-t="us"><b style="letter-spacing:.5px">US</b> 美國官網訂單</button><button data-t="stock">🎁 現貨・自用</button><button data-t="todo">🚧 功能・待辦</button></div>
 <section id="t-ppl"><input type="search" id="q" placeholder="搜尋夥伴姓名或品項"><div class="tabs" id="flt"><button data-f="all" class="on">全部</button><button data-f="unpaid">未收款</button><button data-f="paid">已收款</button><button data-f="lucky">🎯 抽獎資格</button></div><div id="ppl"></div></section>
+<section id="t-grp" hidden>
+<div class="note">合併「悠樂芳組織 56 位」和「芳療群組夥伴」。✅＝已確認在芳療群組（有百寶箱）；其他人在不在群組還沒核對，給我群組成員截圖就能補上。</div>
+<input type="search" id="gq" placeholder="搜尋姓名或會員編號">
+<div class="tabs" id="gflt"><button data-g="all" class="on">全部</button><button data-g="in">✅ 群組夥伴</button><button data-g="org">🌳 組織下線</button><button data-g="both">群組＋組織</button><button data-g="out">只在群組（非組織）</button><button data-g="us">📦 有黑五美單</button></div>
+<div class="card scroll"><table id="grp"></table></div>
+</section>
 <section id="t-org" hidden>
 <div class="note" id="orgAsof"></div>
 <div class="kpi" id="orgKpi" style="margin:8px 0"></div>
@@ -97,7 +103,7 @@ function render(){
  $('#todo').innerHTML=D.notes.map(n=>`<li>${esc(n)}</li>`).join('');$('#road').innerHTML=(D.roadmap||[]).map(r=>`<tr><td><b>${esc(r[0])}</b><div class="note">${esc(r[1])}</div></td><td class="n"><span class="pill ${r[2]==='進行中'?'g':'s'}">${esc(r[2])}</span></td></tr>`).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['ppl','org','us','stock','todo'].forEach(k=>$('#t-'+k).hidden=k!==b.dataset.t)}
+ if(b.dataset.t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['ppl','grp','org','us','stock','todo'].forEach(k=>$('#t-'+k).hidden=k!==b.dataset.t)}
  if(b.dataset.f){flt=b.dataset.f;document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));render()}
  if(b.dataset.a){const p=D.people[b.dataset.i];if(b.dataset.a==='msg')cp(msg(p),'已複製 '+p.name+' 的私訊範本');else cp(D.shortlinks[p.name]||BASE+D.codes[p.name],'已複製簡址')}});
 $('#q').addEventListener('input',()=>D&&render());
@@ -145,7 +151,22 @@ function alertRender(){const O=D.org;if(!O)return;const L=[];walk(O.tree,null,n=
 document.addEventListener('click',e=>{const a=e.target.closest('[data-goorg]');if(!a)return;e.preventDefault();document.querySelector('[data-t=org]').click();orgCard(a.dataset.goorg)});
 
 
-function show(d){D=d;$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;render();orgRender();alertRender()}
+
+let gfl='all';
+function grpRows(){const O=D.org,G=D.group||{},rev={};Object.entries(G).forEach(([k,v])=>{if(v)rev[v]=k});const R=[];
+ if(O)walk(O.tree,null,(n,up)=>{if(n.root)return;const g=rev[n.id];R.push({name:n.name,nick:g||'',inG:!!g,id:n.id,lv:n.lv,up:up?up.name:'',pv:n.pv||0,mwo:n.mwo,qual:!!n.qual})});
+ Object.entries(G).forEach(([k,v])=>{if(!v)R.push({name:k,nick:k,inG:true,id:'',lv:null,up:'',pv:0})});
+ R.forEach(r=>{const p=r.nick&&D.people.find(x=>x.name===r.nick);r.amt=p?tot(p):0;r.paid=p?p.paid:null;r.link=r.nick&&(D.shortlinks[r.nick]||(D.codes[r.nick]?BASE+D.codes[r.nick]:''))});
+ return R}
+function grpRender(){const q=($('#gq').value||'').trim();let R=grpRows();
+ R=R.filter(r=>gfl==='all'||(gfl==='in'&&r.inG)||(gfl==='org'&&r.id)||(gfl==='both'&&r.inG&&r.id)||(gfl==='out'&&r.inG&&!r.id)||(gfl==='us'&&r.amt>0));
+ if(q)R=R.filter(r=>(r.name+r.nick+r.id).includes(q));
+ R.sort((a,b)=>(b.inG-a.inG)||((a.lv??99)-(b.lv??99)));
+ $('#grp').innerHTML='<tr><th>姓名</th><th>芳療群組</th><th>組織</th><th>上線</th><th>11月PV</th><th>未訂</th><th>黑五美單</th><th>百寶箱</th></tr>'+R.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.nick&&r.nick!==r.name?'<div class="note">'+esc(r.nick)+'</div>':''}</td><td>${r.inG?'✅':'<span class="note">未核對</span>'}</td><td>${r.id?`<a href="#" data-goorg="${esc(r.id)}">L${r.lv}・${esc(r.id)}</a>${r.qual?' <span class="pill y">獎金</span>':''}`:'<span class="note">非組織</span>'}</td><td>${esc(r.up)}</td><td class="n">${r.pv?fmt(r.pv):'—'}</td><td>${r.mwo?(isExp(r)?'<span class="pill n">'+r.mwo+'月</span>':r.mwo+'月'):'—'}</td><td>${r.amt?'NT$'+fmt(r.amt)+(r.paid?' <span class="pill y">已收</span>':' <span class="pill n">未收</span>'):'—'}</td><td>${r.link?`<button class="btn gh" data-cplink="${esc(r.link)}" type="button">複製簡址</button>`:'—'}</td></tr>`).join('');
+ const t=document.querySelector('[data-t=grp]');const all=grpRows();if(t)t.innerHTML='👭 群組夥伴名單 <span class="pill s">'+all.length+'</span>'}
+document.addEventListener('input',e=>{if(e.target.id==='gq')grpRender()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g],[data-cplink]');if(!b)return;if(b.dataset.cplink){cp(b.dataset.cplink,'已複製簡址');return}gfl=b.dataset.g;document.querySelectorAll('#gflt button').forEach(x=>x.classList.toggle('on',x===b));grpRender()});
+function show(d){D=d;$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;render();orgRender();alertRender();grpRender()}
 $('#go').onclick=async()=>{$('#err').textContent='驗證中…';try{show(await login($('#pw').value.trim()))}catch(e){$('#err').textContent='密碼不對，請再試一次'}};
 $('#eye').onclick=()=>{const i=$('#pw'),sh=i.type==='password';i.type=sh?'text':'password';$('#eye').textContent=sh?'🙈 隱藏':'👁 顯示';$('#eye').setAttribute('aria-label',sh?'隱藏密碼':'顯示密碼');i.focus()};
 $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
