@@ -144,7 +144,7 @@ function renderLogin(msg){
 function orderText(d){const tot=d.items.reduce((s,i)=>s+i[2]*i[3],0);return `${d.name}的美單訂單核對\n`+d.items.map(i=>`・${i[1]} X${i[2]}　$${fmt(i[2]*i[3])}`).join('\n')+`\n合計 $${fmt(tot)}\n（${d.paid?'已付款':'尚未付款'}）`}
 function show(d){
  me=d;const tot=d.items.reduce((s,i)=>s+i[2]*i[3],0),lucky=d.pv>=125;
- $('#who').innerHTML=`👋 <b>${esc(d.name)}</b>，歡迎回來！${d.ylid?`<div style="margin-top:4px"><span class="pill" style="display:inline-block;border:1px solid #c9a24b;border-radius:999px;padding:2px 12px;color:#e8c77a">🌿 YL 有效會員｜會員編號 <b style="letter-spacing:.5px">${esc(d.ylid)}</b></span></div>`:''}<div class="note">資料更新：${esc(d.updated)}</div>`;
+ $('#who').innerHTML=`👋 <b>${esc(d.call||d.name)}</b>，歡迎回來！${d.ylid?`<div style="margin-top:4px"><span class="pill" style="display:inline-block;border:1px solid #c9a24b;border-radius:999px;padding:2px 12px;color:#e8c77a">🌿 YL 有效會員｜會員編號 <b style="letter-spacing:.5px">${esc(d.ylid)}</b></span></div>`:''}<div class="note">資料更新：${esc(d.updated)}</div>`;
  const rows=d.items.map(i=>`<tr><td><span class="wave">${esc(i[0])}</span>${esc(i[1])} ×${i[2]}</td><td class="n">$${fmt(i[2]*i[3])}</td></tr>`).join('');
  const st=d.stages.map((s,i)=>`<div class="st${i<d.stage?' done':''}${i===d.stage?' cur':''}">${i+1}. ${esc(s)}</div>`).join('');
  $('#ord').innerHTML=`<div class="card"><h3>🧾 我的訂購明細</h3><table>${rows}</table><div class="tot"><span>合計</span><b>NT$${fmt(tot)}</b></div><div class="note">金額以接龍為主，最後以芸琪私訊核對為準。</div></div>
