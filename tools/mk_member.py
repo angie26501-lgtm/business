@@ -33,7 +33,10 @@ admin_pw = os.environ.get('YLM_ADMIN_PW')
 if admin_pw:
     from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
     from cryptography.hazmat.primitives import hashes
-    salt = os.urandom(16); iv = os.urandom(12)
+    sf = os.path.join(os.path.dirname(os.path.abspath(codef)), 'admin_salt.b64')
+    salt = base64.b64decode(open(sf).read()) if os.path.exists(sf) else os.urandom(16)
+    open(sf, 'w').write(base64.b64encode(salt).decode())
+    iv = os.urandom(12)
     key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=200000).derive(admin_pw.encode())
     adm = dict(d, codes=codes)
     ct = AESGCM(key).encrypt(iv, json.dumps(adm, ensure_ascii=False).encode(), None)
