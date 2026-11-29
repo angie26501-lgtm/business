@@ -53,7 +53,7 @@ code{background:#0e0c0a;border:1px solid var(--line);border-radius:6px;padding:1
 <div class="card scroll"><table id="grp"></table></div>
 </section>
 <section id="t-org" hidden>
-<div class="note" id="orgAsof"></div><div style="background:rgba(192,57,43,.18);border:1px solid #c0392b;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px;line-height:1.6">⚠️ <b>警語：</b>佣金金額都是「預估」，依下線目前本月 PV 與 2026/10 佣金明細回推（每 PV 約 NT$32.21）試算，<b>不是實際佣金，也不代表保證收入</b>。可領代數依當月領取級別而定，月底前訂單還會變動；實際金額以悠樂芳公司發放的佣金明細為準。</div>
+<div class="note" id="orgAsof"></div><div style="background:rgba(192,57,43,.18);border:1px solid #c0392b;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px;line-height:1.6">⚠️ <b>警語：</b>佣金金額都是「預估」，依下線目前本月 PV，以 1 PV＝NT$30 換算試算，<b>不是實際佣金，也不代表保證收入</b>。可領代數依當月領取級別而定，月底前訂單還會變動；實際金額以悠樂芳公司發放的佣金明細為準。</div>
 <div class="kpi" id="orgKpi" style="margin:8px 0"></div>
 <input type="search" id="oq" placeholder="搜尋姓名或會員編號">
 <div class="tabs" id="oflt"><button data-o="all" class="on">全部</button><button data-o="exp">⚠️ 即將無效</button><button data-o="qual">💰 合格佣金</button><button data-o="us">📦 有美單</button><button data-o="first">第一代</button></div>
@@ -126,12 +126,12 @@ function orgRender(){
  $('#orgTree').innerHTML=row(T)||'<div class="note">沒有符合的夥伴</div>';
 }
 const ULR=[.08,.05,.04,.04,.04];
-const NTPV=32.21;/* 2026/10 佣金明細回推：級別 1、級別 3 都是每 PV 約 NT$32.21 */
+const NTPV=30;/* 芸琪指定：佣金以 1 PV : NT$30 換算（2026/10 明細回推約 32.21，取保守值） */
 function comm(n){const pvs=[0,0,0,0,0],cnt=[0,0,0,0,0];(function go(x,g){(x.children||[]).forEach(c=>{if(g<=5){pvs[g-1]+=c.pv||0;if(c.pv)cnt[g-1]++}go(c,(c.pv||0)>=100?g+1:g)})})(n,1);
  const rows=ULR.map((r,i)=>({g:i+1,cnt:cnt[i],pv:pvs[i],r,amt:Math.round(pvs[i]*r*100)/100}));const tot_=Math.round(rows.reduce((a,x)=>a+x.amt,0)*100)/100;
  return{rows,tot:tot_,nt:Math.round(tot_*NTPV),need:Math.max(0,Math.round((100-(n.pv||0))*100)/100)}}
 function commHtml(n){const c=comm(n);const head=n.qual?(c.tot>0?'✅ 本月已達 100 PV，層級獎金預估':'✅ 本月已達 100 PV，但底下目前沒有下線訂貨，層級獎金預估'):`🎯 再補 <b>${fmt(c.need)} PV</b> 達 100 PV，可預估層級獎金`;
- return `<div class="card" style="margin:10px 0;border:1px solid #2f7a4a"><div style="color:#ff9b8f;font-size:13px;margin-bottom:4px">⚠️ 預估金額，不是實際佣金，也不代表保證收入；以悠樂芳公司實際發放為準</div><b>${head}：預估 NT$${fmt(c.nt)}</b><span class="note">（${fmt(c.tot)} PV 點 × NT$${NTPV}）</span><table style="margin-top:6px"><tr><th>代數</th><th>人數</th><th>本月 PV</th><th>比例</th><th>PV 點</th><th>預估台幣</th></tr>${c.rows.map(x=>`<tr><td>第 ${x.g} 代</td><td>${x.cnt}</td><td class="n">${fmt(x.pv)}</td><td>${x.r*100}%</td><td class="n">${fmt(x.amt)}</td><td class="n">NT$${fmt(Math.round(x.amt*NTPV))}</td></tr>`).join('')}<tr><td colspan="4"><b>合計</b></td><td class="n"><b>${fmt(c.tot)}</b></td><td class="n"><b>NT$${fmt(c.nt)}</b></td></tr></table><div class="note">依芳療專案圖卡：自己滿 100 PV 可領層級獎金（第 1～5 代 8%、5%、4%、4%、4%）。用下線「目前」本月 PV 估算；未滿 100 PV 的下線會被壓縮（不佔代數），台幣以 2026/10 佣金明細回推每 PV 約 NT$32.21。可領幾代依當月領取級別而定，未計快速起步獎金等，實際以悠樂芳公司計算為準。</div>${!n.qual&&c.tot>0?`<button class="btn" data-cmsg="${esc(n.id)}" type="button">📋 複製補 PV 提醒（含獎金預估）</button>`:''}</div>`}
+ return `<div class="card" style="margin:10px 0;border:1px solid #2f7a4a"><div style="color:#ff9b8f;font-size:13px;margin-bottom:4px">⚠️ 預估金額，不是實際佣金，也不代表保證收入；以悠樂芳公司實際發放為準</div><b>${head}：預估 NT$${fmt(c.nt)}</b><span class="note">（${fmt(c.tot)} PV 點 × NT$${NTPV}）</span><table style="margin-top:6px"><tr><th>代數</th><th>人數</th><th>本月 PV</th><th>比例</th><th>PV 點</th><th>預估台幣</th></tr>${c.rows.map(x=>`<tr><td>第 ${x.g} 代</td><td>${x.cnt}</td><td class="n">${fmt(x.pv)}</td><td>${x.r*100}%</td><td class="n">${fmt(x.amt)}</td><td class="n">NT$${fmt(Math.round(x.amt*NTPV))}</td></tr>`).join('')}<tr><td colspan="4"><b>合計</b></td><td class="n"><b>${fmt(c.tot)}</b></td><td class="n"><b>NT$${fmt(c.nt)}</b></td></tr></table><div class="note">依芳療專案圖卡：自己滿 100 PV 可領層級獎金（第 1～5 代 8%、5%、4%、4%、4%）。用下線「目前」本月 PV 估算；未滿 100 PV 的下線會被壓縮（不佔代數），台幣以 1 PV＝NT$30 換算。可領幾代依當月領取級別而定，未計快速起步獎金等，實際以悠樂芳公司計算為準。</div>${!n.qual&&c.tot>0?`<button class="btn" data-cmsg="${esc(n.id)}" type="button">📋 複製補 PV 提醒（含獎金預估）</button>`:''}</div>`}
 function orgCard(id){const n=onodes.find(x=>x.id===id);if(!n)return;const c=$('#orgCard');const up=n._up;const kids=(n.children||[]);let down=0;walk(n,null,()=>down++);down--;
  const usP=n.us&&D.people.find(p=>p.name===n.us);
  c.hidden=false;c.innerHTML=`<h2 style="margin-top:0">${esc(n.name)}</h2><table>
