@@ -15,12 +15,22 @@ for p in d['people']:
         codes[p['name']] = ''.join(secrets.choice(ALPH) for _ in range(8))
 json.dump(codes, open(codef, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 recs = {}
+# 有效會員（目前在組織名單）才帶入 YL 會員編號
+_act = {}
+def _walk(n):
+    _act[n['id']] = n.get('lv')
+    for k in n.get('children', []): _walk(k)
+if d.get('org'): _walk(d['org']['tree'])
+def _ylid(name):
+    g = (d.get('group') or {}).get(name) or {}
+    i = g.get('id') if isinstance(g, dict) else g
+    return i if i and i in _act else ''
 for p in d['people']:
     c = codes[p['name']]
     key = hashlib.sha256(('ylm:' + c).encode()).digest()
     rid = hashlib.sha256(('id:' + c).encode()).hexdigest()[:16]
     iv = os.urandom(12)
-    body = dict(p, pay=d['pay'], stages=d['stages'], orders=d['orders'], updated=d['updated'])
+    body = dict(p, ylid=_ylid(p['name']), pay=d['pay'], stages=d['stages'], orders=d['orders'], updated=d['updated'])
     ct = AESGCM(key).encrypt(iv, json.dumps(body, ensure_ascii=False).encode(), None)
     recs[rid] = {'iv': base64.b64encode(iv).decode(), 'ct': base64.b64encode(ct).decode()}
 out = {'v': 1, 'updated': d['updated'], 'recs': recs}
