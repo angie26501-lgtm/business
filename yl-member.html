@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" href="yl-bf-icon-180.png"><link rel="manifest" href="yl-member-manifest.json"><meta name="apple-mobile-web-app-title" content="芸琪會員百寶箱"><meta name="theme-color" content="#141210">
+<title>芳療好生活 芸琪共學圈｜會員百寶箱</title>
+<style>
+:root{--bg:#141210;--card:#1f1b17;--line:#3a332a;--gold:#e8c77d;--gold2:#c9a45c;--txt:#f5ecd9;--mut:#a89c86;--red:#8e1f2b;--hi:#ffd98a;--ok:#3f9b5a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--hi)}
+header{padding:22px 16px 14px;background:radial-gradient(circle at 90% 0,#5a1b22,transparent 60%);text-align:center}
+.tag{display:inline-block;background:var(--gold2);color:#141210;font-weight:900;padding:3px 12px;border-radius:30px;font-size:12px;letter-spacing:1px}
+h1{color:var(--gold);font-size:26px;margin:8px 0 2px}
+.sub{color:var(--mut);font-size:13px}
+#who{margin:12px auto 0;max-width:520px;background:rgba(255,255,255,.05);border:1px solid #5b4a2c;border-radius:14px;padding:10px 12px;font-size:15px}
+#who b{color:var(--hi);font-size:20px}
+main{max-width:760px;margin:0 auto;padding:12px 14px calc(96px + env(safe-area-inset-bottom))}
+.sec{display:none}.sec.on{display:block}
+h2{color:var(--gold);font-size:20px;margin:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--hi)}
+.note{color:var(--mut);font-size:13px}
+.btn{display:block;width:100%;text-align:center;background:var(--gold2);color:#141210;border:0;border-radius:12px;padding:13px;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none;margin-top:10px;min-height:48px}
+.btn.line{background:#06c755;color:#fff}.btn.gh{background:none;color:var(--gold);border:1px solid var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--txt);text-decoration:none;cursor:pointer;font:inherit;text-align:left;min-height:96px}
+.tile i{font-style:normal;font-size:26px}.tile b{font-size:16px;color:var(--hi)}.tile small{color:var(--mut);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;white-space:nowrap}
+.wave{display:inline-block;font-size:11.5px;background:#2a2018;border:1px solid #5b4a2c;color:var(--gold);border-radius:999px;padding:0 7px;margin-right:4px;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:15px}.tot b{font-size:24px;color:var(--hi)}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.st{text-align:center;font-size:12.5px;color:var(--mut);padding:6px 2px;border-radius:10px;border:1px solid var(--line)}
+.st.done{background:#173322;border-color:var(--ok);color:#cfeed9}.st.cur{background:var(--ok);color:#fff;font-weight:900;border-color:var(--ok)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.pill.y{background:var(--ok);color:#fff}.pill.n{background:var(--red);color:#fff}.pill.g{background:#c9a24b;color:#1a1208}
+pre.pay{white-space:pre-wrap;background:#0e0c0a;border:1px dashed var(--line);border-radius:10px;padding:10px;font:15px/1.6 inherit;margin:8px 0 0;user-select:text}
+#codeIn{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--gold2);background:#2a2018;color:var(--txt);letter-spacing:2px;text-align:center}
+.gift{display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.gift .pv{background:#2a2018;border:1px solid var(--gold2);border-radius:12px;text-align:center;padding:6px 0;color:var(--hi);font-weight:900;line-height:1.1}.gift .pv small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin:4px 0}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;background:#0e0c0a;border-top:2px solid var(--gold2);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;padding:8px 2px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:58px}
+#tabs button i{font-style:normal;font-size:21px}#tabs button.on{color:var(--gold);font-weight:900}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gold);color:#141210;font-weight:900;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .3s;z-index:20}#toast.on{opacity:1}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:24px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body>
+<header>
+<span class="tag">🌹 芸琪共學圈・會員專區</span>
+<h1>會員百寶箱</h1>
+<div class="sub">芳療好生活 芸琪共學圈｜悠樂芳 YL 美單・台灣訂單查詢</div>
+<div id="who">讀取中…</div>
+</header>
+<main>
+
+<!-- 首頁 -->
+<section class="sec on" id="s-home">
+<div class="grid">
+<button class="tile" data-go="order"><i>📦</i><b>我的美單</b><small>品項、金額、付款、到貨進度</small></button>
+<button class="tile" data-go="shop"><i>🛒</i><b>美單選購</b><small>看價格、選好排接龍格式</small></button>
+<button class="tile" data-go="tw"><i>🇹🇼</i><b>台灣訂單</b><small>查訂單、LR、11 月滿額贈</small></button>
+<button class="tile" data-go="svc"><i>💁</i><b>會員服務</b><small>客服、運送、常見問題</small></button>
+</div>
+<h2>📣 活動公告</h2>
+<div class="card"><h3>🖤 黑五美單已結單</h3>第 1～4 波已在美國官網全部預購成功 ✅<br>美國出貨後先到集運倉，再轉運回台灣，保守估 4～6 週到貨，到貨再通知大家 💕<button class="btn" data-go="order">看我的美單進度 ➜</button></div>
+<div class="card"><h3>🎯 黑五加碼抽獎</h3>累積滿 125 PV 送 1 次抽獎機會（每人 1 次），抽出 1 位送「檀香乳香緊緻霜」🎁<div class="note">抽獎結果會在群組公告。</div></div>
+<div class="card"><h3>🎁 現貨釋出｜先私訊先得</h3>R.C. 15ml、盜賊薄荷糖（買一送一）、盜賊 Vitality 5ml、Daily Hormone Essentials 隨手包<div class="note">數量與價格以芸琪私訊核對為主。</div><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪認領</a></div>
+<div class="card"><h3>📲 加到手機主畫面</h3>像 App 一樣一點就開，隨時回來查進度。<ol class="steps"><li>iPhone：用 Safari 開這頁 → 下方「分享」→「加入主畫面」</li><li>Android：用 Chrome 開 → 右上「⋮」→「加到主畫面」</li><li>在 LINE 裡打開的話，先按右上（或右下、左上）的「⋮ / ⋯」→「用預設瀏覽器開啟」</li></ol></div>
+</section>
+
+<!-- 我的美單 -->
+<section class="sec" id="s-order">
+<h2>📦 我的美單</h2>
+<div id="ord"></div>
+</section>
+
+<!-- 美單選購 -->
+<section class="sec" id="s-shop">
+<h2>🛒 美單選購・訂單傳送</h2>
+<div class="card"><h3>黑五美單頁（價格、選品、排接龍格式）</h3>原本的選購頁保留不動：按「＋」選好品項，最下面按「選好了，下一步」，就會幫妳排好接龍格式，可以貼到群組或私訊芸琪。<a class="btn" href="yl-blackfriday.html" target="_blank" rel="noopener">打開美單選購頁 ➜</a><div class="note">黑五活動已於 11/28（美國山區時間）結束，之後的價格以美國官網當下為準，芸琪會私訊核對。</div></div>
+<div class="card"><h3>📨 訂單傳送</h3><div class="grid"><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener" style="margin:0">✉️ 私訊芸琪</a><a class="btn gh" href="https://line.me/R/ti/g/_wPcpU75Jp" target="_blank" rel="noopener" style="margin:0">💬 芳療群組</a></div><div class="note" style="margin-top:8px">接龍格式：姓名｜產品編號＋名稱｜數量｜金額</div></div>
+<div class="card"><h3>📋 美單產品價目表</h3>雅玲整理的美國產品價目，方便查編號與價格。<a class="btn gh" href="https://americanproducts.netlify.app/" target="_blank" rel="noopener">打開價目表 ➜</a></div>
+</section>
+
+<!-- 台灣訂單 -->
+<section class="sec" id="s-tw">
+<h2>🇹🇼 台灣訂單</h2>
+<div class="card"><h3>查我的台灣訂單</h3><ol class="steps"><li>按下方按鈕登入悠樂芳官網（會員編號＋密碼）</li><li>進入「虛擬辦公室」→「訂單記錄」，就看得到每筆訂單狀態與物流</li><li>LR 忠誠訂單在「我的 LR 訂單」修改品項或出貨日</li></ol><a class="btn" href="https://www.youngliving.com/vo/?openExternalBrowser=1#/login" target="_blank" rel="noopener">登入悠樂芳官網 ➜</a><div class="note">忘記密碼或找不到訂單，私訊芸琪幫妳查。</div></div>
+<div class="card"><h3>🎁 台灣 11 月滿額贈（11/1–11/30）</h3>
+<div class="gift"><div class="pv">125<small>PV・限LR</small></div><div>岩蘭草精油 5ml</div><div class="note">價值 $1,130</div></div>
+<div class="gift"><div class="pv">180<small>PV・限LR</small></div><div>舒靜配方精油 5ml</div><div class="note">價值 $1,860</div></div>
+<div class="gift"><div class="pv">250<small>PV</small></div><div>悠纖暢沖泡飲品 150g</div><div class="note">價值 $1,960</div></div>
+<div class="gift" style="border:0"><div class="pv">330<small>PV</small></div><div>植萃菁華 30ml</div><div class="note">價值 $3,420</div></div>
+<div class="note">活動內容以悠樂芳官網公告為準。</div></div>
+<div class="card"><h3>🛍️ 想下台灣單？</h3>不會操作或想請芸琪幫忙下單、湊滿額贈，直接私訊。<a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪幫我下單</a></div>
+</section>
+
+<!-- 會員服務 -->
+<section class="sec" id="s-svc">
+<h2>💁 會員服務</h2>
+<div class="card"><h3>聯絡芸琪</h3><div class="grid"><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener" style="margin:0">✉️ 私訊芸琪</a><a class="btn gh" href="https://line.me/R/ti/g/_wPcpU75Jp" target="_blank" rel="noopener" style="margin:0">💬 芳療群組</a></div><a class="btn gh" href="https://www.allfreedom.info/" target="_blank" rel="noopener">🌐 認識芸琪</a></div>
+<div class="card"><h3>🚚 美單運送說明</h3><ul class="steps" style="padding-left:20px;margin:0"><li>美國出貨 → 集運倉驗貨 → 轉運回台灣，保守估 4～6 週</li><li>代購價已含匯率、美國運費、國際運費、刷卡手續費、集運驗貨與報關費，只有台灣境內運費另計</li><li>較重的品項（例如洗碗精）會另外安排帶回</li></ul></div>
+<div class="card"><h3>❓ 常見問題</h3>
+<b>Q 精油是幾 ml？</b><div class="note" style="margin-bottom:8px">大部分是 15ml；玫瑰、橙花、茉莉、永久花、夏威夷檀香、平靜安撫、勇氣、腦動力、盜賊 Vitality 是 5ml；滾珠是 10ml。</div>
+<b>Q 喉糖白色和黃色差在哪？</b><div class="note" style="margin-bottom:8px">白＝#5760，含薄荷腦涼感較強；黃＝#3282，盜賊原味＋檸檬薄荷，較溫和。新包裝外袋都是白色，請認編號。</div>
+<b>Q 產品有效期限怎麼查？</b><div class="note">美單包裝只有批號，芸琪可以幫妳寫信向原廠查詢，私訊提供品名與批號即可。</div></div>
+<div class="card"><h3>🔒 我的專屬連結</h3>這個頁面用芸琪私訊給妳的「專屬連結」認人，只看得到妳自己的訂單。請不要轉傳給別人。<button class="btn gh" id="logout" type="button">換人／登出這台裝置</button></div>
+</section>
+<div class="foot">會員專屬資源，請勿轉貼。<br>本頁非悠樂芳官網，價格與活動以官網為準。</div>
+</main>
+<nav id="tabs">
+<button data-go="home" class="on"><i>🏠</i>首頁</button>
+<button data-go="order"><i>📦</i>我的美單</button>
+<button data-go="shop"><i>🛒</i>美單選購</button>
+<button data-go="tw"><i>🇹🇼</i>台灣訂單</button>
+<button data-go="svc"><i>💁</i>會員服務</button>
+</nav>
+<div id="toast"></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),fmt=n=>Number(n).toLocaleString('en-US');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const KEY='ylm_code',DAYS=30;let me=null;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+function saveCode(c){try{localStorage.setItem(KEY,JSON.stringify({c,exp:Date.now()+DAYS*864e5}))}catch(e){}}
+function loadCode(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.exp>Date.now())return o.c}catch(e){}return null}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function sha(s){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))}
+const hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function unlock(code){
+ code=(code||'').trim().toLowerCase();if(!code)return null;
+ const r=await fetch('yl-member-data.json?t='+Date.now()).then(r=>r.json());
+ const id=hex(await sha('id:'+code)).slice(0,16),rec=r.recs[id];if(!rec)return null;
+ const key=await crypto.subtle.importKey('raw',await sha('ylm:'+code),'AES-GCM',false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(rec.iv)},key,b64(rec.ct));
+ return JSON.parse(new TextDecoder().decode(pt));
+}
+function renderLogin(msg){
+ $('#who').innerHTML='👋 歡迎回來！請用芸琪私訊給妳的<b style="font-size:16px">專屬連結</b>打開，就會看到妳的訂單';
+ $('#ord').innerHTML=`<div class="card"><h3>🔒 輸入專屬代碼</h3>${msg?`<div style="color:#ff9b9b">${esc(msg)}</div>`:''}<div class="note">點芸琪私訊給妳的連結最方便；或輸入連結最後面 8 碼代碼。</div><input id="codeIn" maxlength="12" autocomplete="off" placeholder="例如 ab12cd34"><button class="btn" id="codeGo" type="button">查詢我的訂單</button><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 沒收到連結？私訊芸琪</a></div>`;
+ $('#codeGo').onclick=async()=>{const c=$('#codeIn').value;try{const d=await unlock(c);if(d){saveCode(c.trim().toLowerCase());show(d)}else renderLogin('找不到這組代碼，請再確認一次')}catch(e){renderLogin('讀取失敗，請稍後再試')}};
+}
+function orderText(d){const tot=d.items.reduce((s,i)=>s+i[2]*i[3],0);return `${d.name}的美單訂單核對\n`+d.items.map(i=>`・${i[1]} X${i[2]}　$${fmt(i[2]*i[3])}`).join('\n')+`\n合計 $${fmt(tot)}\n（${d.paid?'已付款':'尚未付款'}）`}
+function show(d){
+ me=d;const tot=d.items.reduce((s,i)=>s+i[2]*i[3],0),lucky=d.pv>=125;
+ $('#who').innerHTML=`👋 <b>${esc(d.name)}</b>，歡迎回來！<div class="note">資料更新：${esc(d.updated)}</div>`;
+ const rows=d.items.map(i=>`<tr><td><span class="wave">${esc(i[0])}</span>${esc(i[1])} ×${i[2]}</td><td class="n">$${fmt(i[2]*i[3])}</td></tr>`).join('');
+ const st=d.stages.map((s,i)=>`<div class="st${i<d.stage?' done':''}${i===d.stage?' cur':''}">${i+1}. ${esc(s)}</div>`).join('');
+ $('#ord').innerHTML=`<div class="card"><h3>🧾 我的訂購明細</h3><table>${rows}</table><div class="tot"><span>合計</span><b>NT$${fmt(tot)}</b></div><div class="note">金額以接龍為主，最後以芸琪私訊核對為準。</div></div>
+ <div class="card"><h3>🚚 目前進度</h3><div class="track">${st}</div><div class="note" style="margin-top:6px">美國出貨後先到集運倉，再轉運回台灣，保守估 4～6 週到貨。</div></div>
+ <div class="card"><h3>💰 付款</h3>狀態：${d.paid?'<span class="pill y">✔ 已收款</span>':'<span class="pill n">尚未付款</span>'}${d.paid?'':`<div style="margin-top:6px">芸琪私訊核對金額 OK 後，請匯款到：</div><pre class="pay">${esc(d.pay)}</pre><button class="btn gh" id="cpPay" type="button">複製匯款帳號</button>`}</div>
+ <div class="card"><h3>🎯 黑五抽獎資格</h3>${lucky?'<span class="pill g">🎉 已取得抽獎資格</span><div class="note" style="margin-top:6px">累計滿 125 PV，抽 1 位送檀香乳香緊緻霜。</div>':'<div class="note">累計滿 125 PV 就有 1 次抽獎機會。</div>'}</div>
+ <div class="card"><h3>📨 訂單傳送／有問題</h3><button class="btn" id="cpOrd" type="button">複製我的訂單</button><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪核對或更正</a></div>`;
+ const cp=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){prompt('請長按複製',t)}};
+ $('#cpOrd').onclick=()=>cp(orderText(d),'已複製，貼到私訊給芸琪 💕');
+ const cpp=$('#cpPay');if(cpp)cpp.onclick=()=>cp(d.pay,'已複製匯款帳號');
+}
+$('#logout').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}me=null;renderLogin();toast('已登出這台裝置')};
+(async()=>{
+ const u=new URL(location.href),qc=u.searchParams.get('r');let code=qc||loadCode();
+ if(qc){try{u.searchParams.delete('r');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
+ const h=(location.hash||'').slice(1);if(['order','shop','tw','svc','home'].includes(h))go(h);
+ if(!code){renderLogin();return}
+ try{const d=await unlock(code);if(d){saveCode(code.trim().toLowerCase());show(d);if(qc)go('order')}else{renderLogin('這個連結已失效，請私訊芸琪')}}catch(e){renderLogin('讀取失敗，請稍後再試')}
+})();
+})();
+</script>
+</body></html>
