@@ -27,3 +27,16 @@ out = {'v': 1, 'updated': d['updated'], 'recs': recs}
 json.dump(out, open(os.path.join(os.path.dirname(__file__), '..', 'yl-member-data.json'), 'w'), separators=(',', ':'))
 for n, c in codes.items():
     print(n, c)
+
+# ---- 管理者資料：用管理密碼加密（PBKDF2-SHA256 200000 次 + AES-GCM）----
+admin_pw = os.environ.get('YLM_ADMIN_PW')
+if admin_pw:
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    from cryptography.hazmat.primitives import hashes
+    salt = os.urandom(16); iv = os.urandom(12)
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=200000).derive(admin_pw.encode())
+    adm = dict(d, codes=codes)
+    ct = AESGCM(key).encrypt(iv, json.dumps(adm, ensure_ascii=False).encode(), None)
+    json.dump({'v': 1, 'salt': base64.b64encode(salt).decode(), 'iv': base64.b64encode(iv).decode(), 'ct': base64.b64encode(ct).decode()},
+              open(os.path.join(os.path.dirname(__file__), '..', 'yl-admin-data.json'), 'w'), separators=(',', ':'))
+    print('admin data written')
