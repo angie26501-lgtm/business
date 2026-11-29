@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="theme-color" content="#123b4d">
+<title>我的埃及旅遊日誌｜亞薇夢創</title>
+<style>
+:root{--gold:#c9a24a;--gold-l:#f3e6c4;--nile:#1f5f7a;--nile-d:#123b4d;--sand:#faf5ea;--ink:#2b2b2b;--muted:#777}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--sand);color:var(--ink);line-height:1.7;font-size:16px;padding-bottom:90px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,var(--nile-d),var(--nile) 60%,#7a6330);color:#fff;padding:34px 0 26px;text-align:center}
+header .brand{font-size:.8rem;letter-spacing:.25em;color:var(--gold-l)}
+header h1{font-size:1.7rem;margin:6px 0}
+header p{opacity:.9;font-size:.95rem}
+.privacy{background:#fff7e0;border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:.88rem;margin:16px 0}
+.card{background:#fff;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.06);padding:16px;margin:14px 0}
+label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #ddd;border-radius:10px;background:#fff}
+textarea{min-height:120px;resize:vertical}
+button,.btn{font:inherit;font-size:15px;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--gold);color:#fff;min-height:44px}
+button.ghost{background:#fff;color:var(--nile);border:1px solid var(--nile)}
+button.small{min-height:34px;padding:6px 10px;font-size:13px}
+.cover-ph{margin-top:10px;aspect-ratio:16/9;border-radius:12px;background:var(--gold-l) center/cover;display:flex;align-items:center;justify-content:center;color:#7a6330;font-size:.9rem;cursor:pointer;overflow:hidden}
+/* day tabs */
+.days{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.days button{flex:none;scroll-snap-align:start;background:#fff;color:var(--nile-d);border:1px solid #e3d8bf;min-height:54px;padding:6px 12px;line-height:1.2;text-align:center}
+.days button small{display:block;font-size:.72rem;color:var(--muted)}
+.days button.on{background:var(--nile);color:#fff;border-color:var(--nile)}
+.days button.on small{color:var(--gold-l)}
+.days button.has::after{content:"●";color:var(--gold);font-size:.6rem;display:block}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dayhead h2{color:var(--nile-d);font-size:1.25rem}
+.dayhead .place{color:var(--gold);font-weight:700}
+.hint{font-size:.85rem;color:var(--muted);background:var(--sand);border-radius:8px;padding:8px 10px;margin-top:8px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:4px;right:4px;min-height:28px;width:28px;padding:0;border-radius:50%;background:rgba(0,0,0,.55);font-size:14px}
+.addph{aspect-ratio:1;border-radius:10px;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.9rem;text-align:center;cursor:pointer;background:#fff}
+.addph input{display:none}
+.saved{font-size:.8rem;color:var(--nile);min-height:1.2em;margin-top:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--nile-d);padding:10px 12px;z-index:10}
+.bar .wrap{display:flex;gap:8px;justify-content:center}
+.bar button{flex:1 1 0;padding:8px 6px;font-size:14px;white-space:nowrap}
+.bar #bookBtn{flex:2 1 0}
+.bar button.ghost{background:transparent;color:#fff;border-color:#ffffff66}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#2b2b2b;color:#fff;padding:8px 14px;border-radius:20px;font-size:.88rem;display:none;z-index:20;max-width:90%;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal.on{display:flex}
+.modal .pn{background:#fff;border-radius:14px;padding:18px;max-width:420px;width:100%}
+.modal h3{color:var(--nile-d);margin-bottom:8px}
+.modal .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.progress{font-size:.88rem;color:var(--muted);text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand">YAWI DREAM TOURS ｜ 亞薇夢創</div>
+  <h1>我的埃及旅遊日誌</h1>
+  <p>每天留幾張照片、寫幾句話；旅程結束，就擁有一本自己的日誌。</p>
+ </div>
+</header>
+
+<div class="wrap">
+ <div class="privacy">🔒 照片和文字<b>只存在你這支手機的瀏覽器裡</b>，不會上傳到任何地方。請固定用同一支手機、同一個瀏覽器打開；建議每隔幾天按「備份」存一份到手機。</div>
+
+ <div class="card">
+  <label for="who">你的名字（會印在日誌封面）</label>
+  <input type="text" id="who" maxlength="30" placeholder="例：Angie">
+  <label for="ttl">這本日誌的標題</label>
+  <input type="text" id="ttl" maxlength="40" placeholder="例：一趟埃及，五種感動">
+  <label>封面照片</label>
+  <div class="cover-ph" id="coverPh" role="button" tabindex="0">＋ 點這裡選封面照片</div>
+  <input type="file" id="coverIn" accept="image/*" hidden>
+  <div class="progress" id="progress"></div>
+ </div>
+
+ <div class="days" id="days" role="tablist"></div>
+
+ <div class="card" id="day"></div>
+</div>
+
+<div class="bar"><div class="wrap">
+ <button id="bookBtn">📖 產生日誌</button>
+ <button class="ghost" id="backupBtn">備份</button>
+ <button class="ghost" id="restoreBtn">還原</button>
+ <input type="file" id="restoreIn" accept=".json,application/json" hidden>
+</div></div>
+<div id="msg"></div>
+
+<div class="modal" id="modal"><div class="pn">
+ <h3 id="mT"></h3><p id="mB" style="font-size:.95rem"></p>
+ <div class="btns"><button class="ghost" id="mNo">取消</button><button id="mYes">確定</button></div>
+</div></div>
+
+<script>
+{
+const DAYS=[
+ {d:"11/26",p:"台北 → 杜拜",t:"出發",h:"出發前的心情是什麼？行李裡最不能少的東西是？"},
+ {d:"11/27",p:"開羅",t:"抵達開羅",h:"第一眼看到的開羅是什麼樣子？哈利利市集裡最難忘的聲音或味道？"},
+ {d:"11/28",p:"開羅・吉薩",t:"金字塔與人面獅身",h:"站在金字塔前的那一刻，你想到了什麼？"},
+ {d:"11/29",p:"亞歷山大",t:"地中海的城市",h:"地中海的風是什麼感覺？哪個畫面想一直記得？"},
+ {d:"11/30",p:"亞斯文",t:"菲萊神廟",h:"今天哪一個瞬間讓你覺得「來對了」？"},
+ {d:"12/01",p:"阿布辛貝",t:"神殿與燈光秀",h:"夜晚的燈光秀，讓你想起了誰？"},
+ {d:"12/02",p:"亞斯文・遊輪",t:"努比亞村，登上遊輪",h:"努比亞村的色彩、人們的笑容，哪一個最打動你？"},
+ {d:"12/03",p:"尼羅河遊輪",t:"河上的一天",h:"在甲板上看尼羅河，心裡最安靜的時候在想什麼？"},
+ {d:"12/04",p:"盧克索",t:"沿岸神殿",h:"今天想對自己說的一句話？"},
+ {d:"12/05",p:"盧克索",t:"帝王谷與卡納克神殿",h:"站在巨大的石柱間，覺得自己是什麼樣的存在？"},
+ {d:"12/06",p:"盧克索 → 黑白沙漠",t:"熱氣球與沙漠",h:"從高處或沙漠看出去，世界變成什麼樣子？"},
+ {d:"12/07",p:"黑白沙漠",t:"白色沙漠與星空",h:"沙漠的星空下，想許什麼願？"},
+ {d:"12/08",p:"台灣",t:"回家",h:"這趟旅程，最想帶回家的是什麼？"}
+];
+const MAXPH=6;
+const $=id=>document.getElementById(id);
+let st={who:"",ttl:"",cover:"",days:DAYS.map(()=>({title:"",text:"",photos:[]}))};
+let cur=0;
+
+/* ---- 儲存（IndexedDB，失敗就退回記憶體） ---- */
+let dbp=null;
+function idb(){ if(dbp) return dbp; dbp=new Promise((ok,no)=>{try{const r=indexedDB.open("yawi_egypt_journal",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e)}}); return dbp;}
+function save(){ return idb().then(db=>new Promise((ok,no)=>{const tx=db.transaction("s","readwrite");tx.objectStore("s").put(st,"journal");tx.oncomplete=ok;tx.onerror=()=>no(tx.error);})).then(()=>{const s=document.querySelector(".saved");if(s)s.textContent="✓ 已自動儲存 "+new Date().toTimeString().slice(0,5)}).catch(()=>toast("這個瀏覽器無法儲存，請改用 Safari 或 Chrome 打開，並記得按「備份」")); }
+function load(){ return idb().then(db=>new Promise(ok=>{const r=db.transaction("s").objectStore("s").get("journal");r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);})).catch(()=>null); }
+let tmr=null; function later(){clearTimeout(tmr);tmr=setTimeout(save,600);}
+
+function toast(t){const m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(m._t);m._t=setTimeout(()=>m.style.display="none",2800);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function ask(t,b){return new Promise(ok=>{$("mT").textContent=t;$("mB").textContent=b;$("modal").classList.add("on");
+ $("mYes").onclick=()=>{$("modal").classList.remove("on");ok(true)};$("mNo").onclick=()=>{$("modal").classList.remove("on");ok(false)};});}
+
+/* ---- 照片縮圖（長邊 1280px） ---- */
+function shrink(file,max){return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.8));};im.onerror=()=>no();im.src=fr.result;};fr.onerror=()=>no();fr.readAsDataURL(file);});}
+
+/* ---- 畫面 ---- */
+function renderTabs(){
+ $("days").innerHTML=DAYS.map((x,i)=>{const d=st.days[i],has=d.text.trim()||d.photos.length;
+  return `<button role="tab" data-i="${i}" class="${i===cur?"on":""} ${has?"has":""}">D${i+1}<small>${x.d}</small></button>`}).join("");
+ const n=st.days.filter(d=>d.text.trim()||d.photos.length).length;
+ $("progress").textContent=`已經記錄 ${n} / ${DAYS.length} 天`;
+}
+function renderDay(){
+ const x=DAYS[cur],d=st.days[cur];
+ $("day").innerHTML=`
+  <div class="dayhead"><h2>D${cur+1}｜${x.d}</h2><span class="place">📍 ${esc(x.p)}</span></div>
+  <label for="dt">今天的標題</label>
+  <input type="text" id="dt" maxlength="40" placeholder="${esc(x.t)}" value="${esc(d.title)}">
+  <label for="dx">寫下今天</label>
+  <textarea id="dx" maxlength="3000" placeholder="想到什麼就寫什麼，幾句話也很好">${esc(d.text)}</textarea>
+  <div class="hint">💡 小提示：${esc(x.h)}</div>
+  <label>今天的照片（最多 ${MAXPH} 張）</label>
+  <div class="photos" id="phs">${d.photos.map((p,j)=>`<div class="ph"><img src="${p}" alt="D${cur+1} 照片 ${j+1}"><button data-del="${j}" aria-label="刪除照片">✕</button></div>`).join("")}
+   ${d.photos.length<MAXPH?`<label class="addph">＋ 加照片<input type="file" id="phIn" accept="image/*" multiple></label>`:""}</div>
+  <div class="saved"></div>`;
+ $("dt").oninput=e=>{d.title=e.target.value;later()};
+ $("dx").oninput=e=>{d.text=e.target.value;later();renderTabsLite()};
+ const pi=$("phIn"); if(pi) pi.onchange=async e=>{
+  const fs=[...e.target.files].slice(0,MAXPH-d.photos.length); if(!fs.length)return; toast("照片處理中…");
+  for(const f of fs){try{d.photos.push(await shrink(f,1280))}catch(_){toast("有一張照片讀不到，已略過")}}
+  if(e.target.files.length>fs.length) toast(`每天最多 ${MAXPH} 張，多的已略過`);
+  await save(); renderDay(); renderTabs();
+ };
+ $("phs").onclick=async e=>{const b=e.target.closest("[data-del]");if(!b)return;
+  if(await ask("刪除這張照片？","刪除後要重新上傳才會回來。")){d.photos.splice(+b.dataset.del,1);await save();renderDay();renderTabs();}};
+}
+let tl=null; function renderTabsLite(){clearTimeout(tl);tl=setTimeout(renderTabs,800);}
+$("days").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;cur=+b.dataset.i;renderTabs();renderDay();b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});window.scrollTo({top:$("days").offsetTop-8,behavior:"smooth"});};
+function renderCover(){$("who").value=st.who;$("ttl").value=st.ttl;const c=$("coverPh");
+ if(st.cover){c.style.backgroundImage=`url("${st.cover}")`;c.textContent="";}else{c.style.backgroundImage="";c.textContent="＋ 點這裡選封面照片";}}
+$("who").oninput=e=>{st.who=e.target.value;later()};
+$("ttl").oninput=e=>{st.ttl=e.target.value;later()};
+$("coverPh").onclick=()=>$("coverIn").click();
+$("coverPh").onkeydown=e=>{if(e.key==="Enter")$("coverIn").click()};
+$("coverIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{st.cover=await shrink(f,1600);await save();renderCover();}catch(_){toast("這張照片讀不到，請換一張")}};
+
+/* ---- 備份／還原 ---- */
+function dl(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);}
+$("backupBtn").onclick=()=>{dl(`埃及日誌備份_${new Date().toISOString().slice(5,10).replace("-","")}.json`,new Blob([JSON.stringify(st)],{type:"application/json"}));toast("備份檔已下載，請存在手機「檔案」或雲端");};
+$("restoreBtn").onclick=()=>$("restoreIn").click();
+$("restoreIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{
+ try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.days))throw 0;
+  if(!await ask("用備份檔還原？","目前手機上的日誌內容會被備份檔取代。"))return;
+  st={who:o.who||"",ttl:o.ttl||"",cover:o.cover||"",days:DAYS.map((_,i)=>{const d=o.days[i]||{};return {title:d.title||"",text:d.text||"",photos:(d.photos||[]).filter(p=>/^data:image\//.test(p)).slice(0,MAXPH)}})};
+  await save();renderCover();renderTabs();renderDay();toast("已還原");
+ }catch(_){toast("這不是日誌備份檔，請重新選擇")}};r.readAsText(f);e.target.value="";};
+
+/* ---- 產生日誌網頁 ---- */
+function book(){
+ const title=esc(st.ttl||"我的埃及旅遊日誌"),who=esc(st.who||"");
+ const pages=DAYS.map((x,i)=>{const d=st.days[i];if(!d.text.trim()&&!d.photos.length)return "";
+  const ph=d.photos.map((p,j)=>`<img src="${p}" alt="D${i+1} 照片 ${j+1}" loading="lazy">`).join("");
+  return `<section class="pg"><div class="dh"><span class="dn">D${i+1}</span><span class="dd">${x.d}</span><span class="dp">📍 ${esc(x.p)}</span></div>
+   <h2>${esc(d.title||x.t)}</h2>${d.text.trim()?`<div class="tx">${esc(d.text).replace(/\n/g,"<br>")}</div>`:""}
+   ${ph?`<div class="g g${Math.min(d.photos.length,4)}">${ph}</div>`:""}</section>`;}).join("");
+ const css=`*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:hidden}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#faf5ea;color:#2b2b2b;line-height:1.85}
+.cv{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px;color:#fff;background:linear-gradient(rgba(18,59,77,.15),rgba(18,59,77,.85)),${st.cover?`url("${st.cover}") center/cover`:"linear-gradient(160deg,#123b4d,#1f5f7a 60%,#7a6330)"}}
+.cv .b{letter-spacing:.25em;font-size:.8rem;color:#f3e6c4}.cv h1{font-size:2rem;line-height:1.3;margin:8px 0}.cv p{opacity:.9}
+.pg{max-width:720px;margin:0 auto;padding:34px 20px;border-bottom:1px solid #eadfc6}
+.dh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}.dn{background:#c9a24a;color:#fff;border-radius:8px;padding:1px 10px;font-weight:700}.dd{color:#777}.dp{color:#1f5f7a;font-weight:700}
+.pg h2{color:#123b4d;font-size:1.4rem;margin:10px 0}.tx{font-size:1.02rem;white-space:normal}
+.g{display:grid;gap:8px;margin-top:16px}.g img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.g1{grid-template-columns:1fr}.g1 img{height:auto}.g2{grid-template-columns:1fr 1fr}.g2 img,.g4 img{aspect-ratio:1}.g3,.g4{grid-template-columns:1fr 1fr}.g3 img:first-child{grid-column:1/-1;aspect-ratio:16/10}.g3 img{aspect-ratio:1}
+.end{text-align:center;padding:40px 20px 60px;color:#777;font-size:.9rem}.end b{color:#c9a24a;display:block;font-size:1.1rem;margin-bottom:6px}`;
+ return `<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title}</title><style>${css}</style></head><body>
+<header class="cv"><div class="b">YAWI DREAM TOURS ｜ 埃及</div><h1>${title}</h1><p>${who?who+"｜":""}2026 埃及之旅</p></header>${pages}
+<div class="end"><b>旅程結束，故事繼續</b>這本日誌由 亞薇夢創 YAWI DREAM TOURS 陪你一起完成</div></body></html>`;
+}
+$("bookBtn").onclick=async()=>{
+ const n=st.days.filter(d=>d.text.trim()||d.photos.length).length;
+ if(!n){toast("還沒有任何一天的記錄喔");return;}
+ if(n<DAYS.length&&!await ask("產生日誌？",`目前記錄了 ${n} 天，沒寫的天數不會出現在日誌裡。之後補寫可以再產生一次。`))return;
+ const nm=(st.who?st.who+"的":"我的")+"埃及旅遊日誌.html";
+ dl(nm,new Blob([book()],{type:"text/html"}));
+ toast("日誌已下載！用瀏覽器打開就能翻閱");
+};
+
+/* ---- 啟動 ---- */
+load().then(o=>{if(o&&Array.isArray(o.days)){st.who=o.who||"";st.ttl=o.ttl||"";st.cover=o.cover||"";o.days.forEach((d,i)=>{if(st.days[i])st.days[i]={title:d.title||"",text:d.text||"",photos:d.photos||[]}});}
+ // 依今天日期跳到對應的天
+ const t=new Date(),k=(t.getMonth()+1)+"/"+String(t.getDate()).padStart(2,"0"),i=DAYS.findIndex(x=>x.d===k);if(i>=0)cur=i;
+ renderCover();renderTabs();renderDay();});
+}
+</script>
+</body>
+</html>
