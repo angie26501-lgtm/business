@@ -277,9 +277,9 @@ const clrFn=b=>{if(b.dataset.arm){cart={};save();upd();toast('已清空，可以
 $('#clr').onclick=e=>clrFn(e.currentTarget);$('#clr2').onclick=e=>clrFn(e.currentTarget);$('#clr3').onclick=e=>clrFn(e.currentTarget);
 $('#cp').onclick=async()=>{if(document.body.classList.contains('bfend')&&!BFEND){toast('美國官方黑五活動已結束');return}if(!$('#nm').value.trim()){toast('請先填上你的名字喔');$('#nm').focus();return}const t=$('#out').value;if(!t){toast('還沒有選品項喔');return}let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){$('#out').select();try{ok=document.execCommand('copy')}catch(e2){ok=false}}$('#dtx').textContent=t;$('#done').hidden=false;if(!ok)$('.ok').textContent='⚠️ 自動複製沒成功，請長按下面文字自己複製：';$('#done').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const g=document.querySelector('.gogrp');g&&g.classList.add('pulse')},400);};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',1600)}
-let ended=false;function endMode(){if(ended)return;ended=true;document.body.classList.add('bfend','afterbf');document.title='美單代購・新品專頁｜芸琪共學圈';
+let ended=false;function endMode(){if(ended)return;ended=true;document.body.classList.add('bfend','afterbf');document.title='美單代購・新品專頁｜馥芸團隊';
  const tg=document.querySelector('header .tag');if(tg)tg.textContent='🌹 美單代購・新品';const h=document.querySelector('header h1');if(h)h.textContent='美單代購・新品專頁';
- const c=document.querySelector('header .cd');if(c)c.innerHTML='<b>🖤 黑五活動已於 11/28 結束，感謝大家支持！</b><div style="font-size:14px;margin-top:6px;line-height:1.7">現在可以看 <b>✨ 新品</b>、<b>⭐ 推薦</b>、<b>US 美單價目</b>。<br>想訂購請私訊芸琪，價格以美國官網當下為準，芸琪再私訊核對。</div>';
+ const c=document.querySelector('header .cd');if(c)c.innerHTML='<b>🖤 黑五活動已於 11/28 結束，感謝大家支持！</b><div style="font-size:14px;margin-top:6px;line-height:1.7">現在可以看 <b>✨ 新品</b>、<b>⭐ 推薦</b>、<b>US 美單價目</b>。<br>想訂購請找妳的主購夥伴，價格以美國官網當下為準，主購再私訊核對。</div>';
  const bb=document.querySelector('nav button[data-t=bf]');if(bb)bb.hidden=true;const nb=document.querySelector('nav button[data-t=nw]');if(nb)nb.click();
  save();if(typeof upd=='function')upd()}
 function tick(){const end=new Date('2026-11-29T14:59:00+08:00')-new Date();if(end<=0){endMode();return}document.body.classList.toggle('bfend',end<=0);$('#cdx').hidden=end>0;$('#cd').textContent=end>0?`還剩 ${Math.floor(end/864e5)} 天 ${Math.floor(end/36e5)%24} 小時`:'美國官方黑五活動已結束'}
