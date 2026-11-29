@@ -56,7 +56,7 @@ code{background:#0e0c0a;border:1px solid var(--line);border-radius:6px;padding:1
 <div class="note" id="orgAsof"></div>
 <div class="kpi" id="orgKpi" style="margin:8px 0"></div>
 <input type="search" id="oq" placeholder="搜尋姓名或會員編號">
-<div class="tabs" id="oflt"><button data-o="all" class="on">全部</button><button data-o="exp">⚠️ 即將無效</button><button data-o="qual">💰 符合獎金</button><button data-o="us">📦 有美單</button><button data-o="first">第一代</button></div>
+<div class="tabs" id="oflt"><button data-o="all" class="on">全部</button><button data-o="exp">⚠️ 即將無效</button><button data-o="qual">💰 合格佣金</button><button data-o="us">📦 有美單</button><button data-o="first">第一代</button></div>
 <div class="row" style="margin-bottom:6px"><button class="btn gh" id="oOpen" type="button">全部展開</button><button class="btn gh" id="oClose" type="button">全部收合</button></div>
 <div class="card scroll" id="orgTree"></div>
 <div class="card" id="orgCard" hidden></div>
@@ -116,13 +116,13 @@ function orgRender(){
  const O=D.org;if(!O)return;const T=O.tree;onodes=[];walk(T,null,(n,up)=>{n._up=up;onodes.push(n)});
  $('#orgAsof').textContent='資料時間：'+O.asof;
  const cnt=f=>onodes.filter(f).length;
- $('#orgKpi').innerHTML=[[cnt(n=>!n.root)+' 位','組織成員'],[cnt(n=>n.lv===1)+' 條','第一代線'],[cnt(n=>n.qual)+' 位','符合獎金'],[cnt(n=>isExp(n))+' 位','即將無效'],[cnt(n=>n.us)+' 位','有黑五美單'],[fmt(T.ogv||0),'組織 OGV']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ $('#orgKpi').innerHTML=[[cnt(n=>!n.root)+' 位','組織成員'],[cnt(n=>n.lv===1)+' 條','第一代線'],[cnt(n=>n.qual)+' 位','合格佣金'],[cnt(n=>isExp(n))+' 位','即將無效'],[cnt(n=>n.us)+' 位','有黑五美單'],[fmt(T.ogv||0),'組織 OGV']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  const q=($('#oq').value||'').trim().toLowerCase();
  const match=n=>(!q||(n.name+n.id).toLowerCase().includes(q))&&ok(n);
  const keep=new Set();onodes.forEach(n=>{if(match(n)){let x=n;while(x){keep.add(x);x=x._up}}});
  const filt=q||ofl!=='all';
  const row=n=>{if(!keep.has(n))return '';const kids=(n.children||[]).filter(k=>keep.has(k));const hit=filt&&match(n)&&!n.root;
-  return `<div class="ot"><div class="orow${isExp(n)?' exp':''}${hit?' hit':''}" data-oid="${esc(n.id)}"><span class="otog${kids.length?'':' leaf'}">▾</span><span class="olv">L${n.lv}</span>${n.star?'<span style="color:#b9a7ff">★</span>':''}<b style="font-weight:${n.root?900:500}">${esc(n.name)}</b><span class="oid">${esc(n.id)}</span>${n.root?'<span class="pill s">我</span>':''}${n.qual?'<span class="pill y">獎金</span>':''}${n.cust?'<span class="pill s">顧客</span>':''}${isExp(n)?'<span class="pill n">即將無效・'+n.mwo+'月</span>':(n.mwo?'<span class="pill s">'+n.mwo+'月未訂</span>':'')}${n.pv?'<span class="pill s">PV '+fmt(n.pv)+'</span>':''}${n.us?'<span class="pill g">📦 美單</span>':''}${n.ogv?'<span class="oid">OGV '+fmt(n.ogv)+'</span>':''}</div>${kids.length?'<div class="kids">'+kids.map(row).join('')+'</div>':''}</div>`};
+  return `<div class="ot"><div class="orow${isExp(n)?' exp':''}${hit?' hit':''}" data-oid="${esc(n.id)}"><span class="otog${kids.length?'':' leaf'}">▾</span><span class="olv">L${n.lv}</span>${n.star?'<span style="color:#b9a7ff">★</span>':''}<b style="font-weight:${n.root?900:500}">${esc(n.name)}</b><span class="oid">${esc(n.id)}</span>${n.root?'<span class="pill s">我</span>':''}${n.qual?'<span class="pill y">合格佣金</span>':''}${n.cust?'<span class="pill s">顧客</span>':''}${isExp(n)?'<span class="pill n">即將無效・'+n.mwo+'月</span>':(n.mwo?'<span class="pill s">'+n.mwo+'月未訂</span>':'')}${n.pv?'<span class="pill s">PV '+fmt(n.pv)+'</span>':''}${n.us?'<span class="pill g">📦 美單</span>':''}${n.ogv?'<span class="oid">OGV '+fmt(n.ogv)+'</span>':''}</div>${kids.length?'<div class="kids">'+kids.map(row).join('')+'</div>':''}</div>`};
  $('#orgTree').innerHTML=row(T)||'<div class="note">沒有符合的夥伴</div>';
 }
 function orgCard(id){const n=onodes.find(x=>x.id===id);if(!n)return;const c=$('#orgCard');const up=n._up;const kids=(n.children||[]);let down=0;walk(n,null,()=>down++);down--;
@@ -131,7 +131,7 @@ function orgCard(id){const n=onodes.find(x=>x.id===id);if(!n)return;const c=$('#
  <tr><td>會員編號</td><td>${esc(n.id)}</td></tr><tr><td>代數</td><td>L${n.lv}</td></tr>
  <tr><td>上線</td><td>${up?esc(up.name)+'（'+esc(up.id)+'）':'—'}</td></tr>
  <tr><td>直接下線</td><td>${kids.length?kids.map(k=>esc(k.name)).join('、'):'—'}</td></tr><tr><td>底下總人數</td><td>${down} 位</td></tr>
- <tr><td>狀態</td><td>${[n.star?'★ 星級':'',n.qual?'符合獎金':'',n.cust?'顧客':'',isExp(n)?'即將無效（'+n.mwo+' 個月未出單）':(n.mwo?n.mwo+' 個月未出單':'')].filter(Boolean).join('、')||'—'}</td></tr>
+ <tr><td>狀態</td><td>${[n.star?'★ 星級':'',n.qual?'合格佣金':'',n.cust?'顧客':'',isExp(n)?'即將無效（'+n.mwo+' 個月未出單）':(n.mwo?n.mwo+' 個月未出單':'')].filter(Boolean).join('、')||'—'}</td></tr>
  <tr><td>PV／OGV</td><td>${n.pv?fmt(n.pv):'—'}／${n.ogv?fmt(n.ogv):'—'}</td></tr>
  ${usP?`<tr><td>黑五美單</td><td>NT$${fmt(tot(usP))}・${usP.paid?'已收款':'未收款'}・<a href="${esc(D.shortlinks[usP.name])}" target="_blank" rel="noopener">她的百寶箱</a></td></tr>`:''}</table>
  <div class="row">${isExp(n)?`<button class="btn" data-care="${esc(n.id)}" type="button">📋 複製關懷訊息</button>`:''}<button class="btn gh" data-cpid="${esc(n.id)}" type="button">複製會員編號</button></div>`;
@@ -163,7 +163,7 @@ function grpRender(){const q=($('#gq').value||'').trim();let R=grpRows();
  R=R.filter(r=>gfl==='all'||(gfl==='in'&&r.inG)||(gfl==='act'&&r.st==='有效會員')||(gfl==='lap'&&r.st==='失效會員')||(gfl==='new'&&r.st==='新朋友')||(gfl==='chk'&&r.st==='身分待確認')||(gfl==='us'&&r.amt>0));
  if(q)R=R.filter(r=>(r.name+r.nick+r.id).includes(q));
  R.sort((a,b)=>(b.inG-a.inG)||((a.lv??99)-(b.lv??99)));
- $('#grp').innerHTML='<tr><th>姓名</th><th>身分</th><th>芳療群組</th><th>會員編號</th><th>上線</th><th>11月PV</th><th>未訂</th><th>黑五美單</th><th>百寶箱</th></tr>'+R.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.nick&&r.nick!==r.name?'<div class="note">'+esc(r.nick)+'</div>':''}</td><td>${{'有效會員':'🟢 有效會員','失效會員':'⚪ 失效會員','新朋友':'🌱 新朋友'}[r.st]||'❓ 待確認'}${r.ref?'<div class="note">推薦：'+esc(r.ref)+'</div>':''}</td><td>${r.inG?'✅':'<span class="note">未核對</span>'}</td><td>${r.id&&r.lv!=null?`<a href="#" data-goorg="${esc(r.id)}">L${r.lv}・${esc(r.id)}</a>${r.qual?' <span class="pill y">獎金</span>':''}`:(r.id?esc(r.id):'—')}</td><td>${esc(r.up)}</td><td class="n">${r.pv?fmt(r.pv):'—'}</td><td>${r.mwo?(isExp(r)?'<span class="pill n">'+r.mwo+'月</span>':r.mwo+'月'):'—'}</td><td>${r.amt?'NT$'+fmt(r.amt)+(r.paid?' <span class="pill y">已收</span>':' <span class="pill n">未收</span>'):'—'}</td><td>${r.link?`<button class="btn gh" data-cplink="${esc(r.link)}" type="button">複製簡址</button>`:'—'}</td></tr>`).join('');
+ $('#grp').innerHTML='<tr><th>姓名</th><th>身分</th><th>芳療群組</th><th>會員編號</th><th>上線</th><th>11月PV</th><th>未訂</th><th>黑五美單</th><th>百寶箱</th></tr>'+R.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.nick&&r.nick!==r.name?'<div class="note">'+esc(r.nick)+'</div>':''}</td><td>${{'有效會員':'🟢 有效會員','失效會員':'⚪ 失效會員','新朋友':'🌱 新朋友'}[r.st]||'❓ 待確認'}${r.ref?'<div class="note">推薦：'+esc(r.ref)+'</div>':''}</td><td>${r.inG?'✅':'<span class="note">未核對</span>'}</td><td>${r.id&&r.lv!=null?`<a href="#" data-goorg="${esc(r.id)}">L${r.lv}・${esc(r.id)}</a>${r.qual?' <span class="pill y">合格佣金</span>':''}`:(r.id?esc(r.id):'—')}</td><td>${esc(r.up)}</td><td class="n">${r.pv?fmt(r.pv):'—'}</td><td>${r.mwo?(isExp(r)?'<span class="pill n">'+r.mwo+'月</span>':r.mwo+'月'):'—'}</td><td>${r.amt?'NT$'+fmt(r.amt)+(r.paid?' <span class="pill y">已收</span>':' <span class="pill n">未收</span>'):'—'}</td><td>${r.link?`<button class="btn gh" data-cplink="${esc(r.link)}" type="button">複製簡址</button>`:'—'}</td></tr>`).join('');
  const t=document.querySelector('[data-t=grp]');const all=grpRows();if(t)t.innerHTML='👭 群組夥伴名單 <span class="pill s">'+all.length+'</span>'}
 document.addEventListener('input',e=>{if(e.target.id==='gq')grpRender()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g],[data-cplink]');if(!b)return;if(b.dataset.cplink){cp(b.dataset.cplink,'已複製簡址');return}gfl=b.dataset.g;document.querySelectorAll('#gflt button').forEach(x=>x.classList.toggle('on',x===b));grpRender()});
