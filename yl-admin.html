@@ -84,6 +84,13 @@ async function login(pw){const blob=await fetchBlob();const raw=await deriveRaw(
 async function auto(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o||o.exp<Date.now())return null;const blob=await fetchBlob();if(blob.salt!==o.salt)return null;return await open(b64(o.k),blob)}catch(e){return null}}
 const tot=p=>p.items.reduce((s,i)=>s+i[2]*i[3],0);
 function msg(p){return `嗨～黑五美單已經全部下單成功囉 🎉\n這是妳專屬的「芳療好生活 芸琪共學圈百寶箱」，\n點開就能看妳的訂購明細、金額、付款和到貨進度 👇\n${D.shortlinks[p.name]||BASE+D.codes[p.name]}\n\n核對 OK 後，再麻煩妳先付款 🙏\n附上帳號，再麻煩妳囉：\n${D.pay.replace('台灣銀行 004','台灣銀行：004')}\n\n這是妳的專屬連結，請不要轉傳給別人喔 💕`}
+function itemsTxt(p){return p.items.map(it=>`• ${it[1]} ×${it[2]}　NT$${fmt(it[2]*it[3])}`).join('\n')}
+function payTxt(){return D.pay.replace('台灣銀行 004','台灣銀行：004')}
+function lucky(p){return p.pv>=125?`\n🎯 妳這次累積 ${fmt(p.pv)} PV，有黑五抽獎資格喔！\n`:''}
+const MSG={
+ pay:p=>`${p.name}午安 😊\n黑五美單已經全部在美國官網下單完成囉 🎉\n\n📦 妳訂的是：\n${itemsTxt(p)}\n\n💰 合計 NT$${fmt(tot(p))}\n（已含匯率、美國運費、國際運費、刷卡手續費、集運驗貨和報關費；台灣境內運費另計）\n${lucky(p)}\n妳的專屬百寶箱可以隨時看明細和到貨進度 👇\n${D.shortlinks[p.name]||BASE+D.codes[p.name]}\n\n品項金額核對 OK 後，再麻煩妳匯款 🙏\n${payTxt()}\n\n匯款後回我「已匯款＋帳號後五碼」，我收到就幫妳更新 💕\n（專屬連結請不要轉傳給別人喔）`,
+ remind:p=>`${p.name}～打擾一下 😊\n黑五美單的款項 NT$${fmt(tot(p))} 還沒看到入帳，\n想跟妳確認一下是不是還沒匯，或是我漏看了呢？\n\n${payTxt()}\n\n匯好回我「已匯款＋帳號後五碼」就可以囉，謝謝妳 🙏💕\n明細在這裡 👉 ${D.shortlinks[p.name]||BASE+D.codes[p.name]}`,
+ paid:p=>`${p.name}，收到妳的匯款 NT$${fmt(tot(p))} 囉，謝謝妳 🙏\n黑五美單目前在美國出貨＋集運中，到台灣我會第一時間通知妳 💕\n進度隨時可以看妳的百寶箱 👉 ${D.shortlinks[p.name]||BASE+D.codes[p.name]}`};
 function render(){
  const P=D.people,all=P.reduce((s,p)=>s+tot(p),0),paid=P.filter(p=>p.paid).reduce((s,p)=>s+tot(p),0);
  const usd=D.usorders.reduce((s,o)=>s+o[3],0),pv=D.usorders.reduce((s,o)=>s+o[4],0);
@@ -96,7 +103,8 @@ function render(){
   <table>${p.items.map(it=>`<tr><td><span class="pill s">${esc(it[0])}</span> ${esc(it[1])} ×${it[2]}</td><td class="n">$${fmt(it[2]*it[3])}</td></tr>`).join('')}</table>
   <div class="note" style="margin-top:8px">專屬簡址：<a href="${esc(lk)}" target="_blank" rel="noopener">${esc(lk)}</a>　代碼 <code>${esc(D.codes[p.name])}</code></div>
   <div class="row"><button class="btn" data-a="msg" data-i="${i}" type="button">📋 複製私訊範本</button><button class="btn gh" data-a="lk" data-i="${i}" type="button">複製簡址</button><a class="btn gh" href="${esc(lk)}" target="_blank" rel="noopener" style="text-decoration:none">👀 看她的百寶箱</a></div>
-  <div class="note">「看她的百寶箱」會讓這台裝置記住她的代碼；看完到百寶箱「夥伴服務」按「換人／登出」。</div></div></details>`}).join('')||'<div class="card note">沒有符合的夥伴</div>';
+  <div class="note">「看她的百寶箱」會讓這台裝置記住她的代碼；看完到百寶箱「夥伴服務」按「換人／登出」。</div></div></details>
+  <div class="row" style="margin:-4px 0 12px 12px;gap:6px">${p.paid?`<button class="btn gh" data-m="paid" data-i="${i}" type="button">✅ 收款感謝</button><button class="btn gh" data-ml="paid" data-i="${i}" type="button">LINE 傳送</button>`:`<button class="btn" data-m="pay" data-i="${i}" type="button">💰 匯款通知</button><button class="btn gh" data-ml="pay" data-i="${i}" type="button">LINE 傳送</button><button class="btn gh" data-m="remind" data-i="${i}" type="button">🔔 溫柔提醒</button><button class="btn gh" data-ml="remind" data-i="${i}" type="button">LINE 傳送</button>`}</div>`}).join('')||'<div class="card note">沒有符合的夥伴</div>';
  $('#us').innerHTML='<tr><th>批次</th><th>訂單號</th><th>日期</th><th class="n">金額</th><th class="n">PV</th><th>贈品／備註</th></tr>'+D.usorders.map(o=>`<tr><td>${esc(o[0])}</td><td>#${esc(o[1])}</td><td>${esc(o[2])}</td><td class="n">US$${fmt(o[3])}</td><td class="n">${fmt(o[4])}</td><td>${esc(o[5])}</td></tr>`).join('')+`<tr><td colspan="3"><b>合計</b></td><td class="n"><b>US$${fmt(usd)}</b></td><td class="n"><b>${fmt(pv)}</b></td><td></td></tr>`;
  const t=a=>a.map(x=>`<tr><td>${esc(x[0])} ×${x[1]}</td><td class="n">$${fmt(x[1]*x[2])}</td></tr>`).join('');
  $('#stock').innerHTML=t(D.stock);$('#self').innerHTML=t(D.self);
@@ -174,6 +182,9 @@ function grpRender(){const q=($('#gq').value||'').trim();let R=grpRows();
  $('#grp').innerHTML='<tr><th>姓名</th><th>身分</th><th>芳療群組</th><th>會員編號</th><th>上線</th><th>11月PV</th><th>未訂</th><th>黑五美單</th><th>百寶箱</th></tr>'+R.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.nick&&r.nick!==r.name?'<div class="note">'+esc(r.nick)+'</div>':''}</td><td>${{'有效會員':'🟢 有效會員','失效會員':'⚪ 失效會員','新朋友':'🌱 新朋友'}[r.st]||'❓ 待確認'}${r.ref?'<div class="note">推薦：'+esc(r.ref)+'</div>':''}</td><td>${r.inG?'✅':'<span class="note">未核對</span>'}</td><td>${r.id&&r.lv!=null?`<a href="#" data-goorg="${esc(r.id)}">L${r.lv}・${esc(r.id)}</a>${r.qual?' <span class="pill y">合格佣金</span>':''}`:(r.id?esc(r.id):'—')}</td><td>${esc(r.up)}</td><td class="n">${r.pv?fmt(r.pv):'—'}</td><td>${r.mwo?(isExp(r)?'<span class="pill n">'+r.mwo+'月</span>':r.mwo+'月'):'—'}</td><td>${r.amt?'NT$'+fmt(r.amt)+(r.paid?' <span class="pill y">已收</span>':' <span class="pill n">未收</span>'):'—'}</td><td>${r.link?`<button class="btn gh" data-cplink="${esc(r.link)}" type="button">複製簡址</button>`:'—'}</td></tr>`).join('');
  const t=document.querySelector('[data-t=grp]');const all=grpRows();if(t)t.innerHTML='👭 群組夥伴名單 <span class="pill s">'+all.length+'</span>'}
 document.addEventListener('input',e=>{if(e.target.id==='gq')grpRender()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m],[data-ml]');if(!b)return;const p=D.people[b.dataset.i];const k=b.dataset.m||b.dataset.ml;const t=MSG[k](p);
+ if(b.dataset.m){cp(t,'已複製 '+p.name+' 的'+({pay:'匯款通知',remind:'溫柔提醒',paid:'收款感謝'})[k]);return}
+ cp(t,'已複製，開 LINE 選 '+p.name+' 傳送');window.open('https://line.me/R/share?text='+encodeURIComponent(t),'_blank','noopener')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g],[data-cplink]');if(!b)return;if(b.dataset.cplink){cp(b.dataset.cplink,'已複製簡址');return}gfl=b.dataset.g;document.querySelectorAll('#gflt button').forEach(x=>x.classList.toggle('on',x===b));grpRender()});
 function show(d){D=d;$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;render();orgRender();alertRender();grpRender()}
 $('#go').onclick=async()=>{$('#err').textContent='驗證中…';try{show(await login($('#pw').value.trim()))}catch(e){$('#err').textContent='密碼不對，請再試一次'}};
