@@ -138,7 +138,7 @@ async function unlock(code){
  return JSON.parse(new TextDecoder().decode(pt));
 }
 function renderLogin(msg){
- $('#who').innerHTML='👋 歡迎回來！請用芸琪私訊給妳的<b style="font-size:16px">專屬連結</b>打開，就會看到妳的訂單';
+ $('#who').innerHTML='👋 歡迎回來！請用芸琪私訊給妳的<b style="font-size:16px">專屬連結</b>打開，就會看到妳的訂單<a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener" style="margin-top:8px">💬 沒收到連結？點我私訊芸琪</a>';
  $('#ord').innerHTML=`<div class="card"><h3>🔒 輸入專屬代碼</h3>${msg?`<div style="color:#ff9b9b">${esc(msg)}</div>`:''}<div class="note">點芸琪私訊給妳的連結最方便；或輸入連結最後面 8 碼代碼。</div><input id="codeIn" maxlength="12" autocomplete="off" placeholder="例如 ab12cd34"><button class="btn" id="codeGo" type="button">查詢我的訂單</button><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 沒收到連結？私訊芸琪</a></div>`;
  $('#codeGo').onclick=async()=>{const c=$('#codeIn').value;try{const d=await unlock(c);if(d){saveCode(c.trim().toLowerCase());show(d)}else renderLogin('找不到這組代碼，請再確認一次')}catch(e){renderLogin('讀取失敗，請稍後再試')}};
 }
