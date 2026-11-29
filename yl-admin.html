@@ -89,7 +89,7 @@ function payTxt(){return D.pay.replace('台灣銀行 004','台灣銀行：004')}
 function lucky(p){return p.pv>=125?`\n🎯 妳這次累積 ${fmt(p.pv)} PV，有黑五抽獎資格喔！\n`:''}
 const TWSHIP=100;/* 台灣境內運費預估，多退少補 */
 const MSG={
- pay:p=>`${p.name}午安 😊\n黑五美單已經全部在美國官網下單完成囉 🎉\n\n📦 妳訂的是：\n${itemsTxt(p)}\n\n💰 商品合計 NT$${fmt(tot(p))}\n（已含匯率、美國運費、國際運費、刷卡手續費、集運驗貨和報關費）\n🚚 到貨後統一採郵寄配送，台灣運費預收 NT$${TWSHIP}（多退少補，配送時退費）\n👉 請於12/10前 匯款 NT$${fmt(tot(p)+TWSHIP)}\n${lucky(p)}\n妳的專屬百寶箱可以隨時看明細和到貨進度 👇\n${D.shortlinks[p.name]||BASE+D.codes[p.name]}\n\n品項金額核對 OK 後，再麻煩妳匯款 🙏\n${payTxt()}\n\n匯款後回我「已匯款＋帳號後五碼」，我收到就幫妳更新 💕\n（專屬連結請不要轉傳給別人喔）`,
+ pay:p=>`${p.name}午安 😊\n黑五美單已經全部在美國官網下單完成囉 🎉\n\n📦 妳訂的是：\n${itemsTxt(p)}\n\n💰 商品合計 NT$${fmt(tot(p))}\n（已含匯率、美國運費、國際運費、刷卡手續費、集運驗貨和報關費）\n🚚 到貨後統一採郵寄配送，台灣運費預收 NT$${TWSHIP}（多退少補，配送時退費）\n👉 請於12/15前 匯款 NT$${fmt(tot(p)+TWSHIP)}\n${lucky(p)}\n妳的專屬百寶箱可以隨時看明細和到貨進度 👇\n${D.shortlinks[p.name]||BASE+D.codes[p.name]}\n\n品項金額核對 OK 後，再麻煩妳匯款 🙏\n${payTxt()}\n\n匯款後回我「已匯款＋帳號後五碼」，我收到就幫妳更新 💕\n（專屬連結請不要轉傳給別人喔）`,
  remind:p=>`${p.name}～打擾一下 😊\n黑五美單的款項 NT$${fmt(tot(p)+TWSHIP)}（商品 NT$${fmt(tot(p))}＋台灣運費預收 NT$${TWSHIP}）還沒看到入帳，\n想跟妳確認一下是不是還沒匯，或是我漏看了呢？\n\n${payTxt()}\n\n匯好回我「已匯款＋帳號後五碼」就可以囉，謝謝妳 🙏💕\n明細在這裡 👉 ${D.shortlinks[p.name]||BASE+D.codes[p.name]}`,
  paid:p=>`${p.name}，收到妳的匯款 NT$${fmt(tot(p)+TWSHIP)} 囉（台灣運費預收 NT$${TWSHIP}，多退少補，配送時退費），謝謝妳 🙏\n黑五美單目前在美國出貨＋集運中，到台灣後會統一郵寄給妳，寄出時我會通知妳 💕\n進度隨時可以看妳的百寶箱 👉 ${D.shortlinks[p.name]||BASE+D.codes[p.name]}`};
 function msgBox(pi){const p=D.people[pi];const k=p.paid?'paid':'pay';const opts=p.paid?[['paid','✅ 收款感謝']]:[['pay','💰 匯款通知'],['remind','🔔 溫柔提醒'],['paid','✅ 收款感謝（收到款後用）']];
