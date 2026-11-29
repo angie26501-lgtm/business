@@ -72,12 +72,13 @@ button.small{min-height:34px;padding:6px 10px;font-size:13px}
 
  <div class="card">
   <label for="who">你的名字（會印在日誌封面）</label>
-  <input type="text" id="who" maxlength="30" placeholder="例：Angie">
+  <input type="text" id="who" maxlength="30" placeholder="預設：不印名字">
   <label for="ttl">這本日誌的標題</label>
-  <input type="text" id="ttl" maxlength="40" placeholder="例：一趟埃及，五種感動">
+  <input type="text" id="ttl" maxlength="40" placeholder="預設：一趟埃及，五種感動">
   <label>封面照片</label>
-  <div class="cover-ph" id="coverPh" role="button" tabindex="0">＋ 點這裡選封面照片</div>
+  <div class="cover-ph" id="coverPh" role="button" tabindex="0">＋ 點這裡選封面照片（預設：金字塔與人面獅身）</div>
   <input type="file" id="coverIn" accept="image/*" hidden>
+  <div class="hint">沒填寫的欄位，產生日誌時一律採用預設值。</div>
   <div class="progress" id="progress"></div>
  </div>
 
@@ -148,7 +149,7 @@ function renderDay(){
  $("day").innerHTML=`
   <div class="dayhead"><h2>D${cur+1}｜${x.d}</h2><span class="place">📍 ${esc(x.p)}</span></div>
   <label for="dt">今天的標題</label>
-  <input type="text" id="dt" maxlength="40" placeholder="${esc(x.t)}" value="${esc(d.title)}">
+  <input type="text" id="dt" maxlength="40" placeholder="預設：${esc(x.t)}" value="${esc(d.title)}">
   <label for="dx">寫下今天</label>
   <textarea id="dx" maxlength="3000" placeholder="想到什麼就寫什麼，幾句話也很好">${esc(d.text)}</textarea>
   <div class="hint">💡 小提示：${esc(x.h)}</div>
@@ -170,7 +171,7 @@ function renderDay(){
 let tl=null; function renderTabsLite(){clearTimeout(tl);tl=setTimeout(renderTabs,800);}
 $("days").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;cur=+b.dataset.i;renderTabs();renderDay();b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});window.scrollTo({top:$("days").offsetTop-8,behavior:"smooth"});};
 function renderCover(){$("who").value=st.who;$("ttl").value=st.ttl;const c=$("coverPh");
- if(st.cover){c.style.backgroundImage=`url("${st.cover}")`;c.textContent="";}else{c.style.backgroundImage="";c.textContent="＋ 點這裡選封面照片";}}
+ if(st.cover){c.style.backgroundImage=`url("${st.cover}")`;c.textContent="";}else{c.style.backgroundImage="";c.textContent="＋ 點這裡選封面照片（預設：金字塔與人面獅身）";}}
 $("who").oninput=e=>{st.who=e.target.value;later()};
 $("ttl").oninput=e=>{st.ttl=e.target.value;later()};
 $("coverPh").onclick=()=>$("coverIn").click();
@@ -189,15 +190,15 @@ $("restoreIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new F
  }catch(_){toast("這不是日誌備份檔，請重新選擇")}};r.readAsText(f);e.target.value="";};
 
 /* ---- 產生日誌網頁 ---- */
-function book(){
- const title=esc(st.ttl||"我的埃及旅遊日誌"),who=esc(st.who||"");
+function book(defCover){
+ const DEF_TTL="一趟埃及，五種感動";const title=esc(st.ttl.trim()||DEF_TTL),who=esc(st.who.trim());
  const pages=DAYS.map((x,i)=>{const d=st.days[i];if(!d.text.trim()&&!d.photos.length)return "";
   const ph=d.photos.map((p,j)=>`<img src="${p}" alt="D${i+1} 照片 ${j+1}" loading="lazy">`).join("");
   return `<section class="pg"><div class="dh"><span class="dn">D${i+1}</span><span class="dd">${x.d}</span><span class="dp">📍 ${esc(x.p)}</span></div>
    <h2>${esc(d.title||x.t)}</h2>${d.text.trim()?`<div class="tx">${esc(d.text).replace(/\n/g,"<br>")}</div>`:""}
    ${ph?`<div class="g g${Math.min(d.photos.length,4)}">${ph}</div>`:""}</section>`;}).join("");
  const css=`*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:hidden}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#faf5ea;color:#2b2b2b;line-height:1.85}
-.cv{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px;color:#fff;background:linear-gradient(rgba(18,59,77,.15),rgba(18,59,77,.85)),${st.cover?`url("${st.cover}") center/cover`:"linear-gradient(160deg,#123b4d,#1f5f7a 60%,#7a6330)"}}
+.cv{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px;color:#fff;background:linear-gradient(rgba(18,59,77,.15),rgba(18,59,77,.85)),${(st.cover||defCover)?`url("${st.cover||defCover}") center/cover`:"linear-gradient(160deg,#123b4d,#1f5f7a 60%,#7a6330)"}}
 .cv .b{letter-spacing:.25em;font-size:.8rem;color:#f3e6c4}.cv h1{font-size:2rem;line-height:1.3;margin:8px 0}.cv p{opacity:.9}
 .pg{max-width:720px;margin:0 auto;padding:34px 20px;border-bottom:1px solid #eadfc6}
 .dh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}.dn{background:#c9a24a;color:#fff;border-radius:8px;padding:1px 10px;font-weight:700}.dd{color:#777}.dp{color:#1f5f7a;font-weight:700}
@@ -213,8 +214,10 @@ $("bookBtn").onclick=async()=>{
  const n=st.days.filter(d=>d.text.trim()||d.photos.length).length;
  if(!n){toast("還沒有任何一天的記錄喔");return;}
  if(n<DAYS.length&&!await ask("產生日誌？",`目前記錄了 ${n} 天，沒寫的天數不會出現在日誌裡。之後補寫可以再產生一次。`))return;
- const nm=(st.who?st.who+"的":"我的")+"埃及旅遊日誌.html";
- dl(nm,new Blob([book()],{type:"text/html"}));
+ const nm=(st.who.trim()?st.who.trim()+"的":"我的")+"埃及旅遊日誌.html";
+ let defCover="";
+ if(!st.cover){try{const b=await (await fetch("img/hero.jpg")).blob();defCover=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>ok("");r.readAsDataURL(b);});}catch(_){defCover="";}}
+ dl(nm,new Blob([book(defCover)],{type:"text/html"}));
  toast("日誌已下載！用瀏覽器打開就能翻閱");
 };
 
