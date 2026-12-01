@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141210"><link rel="apple-touch-icon" href="yl-bf-icon-180.png">
+<title>台灣悠樂芳・挑選試算｜芸琪共學圈</title>
+<style>
+:root{--bg:#141210;--card:#1f1b17;--line:#3a332a;--gold:#e8c77d;--gold2:#c9a45c;--txt:#f5ecd9;--mut:#a89c86;--hi:#ffd98a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.6}
+header{padding:14px 14px 10px;background:radial-gradient(circle at 90% 0,#5a1b22,transparent 60%)}
+.hb{display:flex;gap:8px;flex-wrap:wrap}
+.hb a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:12px;padding:10px 6px;min-height:44px;font-size:15px}
+.home{background:var(--gold2);color:#141210}.dm{background:#06c755;color:#fff}.vo{background:none;border:1px solid var(--gold2);color:var(--gold)}
+h1{color:var(--gold);font-size:clamp(20px,6vw,26px);margin:10px 0 2px}.sub{color:var(--mut);font-size:13.5px}
+main{max-width:760px;margin:0 auto;padding:0 12px 120px}
+details.gifts{background:var(--card);border:1px solid #6b4a3a;border-radius:14px;padding:10px 12px;margin:10px 0}
+details.gifts summary{cursor:pointer;font-weight:900;color:var(--hi)}
+.gi{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}.gi .pv{text-align:center;color:var(--hi);font-weight:900;font-size:22px;line-height:1}.gi .pv small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.gi .lr{display:inline-block;background:var(--gold2);color:#141210;border-radius:999px;font-size:11px;font-weight:900;padding:0 6px;margin-top:3px}.mut{color:var(--mut);font-size:12.5px}
+.twsum{position:sticky;top:0;z-index:5;background:#1f1b17;border:1px solid var(--gold2);border-radius:0 0 14px 14px;padding:10px 12px;margin:0 -12px 8px;box-shadow:0 8px 12px -8px #000}
+.twrow{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14.5px}.twrow b{color:var(--hi);font-size:21px}
+.twlr{display:block;font-size:13.5px;margin:6px 0;color:#e3d6bd}.twlr input{width:18px;height:18px;vertical-align:-3px}
+.twbar{position:relative;height:10px;background:#3a332a;border-radius:6px;margin:14px 4px 22px}.twbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c9a45c,#ffd98a);border-radius:6px}
+.twbar span{position:absolute;top:12px;transform:translateX(-100%);font-size:11px;color:var(--mut)}
+.twnx{font-size:14px}.twnx b{color:#ff9aa5}.twgot{font-size:13.5px;color:#9be0b0;margin-top:4px}
+.sumx{background:none;border:0;color:var(--mut);font-size:12.5px;cursor:pointer;float:right}
+.twsum.mini .twbar,.twsum.mini .twlr,.twsum.mini .twgot{display:none}
+#twq,#twnm{width:100%;font-size:16px;padding:11px;border-radius:10px;border:1px solid var(--gold2);background:#0e0c0a;color:var(--txt);margin:6px 0}
+#twout{width:100%;font:14px/1.6 inherit;background:#0e0c0a;color:var(--txt);border:1px dashed var(--line);border-radius:10px;padding:8px}
+.twcat{border-top:1px solid var(--line);padding:4px 0}.twcat summary{cursor:pointer;font-weight:900;color:var(--gold);padding:9px 0;font-size:16.5px}.twcat summary small{color:var(--mut);font-weight:400;margin-left:6px;font-size:12px}
+.twit{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #2a241d}.twit.on{background:rgba(232,199,125,.08)}
+.twit .nm b{font-size:15px}.twit .nm small{display:block;color:var(--mut);font-size:12px}.twit .pr{text-align:right;font-weight:700;white-space:nowrap;font-size:14px}.twit .pr s{display:block;color:var(--mut);font-size:11px;font-weight:400}
+.qt{display:flex;align-items:center;gap:6px}.qt button{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold2);background:#2a2018;color:var(--hi);font-size:19px;cursor:pointer}.qt button:disabled{opacity:.35}.qt b{min-width:16px;text-align:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.mbtn{display:block;text-align:center;background:#06c755;color:#fff;border-radius:12px;padding:13px;font-weight:900;text-decoration:none;margin-top:10px;border:0;width:100%;font-size:16px;cursor:pointer;font-family:inherit}
+.mbtn.g{background:var(--gold2);color:#141210}.twclr{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:10px;width:100%;margin-top:8px;cursor:pointer;font-family:inherit}
+#fhome{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:var(--gold2);color:#141210;font-weight:900;border-radius:999px;padding:10px 14px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+#ftop{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:#2a2018;color:var(--hi);border:1px solid var(--gold2);border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;font-family:inherit}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:16px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+</style></head><body>
+<header>
+<div class="hb"><a class="home" href="yl-blackfriday.html">🏠 回主頁</a><a class="dm" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪</a><a class="vo" href="https://www.youngliving.com/vo/?openExternalBrowser=1#/login" target="_blank" rel="noopener">🔑 登入官網</a></div>
+<h1 id="ttl">🧮 台灣悠樂芳・挑選試算</h1>
+<div class="sub">按＋選產品，自動算會員價、PV，還差多少到下一級滿額贈。選好複製清單私訊芸琪，幫妳看怎麼搭最划算 💕</div>
+</header>
+<main>
+<details class="gifts" id="gifts"></details>
+<div id="twsum" class="twsum"></div>
+<input id="twq" type="search" placeholder="🔎 找產品：品名或編號（例如：絲柏、寧夏、盜賊）" enterkeyhint="search">
+<div id="twcalc"></div>
+<div id="twact" class="box" hidden><b style="color:var(--hi)">📋 我的試算清單</b><input id="twnm" placeholder="妳的名字（選填）"><textarea id="twout" readonly rows="7"></textarea>
+<button type="button" id="twcp" class="mbtn g">📋 複製試算清單</button><a class="mbtn" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 打開芸琪私訊貼上</a><button type="button" id="twclr" class="twclr">🗑 清空重選</button></div>
+<div class="foot">＊價格與 PV 依悠樂芳產品訂購單 2026/05/27 v7，實際以官網結帳為準。忠誠獎勵套裝限 LR 訂單。<br>試算僅供參考，YL 會員可自己登入官網下單，芸琪提供輔助挑選。</div>
+</main>
+<a id="fhome" href="yl-blackfriday.html">🏠 主頁</a><button id="ftop" type="button" onclick="scrollTo({top:0,behavior:'smooth'})">⬆ 頂端</button>
+<script src="yl-tw-monthly.js"></script>
+<script>
+
+let twc={};try{twc=JSON.parse(localStorage.getItem('tw26cart')||'{}')}catch(e){}
+let twLR=localStorage.getItem('tw26lr')==='1';
+function twSave(){try{localStorage.setItem('tw26cart',JSON.stringify(twc));localStorage.setItem('tw26lr',twLR?'1':'0')}catch(e){}}
+function twAll(){const o={};TWP.forEach((c,ci)=>c[1].forEach((r,ri)=>o[ci+'_'+ri]=r));return o}
+const TWI=twAll();
+function twCalc(){let nt=0,pv=0,n=0;for(const k in twc){const r=TWI[k];if(!r||!twc[k])continue;nt+=r[3]*twc[k];pv+=r[4]*twc[k];n+=twc[k]}return{nt,pv:Math.round(pv*100)/100,n}}
+function twTiers(m,pv){const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+ const ok=m.items.filter(i=>!(i.lr&&(!twLR||(i.until&&tw>i.until))));
+ const got=ok.filter(i=>pv>=i.pv),nx=ok.find(i=>pv<i.pv);return{got,nx}}
+function twRender(){const box=document.getElementById('twcalc');if(!box)return;
+ const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);const m=MONTHLY.find(x=>tw>=x.start&&tw<=x.end);
+ const c=twCalc(),f=n=>Math.round(n).toLocaleString('en-US');
+ const e=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+ let tierHtml='';if(m){const t=twTiers(m,c.pv);const top=m.items[m.items.length-1].pv;
+  tierHtml=`<div class="twbar"><i style="width:${Math.min(100,c.pv/top*100)}%"></i>${m.items.map(i=>`<span style="left:${i.pv/top*100}%">${i.pv}</span>`).join('')}</div>`
+  +(t.nx?`<div class="twnx">再 <b>${(Math.round((t.nx.pv-c.pv)*100)/100)}</b> PV 就到 ${t.nx.pv} PV 贈品：${e(t.nx.name)}</div>`:(c.n?`<div class="twnx">🎉 已達最高級距！</div>`:''))
+  +(t.got.length?`<div class="twgot">🎁 目前可拿：${t.got.map(i=>e(i.pv+' PV '+i.name)).join('、')}</div>`:'')}
+ document.getElementById('twsum').innerHTML=`<div class="twrow"><span>已選 <b>${c.n}</b> 件</span><span>會員價 NT$ <b>${f(c.nt)}</b></span><span><b>${c.pv}</b> PV</span></div>
+  <label class="twlr"><input type="checkbox" id="twlr"${twLR?' checked':''}> 這張是 LR 忠誠獎勵訂單（125 PV 以上，12/20 前可拿絲柏）</label>${tierHtml}`;
+ const q=(document.getElementById('twq').value||'').trim().toLowerCase();
+ box.innerHTML=TWP.map((cat,ci)=>{const rows=cat[1].map((r,ri)=>[r,ci+'_'+ri]).filter(([r])=>!q||(r[1]+r[0]+r[2]).toLowerCase().includes(q));if(!rows.length)return'';
+  return `<details class="twcat"${q||ci==1?' open':''}><summary>${e(cat[0])}<small>${rows.length} 項</small></summary>`+rows.map(([r,k])=>{const qn=twc[k]||0;
+   return `<div class="twit${qn?' on':''}"><div class="nm"><b>${e(r[1])}</b><small>#${e(r[0])}・${e(r[2])}・${r[4]} PV${r[5]?'・'+e(r[5]):''}</small></div><div class="pr">NT$${f(r[3])}${r[6]?`<s>${f(r[6])}</s>`:''}</div><div class="qt"><button type="button" data-tw="${k}" data-d="-1"${qn?'':' disabled'}>−</button><b>${qn}</b><button type="button" data-tw="${k}" data-d="1">＋</button></div></div>`}).join('')+'</details>'}).join('')||'<div class="mnote">找不到，換個關鍵字試試～</div>';
+ const lines=[];for(const k in twc){const r=TWI[k];if(r&&twc[k])lines.push(`${r[1]}（#${r[0]}）×${twc[k]}　NT$${f(r[3]*twc[k])}・${Math.round(r[4]*twc[k]*100)/100}PV`)}
+ const nm=(document.getElementById('twnm').value||'').trim();
+ let gift='';if(m){const t=twTiers(m,c.pv);gift=t.got.length?'\n🎁 可拿贈品：'+t.got.map(i=>i.pv+'PV '+i.name).join('、'):'';if(t.nx)gift+=`\n（再 ${Math.round((t.nx.pv-c.pv)*100)/100} PV 到 ${t.nx.pv} PV）`}
+ document.getElementById('twout').value=lines.length?`【台灣悠樂芳・挑選試算】${nm?nm:''}${twLR?'（LR 訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${f(c.nt)}・${c.pv} PV${gift}\n請芸琪幫我看看怎麼搭最划算 🙏`:'';
+ document.getElementById('twact').hidden=!lines.length}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tw]');if(b){const k=b.dataset.tw;twc[k]=Math.max(0,(twc[k]||0)+(+b.dataset.d));if(!twc[k])delete twc[k];twSave();twRender();return}
+ if(ev.target.id==='twclr'){twc={};twSave();twRender();return}
+ if(ev.target.id==='twcp'){const t=document.getElementById('twout');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{ev.target.textContent='✔ 已複製，到 LINE 貼給芸琪'},()=>{document.execCommand('copy');ev.target.textContent='✔ 已複製'});setTimeout(()=>ev.target.textContent='📋 複製試算清單',2500)}});
+document.addEventListener('change',ev=>{if(ev.target.id==='twlr'){twLR=ev.target.checked;twSave();twRender()}});
+document.addEventListener('input',ev=>{if(ev.target.id==='twq'||ev.target.id==='twnm')twRender()});
+
+/* 整頁版：滿額贈清單、標題、收合摘要 */
+(function(){const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);const m=MONTHLY.find(x=>tw>=x.start&&tw<=x.end);
+ const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+ const g=document.getElementById('gifts');
+ if(m){document.getElementById('ttl').textContent='🧮 台灣悠樂芳 '+m.title.replace('滿額贈','特惠')+'・挑選試算';
+  g.innerHTML=`<summary>🎁 ${e(m.title)}級距（點開看贈品）</summary><div class="mut" style="margin:4px 0">${e(m.rule)}</div>`+m.items.map(i=>`<div class="gi"><div class="pv">${i.pv}<small>PV</small>${i.lr?'<span class="lr">LR</span>':''}</div><div><b>${i.ic} ${e(i.name)}</b> <span class="mut">${e(i.valTxt||'價值')} $${i.val.toLocaleString('en-US')}</span>${i.untilTxt?`<div class="mut">${e(i.untilTxt)}</div>`:''}</div></div>`).join('')+`<div class="mut" style="margin-top:6px">${m.notes.map(x=>'・'+e(x)).join('<br>')}</div>`}
+ else g.innerHTML='<summary>🎁 本月滿額贈整理中</summary><div class="mut">先選產品試算 PV，私訊芸琪幫妳看。</div>';
+ const s0=twRender;window.twRender=function(){s0();const s=document.getElementById('twsum');if(!s.querySelector('.sumx')){const b=document.createElement('button');b.className='sumx';b.type='button';b.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合';s.prepend(b)}};
+ document.addEventListener('click',ev=>{if(ev.target.classList&&ev.target.classList.contains('sumx')){const s=document.getElementById('twsum');s.classList.toggle('mini');ev.target.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合'}});
+ twRender();})();
+</script>
+</body></html>
