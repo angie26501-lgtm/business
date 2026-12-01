@@ -150,10 +150,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 #t-mo .mg{background:linear-gradient(180deg,#2a1d1f,#1f1b17);border:1px solid #6b4a3a;border-radius:16px;padding:16px;margin:12px 0}
 #t-mo .mg h2{margin:0;color:var(--gold);font-size:22px}#t-mo .per{color:var(--mut);font-size:13.5px;margin:4px 0 6px}
-#t-mo .mgi{display:grid;grid-template-columns:62px 52px 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px dashed var(--line)}
+#t-mo .mgi{display:grid;grid-template-columns:56px 84px 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px dashed var(--line)}
 #t-mo .pv{text-align:center;color:var(--hi);font-weight:900;font-size:26px;line-height:1}#t-mo .pv small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:3px}
 #t-mo .lr{display:inline-block;background:var(--gold2);color:#141210;border-radius:999px;font-size:11px;font-weight:900;padding:1px 7px;margin-top:4px}
-#t-mo .ic{width:52px;height:52px;border-radius:12px;background:#2a2018;border:1px solid #5b4a2c;display:grid;place-items:center;font-size:26px}
+#t-mo .ic{width:84px;height:84px;border-radius:14px;background:#f3e3da;border:2px solid #5b4a2c;display:grid;place-items:center;font-size:26px;overflow:hidden}#t-mo .ic img{width:100%;height:100%;object-fit:cover}#t-mo .an .ic{width:52px;height:52px;background:#141210}
 #t-mo .mgi b{font-size:16.5px}#t-mo .val{color:var(--gold);font-size:13px;margin-left:4px;white-space:nowrap}
 #t-mo .ds{font-size:14.5px;color:#e3d6bd;margin-top:2px}#t-mo .tip{font-size:13px;color:var(--mut);margin-top:3px}#t-mo .dl{font-size:13.5px;color:#ff9aa5;font-weight:700;margin-top:3px}
 #t-mo .badge{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;margin:3px 4px 0 0}#t-mo .badge.new{background:#c8552b;color:#fff}#t-mo .badge.veg{border:1px solid var(--gold2);color:var(--gold)}
@@ -328,7 +328,7 @@ function renderMo(){
  const an=MO_ANNC.filter(a=>tw>=a.show&&tw<=a.end);
  document.getElementById('t-mo').innerHTML=`<div class="mg"><h2>🎁 台灣悠樂芳 ${e(m.title)}</h2><div class="per">${e(m.rule)}</div>`+m.items.map(i=>{
   let dl='';if(i.until){const n=dd(tw,i.until);dl=n>=0?`<div class="dl">${n===0?'今天截止':'剩 '+n+' 天'}・${e(i.until.slice(5).replace('-','/'))} 截止</div>`:'<div class="tip">LR 早鳥已截止</div>'}
-  return `<div class="mgi"><div class="pv">${i.pv}<small>PV</small>${i.lr?'<span class="lr">LR</span>':''}</div><div class="ic">${i.ic}</div><div><b>${e(i.name)}</b><span class="val">${e(i.valTxt||'價值')} $${i.val.toLocaleString('en-US')}</span><div>${(i.badges||[]).map(x=>`<span class="badge ${x[0]}">${e(x[1])}</span>`).join('')}</div>${i.untilTxt?`<div class="tip">${e(i.untilTxt)}</div>`:''}<div class="ds">${e(i.ds)}</div>${i.tip?`<div class="tip">${e(i.tip)}</div>`:''}${dl}</div></div>`}).join('')
+  return `<div class="mgi"><div class="pv">${i.pv}<small>PV</small>${i.lr?'<span class="lr">LR</span>':''}</div><div class="ic">${i.img?`<img src="${i.img}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${i.ic}'))">`:i.ic}</div><div><b>${e(i.name)}</b><span class="val">${e(i.valTxt||'價值')} $${i.val.toLocaleString('en-US')}</span><div>${(i.badges||[]).map(x=>`<span class="badge ${x[0]}">${e(x[1])}</span>`).join('')}</div>${i.untilTxt?`<div class="tip">${e(i.untilTxt)}</div>`:''}<div class="ds">${e(i.ds)}</div>${i.tip?`<div class="tip">${e(i.tip)}</div>`:''}${dl}</div></div>`}).join('')
   +`<div class="mnote">${m.notes.map(x=>'・'+e(x)).join('<br>')}</div><a class="mbtn" href="${MO_DM}" target="_blank" rel="noopener">💬 私訊芸琪幫我挑選、試算</a><a class="mbtn" style="background:var(--gold2);color:#141210" href="https://www.youngliving.com/vo/?openExternalBrowser=1#/login" target="_blank" rel="noopener">🔑 YL 會員自己登入悠樂芳官網下單 ➜</a><div class="mnote">還不是會員、或不會操作，私訊芸琪幫妳。</div></div>`
   +`<a class="mbtn calcgo" href="yl-tw-calc.html">🧮 打開整頁試算・挑選滿額組合 ➜</a>`+an.map(a=>`<a class="an" href="${MO_DM}" target="_blank" rel="noopener"><div class="ic">${a.ic}</div><div><div class="k">${e(a.k)}</div><b>${e(a.t)}</b><div class="when">${e(a.when)} ›</div></div></a>`).join('');
  return true}

@@ -40,10 +40,10 @@ pre.pay{white-space:pre-wrap;background:#0e0c0a;border:1px dashed var(--line);bo
 .mg .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .mg .hd h3{margin:0;font-size:20px}
 .mg .per{color:var(--mut);font-size:13px;margin:4px 0 6px}
-.mgi{display:grid;grid-template-columns:62px 52px 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px dashed var(--line)}
+.mgi{display:grid;grid-template-columns:56px 76px 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px dashed var(--line)}
 .mgi .pv{text-align:center;color:var(--hi);font-weight:900;font-size:24px;line-height:1}.mgi .pv small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:3px}
 .mgi .lr{display:inline-block;background:var(--gold2);color:#141210;border-radius:999px;font-size:11px;font-weight:900;padding:1px 7px;margin-top:4px}
-.mgi .ic{width:52px;height:52px;border-radius:12px;background:#2a2018;border:1px solid #5b4a2c;display:grid;place-items:center;font-size:26px}
+.mgi .ic{width:76px;height:76px;border-radius:14px;background:#f3e3da;border:2px solid #5b4a2c;display:grid;place-items:center;font-size:26px;overflow:hidden}.mgi .ic img{width:100%;height:100%;object-fit:cover}
 .mgi b{color:var(--txt);font-size:16px}.mgi .val{color:var(--gold);font-size:13px;margin-left:4px;white-space:nowrap}
 .mgi .ds{font-size:14px;color:#e3d6bd;margin-top:2px}.mgi .tip{font-size:12.5px;color:var(--mut);margin-top:3px}
 .mgi .dl{font-size:13px;color:#ff9aa5;font-weight:700;margin-top:3px}
@@ -183,10 +183,10 @@ const LINEDM='https://line.me/ti/p/KbrYxqk7Rq';
 const MONTHLY=[
 {ym:'2026-12',title:'12 月滿額贈',start:'2026-12-01',end:'2026-12-31',rule:'活動期間 12/1–12/31・達到 PV 就送・單筆贈品可累加',
  items:[
-  {pv:125,lr:true,ic:'🌲',name:'絲柏精油 15ml',val:1050,ds:'清新的木質常綠香氣，營造寧靜踏實的氛圍',tip:'擴香 3–4 滴，或用 V-6 植物油稀釋後按摩',until:'2026-12-20',untilTxt:'12/20 前完成 LR 忠誠獎勵訂單（125 PV 以上）'},
-  {pv:190,ic:'💊',name:'全譜活力悠 90 顆（膠囊食品）',val:1300,badges:[['new','新品搶先體驗'],['veg','葷食']],ds:'DeepSpectra® 美國專利萃取，加乳香精華的綜合維生素＋礦物質',tip:'每日 3 粒隨餐食用。維生素 A 來自魚，吃素的朋友可轉送親友，或跟公司換 12 包美適特'},
-  {pv:250,ic:'🎄',name:'190 PV 贈品＋悅聖誕精油 5ml＋盜賊清香潔亮牙膏　或　甜檸柔滑護手乳液 226g（隨機）',val:2580,valTxt:'合計價值',ds:'節慶香氣＋口氣清新，或清新檸檬香的護手乳'},
-  {pv:380,ic:'🧳',name:'250 PV 贈品＋YL 10 週年限定行李箱 25 吋',val:6480,valTxt:'合計價值',ds:'薰衣草紫官方 10 週年紀念款，上掀式設計',tip:'行李箱一律免費宅配，不提供現場領取；選宅配的朋友，行李箱會跟其他商品分批送達'}],
+  {pv:125,img:'yl-tw-gift-125.jpg',lr:true,ic:'🌲',name:'絲柏精油 15ml',val:1050,ds:'清新的木質常綠香氣，營造寧靜踏實的氛圍',tip:'擴香 3–4 滴，或用 V-6 植物油稀釋後按摩',until:'2026-12-20',untilTxt:'12/20 前完成 LR 忠誠獎勵訂單（125 PV 以上）'},
+  {pv:190,img:'yl-tw-gift-190.jpg',ic:'💊',name:'全譜活力悠 90 顆（膠囊食品）',val:1300,badges:[['new','新品搶先體驗'],['veg','葷食']],ds:'DeepSpectra® 美國專利萃取，加乳香精華的綜合維生素＋礦物質',tip:'每日 3 粒隨餐食用。維生素 A 來自魚，吃素的朋友可轉送親友，或跟公司換 12 包美適特'},
+  {pv:250,img:'yl-tw-gift-250.jpg',ic:'🎄',name:'190 PV 贈品＋悅聖誕精油 5ml＋盜賊清香潔亮牙膏　或　甜檸柔滑護手乳液 226g（隨機）',val:2580,valTxt:'合計價值',ds:'節慶香氣＋口氣清新，或清新檸檬香的護手乳'},
+  {pv:380,img:'yl-tw-gift-380.jpg',ic:'🧳',name:'250 PV 贈品＋YL 10 週年限定行李箱 25 吋',val:6480,valTxt:'合計價值',ds:'薰衣草紫官方 10 週年紀念款，上掀式設計',tip:'行李箱一律免費宅配，不提供現場領取；選宅配的朋友，行李箱會跟其他商品分批送達'}],
  notes:['贈品數量有限，送完以等值 PV 贈品替換','PV 推廣贈品每月每個帳號限領一次','活動內容以悠樂芳官網公告為準']}
 ];
 const ANNC=[
@@ -201,7 +201,7 @@ const ANNC=[
  document.querySelectorAll('.mlabel').forEach(n=>n.textContent=m?m.title:'每月滿額贈');
  const card=m?`<div class="card mg"><div class="hd"><h3>🎁 ${e(m.title)}</h3></div><div class="per">${e(m.rule)}</div>`+m.items.map(i=>{
   let dl='';if(i.until){const n=dd(tw,i.until);dl=n>=0?`<div class="dl">${n===0?'今天截止':'剩 '+n+' 天'}・${e(i.until.slice(5).replace('-','/'))} 截止</div>`:`<div class="tip">LR 早鳥已截止</div>`}
-  return `<div class="mgi"><div class="pv">${i.pv}<small>PV</small>${i.lr?'<span class="lr">LR</span>':''}</div><div class="ic">${i.ic}</div><div><b>${e(i.name)}</b><span class="val">${e(i.valTxt||'價值')} $${i.val.toLocaleString('en-US')}</span>${(i.badges||[]).map(x=>`<br class="x"><span class="badge ${x[0]}">${e(x[1])}</span>`).join('').replace(/<br class="x">/g,'')}${i.untilTxt?`<div class="tip">${e(i.untilTxt)}</div>`:''}<div class="ds">${e(i.ds)}</div>${i.tip?`<div class="tip">${e(i.tip)}</div>`:''}${dl}</div></div>`}).join('')
+  return `<div class="mgi"><div class="pv">${i.pv}<small>PV</small>${i.lr?'<span class="lr">LR</span>':''}</div><div class="ic">${i.img?`<img src="${i.img}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${i.ic}'))">`:i.ic}</div><div><b>${e(i.name)}</b><span class="val">${e(i.valTxt||'價值')} $${i.val.toLocaleString('en-US')}</span>${(i.badges||[]).map(x=>`<br class="x"><span class="badge ${x[0]}">${e(x[1])}</span>`).join('').replace(/<br class="x">/g,'')}${i.untilTxt?`<div class="tip">${e(i.untilTxt)}</div>`:''}<div class="ds">${e(i.ds)}</div>${i.tip?`<div class="tip">${e(i.tip)}</div>`:''}${dl}</div></div>`}).join('')
   +`<div class="note" style="margin-top:8px">${m.notes.map(x=>'・'+e(x)).join('<br>')}</div><a class="btn line" href="${LINEDM}" target="_blank" rel="noopener">💬 私訊芸琪幫我湊單試算</a></div>`
   :`<div class="card"><h3>🎁 每月滿額贈</h3>本月活動整理中，想先湊單可以私訊芸琪 💕<a class="btn line" href="${LINEDM}" target="_blank" rel="noopener">💬 私訊芸琪</a></div>`;
  ['mgiftHome','mgiftTw'].forEach(id=>{const n=document.getElementById(id);if(n)n.innerHTML=card});

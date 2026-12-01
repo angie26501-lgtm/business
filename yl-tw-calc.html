@@ -14,8 +14,8 @@ h1{color:var(--gold);font-size:clamp(20px,6vw,26px);margin:10px 0 2px}.sub{color
 main{max-width:760px;margin:0 auto;padding:0 12px 120px}
 details.gifts{background:var(--card);border:1px solid #6b4a3a;border-radius:14px;padding:10px 12px;margin:10px 0}
 details.gifts summary{cursor:pointer;font-weight:900;color:var(--hi)}
-.gi{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}.gi .pv{text-align:center;color:var(--hi);font-weight:900;font-size:22px;line-height:1}.gi .pv small{display:block;font-size:11px;color:var(--mut);font-weight:400}
-.gi .lr{display:inline-block;background:var(--gold2);color:#141210;border-radius:999px;font-size:11px;font-weight:900;padding:0 6px;margin-top:3px}.mut{color:var(--mut);font-size:12.5px}
+.gi{display:grid;grid-template-columns:52px 70px 1fr;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}.gi .pv{text-align:center;color:var(--hi);font-weight:900;font-size:22px;line-height:1}.gi .pv small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.gi .lr{display:inline-block;background:var(--gold2);color:#141210;border-radius:999px;font-size:11px;font-weight:900;padding:0 6px;margin-top:3px}.mut{color:var(--mut);font-size:12.5px}.gim{width:70px;height:70px;border-radius:12px;overflow:hidden;background:#f3e3da;display:grid;place-items:center;font-size:24px}.gim img{width:100%;height:100%;object-fit:cover}
 .twsum{position:sticky;top:0;z-index:5;background:#1f1b17;border:1px solid var(--gold2);border-radius:0 0 14px 14px;padding:10px 12px;margin:0 -12px 8px;box-shadow:0 8px 12px -8px #000}
 .twrow{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14.5px}.twrow b{color:var(--hi);font-size:21px}
 .twlr{display:block;font-size:13.5px;margin:6px 0;color:#e3d6bd}.twlr input{width:18px;height:18px;vertical-align:-3px}
@@ -95,7 +95,7 @@ document.addEventListener('input',ev=>{if(ev.target.id==='twq'||ev.target.id==='
  const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  const g=document.getElementById('gifts');
  if(m){document.getElementById('ttl').textContent='🧮 台灣悠樂芳 '+m.title.replace('滿額贈','特惠')+'・挑選試算';
-  g.innerHTML=`<summary>🎁 ${e(m.title)}級距（點開看贈品）</summary><div class="mut" style="margin:4px 0">${e(m.rule)}</div>`+m.items.map(i=>`<div class="gi"><div class="pv">${i.pv}<small>PV</small>${i.lr?'<span class="lr">LR</span>':''}</div><div><b>${i.ic} ${e(i.name)}</b> <span class="mut">${e(i.valTxt||'價值')} $${i.val.toLocaleString('en-US')}</span>${i.untilTxt?`<div class="mut">${e(i.untilTxt)}</div>`:''}</div></div>`).join('')+`<div class="mut" style="margin-top:6px">${m.notes.map(x=>'・'+e(x)).join('<br>')}</div>`}
+  g.innerHTML=`<summary>🎁 ${e(m.title)}級距（點開看贈品）</summary><div class="mut" style="margin:4px 0">${e(m.rule)}</div>`+m.items.map(i=>`<div class="gi"><div class="pv">${i.pv}<small>PV</small>${i.lr?'<span class="lr">LR</span>':''}</div><div class="gim">${i.img?`<img src="${i.img}" alt="" loading="lazy">`:i.ic}</div><div><b>${e(i.name)}</b> <span class="mut">${e(i.valTxt||'價值')} $${i.val.toLocaleString('en-US')}</span>${i.untilTxt?`<div class="mut">${e(i.untilTxt)}</div>`:''}</div></div>`).join('')+`<div class="mut" style="margin-top:6px">${m.notes.map(x=>'・'+e(x)).join('<br>')}</div>`}
  else g.innerHTML='<summary>🎁 本月滿額贈整理中</summary><div class="mut">先選產品試算 PV，私訊芸琪幫妳看。</div>';
  const s0=twRender;window.twRender=function(){s0();const s=document.getElementById('twsum');if(!s.querySelector('.sumx')){const b=document.createElement('button');b.className='sumx';b.type='button';b.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合';s.prepend(b)}};
  document.addEventListener('click',ev=>{if(ev.target.classList&&ev.target.classList.contains('sumx')){const s=document.getElementById('twsum');s.classList.toggle('mini');ev.target.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合'}});
