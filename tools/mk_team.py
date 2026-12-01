@@ -96,7 +96,8 @@ rep("X${cart[k]}　$${fmt(all[k].nt*cart[k])}　${pvf((all[k].pv||0)*cart[k])}PV
 rep("`合計 ${ks.length} 項：$${fmt(tot)}・${pvf(pvs(ks))}PV`", "`合計 ${ks.length} 項：US$${ks.reduce((s,k)=>s+(all[k].usd||0)*cart[k],0).toFixed(2)}・NT$${fmt(tot)}・${pvf(pvs(ks))}PV`")
 # 黑五結束後的「美單代購・新品」模式（團隊版用語）
 rep("美單代購・新品專頁｜芸琪共學圈", "美單代購・新品專頁｜馥芸團隊")
-rep("想訂購請私訊芸琪，價格以美國官網當下為準，芸琪再私訊核對", "想訂購請找妳的主購夥伴，價格以美國官網當下為準，主購再私訊核對")
+rep("美單代購照常：<b>✨ 新品</b>、<b>⭐ 推薦</b>、<b>US 美單價目</b>，想訂請私訊芸琪。", "美單代購照常：<b>✨ 新品</b>、<b>⭐ 推薦</b>、<b>US 美單價目</b>，想訂請找妳的主購夥伴。")
+rep("芸琪幫妳<b>輔助挑選、試算</b>", "可以用下方試算工具<b>輔助挑選、試算</b>")
 open(dst, 'w', encoding='utf-8').write(h)
 
 left = [m for m in re.findall(r'[^<>"\'`\n]{0,20}(?:芸琪|芳療群組|line\.me|接龍)[^<>"\'`\n]{0,20}', re.sub(r'const D=\{.*?\};\n', '', h, flags=re.S))]
