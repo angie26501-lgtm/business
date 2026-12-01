@@ -422,7 +422,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').style.display='none'
 const tut=on=>$('#tut').style.display=on?'flex':'none';
 $('#help').onclick=()=>tut(true);$('#tgo').onclick=()=>{tut(false);try{localStorage.setItem('bf26ftut','1')}catch(e){}};
 $('#tut').onclick=e=>{if(e.target.id=='tut')$('#tgo').click()};
-let seen=null;try{seen=localStorage.getItem('bf26ftut')}catch(e){}if(!seen)tut(true);
+let seen=null;try{seen=localStorage.getItem('bf26ftut')}catch(e){}if(!seen&&!BFEND)tut(true);
 const mask=n=>{n=(n||'').trim();if(n.length<=1)return n+'○';if(n.length==2)return n[0]+'○';return n[0]+'○'.repeat(n.length-2)+n[n.length-1]};
 Promise.resolve({ok:false}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.orders||!d.orders.length)return;
  const os=d.orders,ppl=new Set(os.map(o=>o.name)).size,bz=$('#buzz');let i=0;
