@@ -36,6 +36,21 @@ pre.pay{white-space:pre-wrap;background:#0e0c0a;border:1px dashed var(--line);bo
 #codeIn{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--gold2);background:#2a2018;color:var(--txt);letter-spacing:2px;text-align:center}
 .gift{display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .gift .pv{background:#2a2018;border:1px solid var(--gold2);border-radius:12px;text-align:center;padding:6px 0;color:var(--hi);font-weight:900;line-height:1.1}.gift .pv small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.mg{background:linear-gradient(180deg,#2a1d1f,#1f1b17);border:1px solid #6b4a3a}
+.mg .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mg .hd h3{margin:0;font-size:20px}
+.mg .per{color:var(--mut);font-size:13px;margin:4px 0 6px}
+.mgi{display:grid;grid-template-columns:62px 52px 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px dashed var(--line)}
+.mgi .pv{text-align:center;color:var(--hi);font-weight:900;font-size:24px;line-height:1}.mgi .pv small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:3px}
+.mgi .lr{display:inline-block;background:var(--gold2);color:#141210;border-radius:999px;font-size:11px;font-weight:900;padding:1px 7px;margin-top:4px}
+.mgi .ic{width:52px;height:52px;border-radius:12px;background:#2a2018;border:1px solid #5b4a2c;display:grid;place-items:center;font-size:26px}
+.mgi b{color:var(--txt);font-size:16px}.mgi .val{color:var(--gold);font-size:13px;margin-left:4px;white-space:nowrap}
+.mgi .ds{font-size:14px;color:#e3d6bd;margin-top:2px}.mgi .tip{font-size:12.5px;color:var(--mut);margin-top:3px}
+.mgi .dl{font-size:13px;color:#ff9aa5;font-weight:700;margin-top:3px}
+.badge{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;margin:3px 4px 0 0}.badge.new{background:#c8552b;color:#fff}.badge.veg{border:1px solid var(--gold2);color:var(--gold)}
+.an{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;border:1px solid var(--gold2);background:linear-gradient(90deg,#2a2018,#2a1d1f)}
+.an .ic{width:52px;height:52px;border-radius:12px;background:#141210;display:grid;place-items:center;font-size:26px}
+.an .k{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.5px}.an b{display:block;font-size:16.5px;color:var(--hi)}.an .when{font-size:13px;color:var(--mut)}
 ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin:4px 0}
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;background:#0e0c0a;border-top:2px solid var(--gold2);padding-bottom:env(safe-area-inset-bottom)}
 #tabs button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;padding:8px 2px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:58px}
@@ -58,10 +73,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="grid">
 <button class="tile" data-go="order"><i>📦</i><b>我的美單</b><small>品項、金額、付款、到貨進度</small></button>
 <button class="tile" data-go="shop"><i>🛒</i><b>美單選購</b><small>看價格、選好排接龍格式</small></button>
-<button class="tile" data-go="tw"><i>🧾</i><b>台灣訂單</b><small>查訂單、LR、12 月滿額贈</small></button>
+<button class="tile" data-go="tw"><i>🧾</i><b>台灣訂單</b><small>查訂單、LR、<span class="mlabel">每月滿額贈</span></small></button>
 <button class="tile" data-go="svc"><i>💁</i><b>夥伴服務</b><small>客服、運送、常見問題</small></button>
 </div>
 <h2>📣 活動公告</h2>
+<div id="mgiftHome"></div>
+<div id="annc"></div>
 <div class="card"><h3>🖤 黑五美單已結單</h3>第 1～4 波已在美國官網全部預購成功 ✅<br>美國出貨後先到集運倉，再轉運回台灣，保守估 4～6 週到貨，到貨再通知大家 💕<button class="btn" data-go="order">看我的美單進度 ➜</button></div>
 <div class="card"><h3>🎯 黑五加碼抽獎</h3>累積滿 125 PV 送 1 次抽獎機會（每人 1 次），抽出 1 位送「檀香乳香緊緻霜」🎁<div class="note">抽獎結果會在群組公告。</div></div>
 <div class="card"><h3>🎁 現貨釋出｜先私訊先得</h3>R.C. 15ml、盜賊薄荷糖（買一送一）、盜賊 Vitality 5ml、Daily Hormone Essentials 隨手包<div class="note">數量與價格以芸琪私訊核對為主。</div><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪認領</a></div>
@@ -85,13 +102,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="sec" id="s-tw">
 <h2>🧾 台灣訂單</h2>
 <div class="card"><h3>查我的台灣訂單</h3><ol class="steps"><li>按下方按鈕登入悠樂芳官網（有悠樂芳會員帳號的夥伴，用會員編號＋密碼；還不是會員可私訊芸琪幫忙）</li><li>進入「虛擬辦公室」→「訂單記錄」，就看得到每筆訂單狀態與物流</li><li>LR 忠誠訂單在「我的 LR 訂單」修改品項或出貨日</li></ol><a class="btn" href="https://www.youngliving.com/vo/?openExternalBrowser=1#/login" target="_blank" rel="noopener">登入悠樂芳官網 ➜</a><div class="note">忘記密碼或找不到訂單，私訊芸琪幫妳查。</div></div>
-<div class="card"><h3>🎁 台灣 12 月滿額贈（12/1–12/31）</h3>
-<div class="note">達到 PV 就送，單筆贈品可累加</div>
-<div class="gift"><div class="pv">125<small>PV・LR早鳥</small></div><div>絲柏精油 15ml<br><span class="note">12/20 前完成 LR 忠誠獎勵訂單（125 PV 以上）</span></div><div class="note">價值 $1,050</div></div>
-<div class="gift"><div class="pv">190<small>PV</small></div><div>全譜活力悠 90 顆（膠囊食品）<br><span class="note">新品搶先體驗；維生素 A 來自魚，吃素可轉送親友或跟公司換 12 包美適特</span></div><div class="note">價值 $1,300</div></div>
-<div class="gift"><div class="pv">250<small>PV</small></div><div>190 PV 贈品＋【悅聖誕精油 5ml＋盜賊清香潔亮牙膏】或【甜檸柔滑護手乳液 226g】（隨機出貨）</div><div class="note">合計價值 $2,580</div></div>
-<div class="gift" style="border:0"><div class="pv">380<small>PV</small></div><div>250 PV 贈品＋YL 10 週年限定行李箱 25 吋<br><span class="note">行李箱一律免費宅配，不提供現場領取</span></div><div class="note">合計價值 $6,480</div></div>
-<div class="note">・贈品數量有限，送完以等值 PV 贈品替換<br>・PV 推廣贈品每月每個帳號限領一次<br>・12/7 中午～12/18 另有 12 月優惠套組（88 折、85 折、買 A 送 B），售完為止<br>活動內容以悠樂芳官網公告為準。</div></div>
+<div id="mgiftTw"></div>
 <div class="card"><h3>🛍️ 想下台灣單？</h3>不會操作或想請芸琪幫忙下單、湊滿額贈，直接私訊。<a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪幫我下單</a></div>
 </section>
 
@@ -165,6 +176,37 @@ $('#logout').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}me=null;ren
  if(!code){renderLogin();return}
  try{const d=await unlock(code);if(d){saveCode(code.trim().toLowerCase());show(d);if(qc)go('order')}else{renderLogin('這個連結已失效，請私訊芸琪')}}catch(e){renderLogin('讀取失敗，請稍後再試')}
 })();
+})();
+
+/* ===== 每月活動：每月新增一筆，過期自動隱藏 ===== */
+const LINEDM='https://line.me/ti/p/KbrYxqk7Rq';
+const MONTHLY=[
+{ym:'2026-12',title:'12 月滿額贈',start:'2026-12-01',end:'2026-12-31',rule:'活動期間 12/1–12/31・達到 PV 就送・單筆贈品可累加',
+ items:[
+  {pv:125,lr:true,ic:'🌲',name:'絲柏精油 15ml',val:1050,ds:'清新的木質常綠香氣，營造寧靜踏實的氛圍',tip:'擴香 3–4 滴，或用 V-6 植物油稀釋後按摩',until:'2026-12-20',untilTxt:'12/20 前完成 LR 忠誠獎勵訂單（125 PV 以上）'},
+  {pv:190,ic:'💊',name:'全譜活力悠 90 顆（膠囊食品）',val:1300,badges:[['new','新品搶先體驗'],['veg','葷食']],ds:'DeepSpectra® 美國專利萃取，加乳香精華的綜合維生素＋礦物質',tip:'每日 3 粒隨餐食用。維生素 A 來自魚，吃素的朋友可轉送親友，或跟公司換 12 包美適特'},
+  {pv:250,ic:'🎄',name:'190 PV 贈品＋悅聖誕精油 5ml＋盜賊清香潔亮牙膏　或　甜檸柔滑護手乳液 226g（隨機）',val:2580,valTxt:'合計價值',ds:'節慶香氣＋口氣清新，或清新檸檬香的護手乳'},
+  {pv:380,ic:'🧳',name:'250 PV 贈品＋YL 10 週年限定行李箱 25 吋',val:6480,valTxt:'合計價值',ds:'薰衣草紫官方 10 週年紀念款，上掀式設計',tip:'行李箱一律免費宅配，不提供現場領取；選宅配的朋友，行李箱會跟其他商品分批送達'}],
+ notes:['贈品數量有限，送完以等值 PV 贈品替換','PV 推廣贈品每月每個帳號限領一次','活動內容以悠樂芳官網公告為準']}
+];
+const ANNC=[
+{ic:'🛍️',k:'88 折・85 折・買 A 送 B',t:'12 月優惠套組',when:'12/7 中午～12/18・售完為止',show:'2026-12-01',end:'2026-12-18'},
+{ic:'🎉',k:'YL DAY 1/4～1/11',t:'帶朋友去體驗、辦自己的分享會',when:'12/12 開放報名・想參加私訊芸琪',show:'2026-12-01',end:'2027-01-11'}
+];
+(function(){
+ const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+ const dd=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+ const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+ const m=MONTHLY.find(x=>tw>=x.start&&tw<=x.end);
+ document.querySelectorAll('.mlabel').forEach(n=>n.textContent=m?m.title:'每月滿額贈');
+ const card=m?`<div class="card mg"><div class="hd"><h3>🎁 ${e(m.title)}</h3></div><div class="per">${e(m.rule)}</div>`+m.items.map(i=>{
+  let dl='';if(i.until){const n=dd(tw,i.until);dl=n>=0?`<div class="dl">${n===0?'今天截止':'剩 '+n+' 天'}・${e(i.until.slice(5).replace('-','/'))} 截止</div>`:`<div class="tip">LR 早鳥已截止</div>`}
+  return `<div class="mgi"><div class="pv">${i.pv}<small>PV</small>${i.lr?'<span class="lr">LR</span>':''}</div><div class="ic">${i.ic}</div><div><b>${e(i.name)}</b><span class="val">${e(i.valTxt||'價值')} $${i.val.toLocaleString('en-US')}</span>${(i.badges||[]).map(x=>`<br class="x"><span class="badge ${x[0]}">${e(x[1])}</span>`).join('').replace(/<br class="x">/g,'')}${i.untilTxt?`<div class="tip">${e(i.untilTxt)}</div>`:''}<div class="ds">${e(i.ds)}</div>${i.tip?`<div class="tip">${e(i.tip)}</div>`:''}${dl}</div></div>`}).join('')
+  +`<div class="note" style="margin-top:8px">${m.notes.map(x=>'・'+e(x)).join('<br>')}</div><a class="btn line" href="${LINEDM}" target="_blank" rel="noopener">💬 私訊芸琪幫我湊單試算</a></div>`
+  :`<div class="card"><h3>🎁 每月滿額贈</h3>本月活動整理中，想先湊單可以私訊芸琪 💕<a class="btn line" href="${LINEDM}" target="_blank" rel="noopener">💬 私訊芸琪</a></div>`;
+ ['mgiftHome','mgiftTw'].forEach(id=>{const n=document.getElementById(id);if(n)n.innerHTML=card});
+ const an=ANNC.filter(a=>tw>=a.show&&tw<=a.end);
+ const box=document.getElementById('annc');if(box)box.innerHTML=an.map(a=>`<a class="card an" href="${LINEDM}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic">${a.ic}</div><div><div class="k">${e(a.k)}</div><b>${e(a.t)}</b><div class="when">${e(a.when)} ›</div></div></a>`).join('');
 })();
 </script>
 </body></html>
