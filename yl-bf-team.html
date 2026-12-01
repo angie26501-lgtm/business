@@ -182,6 +182,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #fmq.mini .mqt{display:none}#fmq.gone{display:none}
 #mqback{position:fixed;right:10px;bottom:calc(var(--cartH,64px) + 10px);z-index:9;background:#2a2018;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:8px 12px;font-weight:900;font-size:13px;cursor:pointer;display:none}
 #mqback.on{display:block}
+body.momode #coach{display:none!important}
 </style></head><body>
 <header><span class="tag">🖤 BLACK FRIDAY 美單代購</span><h1>美國黑五・美單專頁</h1>
 <div class="sub">🌹 芳療好生活 芸琪共學圈｜馥芸團隊專屬</div>
@@ -421,4 +422,5 @@ tick();setInterval(tick,6e4);upd();
  go();
 })();
 </script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('nav button[data-t]');if(b)document.body.classList.toggle('momode',b.dataset.t==='mo')},true);setTimeout(()=>{const on=document.querySelector('nav button.on');document.body.classList.toggle('momode',!!on&&on.dataset.t==='mo');dispatchEvent(new Event('resize'))},800);</script>
 </body></html>
