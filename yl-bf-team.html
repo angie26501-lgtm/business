@@ -310,7 +310,7 @@ function renderMo(){
  const dd=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
  const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  const m=MONTHLY.find(x=>tw>=x.start&&tw<=x.end);if(!m)return false;
- const mb=document.querySelector('nav button[data-t=mo]');if(mb)mb.textContent='🎁 台灣'+m.title.replace(' 滿額贈','月').replace('滿額贈','')+'特惠';
+ const mb=document.querySelector('nav button[data-t=mo]');if(mb)mb.textContent='🎁 台灣 '+m.title.replace('滿額贈','')+'特惠';
  const an=MO_ANNC.filter(a=>tw>=a.show&&tw<=a.end);
  document.getElementById('t-mo').innerHTML=`<div class="mg"><h2>🎁 台灣悠樂芳 ${e(m.title)}</h2><div class="per">${e(m.rule)}</div>`+m.items.map(i=>{
   let dl='';if(i.until){const n=dd(tw,i.until);dl=n>=0?`<div class="dl">${n===0?'今天截止':'剩 '+n+' 天'}・${e(i.until.slice(5).replace('-','/'))} 截止</div>`:'<div class="tip">LR 早鳥已截止</div>'}
