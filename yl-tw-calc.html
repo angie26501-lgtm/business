@@ -113,7 +113,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 let twc={};try{twc=JSON.parse(localStorage.getItem('tw26cart')||'{}')}catch(e){}
 let twLR=localStorage.getItem('tw26lr')==='1';let twOpen=null;
 function twSave(){try{localStorage.setItem('tw26cart',JSON.stringify(twc));localStorage.setItem('tw26lr',twLR?'1':'0')}catch(e){}}
-const TWI={};TWP.forEach((c,ci)=>c[1].forEach((r,ri)=>{const sp=c.kind==='sp';TWI[ci+'_'+ri]=Object.assign(r.slice(),{lrkit:/限LR/.test(c[0])||sp,lb:sp?['原批發價','85 折優惠價']:/限LR/.test(c[0])?['原會員價','LR 套裝價']:['原價','會員價'],sp})}));
+const TWI={};TWP.forEach((c,ci)=>c[1].forEach((r,ri)=>{const sp=c.kind==='sp';TWI[ci+'_'+ri]=Object.assign(r.slice(),{lrkit:/限LR/.test(c[0])||sp,lb:sp?['原批發價','優惠價']:/限LR/.test(c[0])?['原會員價','LR 套裝價']:['原價','會員價'],sp})}));
 const IMG=(c,r)=>(r&&r[8])||'https://static.youngliving.com/productimages/large/'+c+'.jpg';
 const fN=n=>Math.round(n).toLocaleString('en-US');
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
