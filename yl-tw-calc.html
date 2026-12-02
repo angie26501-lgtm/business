@@ -46,6 +46,7 @@ details.gifts summary{cursor:pointer;font-weight:900;color:var(--hi)}
 .cmp{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px}.cmp td{padding:3px 0;border-bottom:1px dashed var(--line)}.cmp td:last-child{text-align:right}.cmp .sv td{color:#ff9aa5;font-weight:900}
 .tag{display:inline-block;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:0 8px;font-size:12px;margin:2px 4px 2px 0}
 .dbt{display:flex;gap:6px;flex-wrap:wrap}.dbt .mbtn{flex:1;margin-top:6px;padding:10px;font-size:14px}.mbtn.o{background:none;border:1px solid var(--gold2);color:var(--gold)}
+details.spc{border:2px solid #d9573b;border-radius:14px;padding:4px 10px;background:linear-gradient(180deg,#3a1d14,#141210)}details.spc summary{color:#ffb38a}
 .hot{background:linear-gradient(90deg,#5a1b22,#3a2410);border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:14px;line-height:1.7}.hot b{color:var(--hi)}.hot b.big{font-size:20px;color:#ffe08a}.hot s{color:var(--mut)}
 .twsum.mini .hot{display:block}
 @media(max-width:420px){.dt{grid-template-columns:96px 1fr}.dt>img{width:96px;height:96px}}
@@ -101,8 +102,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 let twc={};try{twc=JSON.parse(localStorage.getItem('tw26cart')||'{}')}catch(e){}
 let twLR=localStorage.getItem('tw26lr')==='1';let twOpen=null;
 function twSave(){try{localStorage.setItem('tw26cart',JSON.stringify(twc));localStorage.setItem('tw26lr',twLR?'1':'0')}catch(e){}}
-const TWI={};TWP.forEach((c,ci)=>c[1].forEach((r,ri)=>{TWI[ci+'_'+ri]=Object.assign(r.slice(),{lrkit:/限LR/.test(c[0])})}));
-const IMG=c=>'https://static.youngliving.com/productimages/large/'+c+'.jpg';
+const TWI={};TWP.forEach((c,ci)=>c[1].forEach((r,ri)=>{const sp=c.kind==='sp';TWI[ci+'_'+ri]=Object.assign(r.slice(),{lrkit:/限LR/.test(c[0])||sp,lb:sp?['原批發價','85 折優惠價']:/限LR/.test(c[0])?['原會員價','LR 套裝價']:['原價','會員價'],sp})}));
+const IMG=(c,r)=>(r&&r[8])||'https://static.youngliving.com/productimages/large/'+c+'.jpg';
 const fN=n=>Math.round(n).toLocaleString('en-US');
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 function twCalc(){let nt=0,pv=0,n=0,org=0;for(const k in twc){const r=TWI[k];if(!r||!twc[k])continue;nt+=r[3]*twc[k];org+=(r[6]||r[3])*twc[k];pv+=r[4]*twc[k];n+=twc[k]}return{nt,org,pv:Math.round(pv*100)/100,n}}
@@ -112,13 +113,13 @@ function twTiers(m,pv){const tw=new Date(Date.now()+8*3600e3).toISOString().slic
  const got=ok.filter(i=>pv>=i.pv),nx=ok.find(i=>pv<i.pv);return{got,nx}}
 function giftVal(got){return got.length?got[got.length-1].val+(got.find(i=>i.lr)&&got[got.length-1]!==got.find(i=>i.lr)?got.find(i=>i.lr).val:0):0}
 function rowHtml(r,k){const qn=twc[k]||0,org=r[6]||0,sv=org>r[3]?org-r[3]:0,off=org?Math.round(r[3]/org*100)/10:0,op=twOpen===k;
- return `<div class="twit${qn?' on':''}${op?' op':''}" data-k="${k}"><button type="button" class="tim" data-open="${k}" aria-label="看${esc(r[1])}細節"><img src="${IMG(r[0])}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></button>
- <button type="button" class="nm" data-open="${k}"><b>${esc(r[1])}</b><small>${esc(r[2])}・${r[4]} PV${r[5]?'・'+esc(r[5]):''}</small>${sv?`<span class="pz"><s>${r.lrkit?'原會員價':'原價'} $${fN(org)}</s><em>省 $${fN(sv)}</em></span>`:''}</button>
- <div class="pr">NT$${fN(r[3])}<small>${r.lrkit?'LR 套裝價':'會員價'}</small></div>
+ return `<div class="twit${qn?' on':''}${op?' op':''}" data-k="${k}"><button type="button" class="tim" data-open="${k}" aria-label="看${esc(r[1])}細節"><img src="${IMG(r[0],r)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></button>
+ <button type="button" class="nm" data-open="${k}"><b>${esc(r[1])}</b><small>${esc(r[2])}・${r[4]} PV${r[5]?'・'+esc(r[5]):''}</small>${sv?`<span class="pz"><s>${r.lb[0]} $${fN(org)}</s><em>省 $${fN(sv)}</em></span>`:''}</button>
+ <div class="pr">NT$${fN(r[3])}<small>${r.lb[1]}</small></div>
  <div class="qt"><button type="button" data-tw="${k}" data-d="-1"${qn?'':' disabled'} aria-label="減少">−</button><b>${qn}</b><button type="button" data-tw="${k}" data-d="1" aria-label="增加">＋</button></div>
- ${op?`<div class="dt"><img src="${IMG(r[0])}" alt="${esc(r[1])}" onerror="this.remove()"><div class="dtx"><b>${esc(r[1])}</b><div>編號 #${esc(r[0])}・規格 ${esc(r[2])}・${r[4]} PV</div>
-  ${org?`<table class="cmp"><tr><td>${r.lrkit?'原會員價':'建議售價'}</td><td><s>NT$${fN(org)}</s></td></tr><tr><td>${r.lrkit?'LR 套裝價':'會員價'}</td><td><b>NT$${fN(r[3])}</b></td></tr><tr class="sv"><td>現省</td><td>NT$${fN(sv)}（約 ${off} 折）</td></tr></table>`:''}
-  ${r.lrkit?'<div class="tag">⭐ 限 LR 忠誠獎勵訂單</div>':''}${r[5]?`<div class="tag">${esc(r[5])}</div>`:''}
+ ${op?`<div class="dt"><img src="${IMG(r[0],r)}" alt="${esc(r[1])}" onerror="this.remove()"><div class="dtx"><b>${esc(r[1])}</b><div>編號 #${esc(r[0])}・規格 ${esc(r[2])}・${r[4]} PV</div>
+  ${org?`<table class="cmp"><tr><td>${r.lb[0]==='原價'?'建議售價':r.lb[0]}</td><td><s>NT$${fN(org)}</s></td></tr><tr><td>${r.lb[1]}</td><td><b>NT$${fN(r[3])}</b></td></tr><tr class="sv"><td>現省</td><td>NT$${fN(sv)}（約 ${off} 折）</td></tr></table>`:''}
+  ${r.lrkit&&!r.sp?'<div class="tag">⭐ 限 LR 忠誠獎勵訂單</div>':''}${r[5]?`<div class="tag">${esc(r[5])}</div>`:''}
   <div class="dbt"><button type="button" class="mbtn g" data-tw="${k}" data-d="1">＋ 加入試算</button>${r[7]?`<a class="mbtn o" href="https://www.youngliving.com/zh_TW/products/id/${r[7]}" target="_blank" rel="noopener">🔗 官網產品介紹</a>`:''}</div></div></div>`:''}</div>`}
 function twRender(){const box=document.getElementById('twcalc');if(!box)return;
  const m=curMonth(),c=twCalc();
@@ -132,7 +133,7 @@ function twRender(){const box=document.getElementById('twcalc');if(!box)return;
   <label class="twlr"><input type="checkbox" id="twlr"${twLR?' checked':''}> 這張是 LR 忠誠獎勵訂單（125 PV 以上，12/20 前送絲柏）</label>${tierHtml}`;
  const q=(document.getElementById('twq').value||'').trim().toLowerCase();
  box.innerHTML=TWP.map((cat,ci)=>{const rows=cat[1].map((r,ri)=>ci+'_'+ri).filter(k=>{const r=TWI[k];return !q||(r[1]+r[0]+r[2]).toLowerCase().includes(q)});if(!rows.length)return'';
-  return `<details class="twcat"${q||ci==1?' open':''}><summary>${esc(cat[0])}<small>${rows.length} 項</small></summary>`+rows.map(k=>rowHtml(TWI[k],k)).join('')+'</details>'}).join('')||'<div class="mut">找不到，換個關鍵字試試～</div>';
+  return `<details class="twcat${cat.kind==='sp'?' spc':''}"${q||ci==(TWP[0].kind==='sp'?2:1)||cat.kind==='sp'?' open':''}${cat.kind==='sp'?' id="sp"':''}><summary>${esc(cat[0])}<small>${rows.length} 項</small></summary>`+rows.map(k=>rowHtml(TWI[k],k)).join('')+'</details>'}).join('')||'<div class="mut">找不到，換個關鍵字試試～</div>';
  const lines=[];for(const k in twc){const r=TWI[k];if(r&&twc[k])lines.push(`${r[1]}（#${r[0]}）×${twc[k]}　NT$${fN(r[3]*twc[k])}・${Math.round(r[4]*twc[k]*100)/100}PV`)}
  const nm=(document.getElementById('twnm').value||'').trim();
  let gift='';if(m){const t=twTiers(m,c.pv);gift=t.got.length?'\n🎁 可拿贈品：'+t.got.map(i=>i.pv+'PV '+i.name).join('、'):'';if(t.nx)gift+=`\n（再 ${Math.round((t.nx.pv-c.pv)*100)/100} PV 到 ${t.nx.pv} PV）`}
@@ -151,7 +152,7 @@ function coRender(){const c=twCalc(),m=curMonth(),bar=document.getElementById('c
  let nx='',gl=[],gv=0;if(m){const t=twTiers(m,c.pv);gv=giftVal(t.got);if(t.nx)nx=`再 ${Math.round((t.nx.pv-c.pv)*100)/100} PV 送 ${t.nx.pv} PV 贈品`;const hi=t.got.filter(i=>!i.lr).pop(),lr=t.got.find(i=>i.lr);if(lr)gl.push(lr);if(hi)gl.push(hi)}
  document.getElementById('cbn').textContent=c.n+' 件';document.getElementById('cbt').textContent=`NT$${fN(c.nt)}・${c.pv} PV`;document.getElementById('cbx').textContent=nx||(gl.length?'🎁 已達滿額贈':'');
  const L=[];for(const k in twc){const r=TWI[k];if(r&&twc[k])L.push([k,r,twc[k]])}
- document.getElementById('coList').innerHTML=L.map(([k,r,q])=>`<div class="coi"><img src="${IMG(r[0])}" alt="" onerror="this.style.visibility='hidden'"><div class="n"><b>${esc(r[1])}</b><small>${esc(r[2])}・NT$${fN(r[3])}×${q}＝NT$${fN(r[3]*q)}・${Math.round(r[4]*q*100)/100} PV</small></div><div class="qt"><button type="button" data-tw="${k}" data-d="-1">−</button><b>${q}</b><button type="button" data-tw="${k}" data-d="1">＋</button></div></div>`).join('')||'<div class="mut">還沒選產品喔～</div>';
+ document.getElementById('coList').innerHTML=L.map(([k,r,q])=>`<div class="coi"><img src="${IMG(r[0],r)}" alt="" onerror="this.style.visibility='hidden'"><div class="n"><b>${esc(r[1])}</b><small>${esc(r[2])}・NT$${fN(r[3])}×${q}＝NT$${fN(r[3]*q)}・${Math.round(r[4]*q*100)/100} PV</small></div><div class="qt"><button type="button" data-tw="${k}" data-d="-1">−</button><b>${q}</b><button type="button" data-tw="${k}" data-d="1">＋</button></div></div>`).join('')||'<div class="mut">還沒選產品喔～</div>';
  document.getElementById('coTot').innerHTML=has?`<div class="cot"><div class="r"><span>原價合計</span><s>NT$${fN(c.org)}</s></div><div class="r"><span>會員價合計</span><b>NT$${fN(c.nt)}</b></div><div class="r sv"><span>會員價省下</span><span>NT$${fN(c.org-c.nt)}</span></div><div class="r"><span>PV 合計</span><b>${c.pv} PV</b></div>${gl.length?`<div class="gf">🎁 可拿贈品：${gl.map(i=>esc(i.pv+' PV '+i.name)).join('；')}（價值 $${fN(gv)}）</div>`:''}${nx?`<div class="gf" style="color:#ff9aa5">💡 ${esc(nx)}，要不要再加一點？</div>`:''}<div class="r" style="margin-top:4px"><span>這次等於多賺</span><b style="font-size:19px">NT$${fN(c.org-c.nt+gv)}</b></div></div>`:''}
 const _tr=twRender;window.twRender=function(){_tr();coRender()};
 const openCo=v=>{document.getElementById('co').hidden=!v;document.body.classList.toggle('coopen',v);if(v)coRender()};
@@ -175,6 +176,6 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-mode
  else g.innerHTML='<summary>🎁 本月滿額贈整理中</summary><div class="mut">先選產品試算 PV，私訊芸琪幫妳看。</div>';
  const s0=twRender;window.twRender=function(){s0();const s=document.getElementById('twsum');if(!s.querySelector('.sumx')){const b=document.createElement('button');b.className='sumx';b.type='button';b.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合';s.prepend(b)}};
  document.addEventListener('click',ev=>{if(ev.target.classList&&ev.target.classList.contains('sumx')){const s=document.getElementById('twsum');s.classList.toggle('mini');ev.target.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合'}});
- setMode(twMode);})();
+ setMode(twMode);if(location.hash==='#sp')setTimeout(()=>{const x=document.getElementById('sp');if(x)x.scrollIntoView({behavior:'smooth'})},300);})();
 </script>
 </body></html>
