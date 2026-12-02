@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141210"><link rel="apple-touch-icon" href="yl-bf-icon-180.png">
+<title>精油分享會｜芳療好生活 芸琪共學圈</title>
+<style>
+:root{--bg:#141210;--card:#1f1b17;--line:#3a332a;--gold:#e8c77d;--gold2:#c9a45c;--txt:#f5ecd9;--mut:#a89c86;--hi:#ffd98a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.7}
+header{padding:14px 14px 8px;background:radial-gradient(circle at 90% 0,#2f4a2a,transparent 60%)}
+.hb{display:flex;gap:8px;flex-wrap:wrap}.hb a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:12px;padding:10px 6px;min-height:44px;font-size:15px}
+.b1{background:var(--gold2);color:#141210}.b2{background:none;border:1px solid var(--gold2);color:var(--gold)}.b3{background:#06c755;color:#fff}
+h1{color:var(--gold);font-size:clamp(22px,6.5vw,30px);margin:12px 0 2px}.sub{color:var(--mut);font-size:14px}
+main{max-width:760px;margin:0 auto;padding:0 12px 100px}
+h2{color:var(--gold);font-size:20px;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.ss{border-left:5px solid #6fae5f}.ss h3{margin:0;color:var(--hi);font-size:18px}.ss .when{font-size:14px;color:#e3d6bd}.ss .st{display:inline-block;border-radius:999px;font-size:12px;font-weight:900;padding:0 9px;background:#1f7a46;color:#fff;margin-left:6px}
+.empty{color:var(--mut);text-align:center;padding:16px 0}
+label{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+input,select,textarea{width:100%;font-size:16px;padding:11px;border-radius:10px;border:1px solid var(--gold2);background:#0e0c0a;color:var(--txt);font-family:inherit;margin-top:4px}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chk label{margin:0;display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--txt);cursor:pointer}.chk input{width:auto;margin:0}
+.go{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;border-radius:14px;padding:13px;margin-top:12px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.g1{background:linear-gradient(90deg,#c9a45c,#ffd98a);color:#141210}.g2{background:#06c755;color:#fff}
+.note{color:var(--mut);font-size:13px;line-height:1.8}
+ul.pt{margin:6px 0;padding-left:20px}
+#fhome{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:var(--gold2);color:#141210;font-weight:900;border-radius:999px;padding:10px 14px;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+</style></head><body>
+<header>
+<div class="hb"><a class="b1" href="yl-events.html">📅 活動專區</a><a class="b2" href="yl-tw-calc.html">🎉 周年慶試算</a><a class="b3" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪</a></div>
+<h1>🌿 精油分享會</h1>
+<div class="sub">一起聞聞看、動手玩玩看，輕鬆認識精油怎麼放進日常生活 💕</div>
+</header>
+<main>
+<h2>📍 近期場次</h2>
+<div id="list"></div>
+
+<h2>🎉 YL DAY｜帶朋友去體驗、辦自己的分享會</h2>
+<div class="card"><div class="when">🗓 2027/1/4（一）～1/11（一）・12/12 開放報名</div>
+<ul class="pt"><li>可以帶朋友一起去體驗</li><li>也可以在家辦一場自己的小分享會，芸琪陪妳準備</li></ul></div>
+
+<h2>✍️ 我想參加／想辦分享會</h2>
+<div class="card">
+<label>我想要</label>
+<div class="chk" id="want"><label><input type="radio" name="w" value="參加分享會" checked> 參加分享會</label><label><input type="radio" name="w" value="帶朋友一起參加"> 帶朋友一起來</label><label><input type="radio" name="w" value="在家辦自己的分享會"> 辦自己的分享會</label><label><input type="radio" name="w" value="參加 YL DAY"> 參加 YL DAY</label></div>
+<label for="ses">場次</label><select id="ses"></select>
+<label for="nm">妳的名字</label><input id="nm" placeholder="必填，芸琪才知道是誰">
+<label for="ppl">人數</label><select id="ppl"><option>1 位</option><option>2 位</option><option>3 位</option><option>4 位以上</option></select>
+<label>想多了解的主題（可複選）</label>
+<div class="chk" id="tp"><label><input type="checkbox" value="精油入門"> 精油入門</label><label><input type="checkbox" value="居家清潔"> 居家清潔</label><label><input type="checkbox" value="好眠放鬆"> 好眠放鬆</label><label><input type="checkbox" value="保養美力"> 保養美力</label><label><input type="checkbox" value="寶貝家庭"> 寶貝家庭</label><label><input type="checkbox" value="DIY 手作"> DIY 手作</label></div>
+<label for="mm">想說的話（選填）</label><textarea id="mm" rows="2"></textarea>
+<button type="button" class="go g2" id="send">💬 複製報名內容並私訊芸琪</button>
+<div class="note" style="margin-top:6px">按下後會複製報名內容，打開芸琪的 LINE，貼上送出就完成報名 👍</div>
+</div>
+<div class="note" style="text-align:center;margin-top:14px">分享會內容以香氣體驗與生活應用為主，不作醫療用途。</div>
+</main>
+<a id="fhome" href="yl-events.html">📅 活動</a>
+<script>
+/* 分享會場次：每場一筆，結束後自動隱藏 */
+const SESSIONS=[
+ /* 範例：{t:'精油入門分享會',date:'2026-12-20',time:'14:00–16:00',place:'宜蘭（地點私訊）',fee:'免費',seats:'限 8 位',ds:'聞聞看 10 支日常精油、做一瓶自己的滾珠'} */
+];
+const DM='https://line.me/ti/p/KbrYxqk7Rq';
+const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const wk=d=>'日一二三四五六'[new Date(d+'T00:00:00+08:00').getDay()];
+const S=SESSIONS.filter(s=>s.date>=tw).sort((a,b)=>a.date<b.date?-1:1);
+document.getElementById('list').innerHTML=S.length?S.map(s=>`<div class="card ss"><h3>${e(s.t)}<span class="st">報名中</span></h3><div class="when">🗓 ${s.date.slice(5).replace('-','/')}（${wk(s.date)}）${e(s.time||'')}｜📍 ${e(s.place||'')}</div>${s.ds?`<div>${e(s.ds)}</div>`:''}<div class="note">${e([s.fee,s.seats].filter(Boolean).join('・'))}</div></div>`).join(''):'<div class="card empty">近期場次整理中 🌱<br>先登記「想參加」，有新場次芸琪第一個通知妳！</div>';
+document.getElementById('ses').innerHTML=S.map(s=>`<option>${e(s.date.slice(5).replace('-','/')+' '+s.t)}</option>`).join('')+'<option>下一場有新場次再通知我</option><option>YL DAY（1/4～1/11）</option>';
+document.getElementById('send').addEventListener('click',async ev=>{const nm=document.getElementById('nm');if(!nm.value.trim()){nm.focus();nm.placeholder='請先填名字喔 🙏';return}
+ const w=document.querySelector('[name=w]:checked').value,tp=[...document.querySelectorAll('#tp input:checked')].map(x=>x.value).join('、');
+ const t=`【分享會報名】\n姓名：${nm.value.trim()}\n我想要：${w}\n場次：${document.getElementById('ses').value}\n人數：${document.getElementById('ppl').value}${tp?'\n想了解：'+tp:''}${document.getElementById('mm').value.trim()?'\n備註：'+document.getElementById('mm').value.trim():''}`;
+ try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+ ev.target.textContent='✔ 已複製，到私訊貼上送出';setTimeout(()=>{location.href=DM},700)});
+</script>
+</body></html>
