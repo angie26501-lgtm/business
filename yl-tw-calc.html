@@ -55,6 +55,7 @@ details.gifts summary{cursor:pointer;font-weight:900;color:var(--hi)}
 .tag{display:inline-block;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:0 8px;font-size:12px;margin:2px 4px 2px 0}
 .dbt{display:flex;gap:6px;flex-wrap:wrap}.dbt .mbtn{flex:1;margin-top:6px;padding:10px;font-size:14px}.mbtn.o{background:none;border:1px solid var(--gold2);color:var(--gold)}
 details.spc{border:2px solid #d9573b;border-radius:14px;padding:4px 10px;background:linear-gradient(180deg,#3a1d14,#141210)}details.spc summary{color:#ffb38a}
+.spd{background:#2a1a14;border-left:3px solid #ffb347;border-radius:8px;padding:6px 8px;margin:6px 0;font-size:13px;line-height:1.7;color:#ffe2c2}
 .hot{background:linear-gradient(90deg,#5a1b22,#3a2410);border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:14px;line-height:1.7}.hot b{color:var(--hi)}.hot b.big{font-size:20px;color:#ffe08a}.hot s{color:var(--mut)}
 .twsum.mini .hot{display:block}
 @media(max-width:420px){.dt{grid-template-columns:96px 1fr}.dt>img{width:96px;height:96px}}
@@ -129,7 +130,7 @@ function rowHtml(r,k){const qn=twc[k]||0,org=r[6]||0,sv=org>r[3]?org-r[3]:0,off=
  <div class="qt"><button type="button" data-tw="${k}" data-d="-1"${qn?'':' disabled'} aria-label="減少">−</button><b>${qn}</b><button type="button" data-tw="${k}" data-d="1" aria-label="增加">＋</button></div>
  ${op?`<div class="dt"><img src="${IMG(r[0],r)}" alt="${esc(r[1])}" onerror="this.remove()"><div class="dtx"><b>${esc(r[1])}</b><div>編號 #${esc(r[0])}・規格 ${esc(r[2])}・${r[4]} PV</div>
   ${org?`<table class="cmp"><tr><td>${r.lb[0]==='原價'?'建議售價':r.lb[0]}</td><td><s>NT$${fN(org)}</s></td></tr><tr><td>${r.lb[1]}</td><td><b>NT$${fN(r[3])}</b></td></tr><tr class="sv"><td>現省</td><td>NT$${fN(sv)}（約 ${off} 折）</td></tr></table>`:''}
-  ${r.lrkit&&!r.sp?'<div class="tag">⭐ 限 LR 忠誠獎勵訂單</div>':''}${r[5]?`<div class="tag">${esc(r[5])}</div>`:''}
+  ${r.lrkit&&!r.sp?'<div class="tag">⭐ 限 LR 忠誠獎勵訂單</div>':''}${r[9]?`<div class="spd">${esc(r[9]).replace(/・/g,'<br>')}</div>`:''}${r[5]?`<div class="tag">${esc(r[5])}</div>`:''}
   <div class="dbt"><button type="button" class="mbtn g" data-tw="${k}" data-d="1">＋ 加入試算</button>${r[7]?`<a class="mbtn o" href="https://www.youngliving.com/zh_TW/products/id/${r[7]}" target="_blank" rel="noopener">🔗 官網產品介紹</a>`:''}</div></div></div>`:''}</div>`}
 function twRender(){const box=document.getElementById('twcalc');if(!box)return;
  const m=curMonth(),c=twCalc();
