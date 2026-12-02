@@ -36,12 +36,25 @@ details.gifts summary{cursor:pointer;font-weight:900;color:var(--hi)}
 #fhome{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:var(--gold2);color:#141210;font-weight:900;border-radius:999px;padding:10px 14px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 #ftop{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:#2a2018;color:var(--hi);border:1px solid var(--gold2);border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;font-family:inherit}
 .foot{color:var(--mut);font-size:12px;text-align:center;margin-top:16px}
+.twit{grid-template-columns:56px 1fr auto!important;grid-template-areas:"im nm pr" "im nm qt";row-gap:4px}
+.twit .tim{grid-area:im;width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line);padding:2px;cursor:pointer;overflow:hidden}.twit .tim img{width:100%;height:100%;object-fit:contain}.twit .tim.noimg{background:#2a2018}
+.twit .nm{grid-area:nm;background:none;border:0;color:inherit;text-align:left;padding:0;cursor:pointer;font-family:inherit}.twit .pr{grid-area:pr}.twit .qt{grid-area:qt;justify-self:end}
+.twit .pr small{display:block;color:var(--mut);font-size:11px;font-weight:400}
+.pz{display:block;font-size:12px;margin-top:2px}.pz s{color:var(--mut);margin-right:6px}.pz em{font-style:normal;background:#8e1f2b;color:#fff;border-radius:6px;padding:0 6px;font-weight:700}
+.twit.op{background:rgba(232,199,125,.08)}.dt{grid-column:1/-1;display:grid;grid-template-columns:120px 1fr;gap:12px;background:#0e0c0a;border:1px solid var(--gold2);border-radius:12px;padding:10px;margin-top:6px}
+.dt>img{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:10px}.dtx{font-size:13.5px;color:#e3d6bd}.dtx>b{font-size:16px;color:var(--hi);display:block}
+.cmp{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px}.cmp td{padding:3px 0;border-bottom:1px dashed var(--line)}.cmp td:last-child{text-align:right}.cmp .sv td{color:#ff9aa5;font-weight:900}
+.tag{display:inline-block;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:0 8px;font-size:12px;margin:2px 4px 2px 0}
+.dbt{display:flex;gap:6px;flex-wrap:wrap}.dbt .mbtn{flex:1;margin-top:6px;padding:10px;font-size:14px}.mbtn.o{background:none;border:1px solid var(--gold2);color:var(--gold)}
+.hot{background:linear-gradient(90deg,#5a1b22,#3a2410);border-radius:10px;padding:8px 10px;margin:8px 0 4px;font-size:14px;line-height:1.7}.hot b{color:var(--hi)}.hot b.big{font-size:20px;color:#ffe08a}.hot s{color:var(--mut)}
+.twsum.mini .hot{display:block}
+@media(max-width:420px){.dt{grid-template-columns:96px 1fr}.dt>img{width:96px;height:96px}}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 </style></head><body>
 <header>
 <div class="hb"><a class="home" href="yl-blackfriday.html">🏠 回主頁</a><a class="dm" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪</a><a class="vo" href="https://www.youngliving.com/vo/?openExternalBrowser=1#/login" target="_blank" rel="noopener">🔑 登入官網</a></div>
 <h1 id="ttl">🧮 台灣悠樂芳・挑選試算</h1>
-<div class="sub">按＋選產品，自動算會員價、PV，還差多少到下一級滿額贈。選好複製清單私訊芸琪，幫妳看怎麼搭最划算 💕</div>
+<div class="sub">點產品看照片與原價／會員價，按＋自動算會員價、PV、省多少，還差多少到下一級滿額贈。選好複製清單私訊芸琪，幫妳看怎麼搭最划算 💕</div>
 </header>
 <main>
 <details class="gifts" id="gifts"></details>
@@ -57,39 +70,51 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script>
 
 let twc={};try{twc=JSON.parse(localStorage.getItem('tw26cart')||'{}')}catch(e){}
-let twLR=localStorage.getItem('tw26lr')==='1';
+let twLR=localStorage.getItem('tw26lr')==='1';let twOpen=null;
 function twSave(){try{localStorage.setItem('tw26cart',JSON.stringify(twc));localStorage.setItem('tw26lr',twLR?'1':'0')}catch(e){}}
-function twAll(){const o={};TWP.forEach((c,ci)=>c[1].forEach((r,ri)=>o[ci+'_'+ri]=r));return o}
-const TWI=twAll();
-function twCalc(){let nt=0,pv=0,n=0;for(const k in twc){const r=TWI[k];if(!r||!twc[k])continue;nt+=r[3]*twc[k];pv+=r[4]*twc[k];n+=twc[k]}return{nt,pv:Math.round(pv*100)/100,n}}
+const TWI={};TWP.forEach((c,ci)=>c[1].forEach((r,ri)=>{TWI[ci+'_'+ri]=Object.assign(r.slice(),{lrkit:/限LR/.test(c[0])})}));
+const IMG=c=>'https://static.youngliving.com/productimages/large/'+c+'.jpg';
+const fN=n=>Math.round(n).toLocaleString('en-US');
+const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+function twCalc(){let nt=0,pv=0,n=0,org=0;for(const k in twc){const r=TWI[k];if(!r||!twc[k])continue;nt+=r[3]*twc[k];org+=(r[6]||r[3])*twc[k];pv+=r[4]*twc[k];n+=twc[k]}return{nt,org,pv:Math.round(pv*100)/100,n}}
+function curMonth(){const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);return MONTHLY.find(x=>tw>=x.start&&tw<=x.end)}
 function twTiers(m,pv){const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
  const ok=m.items.filter(i=>!(i.lr&&(!twLR||(i.until&&tw>i.until))));
  const got=ok.filter(i=>pv>=i.pv),nx=ok.find(i=>pv<i.pv);return{got,nx}}
+function giftVal(got){return got.length?got[got.length-1].val+(got.find(i=>i.lr)&&got[got.length-1]!==got.find(i=>i.lr)?got.find(i=>i.lr).val:0):0}
+function rowHtml(r,k){const qn=twc[k]||0,org=r[6]||0,sv=org>r[3]?org-r[3]:0,off=org?Math.round(r[3]/org*100)/10:0,op=twOpen===k;
+ return `<div class="twit${qn?' on':''}${op?' op':''}" data-k="${k}"><button type="button" class="tim" data-open="${k}" aria-label="看${esc(r[1])}細節"><img src="${IMG(r[0])}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></button>
+ <button type="button" class="nm" data-open="${k}"><b>${esc(r[1])}</b><small>${esc(r[2])}・${r[4]} PV${r[5]?'・'+esc(r[5]):''}</small>${sv?`<span class="pz"><s>${r.lrkit?'原會員價':'原價'} $${fN(org)}</s><em>省 $${fN(sv)}</em></span>`:''}</button>
+ <div class="pr">NT$${fN(r[3])}<small>${r.lrkit?'LR 套裝價':'會員價'}</small></div>
+ <div class="qt"><button type="button" data-tw="${k}" data-d="-1"${qn?'':' disabled'} aria-label="減少">−</button><b>${qn}</b><button type="button" data-tw="${k}" data-d="1" aria-label="增加">＋</button></div>
+ ${op?`<div class="dt"><img src="${IMG(r[0])}" alt="${esc(r[1])}" onerror="this.remove()"><div class="dtx"><b>${esc(r[1])}</b><div>編號 #${esc(r[0])}・規格 ${esc(r[2])}・${r[4]} PV</div>
+  ${org?`<table class="cmp"><tr><td>${r.lrkit?'原會員價':'建議售價'}</td><td><s>NT$${fN(org)}</s></td></tr><tr><td>${r.lrkit?'LR 套裝價':'會員價'}</td><td><b>NT$${fN(r[3])}</b></td></tr><tr class="sv"><td>現省</td><td>NT$${fN(sv)}（約 ${off} 折）</td></tr></table>`:''}
+  ${r.lrkit?'<div class="tag">⭐ 限 LR 忠誠獎勵訂單</div>':''}${r[5]?`<div class="tag">${esc(r[5])}</div>`:''}
+  <div class="dbt"><button type="button" class="mbtn g" data-tw="${k}" data-d="1">＋ 加入試算</button>${r[7]?`<a class="mbtn o" href="https://www.youngliving.com/zh_TW/products/id/${r[7]}" target="_blank" rel="noopener">🔗 官網產品介紹</a>`:''}</div></div></div>`:''}</div>`}
 function twRender(){const box=document.getElementById('twcalc');if(!box)return;
- const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);const m=MONTHLY.find(x=>tw>=x.start&&tw<=x.end);
- const c=twCalc(),f=n=>Math.round(n).toLocaleString('en-US');
- const e=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
- let tierHtml='';if(m){const t=twTiers(m,c.pv);const top=m.items[m.items.length-1].pv;
+ const m=curMonth(),c=twCalc();
+ let tierHtml='',gv=0;if(m){const t=twTiers(m,c.pv);const top=m.items[m.items.length-1].pv;gv=giftVal(t.got);
   tierHtml=`<div class="twbar"><i style="width:${Math.min(100,c.pv/top*100)}%"></i>${m.items.map(i=>`<span style="left:${i.pv/top*100}%">${i.pv}</span>`).join('')}</div>`
-  +(t.nx?`<div class="twnx">再 <b>${(Math.round((t.nx.pv-c.pv)*100)/100)}</b> PV 就到 ${t.nx.pv} PV 贈品：${e(t.nx.name)}</div>`:(c.n?`<div class="twnx">🎉 已達最高級距！</div>`:''))
-  +(t.got.length?`<div class="twgot">🎁 目前可拿：${t.got.map(i=>e(i.pv+' PV '+i.name)).join('、')}</div>`:'')}
- document.getElementById('twsum').innerHTML=`<div class="twrow"><span>已選 <b>${c.n}</b> 件</span><span>會員價 NT$ <b>${f(c.nt)}</b></span><span><b>${c.pv}</b> PV</span></div>
-  <label class="twlr"><input type="checkbox" id="twlr"${twLR?' checked':''}> 這張是 LR 忠誠獎勵訂單（125 PV 以上，12/20 前可拿絲柏）</label>${tierHtml}`;
+  +(t.nx?`<div class="twnx">再 <b>${(Math.round((t.nx.pv-c.pv)*100)/100)}</b> PV 就送 ${esc(t.nx.name)}（價值 $${fN(t.nx.val)}）</div>`:(c.n?`<div class="twnx">🎉 已達最高級距！</div>`:''))
+  +(t.got.length?`<div class="twgot">🎁 已拿到：${t.got.map(i=>esc(i.pv+' PV '+i.name)).join('、')}</div>`:'')}
+ const sv=c.org-c.nt;
+ document.getElementById('twsum').innerHTML=`<div class="twrow"><span>已選 <b>${c.n}</b> 件</span><span>會員價 NT$ <b>${fN(c.nt)}</b></span><span><b>${c.pv}</b> PV</span></div>
+  ${c.n?`<div class="hot">💰 原價 <s>NT$${fN(c.org)}</s>，會員價省 <b>NT$${fN(sv)}</b>${gv?`，再加滿額贈價值 <b>$${fN(gv)}</b>，<br>這次等於多賺 <b class="big">NT$${fN(sv+gv)}</b> 🎉`:''}</div>`:'<div class="hot">👇 點產品看照片與細節，按＋加入試算</div>'}
+  <label class="twlr"><input type="checkbox" id="twlr"${twLR?' checked':''}> 這張是 LR 忠誠獎勵訂單（125 PV 以上，12/20 前送絲柏）</label>${tierHtml}`;
  const q=(document.getElementById('twq').value||'').trim().toLowerCase();
- box.innerHTML=TWP.map((cat,ci)=>{const rows=cat[1].map((r,ri)=>[r,ci+'_'+ri]).filter(([r])=>!q||(r[1]+r[0]+r[2]).toLowerCase().includes(q));if(!rows.length)return'';
-  return `<details class="twcat"${q||ci==1?' open':''}><summary>${e(cat[0])}<small>${rows.length} 項</small></summary>`+rows.map(([r,k])=>{const qn=twc[k]||0;
-   return `<div class="twit${qn?' on':''}"><div class="nm"><b>${e(r[1])}</b><small>#${e(r[0])}・${e(r[2])}・${r[4]} PV${r[5]?'・'+e(r[5]):''}</small></div><div class="pr">NT$${f(r[3])}${r[6]?`<s>${f(r[6])}</s>`:''}</div><div class="qt"><button type="button" data-tw="${k}" data-d="-1"${qn?'':' disabled'}>−</button><b>${qn}</b><button type="button" data-tw="${k}" data-d="1">＋</button></div></div>`}).join('')+'</details>'}).join('')||'<div class="mnote">找不到，換個關鍵字試試～</div>';
- const lines=[];for(const k in twc){const r=TWI[k];if(r&&twc[k])lines.push(`${r[1]}（#${r[0]}）×${twc[k]}　NT$${f(r[3]*twc[k])}・${Math.round(r[4]*twc[k]*100)/100}PV`)}
+ box.innerHTML=TWP.map((cat,ci)=>{const rows=cat[1].map((r,ri)=>ci+'_'+ri).filter(k=>{const r=TWI[k];return !q||(r[1]+r[0]+r[2]).toLowerCase().includes(q)});if(!rows.length)return'';
+  return `<details class="twcat"${q||ci==1?' open':''}><summary>${esc(cat[0])}<small>${rows.length} 項</small></summary>`+rows.map(k=>rowHtml(TWI[k],k)).join('')+'</details>'}).join('')||'<div class="mut">找不到，換個關鍵字試試～</div>';
+ const lines=[];for(const k in twc){const r=TWI[k];if(r&&twc[k])lines.push(`${r[1]}（#${r[0]}）×${twc[k]}　NT$${fN(r[3]*twc[k])}・${Math.round(r[4]*twc[k]*100)/100}PV`)}
  const nm=(document.getElementById('twnm').value||'').trim();
  let gift='';if(m){const t=twTiers(m,c.pv);gift=t.got.length?'\n🎁 可拿贈品：'+t.got.map(i=>i.pv+'PV '+i.name).join('、'):'';if(t.nx)gift+=`\n（再 ${Math.round((t.nx.pv-c.pv)*100)/100} PV 到 ${t.nx.pv} PV）`}
- document.getElementById('twout').value=lines.length?`【台灣悠樂芳・挑選試算】${nm?nm:''}${twLR?'（LR 訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${f(c.nt)}・${c.pv} PV${gift}\n請芸琪幫我看看怎麼搭最划算 🙏`:'';
+ document.getElementById('twout').value=lines.length?`【台灣悠樂芳・挑選試算】${nm}${twLR?'（LR 訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n請芸琪幫我看看怎麼搭最划算 🙏`:'';
  document.getElementById('twact').hidden=!lines.length}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tw]');if(b){const k=b.dataset.tw;twc[k]=Math.max(0,(twc[k]||0)+(+b.dataset.d));if(!twc[k])delete twc[k];twSave();twRender();return}
+ const o=ev.target.closest('[data-open]');if(o){twOpen=twOpen===o.dataset.open?null:o.dataset.open;twRender();const el=document.querySelector(`.twit[data-k="${twOpen}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});return}
  if(ev.target.id==='twclr'){twc={};twSave();twRender();return}
  if(ev.target.id==='twcp'){const t=document.getElementById('twout');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{ev.target.textContent='✔ 已複製，到 LINE 貼給芸琪'},()=>{document.execCommand('copy');ev.target.textContent='✔ 已複製'});setTimeout(()=>ev.target.textContent='📋 複製試算清單',2500)}});
 document.addEventListener('change',ev=>{if(ev.target.id==='twlr'){twLR=ev.target.checked;twSave();twRender()}});
 document.addEventListener('input',ev=>{if(ev.target.id==='twq'||ev.target.id==='twnm')twRender()});
-
 /* 整頁版：滿額贈清單、標題、收合摘要 */
 (function(){const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);const m=MONTHLY.find(x=>tw>=x.start&&tw<=x.end);
  const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
