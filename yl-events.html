@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141210"><link rel="apple-touch-icon" href="yl-bf-icon-180.png">
+<title>活動專區｜芳療好生活 芸琪共學圈</title>
+<style>
+:root{--bg:#141210;--card:#1f1b17;--line:#3a332a;--gold:#e8c77d;--gold2:#c9a45c;--txt:#f5ecd9;--mut:#a89c86;--hi:#ffd98a;--red:#d9573b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.65}
+header{padding:14px 14px 8px;background:radial-gradient(circle at 90% 0,#5a1b22,transparent 60%)}
+.hb{display:flex;gap:8px;flex-wrap:wrap}.hb a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:12px;padding:10px 6px;min-height:44px;font-size:15px}
+.home{background:var(--gold2);color:#141210}.dm{background:#06c755;color:#fff}.calc{background:none;border:1px solid var(--gold2);color:var(--gold)}
+h1{color:var(--gold);font-size:clamp(22px,6.5vw,30px);margin:12px 0 2px}.sub{color:var(--mut);font-size:14px}
+main{max-width:760px;margin:0 auto;padding:0 12px 100px}
+.tabs{display:flex;gap:6px;margin:14px 0 6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tabs button{flex:1;border:1px solid var(--gold2);background:#141210;color:var(--gold);border-radius:999px;padding:9px 4px;font-weight:900;font-size:14.5px;cursor:pointer;font-family:inherit}.tabs button.on{background:var(--gold2);color:#141210}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;position:relative;overflow:hidden}
+.ev.hot{border:2px solid var(--red);background:linear-gradient(180deg,#2a1a14,#1f1b17)}
+.ev .top{display:flex;gap:12px;align-items:flex-start}
+.ev .ic{flex:0 0 64px;height:64px;border-radius:14px;background:#2a2018;border:1px solid #5b4a2c;display:grid;place-items:center;font-size:32px;overflow:hidden}.ev .ic img{width:100%;height:100%;object-fit:cover}
+.ev h2{margin:0;font-size:19px;color:var(--hi);line-height:1.35}.ev .k{font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.5px}
+.st{display:inline-block;border-radius:999px;font-size:12px;font-weight:900;padding:1px 9px;margin:4px 6px 0 0}.st.now{background:#1f7a46;color:#fff}.st.soon{background:#c9a45c;color:#141210}.st.end{background:#3a332a;color:var(--mut)}.st.cd{background:#8e1f2b;color:#fff}
+.when{font-size:14px;color:#e3d6bd;margin-top:6px}.ds{font-size:14.5px;margin-top:8px;color:#e3d6bd}
+ul.pt{margin:6px 0 0;padding-left:20px;font-size:14px;color:#e3d6bd}ul.pt li{margin:2px 0}
+.who{font-size:12.5px;color:var(--mut);margin-top:6px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.acts a,.acts button{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:900;border-radius:12px;padding:11px 6px;font-size:14.5px;cursor:pointer;border:0;font-family:inherit}
+.a1{background:linear-gradient(90deg,#c9a45c,#ffd98a);color:#141210}.a2{background:#06c755;color:#fff}.a3{background:none;border:1px solid var(--gold2)!important;color:var(--gold)}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:18px;line-height:1.8}
+#fhome{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:var(--gold2);color:#141210;font-weight:900;border-radius:999px;padding:10px 14px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+</style></head><body>
+<header>
+<div class="hb"><a class="home" href="yl-blackfriday.html">🏠 回主頁</a><a class="calc" href="yl-tw-calc.html">🧮 挑選試算</a><a class="dm" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪</a></div>
+<h1>📅 活動專區</h1>
+<div class="sub">悠樂芳每月優惠、學習營、分享會一次看。進行中的排前面，結束的會自動收起來 💕</div>
+</header>
+<main>
+<div class="tabs" role="tablist"><button type="button" data-f="now" class="on">🔥 進行中</button><button type="button" data-f="soon">⏳ 即將開始</button><button type="button" data-f="all">📋 全部</button></div>
+<div id="list"></div>
+<div class="foot">活動內容以悠樂芳官網或主辦單位公告為準。<br>想參加、想備品、不知道怎麼報名，都可以私訊芸琪 🌹</div>
+</main>
+<a id="fhome" href="yl-blackfriday.html">🏠 主頁</a>
+<script src="yl-tw-monthly.js"></script>
+<script>
+/* 活動資料：每個活動一筆，start～end 自動判斷進行中／即將開始／已結束 */
+const DM='https://line.me/ti/p/KbrYxqk7Rq';
+const EVENTS=[
+{id:'gift12',ic:'🎁',img:'yl-tw-gift-380.jpg',k:'悠樂芳官網・每月滿額贈',t:'12 月滿額贈・滿 125 PV 就有禮',start:'2026-12-01',end:'2026-12-31',hot:1,
+ when:'12/1（二）～12/31（四）',ds:'達到 PV 就送，單筆贈品可累加。',
+ pt:['125 PV（LR 早鳥，12/20 前）：絲柏精油 15ml','190 PV：全譜活力悠 90 顆','250 PV：再加悅聖誕＋盜賊牙膏 或 甜檸護手乳','380 PV：再加 YL 10 週年限定行李箱 25 吋'],
+ acts:[['a1','🧮 選產品試算滿額','yl-tw-calc.html'],['a2','💬 請芸琪幫我配','DM']]},
+{id:'lr12',ic:'🌲',img:'yl-tw-gift-125.jpg',k:'LR 忠誠獎勵早鳥',t:'12/20 前完成 LR 訂單，送絲柏精油 15ml',start:'2026-12-01',end:'2026-12-20',cd:'2026-12-20',
+ when:'即日起～12/20（日）',ds:'完成 125 PV 以上的忠誠獎勵訂單，就送絲柏精油 15ml（價值 $1,050），每個帳號每月限領一次。',
+ acts:[['a1','🧮 試算 LR 訂單','yl-tw-calc.html'],['a3','🔑 登入官網','https://www.youngliving.com/vo/?openExternalBrowser=1#/login']]},
+{id:'set12',ic:'🛍️',img:'yl-tw-53622.jpg',k:'88 折・85 折・買 A 送 B',t:'12 月優惠套組',start:'2026-12-07',end:'2026-12-18',show:'2026-12-01',hot:1,
+ when:'12/7（一）中午～12/18（五）・數量有限，售完為止',
+ pt:['清新呼吸隨行組 #53622：優惠價 $2,423（原批發價 $2,850），42.5 PV','隨行希望香薰組 #53623：優惠價 $3,358（原批發價 $3,950），68.21 PV','兩組都含首次登場的「隨身香薰美顏機 2.0（米白）」'],
+ acts:[['a1','🧮 看套組＋試算','yl-tw-calc.html#sp'],['a2','💬 想先預訂','DM']]},
+{id:'meili',ic:'🌸',k:'團隊活動・FB 社團',t:'美力養成營｜首發體驗團（28 天）',start:'2026-12-01',end:'2026-12-28',
+ when:'12/1（二）～12/28（一）',ds:'團隊藍鑽 Vivian 規劃的 28 天美力養成營，四週主題：內在美力、外在美力、心靈美力、生活美力，在專屬 FB 社團進行。',
+ acts:[['a2','💬 想加入，私訊芸琪','DM']]},
+{id:'ylday',ic:'🎉',k:'YL DAY',t:'YL DAY｜帶朋友去體驗、辦自己的分享會',start:'2027-01-04',end:'2027-01-11',show:'2026-12-01',
+ when:'2027/1/4（一）～1/11（一）・12/12 開放報名',ds:'悠樂芳全台體驗週，可以帶朋友一起去體驗，也可以辦自己的分享會。',
+ acts:[['a2','💬 我想參加／辦分享會','DM']]},
+{id:'heaven7',ic:'☁️',k:'新年第一個學習營・線上',t:'第七天堂 The 7th Heaven 學習營',start:'2027-01-01',end:'2027-01-07',show:'2026-12-01',
+ when:'2027/1/1（五）開始・線上進行',ds:'每年第一個學習營，依照 Gary Young 的分享設計，帶著七支複方精油，陪自己安靜下來、整理新一年的方向。',
+ pt:['開營前要先準備好「七支複方精油」（清單以主辦公布為準）','想先備油、不確定買哪幾支，可以私訊芸琪幫妳對照'],
+ who:'主辦：Better Health Better Life（Betty Chu）',
+ acts:[['a1','🧮 先試算備油','yl-tw-calc.html'],['a2','💬 我想參加','DM']]}
+];
+(function(){
+ const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+ const dd=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+ const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+ const stat=x=>tw>x.end?'end':tw>=x.start?'now':'soon';
+ let f='now';
+ function card(x){const s=stat(x);let cd='';
+  if(s==='now'&&(x.cd||x.end)){const n=dd(tw,x.cd||x.end);cd=n===0?'今天最後一天':n<=7?`剩 ${n} 天`:''}
+  if(s==='soon'){const n=dd(tw,x.start);cd=n<=30?`${n} 天後開始`:''}
+  return `<article class="ev${x.hot&&s!=='end'?' hot':''}" id="${x.id}"><div class="top"><div class="ic">${x.img?`<img src="${x.img}" alt="" onerror="this.replaceWith('${x.ic}')">`:x.ic}</div><div><div class="k">${e(x.k)}</div><h2>${e(x.t)}</h2>
+  <span class="st ${s}">${s==='now'?'進行中':s==='soon'?'即將開始':'已結束'}</span>${cd?`<span class="st cd">${cd}</span>`:''}</div></div>
+  <div class="when">🗓 ${e(x.when)}</div>${x.ds?`<div class="ds">${e(x.ds)}</div>`:''}${x.pt?`<ul class="pt">${x.pt.map(p=>`<li>${e(p)}</li>`).join('')}</ul>`:''}${x.who?`<div class="who">${e(x.who)}</div>`:''}
+  ${s!=='end'?`<div class="acts">${x.acts.map(a=>{const h=a[2]==='DM'?DM:a[2];const ext=/^https?:/.test(h);return `<a class="${a[0]}" href="${h}"${ext?' target="_blank" rel="noopener"':''}>${e(a[1])}</a>`}).join('')}</div>`:''}</article>`}
+ function render(){const L=EVENTS.filter(x=>!x.show||tw>=x.show).filter(x=>f==='all'||stat(x)===f).sort((a,b)=>({now:0,soon:1,end:2}[stat(a)]-{now:0,soon:1,end:2}[stat(b)])||(a.start<b.start?-1:1));
+  document.getElementById('list').innerHTML=L.map(card).join('')||`<div class="empty">${f==='now'?'目前沒有進行中的活動，看看「即將開始」吧 👀':'目前沒有活動'}</div>`}
+ document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(!b)return;f=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
+ render();
+ if(location.hash){const t=document.querySelector(location.hash);if(!t){f='all';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));render()}setTimeout(()=>{const t2=document.querySelector(location.hash);if(t2)t2.scrollIntoView({behavior:'smooth'})},200)}
+})();
+</script>
+</body></html>
