@@ -61,6 +61,8 @@ body.hascb #fhome,body.hascb #ftop{bottom:calc(84px + env(safe-area-inset-bottom
 .coi{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #2a241d}.coi img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px}.coi .n b{display:block;font-size:15px}.coi .n small{color:var(--mut);font-size:12px}
 .cot{background:#1f1b17;border:1px solid var(--gold2);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14.5px;line-height:1.9}.cot .r{display:flex;justify-content:space-between}.cot .r b{color:var(--hi)}.cot .sv{color:#ff9aa5;font-weight:900}.cot .gf{color:#9be0b0;font-size:13.5px;line-height:1.6;margin-top:4px}
 body.coopen{overflow:hidden}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.mode button{border:1px solid var(--gold2);background:#141210;color:var(--gold);border-radius:12px;padding:12px 6px;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit}.mode button.on{background:var(--gold2);color:#141210}
+.mdp{margin:4px 0}.obt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.obt .mbtn{margin-top:8px}#twnm.need{border-color:#ff9aa5;box-shadow:0 0 0 3px rgba(255,154,165,.3)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 </style></head><body>
 <header>
@@ -80,9 +82,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div id="co" hidden><div class="cob"><div class="coh"><b>🧾 確認我的訂單</b><button type="button" id="cox" aria-label="關閉">✕</button></div>
 <ol class="cos"><li>確認品項數量</li><li>填名字、按複製</li><li>私訊芸琪貼上（或自己登入官網下單）</li></ol>
 <div id="coList"></div><div id="coTot"></div>
-<div id="twact" class="box"><b style="color:var(--hi)">✍️ 填名字 → 複製 → 私訊芸琪貼上</b><input id="twnm" placeholder="妳的名字（選填）"><textarea id="twout" readonly rows="7"></textarea>
-<button type="button" id="twcp" class="mbtn g">📋 複製試算清單</button><a class="mbtn" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 打開芸琪私訊貼上</a><button type="button" id="twclr" class="twclr">🗑 清空重選</button></div>
-<a class="mbtn o" href="https://www.youngliving.com/vo/?openExternalBrowser=1#/login" target="_blank" rel="noopener">🔑 我是 YL 會員，自己登入官網下單</a>
+<div id="twact" class="box"><b style="color:var(--hi)">✅ 選好了，要怎麼下單？</b>
+<div class="mode"><button type="button" data-mode="self" class="on">🛍️ 我自己訂購</button><button type="button" data-mode="yun">💬 請芸琪幫我訂</button></div>
+<div id="mdself" class="mdp"><div class="mut">把清單複製或存檔，登入悠樂芳官網照編號加入購物車就可以了 👍</div></div>
+<div id="mdyun" class="mdp" hidden><div class="mut">填名字 → 複製 → 打開芸琪私訊貼上，芸琪幫妳確認組合、下單 💕</div><input id="twnm" placeholder="妳的名字（必填，芸琪才知道是誰）"></div>
+<textarea id="twout" readonly rows="8"></textarea>
+<div class="obt"><button type="button" id="twcp" class="mbtn g">📋 複製清單</button><button type="button" id="twsv" class="mbtn o">💾 存成檔案</button></div>
+<div id="actself"><a class="mbtn" style="background:var(--gold2);color:#141210" href="https://www.youngliving.com/vo/?openExternalBrowser=1#/login" target="_blank" rel="noopener">🔑 登入悠樂芳官網下單 ➜</a></div>
+<div id="actyun" hidden><button type="button" id="twdm" class="mbtn">💬 複製並打開芸琪私訊</button></div>
+<div class="mut" style="margin-top:6px">💡 在 LINE 裡存不了檔，可以按「複製清單」貼到記事本或 LINE Keep 收藏。</div>
+<button type="button" id="twclr" class="twclr">🗑 清空重選</button></div>
+
 <button type="button" id="coback" class="twclr">← 繼續挑選</button></div></div>
 <a id="fhome" href="yl-blackfriday.html">🏠 主頁</a><button id="ftop" type="button" onclick="scrollTo({top:0,behavior:'smooth'})">⬆ 頂端</button>
 <script src="yl-tw-monthly.js"></script>
@@ -126,12 +136,13 @@ function twRender(){const box=document.getElementById('twcalc');if(!box)return;
  const lines=[];for(const k in twc){const r=TWI[k];if(r&&twc[k])lines.push(`${r[1]}（#${r[0]}）×${twc[k]}　NT$${fN(r[3]*twc[k])}・${Math.round(r[4]*twc[k]*100)/100}PV`)}
  const nm=(document.getElementById('twnm').value||'').trim();
  let gift='';if(m){const t=twTiers(m,c.pv);gift=t.got.length?'\n🎁 可拿贈品：'+t.got.map(i=>i.pv+'PV '+i.name).join('、'):'';if(t.nx)gift+=`\n（再 ${Math.round((t.nx.pv-c.pv)*100)/100} PV 到 ${t.nx.pv} PV）`}
- document.getElementById('twout').value=lines.length?`【台灣悠樂芳・挑選試算】${nm}${twLR?'（LR 訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n請芸琪幫我看看怎麼搭最划算 🙏`:'';
+ const self=twMode==='self';const d=new Date(Date.now()+8*3600e3).toISOString().slice(0,16).replace('T',' ');
+ document.getElementById('twout').value=lines.length?(self?`【我的悠樂芳訂購清單】${d}${twLR?'（LR 忠誠獎勵訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n👉 登入悠樂芳官網，依編號加入購物車下單\n（價格依 2026/05 產品訂購單，實際以官網結帳為準）`:`【請芸琪幫我訂・台灣悠樂芳】${nm||'（請填名字）'}${twLR?'（LR 訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n請芸琪幫我確認組合、下單 🙏`):'';
  document.getElementById('twact').hidden=!lines.length}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tw]');if(b){const k=b.dataset.tw;twc[k]=Math.max(0,(twc[k]||0)+(+b.dataset.d));if(!twc[k])delete twc[k];twSave();twRender();return}
  const o=ev.target.closest('[data-open]');if(o){twOpen=twOpen===o.dataset.open?null:o.dataset.open;twRender();const el=document.querySelector(`.twit[data-k="${twOpen}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});return}
  if(ev.target.id==='twclr'){twc={};twSave();twRender();return}
- if(ev.target.id==='twcp'){const t=document.getElementById('twout');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{ev.target.textContent='✔ 已複製，到 LINE 貼給芸琪'},()=>{document.execCommand('copy');ev.target.textContent='✔ 已複製'});setTimeout(()=>ev.target.textContent='📋 複製試算清單',2500)}});
+ if(ev.target.id==='twcp'){const t=document.getElementById('twout');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{ev.target.textContent='✔ 已複製'},()=>{document.execCommand('copy');ev.target.textContent='✔ 已複製'});setTimeout(()=>ev.target.textContent='📋 複製清單',2500)}});
 document.addEventListener('change',ev=>{if(ev.target.id==='twlr'){twLR=ev.target.checked;twSave();twRender()}});
 document.addEventListener('input',ev=>{if(ev.target.id==='twq'||ev.target.id==='twnm')twRender()});
 
@@ -145,6 +156,16 @@ function coRender(){const c=twCalc(),m=curMonth(),bar=document.getElementById('c
 const _tr=twRender;window.twRender=function(){_tr();coRender()};
 const openCo=v=>{document.getElementById('co').hidden=!v;document.body.classList.toggle('coopen',v);if(v)coRender()};
 document.addEventListener('click',e=>{const id=e.target.id;if(id==='cbgo')openCo(true);else if(id==='cox'||id==='coback'||id==='co')openCo(false)});
+
+/* 下單方式：自己訂購／請芸琪幫我訂；存檔 */
+var twMode=(()=>{try{return localStorage.getItem('tw26mode')||'self'}catch(e){return 'self'}})();
+function setMode(m){twMode=m;try{localStorage.setItem('tw26mode',m)}catch(e){}document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+ document.getElementById('mdself').hidden=m!=='self';document.getElementById('mdyun').hidden=m!=='yun';document.getElementById('actself').hidden=m!=='self';document.getElementById('actyun').hidden=m!=='yun';twRender()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);return}
+ const id=e.target.id,t=document.getElementById('twout');
+ if(id==='twsv'){const blob=new Blob(['﻿'+t.value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='悠樂芳訂購清單_'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);e.target.textContent='✔ 已存檔（看下載資料夾）';setTimeout(()=>e.target.textContent='💾 存成檔案',2500)}
+ if(id==='twdm'){const nm=document.getElementById('twnm');if(!nm.value.trim()){nm.focus();nm.placeholder='請先填名字喔 🙏';nm.classList.add('need');return}
+  try{await navigator.clipboard.writeText(t.value)}catch(_){t.select();document.execCommand('copy')}e.target.textContent='✔ 已複製，到私訊貼上';setTimeout(()=>{location.href='https://line.me/ti/p/KbrYxqk7Rq'},600)}});
 /* 整頁版：滿額贈清單、標題、收合摘要 */
 (function(){const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);const m=MONTHLY.find(x=>tw>=x.start&&tw<=x.end);
  const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -154,6 +175,6 @@ document.addEventListener('click',e=>{const id=e.target.id;if(id==='cbgo')openCo
  else g.innerHTML='<summary>🎁 本月滿額贈整理中</summary><div class="mut">先選產品試算 PV，私訊芸琪幫妳看。</div>';
  const s0=twRender;window.twRender=function(){s0();const s=document.getElementById('twsum');if(!s.querySelector('.sumx')){const b=document.createElement('button');b.className='sumx';b.type='button';b.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合';s.prepend(b)}};
  document.addEventListener('click',ev=>{if(ev.target.classList&&ev.target.classList.contains('sumx')){const s=document.getElementById('twsum');s.classList.toggle('mini');ev.target.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合'}});
- twRender();})();
+ setMode(twMode);})();
 </script>
 </body></html>
