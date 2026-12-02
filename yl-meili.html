@@ -26,6 +26,14 @@ h2{color:var(--gold);font-size:21px;margin:26px 0 8px;border-left:5px solid var(
 .qr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.qr img{width:140px;height:140px;background:#fff;border-radius:12px;padding:6px}
 #fhome{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:var(--gold);color:#2a1a0e;font-weight:900;border-radius:999px;padding:10px 14px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+
+.open{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,#4a1d2a,#2a1a0e);border:1px solid #d98a9e;border-radius:16px;padding:12px 14px;margin:12px 0}
+.open .bd{background:#e0546f;color:#fff;font-weight:900;border-radius:999px;padding:3px 12px;font-size:15px;animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(224,84,111,.25)}}
+.open .tx{flex:1;min-width:180px;font-size:15px}
+.open .tx b{color:#ffd0da}
+.open .nx{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;border-radius:12px;padding:12px;background:linear-gradient(90deg,#c9a45c,#ffd98a);color:#2a1a0e;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+@media (prefers-reduced-motion:reduce){.open .bd{animation:none}}
 </style></head><body>
 <div class="hb"><a class="b1" href="yl-events.html">📅 活動專區</a><a class="b2" href="yl-tw-calc.html">🧮 挑選試算</a><a class="b3" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪</a></div>
 <main>
@@ -33,6 +41,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:
 <h1>28 天美力養成營｜首發體驗團</h1>
 <div class="sub">每天學一招、每天做一點，28 天後，讓照顧自己變成一種習慣 💕</div>
 
+<div class="open" id="openbox"><span class="bd">🔥 已開營</span><div class="tx">首發體驗團 <b>12/1 已開營</b>，目前第 <b id="dayn">1</b> 天・本梯已額滿進行中<br>想參加的夥伴，先預約下一梯，開團<b>優先通知妳</b> 💌</div>
+<button type="button" class="nx" id="nxbtn">💌 預約下一梯・優先通知</button></div>
 <div class="card facts"><div><b>12/1～12/28</b>活動期間</div><div><b>28 天・4 週</b>每天一個小任務</div><div><b>美力 FB 社團</b>線上一起完成</div><div><b>好康抽獎</b>完成美力任務</div></div>
 
 <h2>🗓 四週主題</h2>
@@ -65,6 +75,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:
 <div class="card">私訊芸琪，幫妳看要用一般版還是素食版、LR 怎麼下最划算 🌹<a class="go" style="background:#06c755" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪</a></div>
 <div class="note" style="text-align:center;margin-top:14px">美力養成營由團隊夥伴 Vivian 規劃，在專屬 FB 社團進行。<br>把自己照顧得更好，把愛自己變成習慣 💜</div>
 </main>
+<script>
+(function(){var st=Date.parse('2026-12-01T00:00:00+08:00'),ed=Date.parse('2026-12-29T00:00:00+08:00'),n=Date.now();
+var d=Math.floor((n-st)/864e5)+1,b=document.getElementById('openbox');
+if(n<st){b.querySelector('.bd').textContent='⏳ 即將開營';b.querySelector('.tx').innerHTML='首發體驗團 <b>12/1 開營</b>，先預約下一梯也可以，開團<b>優先通知妳</b> 💌'}
+else if(n>=ed){b.querySelector('.bd').textContent='🌸 首發團圓滿結束';b.querySelector('.tx').innerHTML='首發體驗團已圓滿結束，下一梯籌備中，先預約<b>優先通知妳</b> 💌'}
+else document.getElementById('dayn').textContent=Math.min(d,28);
+document.getElementById('nxbtn').addEventListener('click',async function(){var t='【預約下一梯美力養成營】\n芸琪妳好～我想預約下一梯 28 天美力養成營，開團請優先通知我 💕\n我的名字：';
+try{await navigator.clipboard.writeText(t)}catch(e){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+this.textContent='✔ 已複製，到 LINE 貼上、補上名字送出';var self=this;setTimeout(function(){location.href='https://line.me/ti/p/KbrYxqk7Rq'},800)});})();
+</script>
 <a id="fhome" href="yl-events.html">📅 活動</a>
 <script>
 const IMG=c=>'https://static.youngliving.com/productimages/large/'+c+'.jpg';
