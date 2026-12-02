@@ -192,6 +192,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.chips [data-q]'
  else g.innerHTML='<summary>🎁 本月滿額贈整理中</summary><div class="mut">先選產品試算 PV，私訊芸琪幫妳看。</div>';
  const s0=twRender;window.twRender=function(){s0();const s=document.getElementById('twsum');if(!s.querySelector('.sumx')){const b=document.createElement('button');b.className='sumx';b.type='button';b.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合';s.prepend(b)}};
  document.addEventListener('click',ev=>{if(ev.target.classList&&ev.target.classList.contains('sumx')){const s=document.getElementById('twsum');s.classList.toggle('mini');ev.target.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合'}});
+ (function(){const u=new URLSearchParams(location.search);const a=u.get('add');if(!a)return;a.split(',').forEach(x=>{const[code,q]=x.split('*');for(const k in TWI){if(TWI[k][0]===code.trim()){twc[k]=(twc[k]||0)+(+q||1);break}}});if(u.get('lr')==='1')twLR=true;twSave();history.replaceState(null,'',location.pathname);setTimeout(()=>{const b=document.getElementById('cbgo');if(b)b.scrollIntoView({block:'end'})},400)})();
  setMode(twMode);if(location.hash==='#sp')setTimeout(()=>{const x=document.getElementById('sp');if(x)x.scrollIntoView({behavior:'smooth'})},300);})();
 </script>
 </body></html>
