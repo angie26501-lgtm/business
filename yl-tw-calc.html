@@ -24,7 +24,15 @@ details.gifts summary{cursor:pointer;font-weight:900;color:var(--hi)}
 .twnx{font-size:14px}.twnx b{color:#ff9aa5}.twgot{font-size:13.5px;color:#9be0b0;margin-top:4px}
 .sumx{background:none;border:0;color:var(--mut);font-size:12.5px;cursor:pointer;float:right}
 .twsum.mini .twbar,.twsum.mini .twlr,.twsum.mini .twgot{display:none}
-#twq,#twnm{width:100%;font-size:16px;padding:11px;border-radius:10px;border:1px solid var(--gold2);background:#0e0c0a;color:var(--txt);margin:6px 0}
+#twnm{width:100%;font-size:16px;padding:11px;border-radius:10px;border:1px solid var(--gold2);background:#0e0c0a;color:var(--txt);margin:6px 0}
+.srch{background:linear-gradient(135deg,#6b2a12,#3a1d14 55%,#2a2018);border:2px solid #ffb347;border-radius:16px;padding:10px 12px;margin:10px 0;box-shadow:0 0 0 3px rgba(255,179,71,.18),0 6px 18px rgba(0,0,0,.4)}
+.srch .sl{font-weight:900;color:#ffd98a;font-size:15px;margin-bottom:4px}
+#twq{width:100%;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid #ffd98a;background:#fff8e8;color:#2a1a0e;margin:4px 0;font-weight:700}
+#twq::placeholder{color:#8a6a3a;font-weight:400}#twq:focus{outline:none;box-shadow:0 0 0 4px rgba(255,217,138,.45)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips button{border:0;border-radius:999px;padding:7px 12px;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit}
+.chips .c1{background:#e8452c;color:#fff;box-shadow:0 0 0 2px #ffd98a}.chips .c2{background:#c9a45c;color:#141210}.chips .c3{background:#8e1f2b;color:#fff}.chips .c4{background:#2f6b4a;color:#fff}.chips .c5{background:#f3e3da;color:#5a3a1a}.chips .c0{background:#3a332a;color:var(--txt)}
+.chips button.on{outline:3px solid #fff;outline-offset:1px}
+.qhint{margin-top:8px;background:#fff3cd;color:#5a2a0a;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.6}.qhint b{color:#c0392b}
 #twout{width:100%;font:14px/1.6 inherit;background:#0e0c0a;color:var(--txt);border:1px dashed var(--line);border-radius:10px;padding:8px}
 .twcat{border-top:1px solid var(--line);padding:4px 0}.twcat summary{cursor:pointer;font-weight:900;color:var(--gold);padding:9px 0;font-size:16.5px}.twcat summary small{color:var(--mut);font-weight:400;margin-left:6px;font-size:12px}
 .twit{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #2a241d}.twit.on{background:rgba(232,199,125,.08)}
@@ -74,7 +82,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <main>
 <details class="gifts" id="gifts"></details>
 <div id="twsum" class="twsum"></div>
-<input id="twq" type="search" placeholder="🔎 找產品：品名或編號（例如：絲柏、寧夏、盜賊）" enterkeyhint="search">
+<div class="srch"><div class="sl">🔎 找產品・快速篩選</div><input id="twq" type="search" placeholder="打品名或編號，例如：週年慶、絲柏、寧夏" enterkeyhint="search">
+<div class="chips"><button type="button" data-q="週年慶" class="c1">🎉 週年慶</button><button type="button" data-q="LR" class="c2">⭐ LR 套裝</button><button type="button" data-q="寧夏" class="c3">🍷 寧夏</button><button type="button" data-q="盜賊" class="c4">🛡 盜賊</button><button type="button" data-q="乳香" class="c5">✨ 乳香</button><button type="button" data-q="" class="c0">✖ 全部</button></div>
+<div id="qhint" class="qhint" hidden></div></div>
 <div id="twcalc"></div>
 
 <div class="foot">＊價格與 PV 依悠樂芳產品訂購單 2026/05/27 v7，實際以官網結帳為準。忠誠獎勵套裝限 LR 訂單。<br>試算僅供參考，YL 會員可自己登入官網下單，芸琪提供輔助挑選。</div>
@@ -131,9 +141,11 @@ function twRender(){const box=document.getElementById('twcalc');if(!box)return;
  document.getElementById('twsum').innerHTML=`<div class="twrow"><span>已選 <b>${c.n}</b> 件</span><span>會員價 NT$ <b>${fN(c.nt)}</b></span><span><b>${c.pv}</b> PV</span></div>
   ${c.n?`<div class="hot">💰 原價 <s>NT$${fN(c.org)}</s>，會員價省 <b>NT$${fN(sv)}</b>${gv?`，再加滿額贈價值 <b>$${fN(gv)}</b>，<br>這次等於多賺 <b class="big">NT$${fN(sv+gv)}</b> 🎉`:''}</div>`:'<div class="hot">👇 點產品看照片與細節，按＋加入試算</div>'}
   <label class="twlr"><input type="checkbox" id="twlr"${twLR?' checked':''}> 這張是 LR 忠誠獎勵訂單（125 PV 以上，12/20 前送絲柏）</label>${tierHtml}`;
- const q=(document.getElementById('twq').value||'').trim().toLowerCase();
- box.innerHTML=TWP.map((cat,ci)=>{const rows=cat[1].map((r,ri)=>ci+'_'+ri).filter(k=>{const r=TWI[k];return !q||(r[1]+r[0]+r[2]).toLowerCase().includes(q)});if(!rows.length)return'';
-  return `<details class="twcat${cat.kind==='sp'?' spc':''}"${q||ci==(TWP[0].kind==='sp'?2:1)||cat.kind==='sp'?' open':''}${cat.kind==='sp'?' id="sp"':''}><summary>${esc(cat[0])}<small>${rows.length} 項</small></summary>`+rows.map(k=>rowHtml(TWI[k],k)).join('')+'</details>'}).join('')||'<div class="mut">找不到，換個關鍵字試試～</div>';
+ const q0=(document.getElementById('twq').value||'').trim().toLowerCase().replace(/周/g,'週').replace(/臺/g,'台');
+ const isAnn=/週年|10週|十週|優惠套組|^套組$|特惠|聖誕|美顏機/.test(q0),isLR=/^lr$|忠誠/.test(q0),q=(isAnn||isLR)?'':q0;
+ const hint=document.getElementById('qhint');if(hint)hint.innerHTML=isAnn?'🎉 <b>週年慶・12 月優惠</b>：下面是 12 月優惠套組（12/7 中午～12/18），再搭配滿額贈（125／190／250／380 PV）最划算！':isLR?'⭐ <b>忠誠獎勵（LR）套裝</b>：限 LR 訂單，12/20 前完成 125 PV 以上再送絲柏':'';if(hint)hint.hidden=!(isAnn||isLR);
+ box.innerHTML=TWP.map((cat,ci)=>{if(isAnn&&cat.kind!=='sp')return'';if(isLR&&!/限LR/.test(cat[0]))return'';const rows=cat[1].map((r,ri)=>ci+'_'+ri).filter(k=>{const r=TWI[k];return !q||(r[1]+r[0]+r[2]).toLowerCase().replace(/周/g,'週').includes(q)});if(!rows.length)return'';
+  return `<details class="twcat${cat.kind==='sp'?' spc':''}"${q||isAnn||isLR||ci==(TWP[0].kind==='sp'?2:1)||cat.kind==='sp'?' open':''}${cat.kind==='sp'?' id="sp"':''}><summary>${esc(cat[0])}<small>${rows.length} 項</small></summary>`+rows.map(k=>rowHtml(TWI[k],k)).join('')+'</details>'}).join('')||'<div class="mut">找不到，換個關鍵字試試～</div>';
  const lines=[];for(const k in twc){const r=TWI[k];if(r&&twc[k])lines.push(`${r[1]}（#${r[0]}）×${twc[k]}　NT$${fN(r[3]*twc[k])}・${Math.round(r[4]*twc[k]*100)/100}PV`)}
  const nm=(document.getElementById('twnm').value||'').trim();
  let gift='';if(m){const t=twTiers(m,c.pv);gift=t.got.length?'\n🎁 可拿贈品：'+t.got.map(i=>i.pv+'PV '+i.name).join('、'):'';if(t.nx)gift+=`\n（再 ${Math.round((t.nx.pv-c.pv)*100)/100} PV 到 ${t.nx.pv} PV）`}
@@ -167,6 +179,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-mode
  if(id==='twsv'){const blob=new Blob(['﻿'+t.value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='悠樂芳訂購清單_'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);e.target.textContent='✔ 已存檔（看下載資料夾）';setTimeout(()=>e.target.textContent='💾 存成檔案',2500)}
  if(id==='twdm'){const nm=document.getElementById('twnm');if(!nm.value.trim()){nm.focus();nm.placeholder='請先填名字喔 🙏';nm.classList.add('need');return}
   try{await navigator.clipboard.writeText(t.value)}catch(_){t.select();document.execCommand('copy')}e.target.textContent='✔ 已複製，到私訊貼上';setTimeout(()=>{location.href='https://line.me/ti/p/KbrYxqk7Rq'},600)}});
+
+/* 快速篩選按鈕 */
+document.addEventListener('click',e=>{const b=e.target.closest('.chips [data-q]');if(!b)return;const q=document.getElementById('twq');q.value=b.dataset.q;document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b&&!!b.dataset.q));twRender();const t=document.querySelector('.srch');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 /* 整頁版：滿額贈清單、標題、收合摘要 */
 (function(){const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);const m=MONTHLY.find(x=>tw>=x.start&&tw<=x.end);
  const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
