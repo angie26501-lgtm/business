@@ -181,7 +181,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-mode
   try{await navigator.clipboard.writeText(t.value)}catch(_){t.select();document.execCommand('copy')}e.target.textContent='✔ 已複製，到私訊貼上';setTimeout(()=>{location.href='https://line.me/ti/p/KbrYxqk7Rq'},600)}});
 
 /* 快速篩選按鈕 */
-document.addEventListener('click',e=>{const b=e.target.closest('.chips [data-q]');if(!b)return;const q=document.getElementById('twq');q.value=b.dataset.q;document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b&&!!b.dataset.q));twRender();const t=document.querySelector('.srch');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+document.addEventListener('click',e=>{const b=e.target.closest('.chips [data-q]');if(!b)return;const q=document.getElementById('twq');q.value=b.dataset.q;document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b&&!!b.dataset.q));twRender();const t=document.querySelector('.srch'),sm=document.getElementById('twsum');if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-(sm?sm.offsetHeight:0)-8,behavior:'smooth'})});
 /* 整頁版：滿額贈清單、標題、收合摘要 */
 (function(){const tw=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);const m=MONTHLY.find(x=>tw>=x.start&&tw<=x.end);
  const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
