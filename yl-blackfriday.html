@@ -179,7 +179,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #fmq .mqbar{display:flex;justify-content:space-between;align-items:center;padding:0 8px 4px;font-size:12px;color:var(--mut);touch-action:none}
 #fmq .mqbar .grip{cursor:grab;user-select:none;padding:2px 6px;border:1px dashed #5b4a2c;border-radius:8px}
 #fmq .mqbar button{background:#2a2018;border:1px solid #5b4a2c;color:var(--gold);border-radius:8px;padding:2px 10px;font-size:12.5px;cursor:pointer;min-height:30px;margin-left:4px}
-#fmq.mini .mqt{display:none}#fmq.gone{display:none}
+#fmq.mini .mqt{display:none!important}#fmq.gone{display:none}
 #mqback{position:fixed;right:10px;bottom:calc(var(--cartH,64px) + 10px);z-index:9;background:#2a2018;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:8px 12px;font-weight:900;font-size:13px;cursor:pointer;display:none}
 #mqback.on{display:block}
 body.momode #coach{display:none!important}
@@ -428,4 +428,15 @@ tick();setInterval(tick,6e4);upd();
 })();
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('nav button[data-t]');if(b)document.body.classList.toggle('momode',b.dataset.t==='mo')},true);setTimeout(()=>{const on=document.querySelector('nav button.on');document.body.classList.toggle('momode',!!on&&on.dataset.t==='mo');dispatchEvent(new Event('resize'))},800);</script>
+<script>/* 跑馬燈依分頁主題切換：台灣特惠分頁→週年慶套組；其他分頁→美單 */
+(function(){const go=()=>{const mq=document.getElementById('fmq');if(!mq||typeof TW_SPECIAL==='undefined'){setTimeout(go,300);return}
+ const t=new Date(Date.now()+8*3600e3).toISOString().slice(0,10),f=n=>Number(n).toLocaleString('en-US'),e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+ const it=[];TW_SPECIAL.filter(x=>t>=x.show&&t<=x.end).forEach(x=>x.items.forEach(r=>it.push({r,pre:t<x.start?x.start.slice(5).replace('-','/')+' 中午開賣':'週年慶'})));
+ if(!it.length)return;
+ const chip=({r,pre})=>`<a class="mqc" href="yl-tw-calc.html?add=${encodeURIComponent(r[0])}#sp" style="text-decoration:none">${r[8]?`<img src="${e(r[8])}" alt="" loading="lazy" onerror="this.remove()">`:''}<span><b>${e(r[1])}</b><small><em style="background:#8e1f2b;color:#fff;border-radius:4px;padding:0 4px;font-style:normal">${e(pre)}</em> NT$${f(r[3])}${r[6]>r[3]?` <s style="color:#a89c86">$${f(r[6])}</s> 省$${f(r[6]-r[3])}`:''}</small></span><i>試算</i></a>`;
+ const tw=document.createElement('div');tw.className='mqt mqtw';tw.innerHTML=it.map(chip).join('')+it.map(chip).join('');tw.style.display='none';mq.appendChild(tw);
+ const us=mq.querySelector('.mqt:not(.mqtw)');
+ const sync=()=>{const mo=document.body.classList.contains('momode');tw.style.display=mo?'':'none';if(us)us.style.display=mo?'none':''};
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync()};go()})();
+</script>
 </body></html>
