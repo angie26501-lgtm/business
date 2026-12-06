@@ -35,6 +35,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:
 <div class="sub">悠樂芳每月優惠、學習營、分享會一次看。進行中的排前面，結束的會自動收起來 💕</div>
 </header>
 <main>
+<div id="rfbar" style="display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:13px;color:var(--mut,#a89c86)"><span id="rft"></span><button type="button" id="rfb" style="background:#2a2018;border:1px solid #c9a45c;color:#ffd98a;border-radius:999px;padding:6px 14px;font:700 14px inherit;cursor:pointer;min-height:40px">🔄 手動更新</button></div>
+<script>(function(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};document.getElementById('rft').textContent='畫面更新於 '+(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());document.getElementById('rfb').onclick=function(){this.textContent='更新中…';var u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString())}})();</script>
 <div class="tabs" role="tablist"><button type="button" data-f="now" class="on">🔥 進行中</button><button type="button" data-f="soon">⏳ 即將開始</button><button type="button" data-f="all">📋 全部</button></div>
 <div id="list"></div>
 <div class="foot">活動內容以悠樂芳官網或主辦單位公告為準。<br>想參加、想備品、不知道怎麼報名，都可以私訊芸琪 🌹</div>
