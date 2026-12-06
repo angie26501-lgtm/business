@@ -183,6 +183,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #mqback{position:fixed;right:10px;bottom:calc(var(--cartH,64px) + 10px);z-index:9;background:#2a2018;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:8px 12px;font-weight:900;font-size:13px;cursor:pointer;display:none}
 #mqback.on{display:block}
 body.momode #coach{display:none!important}
+.usb{display:inline-block;background:#1f4e8c;color:#fff;border:1px solid #6fa0e0;border-radius:5px;padding:0 5px;font-size:11px;font-weight:900;letter-spacing:.5px;margin-right:4px;vertical-align:middle;line-height:1.5}
 </style></head><body>
 <header><span class="tag">🖤 BLACK FRIDAY 美單代購</span><h1>美國黑五・美單專頁</h1>
 <div class="sub">🌹 芳療好生活 芸琪共學圈｜芸琪 Angie</div>
@@ -309,7 +310,7 @@ const pvf=x=>(Math.round(x*100)/100).toString();const pvs=ks=>ks.reduce((s,k)=>s
 var upd;upd=function(){$('#done')&&($('#done').hidden=true);const ks=Object.keys(cart).filter(k=>cart[k]>0&&all[k]);$('#cnt').textContent=ks.length;{const tn=$('#topn'),q=ks.reduce((s,k)=>s+cart[k],0);if(tn&&tn.textContent!=q){tn.textContent=q;$('#topc').classList.remove('bump');void $('#topc').offsetWidth;$('#topc').classList.add('bump')}}$('#clr2').hidden=!ks.length;$('#tot').textContent=fmt(ks.reduce((s,k)=>s+all[k].nt*cart[k],0));$('#tpv').textContent=pvf(pvs(ks));const sv=ks.reduce((s,k)=>s+(all[k].sv||0)*cart[k],0);$('#sv').textContent=sv?`（已省 NT$${fmt(sv)}）`:'';if($('#sheet').style.display=='flex')drawSheet()}
 function drawSheet(){const ks=Object.keys(cart).filter(k=>cart[k]>0&&all[k]);const nm=$('#nm').value.trim()||'姓名';
  $('#cl').innerHTML=ks.map(k=>`<div class="ci"><div class="nm">${all[k].n}<br><small style="color:var(--mut)">NT$${fmt(all[k].nt)}・${pvf(all[k].pv||0)} PV${all[k].pe?'（參考）':''}</small></div><div class="q"><button data-m="${k}">−</button>${cart[k]}<button data-p="${k}">＋</button></div></div>`).join('')||'<div class="note">還沒有選品項，按「＋」加入</div>';
- const tot=ks.reduce((s,k)=>s+all[k].nt*cart[k],0);const svt=ks.reduce((x,k)=>x+(all[k].sv||0)*cart[k],0);$('#out').value=ks.length?[`【🇺🇸 美單代購｜${nm}】`,...ks.map((k,i)=>`${i+1}. ${all[k].code?'#'+all[k].code+' ':''}${all[k].n} X${cart[k]}　$${fmt(all[k].nt*cart[k])}　${pvf((all[k].pv||0)*cart[k])}PV`),'',`合計 ${ks.length} 項：$${fmt(tot)}・${pvf(pvs(ks))}PV`+(svt?`\n（黑五省 $${fmt(svt)}）`:'')].join('\n'):''}
+ const tot=ks.reduce((s,k)=>s+all[k].nt*cart[k],0);const svt=ks.reduce((x,k)=>x+(all[k].sv||0)*cart[k],0);$('#out').value=ks.length?[`【🇺🇸 美單代購｜${nm}】`,...ks.map((k,i)=>`${i+1}. 🇺🇸 ${all[k].code?'#'+all[k].code+' ':''}${all[k].n} X${cart[k]}　$${fmt(all[k].nt*cart[k])}　${pvf((all[k].pv||0)*cart[k])}PV`),'',`合計 ${ks.length} 項：$${fmt(tot)}・${pvf(pvs(ks))}PV`+(svt?`\n（黑五省 $${fmt(svt)}）`:'')].join('\n'):''}
 $('#cl').onclick=e=>{const m=e.target.dataset.m,p=e.target.dataset.p;if(m)cart[m]--;if(p)cart[p]++;save();upd()};
 $('#open').onclick=()=>{$('#sheet').style.display='flex';drawSheet()};let _sy=0;$('#open').addEventListener('click',()=>{_sy=scrollY},true);const shut=()=>{$('#sheet').style.display='none';scrollTo(0,_sy);setTimeout(step,30)};$('#cls').onclick=shut;$('#back').onclick=shut;
 $('#vc').onclick=()=>$('#open').click();$('#topc').onclick=()=>$('#open').click();
@@ -456,4 +457,10 @@ tick();setInterval(tick,6e4);upd();
  const upd2=()=>{const d=document.getElementById('usnote');if(!d)return;const tw=n('tw26cart');d.innerHTML='🇺🇸 <b>這是「美單」購物清單</b>：美國官網代購，跟台灣悠樂芳訂單<b>分開計算、分開結單</b>（金額、PV、滿額贈都不合併）。'+(tw?`<br>🇹🇼 妳另有<b>台灣訂單 ${tw} 件</b>，請到 <a href="yl-tw-calc.html" style="color:#ffd98a;font-weight:700">台灣挑選試算頁</a> 另外結單。`:'')};
  upd2();document.addEventListener('click',()=>setTimeout(upd2,60),true);window.addEventListener('storage',upd2)})();
 </script>
+<script>/* 美單商品加 US 標記方便辨識 */
+(function(){const B='<span class="usb" title="美單（美國代購）">US 美單</span>';
+ const tag=()=>{document.querySelectorAll('#t-bf .item .nm>b:first-child,#t-nw .item .nm>b:first-child,#t-us .item .nm>b:first-child,#t-rec .item .nm>b:first-child,#t-gs .item .nm>b:first-child,.recbox .rn,#cl .ci .nm,#fmq .mqt:not(.mqtw) .mqc b,#rmc .rmd h3').forEach(el=>{if(!el.querySelector('.usb'))el.insertAdjacentHTML('afterbegin',B)})};
+ tag();let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tag()})}).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<script src="yl-share-btn.js" defer></script>
 </body></html>

@@ -72,4 +72,5 @@ document.getElementById('send').addEventListener('click',async ev=>{const nm=doc
  try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
  ev.target.textContent='✔ 已複製，到私訊貼上送出';setTimeout(()=>{location.href=DM},700)});
 </script>
+<script src="yl-share-btn.js" defer></script>
 </body></html>

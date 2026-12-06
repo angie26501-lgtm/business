@@ -99,4 +99,5 @@ function render(){const L=P[v].concat(COMMON);document.getElementById('prods').i
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;v=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
 render();
 </script>
+<script src="yl-share-btn.js" defer></script>
 </body></html>
