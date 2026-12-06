@@ -437,8 +437,8 @@ tick();setInterval(tick,6e4);upd();
  const chip=({r,pre})=>`<a class="mqc" href="yl-tw-calc.html?add=${encodeURIComponent(r[0])}#sp" style="text-decoration:none">${r[8]?`<img src="${e(r[8])}" alt="" loading="lazy" onerror="this.remove()">`:''}<span><b>${e(r[1])}</b><small><em style="background:#8e1f2b;color:#fff;border-radius:4px;padding:0 4px;font-style:normal">${e(pre)}</em> NT$${f(r[3])}${r[6]>r[3]?` <s style="color:#a89c86">$${f(r[6])}</s> 省$${f(r[6]-r[3])}`:''}</small></span><i>試算</i></a>`;
  const tw=document.createElement('div');tw.className='mqt mqtw';tw.innerHTML=it.map(chip).join('')+it.map(chip).join('');tw.style.display='none';mq.appendChild(tw);
  const us=mq.querySelector('.mqt:not(.mqtw)');
- const sync=()=>{const mo=document.body.classList.contains('momode');tw.style.display=mo?'':'none';if(us)us.style.display=mo?'none':''};
- new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync()};go()})();
+ const sync=()=>{const on=document.querySelector('nav button.on'),tb=on?on.dataset.t:'';const mo=tb==='mo'||tb==='ann'||document.body.classList.contains('momode');tw.style.display=mo?'':'none';if(us){us.style.display=mo?'none':'';const want=tb==='nw'?'n':tb==='rec'?'r':'';let shown=0;us.querySelectorAll('.mqc').forEach(c=>{const ok=!want||c.dataset.t===want;c.style.display=ok?'':'none';if(ok)shown++});if(want&&!shown)us.querySelectorAll('.mqc').forEach(c=>c.style.display='')}};
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});document.addEventListener('click',e=>{if(e.target.closest('nav button'))setTimeout(sync,40)});sync()};go()})();
 </script>
 <script>/* 週年慶分頁 */
 (function(){const go=()=>{if(typeof TW_SPECIAL==='undefined'){setTimeout(go,300);return}
