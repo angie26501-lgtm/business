@@ -183,6 +183,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #mqback{position:fixed;right:10px;bottom:calc(var(--cartH,64px) + 10px);z-index:9;background:#2a2018;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:8px 12px;font-weight:900;font-size:13px;cursor:pointer;display:none}
 #mqback.on{display:block}
 body.momode #coach{display:none!important}
+body.momode #prog,body.momode #gsr,body.momode #cart,body.momode #topc,body.momode .usline,body.momode #hinfo .disc{display:none!important}
+
 .usb{display:inline-block;background:#1f4e8c;color:#fff;border:1px solid #6fa0e0;border-radius:5px;padding:0 5px;font-size:11px;font-weight:900;letter-spacing:.5px;margin-right:4px;vertical-align:middle;line-height:1.5}
 </style></head><body>
 <header><span class="tag">🖤 BLACK FRIDAY 美單代購</span><h1>美國黑五・美單專頁</h1>
@@ -333,7 +335,7 @@ function renderMo(){
 
 let ended=false;function endMode(){if(ended)return;ended=true;document.body.classList.add('bfend','afterbf');document.title='美單代購・新品專頁｜芸琪共學圈';
  const mo0=MONTHLY.find(x=>{const t=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);return t>=x.start&&t<=x.end});const tg=document.querySelector('header .tag');if(tg)tg.textContent=mo0?'🎁 台灣悠樂芳・'+mo0.title.replace('滿額贈','特惠'):'🌹 美單代購・新品';const h=document.querySelector('header h1');if(h)h.textContent=mo0?'台灣特惠・美單代購專頁':'美單代購・新品專頁';if(mo0)document.title='台灣特惠・美單代購專頁｜芸琪共學圈';
- const c=document.querySelector('.cd');if(c){const lo=mo0?Math.min(...mo0.items.map(i=>i.pv)):0;c.innerHTML=(mo0?`<b>🎁 ${mo0.title}・滿 ${lo} PV 就有禮</b>`:'<b>🌹 美單代購・新品</b>')+'<div style="font-size:15px;margin-top:8px;line-height:1.9;text-align:left;display:inline-block">'+(mo0?'✅ 想湊滿額：點「🧮 試算」選產品，馬上知道還差多少 PV<br>✅ 自己登入悠樂芳官網下單，或私訊芸琪幫妳挑<br>':'')+'✅ 美國新品、推薦、美單價目：點上方分頁看</div>'}
+ const c=document.querySelector('.cd');if(c){const lo=mo0?Math.min(...mo0.items.map(i=>i.pv)):0;c.innerHTML=(mo0?`<b>🎁 ${mo0.title}・滿 ${lo} PV 就有禮</b>`:'<b>🌹 美單代購・新品</b>')+'<div style="font-size:15px;margin-top:8px;line-height:1.9;text-align:left;display:inline-block">'+(mo0?'✅ 想湊滿額：點「🧮 試算」選產品，馬上知道還差多少 PV<br>✅ 自己登入悠樂芳官網下單，或私訊芸琪幫妳挑<br>':'')+'<span class="usline">✅ 美國新品、推薦、美單價目：點上方分頁看</span></div>'}
  const bb=document.querySelector('nav button[data-t=bf]');if(bb)bb.hidden=true;const mb=document.querySelector('nav button[data-t=mo]');const hasMo=mb&&renderMo();if(hasMo){mb.hidden=false;mb.click()}else{const nb=document.querySelector('nav button[data-t=nw]');if(nb)nb.click()}
  save();if(typeof upd=='function')upd()}
 function tick(){const end=new Date('2026-11-28T22:00:00+08:00')-new Date();if(end<=0){endMode();return}document.body.classList.toggle('bfend',end<=0);$('#cdx').hidden=end>0;$('#cd').textContent=end>0?`還剩 ${Math.floor(end/864e5)} 天 ${Math.floor(end/36e5)%24} 小時`:'本次代購已截止，感謝大家！'}
@@ -424,7 +426,7 @@ tick();setInterval(tick,6e4);upd();
  go();
 })();
 </script>
-<script>document.addEventListener('click',e=>{const b=e.target.closest('nav button[data-t]');if(b)document.body.classList.toggle('momode',(b.dataset.t==='mo'||b.dataset.t==='ann'))},true);setTimeout(()=>{const on=document.querySelector('nav button.on');document.body.classList.toggle('momode',!!on&&on.dataset.t==='mo');dispatchEvent(new Event('resize'))},800);</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('nav button[data-t]');if(b)document.body.classList.toggle('momode',(b.dataset.t==='mo'||b.dataset.t==='ann'))},true);setTimeout(()=>{const on=document.querySelector('nav button.on');document.body.classList.toggle('momode',!!on&&(on.dataset.t==='mo'||on.dataset.t==='ann'));dispatchEvent(new Event('resize'))},800);</script>
 <script>/* 跑馬燈依分頁主題切換：台灣特惠分頁→週年慶套組；其他分頁→美單 */
 (function(){const go=()=>{const mq=document.getElementById('fmq');if(!mq||typeof TW_SPECIAL==='undefined'){setTimeout(go,300);return}
  const t=new Date(Date.now()+8*3600e3).toISOString().slice(0,10),f=n=>Number(n).toLocaleString('en-US'),e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -441,6 +443,7 @@ tick();setInterval(tick,6e4);upd();
  const t=new Date(Date.now()+8*3600e3).toISOString().slice(0,10),f=n=>Number(n).toLocaleString('en-US'),e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  const S=TW_SPECIAL.filter(x=>t>=x.show&&t<=x.end);const btn=document.querySelector('nav button[data-t=ann]'),sec=document.getElementById('t-ann');if(!S.length||!btn||!sec)return;btn.hidden=false;
  const x=S[0],pre=t<x.start;
+ if(!pre){setTimeout(()=>{if(!/#/.test(location.hash)||location.hash==='#ann'){btn.click();document.body.classList.add('momode')}},1200)}
  sec.innerHTML=`<div class="box" style="background:linear-gradient(135deg,#6b1222,#2a1a0e);border:2px solid #e0b252;border-radius:16px;padding:14px 16px;margin:10px 0"><div style="font-size:22px;font-weight:900;color:#ffd98a">🎉 悠樂芳週年慶・12 月優惠套組</div><div style="font-size:15px;margin-top:4px">📅 ${x.start.slice(5).replace('-','/')}（一）中午 12:00 開賣～${x.end.slice(5).replace('-','/')}・售完為止${pre?'　<b style="background:#e0546f;color:#fff;border-radius:999px;padding:1px 10px">即將開賣</b>':'　<b style="background:#1f7a46;color:#fff;border-radius:999px;padding:1px 10px">熱賣中</b>'}</div><div style="font-size:14px;color:#e8c77d;margin-top:4px">共 ${x.items.length} 組，再搭配 12 月滿額贈（125／190／250／380 PV）最划算！選好按「結帳」要按「今日立即處理」，刷卡成功才算買到喔。</div><a href="yl-tw-calc.html#sp" style="display:block;text-align:center;margin-top:10px;background:linear-gradient(90deg,#c9a45c,#ffd98a);color:#2a1a0e;font-weight:900;border-radius:12px;padding:12px;text-decoration:none">🧮 整頁挑選試算（算會員價、PV、滿額贈）</a></div>`+
  x.items.map(r=>`<div class="item">${r[8]?`<img src="${e(r[8])}" alt="" loading="lazy" style="width:72px;height:72px;object-fit:cover;border-radius:12px;background:#fff;flex:none" onerror="this.remove()">`:''}<div class="nm"><b>${e(r[1])}</b><span class="off">${e(String(r[5]).split('・')[0])}</span><small>#${e(r[0])}・${r[4]} PV${r[5].includes('・')?'・'+e(r[5].split('・').slice(1).join('・')):''}</small>${r[9]?`<small style="color:#cdbf9f">${e(r[9])}</small>`:''}</div><div class="pr"><div class="nt">NT$${f(r[3])}</div>${r[6]>r[3]?`<small><s>$${f(r[6])}</s></small><small><b class="save" style="display:inline-block;background:#8e1f2b;color:#fff;border-radius:6px;padding:0 6px">省 $${f(r[6]-r[3])}</b></small>`:''}</div><a class="add" href="yl-tw-calc.html?add=${encodeURIComponent(r[0])}#sp" style="text-decoration:none;display:grid;place-items:center" title="加入試算">＋</a></div>`).join('');
 };go()})();
