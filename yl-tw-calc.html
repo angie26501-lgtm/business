@@ -91,7 +91,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="foot">＊價格與 PV 依悠樂芳產品訂購單 2026/05/27 v7，實際以官網結帳為準。忠誠獎勵套裝限 LR 訂單。<br>試算僅供參考，YL 會員可自己登入官網下單，芸琪提供輔助挑選。</div>
 </main>
 <div id="cobar" hidden><div class="cbi"><b id="cbn">0 件</b><span id="cbt"></span><small id="cbx"></small></div><button type="button" id="cbgo">🧾 結單 ➜</button></div>
-<div id="co" hidden><div class="cob"><div class="coh"><b>🧾 確認我的訂單</b><button type="button" id="cox" aria-label="關閉">✕</button></div>
+<div id="co" hidden><div class="cob"><div class="coh"><b>🧾 確認我的訂單 <span style="display:inline-block;background:#2e6f4e;color:#fff;border-radius:6px;padding:0 8px;font-size:12px;vertical-align:middle">🇹🇼 台灣訂單</span></b><button type="button" id="cox" aria-label="關閉">✕</button></div>
 <ol class="cos"><li>確認品項數量</li><li>選下單方式：自己訂購，或請芸琪幫我訂</li><li>複製清單或存成檔案，再去官網下單／私訊芸琪</li></ol>
 <div id="coList"></div><div id="coTot"></div>
 <div id="twact" class="box"><b style="color:var(--hi)">✅ 選好了，要怎麼下單？</b>
@@ -151,7 +151,7 @@ function twRender(){const box=document.getElementById('twcalc');if(!box)return;
  const nm=(document.getElementById('twnm').value||'').trim();
  let gift='';if(m){const t=twTiers(m,c.pv);gift=t.got.length?'\n🎁 可拿贈品：'+t.got.map(i=>i.pv+'PV '+i.name).join('、'):'';if(t.nx)gift+=`\n（再 ${Math.round((t.nx.pv-c.pv)*100)/100} PV 到 ${t.nx.pv} PV）`}
  const self=twMode==='self';const d=new Date(Date.now()+8*3600e3).toISOString().slice(0,16).replace('T',' ');
- document.getElementById('twout').value=lines.length?(self?`【我的悠樂芳訂購清單】${d}${twLR?'（LR 忠誠獎勵訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n👉 登入悠樂芳官網，依編號加入購物車下單\n（價格依 2026/05 產品訂購單，實際以官網結帳為準）`:`【請芸琪幫我訂・台灣悠樂芳】${nm||'（請填名字）'}${twLR?'（LR 訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n請芸琪幫我確認組合、下單 🙏`):'';
+ document.getElementById('twout').value=lines.length?(self?`【🇹🇼 我的台灣悠樂芳訂購清單】${d}${twLR?'（LR 忠誠獎勵訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n👉 登入悠樂芳官網，依編號加入購物車下單\n（價格依 2026/05 產品訂購單，實際以官網結帳為準）`:`【🇹🇼 請芸琪幫我訂・台灣悠樂芳】${nm||'（請填名字）'}${twLR?'（LR 訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n請芸琪幫我確認組合、下單 🙏`):'';
  document.getElementById('twact').hidden=!lines.length}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tw]');if(b){const k=b.dataset.tw;twc[k]=Math.max(0,(twc[k]||0)+(+b.dataset.d));if(!twc[k])delete twc[k];twSave();twRender();return}
  const o=ev.target.closest('[data-open]');if(o){twOpen=twOpen===o.dataset.open?null:o.dataset.open;twRender();const el=document.querySelector(`.twit[data-k="${twOpen}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});return}
@@ -194,5 +194,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('.chips [data-q]'
  document.addEventListener('click',ev=>{if(ev.target.classList&&ev.target.classList.contains('sumx')){const s=document.getElementById('twsum');s.classList.toggle('mini');ev.target.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合'}});
  (function(){const u=new URLSearchParams(location.search);const a=u.get('add');if(!a)return;a.split(',').forEach(x=>{const[code,q]=x.split('*');for(const k in TWI){if(TWI[k][0]===code.trim()){twc[k]=(twc[k]||0)+(+q||1);break}}});if(u.get('lr')==='1')twLR=true;twSave();history.replaceState(null,'',location.pathname);setTimeout(()=>{const b=document.getElementById('cbgo');if(b)b.scrollIntoView({block:'end'})},400)})();
  setMode(twMode);if(location.hash==='#sp')setTimeout(()=>{const x=document.getElementById('sp');if(x)x.scrollIntoView({behavior:'smooth'})},300);})();
+</script>
+<script>/* 台灣與美單分開計算提醒 */
+(function(){const n=()=>{try{const c=JSON.parse(localStorage.getItem('bf26cart')||'{}');return Object.values(c).reduce((a,b)=>a+(+b||0),0)}catch(e){return 0}};
+ const put=()=>{const us=n();let d=document.getElementById('twusn');const host=document.querySelector('#co .cob');if(!host)return;if(!d){d=document.createElement('div');d.id='twusn';d.style.cssText='background:#1f3a5c;color:#d8e8ff;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px;line-height:1.7';const h=host.querySelector('.coh');h?h.after(d):host.prepend(d)}
+  d.innerHTML='🇹🇼 這裡只算<b>台灣悠樂芳訂單</b>（會員價、PV、台灣滿額贈）。'+(us?`<br>⚠️ 妳另有<b>美單 ${us} 項</b>在美單購物清單，美單是美國代購，<b>分開計算、分開結單</b>，請到 <a href="yl-blackfriday.html" style="color:#ffd98a;font-weight:700">美單代購專頁</a> 另外送出。`:'')};
+ put();document.addEventListener('click',()=>setTimeout(put,60),true);window.addEventListener('storage',put)})();
 </script>
 </body></html>
