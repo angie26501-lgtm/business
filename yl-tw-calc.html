@@ -74,6 +74,7 @@ body.coopen{overflow:hidden}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.mode button{border:1px solid var(--gold2);background:#141210;color:var(--gold);border-radius:12px;padding:12px 6px;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit}.mode button.on{background:var(--gold2);color:#141210}
 .mdp{margin:4px 0}.obt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.obt .mbtn{margin-top:8px}#twnm.need{border-color:#ff9aa5;box-shadow:0 0 0 3px rgba(255,154,165,.3)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.twit.so{opacity:.55}.twit.so img{filter:grayscale(1)}.sob{display:inline-block;background:#8e1f2b;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;margin-right:6px;vertical-align:middle}
 </style></head><body>
 <header>
 <div class="hb"><a class="home" href="yl-blackfriday.html">🏠 回主頁</a><a class="dm" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪</a><a class="vo" href="yl-events.html">📅 活動專區</a></div>
@@ -123,15 +124,15 @@ function twTiers(m,pv){const tw=new Date(Date.now()+8*3600e3).toISOString().slic
  const ok=m.items.filter(i=>!(i.lr&&(!twLR||(i.until&&tw>i.until))));
  const got=ok.filter(i=>pv>=i.pv),nx=ok.find(i=>pv<i.pv);return{got,nx}}
 function giftVal(got){return got.length?got[got.length-1].val+(got.find(i=>i.lr)&&got[got.length-1]!==got.find(i=>i.lr)?got.find(i=>i.lr).val:0):0}
-function rowHtml(r,k){const qn=twc[k]||0,org=r[6]||0,sv=org>r[3]?org-r[3]:0,off=org?Math.round(r[3]/org*100)/10:0,op=twOpen===k;
- return `<div class="twit${qn?' on':''}${op?' op':''}" data-k="${k}"><button type="button" class="tim" data-open="${k}" aria-label="看${esc(r[1])}細節"><img src="${IMG(r[0],r)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></button>
- <button type="button" class="nm" data-open="${k}"><b>${esc(r[1])}</b><small>${esc(r[2])}・${r[4]} PV${r[5]?'・'+esc(r[5]):''}</small>${sv?`<span class="pz"><s>${r.lb[0]} $${fN(org)}</s><em>省 $${fN(sv)}</em></span>`:''}</button>
+function rowHtml(r,k){const so=typeof TW_SOLDOUT!=='undefined'&&r.sp&&TW_SOLDOUT.includes(r[0]);const qn=twc[k]||0,org=r[6]||0,sv=org>r[3]?org-r[3]:0,off=org?Math.round(r[3]/org*100)/10:0,op=twOpen===k;
+ return `<div class="twit${qn?' on':''}${op?' op':''}${so?' so':''}" data-k="${k}"><button type="button" class="tim" data-open="${k}" aria-label="看${esc(r[1])}細節"><img src="${IMG(r[0],r)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></button>
+ <button type="button" class="nm" data-open="${k}"><b>${so?'<span class="sob">已完售</span>':''}${esc(r[1])}</b><small>${esc(r[2])}・${r[4]} PV${r[5]?'・'+esc(r[5]):''}</small>${sv?`<span class="pz"><s>${r.lb[0]} $${fN(org)}</s><em>省 $${fN(sv)}</em></span>`:''}</button>
  <div class="pr">NT$${fN(r[3])}<small>${r.lb[1]}</small></div>
- <div class="qt"><button type="button" data-tw="${k}" data-d="-1"${qn?'':' disabled'} aria-label="減少">−</button><b>${qn}</b><button type="button" data-tw="${k}" data-d="1" aria-label="增加">＋</button></div>
+ <div class="qt"><button type="button" data-tw="${k}" data-d="-1"${qn?'':' disabled'} aria-label="減少">−</button><b>${qn}</b><button type="button" data-tw="${k}" data-d="1" aria-label="增加"${so?' disabled':''}>＋</button></div>
  ${op?`<div class="dt"><img src="${IMG(r[0],r)}" alt="${esc(r[1])}" onerror="this.remove()"><div class="dtx"><b>${esc(r[1])}</b><div>編號 #${esc(r[0])}・規格 ${esc(r[2])}・${r[4]} PV</div>
   ${org?`<table class="cmp"><tr><td>${r.lb[0]==='原價'?'建議售價':r.lb[0]}</td><td><s>NT$${fN(org)}</s></td></tr><tr><td>${r.lb[1]}</td><td><b>NT$${fN(r[3])}</b></td></tr><tr class="sv"><td>現省</td><td>NT$${fN(sv)}（約 ${off} 折）</td></tr></table>`:''}
   ${r.lrkit&&!r.sp?'<div class="tag">⭐ 限 LR 忠誠獎勵訂單</div>':''}${r[9]?`<div class="spd">${esc(r[9]).replace(/・/g,'<br>')}</div>`:''}${r[5]?`<div class="tag">${esc(r[5])}</div>`:''}
-  <div class="dbt"><button type="button" class="mbtn g" data-tw="${k}" data-d="1">＋ 加入試算</button>${r[7]?`<a class="mbtn o" href="https://www.youngliving.com/zh_TW/products/id/${r[7]}" target="_blank" rel="noopener">🔗 官網產品介紹</a>`:''}</div></div></div>`:''}</div>`}
+  <div class="dbt">${so?'<div class="tag" style="background:#5a2a2a;color:#fff">❌ 已完售</div>':`<button type="button" class="mbtn g" data-tw="${k}" data-d="1">＋ 加入試算</button>`}${r[7]?`<a class="mbtn o" href="https://www.youngliving.com/zh_TW/products/id/${r[7]}" target="_blank" rel="noopener">🔗 官網產品介紹</a>`:''}</div></div></div>`:''}</div>`}
 function twRender(){const box=document.getElementById('twcalc');if(!box)return;
  const m=curMonth(),c=twCalc();
  let tierHtml='',gv=0;if(m){const t=twTiers(m,c.pv);const top=m.items[m.items.length-1].pv;gv=giftVal(t.got);
@@ -153,7 +154,7 @@ function twRender(){const box=document.getElementById('twcalc');if(!box)return;
  const self=twMode==='self';const d=new Date(Date.now()+8*3600e3).toISOString().slice(0,16).replace('T',' ');
  document.getElementById('twout').value=lines.length?(self?`【🇹🇼 我的台灣悠樂芳訂購清單】${d}${twLR?'（LR 忠誠獎勵訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n👉 登入悠樂芳官網，依編號加入購物車下單\n（價格依 2026/05 產品訂購單，實際以官網結帳為準）`:`【🇹🇼 請芸琪幫我訂・台灣悠樂芳】${nm||'（請填名字）'}${twLR?'（LR 訂單）':''}\n${lines.map(l=>'• '+l).join('\n')}\n合計：會員價 NT$${fN(c.nt)}・${c.pv} PV（原價 NT$${fN(c.org)}，省 NT$${fN(sv)}）${gift}\n請芸琪幫我確認組合、下單 🙏`):'';
  document.getElementById('twact').hidden=!lines.length}
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tw]');if(b){const k=b.dataset.tw;twc[k]=Math.max(0,(twc[k]||0)+(+b.dataset.d));if(!twc[k])delete twc[k];twSave();twRender();return}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tw]');if(b){const k=b.dataset.tw;if(+b.dataset.d>0&&typeof TW_SOLDOUT!=='undefined'&&TWI[k]&&TWI[k].sp&&TW_SOLDOUT.includes(TWI[k][0]))return;twc[k]=Math.max(0,(twc[k]||0)+(+b.dataset.d));if(!twc[k])delete twc[k];twSave();twRender();return}
  const o=ev.target.closest('[data-open]');if(o){twOpen=twOpen===o.dataset.open?null:o.dataset.open;twRender();const el=document.querySelector(`.twit[data-k="${twOpen}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});return}
  if(ev.target.id==='twclr'){twc={};twSave();twRender();return}
  if(ev.target.id==='twcp'){const t=document.getElementById('twout');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{ev.target.textContent='✔ 已複製'},()=>{document.execCommand('copy');ev.target.textContent='✔ 已複製'});setTimeout(()=>ev.target.textContent='📋 複製清單',2500)}});
@@ -192,7 +193,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.chips [data-q]'
  else g.innerHTML='<summary>🎁 本月滿額贈整理中</summary><div class="mut">先選產品試算 PV，私訊芸琪幫妳看。</div>';
  const s0=twRender;window.twRender=function(){s0();const s=document.getElementById('twsum');if(!s.querySelector('.sumx')){const b=document.createElement('button');b.className='sumx';b.type='button';b.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合';s.prepend(b)}};
  document.addEventListener('click',ev=>{if(ev.target.classList&&ev.target.classList.contains('sumx')){const s=document.getElementById('twsum');s.classList.toggle('mini');ev.target.textContent=s.classList.contains('mini')?'▼ 展開':'▲ 收合'}});
- (function(){const u=new URLSearchParams(location.search);const a=u.get('add');if(!a)return;a.split(',').forEach(x=>{const[code,q]=x.split('*');for(const k in TWI){if(TWI[k][0]===code.trim()){twc[k]=(twc[k]||0)+(+q||1);break}}});if(u.get('lr')==='1')twLR=true;twSave();history.replaceState(null,'',location.pathname);setTimeout(()=>{const b=document.getElementById('cbgo');if(b)b.scrollIntoView({block:'end'})},400)})();
+ (function(){const u=new URLSearchParams(location.search);const a=u.get('add');if(!a)return;a.split(',').forEach(x=>{const[code,q]=x.split('*');for(const k in TWI){if(TWI[k][0]===code.trim()){if(typeof TW_SOLDOUT!=='undefined'&&TWI[k].sp&&TW_SOLDOUT.includes(TWI[k][0]))break;twc[k]=(twc[k]||0)+(+q||1);break}}});if(u.get('lr')==='1')twLR=true;twSave();history.replaceState(null,'',location.pathname);setTimeout(()=>{const b=document.getElementById('cbgo');if(b)b.scrollIntoView({block:'end'})},400)})();
  setMode(twMode);if(location.hash==='#sp')setTimeout(()=>{const x=document.getElementById('sp');if(x)x.scrollIntoView({behavior:'smooth'})},300);})();
 </script>
 <script>/* 台灣與美單分開計算提醒 */
