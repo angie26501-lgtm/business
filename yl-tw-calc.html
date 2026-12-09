@@ -75,6 +75,7 @@ body.coopen{overflow:hidden}
 .mdp{margin:4px 0}.obt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.obt .mbtn{margin-top:8px}#twnm.need{border-color:#ff9aa5;box-shadow:0 0 0 3px rgba(255,154,165,.3)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .twit.so{opacity:.75}.sob{display:inline-block;background:#8e1f2b;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;margin-right:6px;vertical-align:middle}
+.cbk{background:linear-gradient(90deg,#c9a45c,#ffd98a);color:#2a1a0e;border:0;border-radius:999px;padding:8px 14px;font:900 15px inherit;cursor:pointer;min-height:40px}
 </style></head><body>
 <header>
 <div class="hb"><a class="home" href="yl-blackfriday.html">🏠 回主頁</a><a class="dm" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪</a><a class="vo" href="yl-events.html">📅 活動專區</a></div>
@@ -92,9 +93,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="foot">＊價格與 PV 依悠樂芳產品訂購單 2026/05/27 v7，實際以官網結帳為準。忠誠獎勵套裝限 LR 訂單。<br>試算僅供參考，YL 會員可自己登入官網下單，芸琪提供輔助挑選。</div>
 </main>
 <div id="cobar" hidden><div class="cbi"><b id="cbn">0 件</b><span id="cbt"></span><small id="cbx"></small></div><button type="button" id="cbgo">🧾 結單 ➜</button></div>
-<div id="co" hidden><div class="cob"><div class="coh"><b>🧾 確認我的訂單 <span style="display:inline-block;background:#2e6f4e;color:#fff;border-radius:6px;padding:0 8px;font-size:12px;vertical-align:middle">🇹🇼 台灣訂單</span></b><button type="button" id="cox" aria-label="關閉">✕</button></div>
+<div id="co" hidden><div class="cob"><div class="coh"><b>🧾 確認我的訂單 <span style="display:inline-block;background:#2e6f4e;color:#fff;border-radius:6px;padding:0 8px;font-size:12px;vertical-align:middle">🇹🇼 台灣訂單</span></b><span style="display:flex;gap:8px;align-items:center"><button type="button" id="coback" class="cbk">🛍️ 繼續選購</button><button type="button" id="cox" aria-label="關閉">✕</button></span></div>
 <ol class="cos"><li>確認品項數量</li><li>選下單方式：自己訂購，或請芸琪幫我訂</li><li>複製清單或存成檔案，再去官網下單／私訊芸琪</li></ol>
 <div id="coList"></div><div id="coTot"></div>
+<button type="button" id="coback2" class="cbk" style="display:block;width:100%;margin:10px 0;padding:12px">➕ 還想加買？繼續選購其他產品</button>
 <div id="twact" class="box"><b style="color:var(--hi)">✅ 選好了，要怎麼下單？</b>
 <div class="mode"><button type="button" data-mode="self" class="on">🛍️ 我自己訂購</button><button type="button" data-mode="yun">💬 請芸琪幫我訂</button></div>
 <div id="mdself" class="mdp"><div class="mut">把清單複製或存檔，登入悠樂芳官網照編號加入購物車就可以了 👍</div></div>
@@ -170,7 +172,7 @@ function coRender(){const c=twCalc(),m=curMonth(),bar=document.getElementById('c
  document.getElementById('coTot').innerHTML=has?`<div class="cot"><div class="r"><span>原價合計</span><s>NT$${fN(c.org)}</s></div><div class="r"><span>會員價合計</span><b>NT$${fN(c.nt)}</b></div><div class="r sv"><span>會員價省下</span><span>NT$${fN(c.org-c.nt)}</span></div><div class="r"><span>PV 合計</span><b>${c.pv} PV</b></div>${gl.length?`<div class="gf">🎁 可拿贈品：${gl.map(i=>esc(i.pv+' PV '+i.name)).join('；')}（價值 $${fN(gv)}）</div>`:''}${nx?`<div class="gf" style="color:#ff9aa5">💡 ${esc(nx)}，要不要再加一點？</div>`:''}<div class="r" style="margin-top:4px"><span>這次等於多賺</span><b style="font-size:19px">NT$${fN(c.org-c.nt+gv)}</b></div></div>`:''}
 const _tr=twRender;window.twRender=function(){_tr();coRender()};
 const openCo=v=>{document.getElementById('co').hidden=!v;document.body.classList.toggle('coopen',v);if(v)coRender()};
-document.addEventListener('click',e=>{const id=e.target.id;if(id==='cbgo')openCo(true);else if(id==='cox'||id==='coback'||id==='co')openCo(false)});
+document.addEventListener('click',e=>{const id=e.target.id;if(id==='cbgo')openCo(true);else if(id==='cox'||id==='co')openCo(false);else if(id==='coback'||id==='coback2'){openCo(false);const t=document.querySelector('.srch');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 /* 下單方式：自己訂購／請芸琪幫我訂；存檔 */
 var twMode=(()=>{try{return localStorage.getItem('tw26mode')||'self'}catch(e){return 'self'}})();
