@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出國就醫準備卡｜財顧芸</title>
+<style>
+:root{
+  --bg:#f6f3ee; --card:#ffffff; --ink:#2b2622; --sub:#6b625a; --line:#e6dfd5;
+  --brand:#1f5f6b; --brand-soft:#e3eff1; --accent:#c8873a; --accent-soft:#fbf0e2;
+  --warn:#b4452f; --warn-soft:#fbe9e5; --ok:#2f7a4b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1b1917; --card:#252220; --ink:#efe9e2; --sub:#b3a99f; --line:#3a3531;
+    --brand:#7cc0cc; --brand-soft:#21373b; --accent:#e0a862; --accent-soft:#3a2f22;
+    --warn:#f08a73; --warn-soft:#3d2622; --ok:#7fcf9b;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  line-height:1.7;font-size:16px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+header{background:var(--brand);color:#fff;padding:28px 20px 24px;border-radius:0 0 20px 20px;margin:0 -16px 20px}
+header .tag{display:inline-block;font-size:13px;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+header h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
+header p{margin:0;opacity:.92;font-size:15px}
+.hero-line{margin-top:14px;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 14px;font-weight:600}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--brand);background:var(--brand-soft);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin:0 0 16px}
+section h2{margin:0 0 4px;font-size:20px;color:var(--brand);display:flex;align-items:center;gap:8px}
+section h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;flex:0 0 auto}
+@media (prefers-color-scheme: dark){section h2 .n{color:#1b1917}}
+.lead{color:var(--sub);font-size:14px;margin:0 0 12px}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{border-top:1px dashed var(--line);padding:10px 0}
+ul.check li:first-child{border-top:none}
+ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--brand);flex:0 0 auto}
+ul.check .t{font-weight:600}
+ul.check .d{display:block;color:var(--sub);font-size:14px;font-weight:400}
+ul.check input:checked + span .t{text-decoration:line-through;color:var(--sub)}
+.progress{font-size:13px;color:var(--sub);margin-top:8px}
+.story{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.story h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.story p{margin:0 0 6px;font-size:15px}
+.story p:last-child{margin:0}
+.key{background:var(--warn-soft);border-radius:12px;padding:12px 14px;margin:10px 0 0;font-size:15px}
+.key b{color:var(--warn)}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:8px 0 8px 40px;border-top:1px dashed var(--line)}
+.steps li:first-child{border-top:none}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px}
+.phrase{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.phrase .zh{font-size:14px;color:var(--sub);margin-bottom:6px}
+.phrase .en{font-size:15px;font-family:ui-sans-serif,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6;white-space:pre-wrap}
+.btn{appearance:none;border:none;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;margin-top:8px}
+@media (prefers-color-scheme: dark){.btn{color:#1b1917}}
+.btn.ghost{background:var(--brand-soft);color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:600;border-top:none;font-size:13px}
+td:first-child{font-weight:600;width:38%}
+.contact{display:grid;gap:10px}
+.contact a{display:block;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:12px}
+.contact .line{background:#06c755;color:#fff}
+.tel{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:9px 0;font-size:15px}
+.tel:first-child{border-top:none}
+.tel a{color:var(--brand);font-weight:700;text-decoration:none;white-space:nowrap}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:20px}
+footer .who{font-weight:700;color:var(--ink);font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media print{nav,.btn,.toast{display:none!important} header{border-radius:0} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag">財顧芸送你｜出國前存在手機裡</span>
+  <h1>出國就醫準備卡</h1>
+  <p>旅平險買了，出狀況時要「啟動得了」才有用。</p>
+  <div class="hero-line">有狀況就在當地看，不要不好意思。</div>
+</header>
+
+<nav>
+  <a href="#s1">出發前問旅行社</a>
+  <a href="#s2">自己先準備</a>
+  <a href="#s3">現場就醫步驟</a>
+  <a href="#s4">英文小抄</a>
+  <a href="#s5">文件檢查</a>
+  <a href="#s6">回台後</a>
+  <a href="#s7">聯絡電話</a>
+</nav>
+
+<div class="story">
+  <h3>顧問的真實經歷</h3>
+  <p>2026 年 12 月我在埃及旅行，下坡時滑倒，臀部直接跌坐在大理石地上。當下很猶豫：怕耽誤同行旅伴的時間，想說忍一忍、回台灣再看。</p>
+  <p>但我看過太多保戶因為「不好意思」，回國才就醫，結果缺少當地的就醫紀錄，旅平險很難啟動。所以我決定開口。</p>
+  <p>領隊立刻規劃最順的路線，挑了人最少的醫院，很快就做完電腦斷層；其他旅伴照常行程，晚上再會合。埃及報告寫著<b>疑似骨折</b>，回台灣後骨科確診<b>第三薦椎未移位骨折</b>。如果當時忍著不看，很可能就錯過了。</p>
+</div>
+
+<section id="s1">
+  <h2><span class="n">1</span>出發前，先問旅行社或領隊</h2>
+  <p class="lead">報名或付訂金時就可以問，答案記在手機備忘錄裡。</p>
+  <ul class="check" data-group="s1">
+    <li><label><input type="checkbox"><span><span class="t">萬一出狀況，通常會去哪家醫院或診所？</span><span class="d">是私立還是公立？離住宿和主要景點多遠？</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">領隊能不能陪同就醫？</span><span class="d">其他團員的行程會怎麼安排？</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">醫院怎麼付款？</span><span class="d">可以刷卡，還是只收現金？要不要先準備當地現金？</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">能不能開英文診斷書和英文收據？</span><span class="d">只有當地語言的文件，回台理賠時可能要另外附翻譯。</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">當地的緊急聯絡電話是多少？</span><span class="d">領隊、當地導遊、旅行社台灣窗口都要有。</span></span></label></li>
+  </ul>
+  <div class="progress" data-progress="s1"></div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>出發前，自己先準備</h2>
+  <ul class="check" data-group="s2">
+    <li><label><input type="checkbox"><span><span class="t">手機存好保單上的「海外急難救助專線」</span><span class="d">通常印在保單或急難救助卡上，可以協助推薦醫院、安排就醫。</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">拍下護照、保單的照片</span><span class="d">醫院登記和事後理賠都會用到。</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">準備慢性病、目前用藥、藥物過敏的英文清單</span><span class="d">醫生一定會問，事先寫好最省時間。</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">確認信用卡附贈的旅遊保險內容</span><span class="d">有些卡也有海外醫療或不便險，可以和旅平險一起運用。</span></span></label></li>
+  </ul>
+  <div class="progress" data-progress="s2"></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>在當地受傷或生病時</h2>
+  <ol class="steps">
+    <li><b>馬上告訴領隊</b>，不要忍到回國。</li>
+    <li><b>打保單上的海外急難救助專線</b>，請他們推薦或安排醫院。</li>
+    <li><b>就醫時先說明有旅遊保險</b>，需要英文診斷書和收據（可以用下面的英文小抄）。</li>
+    <li><b>離開醫院前，當場檢查文件</b>（看第 5 項的文件檢查）。</li>
+    <li><b>10 日內通知保險公司</b>，人還在國外也可以先打電話報案。</li>
+  </ol>
+  <div class="key"><b>分清楚是受傷還是生病：</b>跌倒、扭傷屬於「意外傷害醫療」；腸胃炎、發燒屬於「海外突發疾病」。兩者的理賠額度和門診上限不同。</div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>英文就醫小抄</h2>
+  <p class="lead">點「複製」後貼到手機，直接給醫生或櫃台看。</p>
+
+  <div class="phrase">
+    <div class="zh">① 開場說明：我是台灣旅客，有旅遊保險</div>
+    <div class="en" id="p1">Hello, I am a tourist from Taiwan and I have travel insurance. After the visit, I will need an English medical report and the original receipt for my insurance claim.</div>
+    <button class="btn" data-copy="p1">複製</button>
+  </div>
+
+  <div class="phrase">
+    <div class="zh">② 申請診斷書與收據（離開前一定要給櫃台看）</div>
+    <div class="en" id="p2">Could you please provide the following documents in English for my travel insurance claim:
+1. Medical Report with my full name (as in my passport), date of injury or illness, date of visit, cause, diagnosis, examinations, treatment, and the doctor's name, signature and hospital stamp.
+2. Original Receipt with itemized charges.
+3. Prescription, if any.
+If there is a fee for the medical report, please include it in the receipt. Thank you.</div>
+    <button class="btn" data-copy="p2">複製</button>
+  </div>
+
+  <div class="phrase">
+    <div class="zh">③ 收據印著「Copy」時，請對方補正本</div>
+    <div class="en" id="p3">This receipt shows "Copy". Could you please give me the original receipt, or a stamped payment certificate, for my insurance claim?</div>
+    <button class="btn" data-copy="p3">複製</button>
+  </div>
+
+  <div class="phrase">
+    <div class="zh">④ 檢查報告要等，請對方傳給我</div>
+    <div class="en" id="p4">If the results are not ready before I leave, could you send the English report and images to me by email or WhatsApp? Can I also have a CD of the images?</div>
+    <button class="btn" data-copy="p4">複製</button>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>離開醫院前，文件檢查</h2>
+  <ul class="check" data-group="s5">
+    <li><label><input type="checkbox"><span><span class="t">英文姓名和護照拼法、順序一致</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">診斷書寫明受傷或發病日期、原因</span><span class="d">意外受傷要寫 accidental injury。</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">有醫師簽名，也有醫院章</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">收據是正本、有費用明細</span><span class="d">印著「Copy」要當場問清楚。</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">檢查報告怎麼拿？影像光碟怎麼拿？</span><span class="d">影像中心的檢查報告，不等於醫師診斷書。</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="t">如果是跌倒等意外，請領隊寫事故證明並簽名</span></span></label></li>
+  </ul>
+  <div class="progress" data-progress="s5"></div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>回台灣後</h2>
+  <table>
+    <tr><th>要做的事</th><th>提醒</th></tr>
+    <tr><td>10 日內通知保險公司</td><td>從知道發生事故那天開始算。</td></tr>
+    <tr><td>回台繼續就醫</td><td>回診、復健、藥費的收據和診斷書都留著，可能可以一起申請。</td></tr>
+    <tr><td>看清楚國外文件的日期</td><td>國外常寫成「日／月／年」，例如 07/12 是 12 月 7 日，填理賠申請書時要寫清楚。</td></tr>
+    <tr><td>核對台灣診斷書的受傷日期</td><td>要和國外報告、領隊證明一致。寫錯了就請醫院更正，避免保險公司照會。</td></tr>
+    <tr><td>先規劃收據正本給誰</td><td>收據正本通常只有一份。有多張保單時，先問清楚哪家一定要正本，其他家用副本加理賠證明。</td></tr>
+    <tr><td>問問看「理賠聯盟鏈」</td><td>同時申請多家壽險公司時，加入聯盟鏈的公司可以送一份就好。不是每家都有加入，產險公司更少，送件前先確認。</td></tr>
+    <tr><td>留下信用卡帳單</td><td>刷卡付款的話，可以當作付款的輔助證明。</td></tr>
+    <tr><td>檢查自己的其他保單</td><td>意外險可能有意外醫療、骨折給付，常常比旅平險更值得申請。</td></tr>
+    <tr><td>整理好再一次送件</td><td>把文件交給顧問，一次整理、一次送件最省事。</td></tr>
+  </table>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>聯絡電話</h2>
+  <div class="tel"><span>保單上的海外急難救助專線</span><span>請看保單或急難救助卡</span></div>
+  <div class="tel"><span>外交部緊急聯絡中心（國內）</span><a href="tel:0800085095">0800-085-095</a></div>
+  <div class="tel"><span>外交部緊急聯絡中心（國外撥打）</span><a href="tel:+886800085095">+886-800-085-095</a></div>
+  <div class="contact" style="margin-top:12px">
+    <a class="line" href="https://lin.ee/oOvyuwU" target="_blank" rel="noopener">有任何保險問題，LINE 財顧芸</a>
+  </div>
+  <div style="margin-top:12px">
+    <button class="btn ghost" id="reset">清除所有勾選</button>
+  </div>
+</section>
+
+<footer>
+  <div class="who">財顧芸｜陳芸琪</div>
+  <div>公勝財富管理顧問公司 資深顧問・家族傳承生活顧問・AI 財務建築師</div>
+  <div style="margin-top:8px">本卡為就醫與理賠準備提醒，實際承保範圍、理賠文件與時效，以各保險公司保單條款為準。</div>
+</footer>
+</div>
+
+<div class="toast" id="toast">已複製</div>
+
+<script>
+(function(){
+  var KEY='yun-travel-med-card-public-v1';
+  var store={};
+  try{ store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ store={}; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+
+  var groups=document.querySelectorAll('ul.check');
+  function updateProgress(g){
+    var name=g.getAttribute('data-group');
+    var boxes=g.querySelectorAll('input[type=checkbox]');
+    var done=0; boxes.forEach(function(b){ if(b.checked) done++; });
+    var p=document.querySelector('[data-progress="'+name+'"]');
+    if(p) p.textContent='已完成 '+done+' / '+boxes.length;
+  }
+  groups.forEach(function(g){
+    var name=g.getAttribute('data-group');
+    g.querySelectorAll('input[type=checkbox]').forEach(function(b,i){
+      var id=name+'-'+i;
+      b.checked=!!store[id];
+      b.addEventListener('change',function(){ store[id]=b.checked; save(); updateProgress(g); });
+    });
+    updateProgress(g);
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    store={}; save();
+    document.querySelectorAll('ul.check input').forEach(function(b){ b.checked=false; });
+    groups.forEach(updateProgress);
+  });
+
+  var toast=document.getElementById('toast');
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); },1400); }
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=document.getElementById(btn.getAttribute('data-copy')).innerText;
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){ showToast('已複製'); },function(){ showToast(fallbackCopy(text)?'已複製':'請長按文字複製'); });
+      }else{
+        showToast(fallbackCopy(text)?'已複製':'請長按文字複製');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
