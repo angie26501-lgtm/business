@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><script src="offline/shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>漏財體質檢測｜互動補漏遊戲</title>
+  <meta name="description" content="3 分鐘完成漏財體質檢測，找出你的財務漏水點與第一個補漏行動。" />
+  <style>
+    :root{
+      --paper:#fbf8ef;
+      --paper-2:#fffdf8;
+      --ink:#26312d;
+      --muted:#69756f;
+      --ocean:#0f4d63;
+      --ocean-2:#2f7a8b;
+      --sea:#e7f3f1;
+      --gold:#c79a3e;
+      --gold-2:#f0d89b;
+      --moss:#6d7f4f;
+      --rose:#b86561;
+      --teal:#2e8a86;
+      --line:#e5ddcc;
+      --shadow:0 24px 70px rgba(39,49,45,.12);
+      --radius:26px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(240,216,155,.45), transparent 30rem),
+        radial-gradient(circle at top right, rgba(47,122,139,.20), transparent 28rem),
+        linear-gradient(180deg,var(--paper) 0%,#f7f2e7 58%,#eef6f4 100%);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    button,input,select,textarea{font:inherit}
+    .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+    .topbar{
+      display:flex;justify-content:space-between;gap:16px;align-items:center;
+      padding:12px 0 26px;
+    }
+    .brand{display:flex;gap:12px;align-items:center;font-weight:800;color:var(--ocean)}
+    .brand-mark{
+      width:42px;height:42px;border-radius:16px;background:linear-gradient(135deg,var(--ocean),var(--teal));
+      display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px rgba(15,77,99,.22);
+    }
+    .tag{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .hero{
+      display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;
+      padding:34px;border:1px solid rgba(109,127,79,.16);border-radius:34px;background:rgba(255,253,248,.76);
+      box-shadow:var(--shadow);backdrop-filter:blur(8px);
+    }
+    .eyebrow{color:var(--gold);font-weight:800;letter-spacing:.12em;font-size:13px;text-transform:uppercase;margin:0 0 12px}
+    h1{font-family:Georgia,"Times New Roman","Noto Serif TC",serif;color:var(--ocean);font-size:clamp(34px,5.2vw,62px);line-height:1.08;margin:0 0 18px}
+    .lead{font-size:18px;line-height:1.85;color:rgba(38,49,45,.78);margin:0 0 22px;max-width:650px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .btn{
+      border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+      transition:.22s transform,.22s box-shadow,.22s background,.22s color;
+      min-height:48px;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--ocean);color:#fff;box-shadow:0 16px 34px rgba(15,77,99,.20)}
+    .btn-primary:hover{background:#0b3f51}
+    .btn-secondary{background:#fff;color:var(--ocean);border:1px solid rgba(15,77,99,.18)}
+    .btn-ghost{background:transparent;color:var(--ocean);border:1px solid rgba(15,77,99,.26)}
+    .hero-card{
+      background:linear-gradient(180deg,#fffdf8,#f7fbfa);border-radius:30px;border:1px solid rgba(15,77,99,.12);padding:24px;
+      position:relative;overflow:hidden;min-height:360px;
+    }
+    .hero-card:before{
+      content:"";position:absolute;inset:auto -40px -58px -40px;height:180px;background:rgba(47,122,139,.13);border-radius:50% 50% 0 0;
+    }
+    .wallet{
+      position:relative;z-index:1;display:grid;place-items:center;min-height:250px;
+    }
+    .wallet-body{
+      width:min(280px,82%);height:178px;border-radius:28px;background:linear-gradient(135deg,var(--ocean),var(--teal));
+      position:relative;box-shadow:0 24px 55px rgba(15,77,99,.25);padding:24px;color:#fff;
+    }
+    .wallet-body:before{
+      content:"";position:absolute;left:34px;right:34px;top:-34px;height:60px;background:#d7ad5a;border-radius:28px 28px 8px 8px;z-index:-1;transform:rotate(-4deg);
+    }
+    .wallet-line{height:10px;border-radius:999px;background:rgba(255,255,255,.22);margin:12px 0}
+    .coin{position:absolute;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ffe7a5,#c98d2d);box-shadow:0 10px 22px rgba(199,154,62,.35);display:grid;place-items:center;color:#7a5510;font-weight:900;animation:float 4.6s ease-in-out infinite}
+    .coin:nth-child(1){left:7%;top:7%;animation-delay:.2s}.coin:nth-child(2){right:10%;top:18%;animation-delay:1s}.coin:nth-child(3){left:14%;bottom:18%;animation-delay:1.8s}.coin:nth-child(4){right:5%;bottom:8%;animation-delay:.7s}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(10deg)}}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;position:relative;z-index:1}
+    .mini-stat{background:rgba(255,255,255,.74);border:1px solid rgba(15,77,99,.10);border-radius:18px;padding:14px;text-align:center}
+    .mini-stat b{display:block;color:var(--ocean);font-size:22px}.mini-stat span{font-size:12px;color:var(--muted)}
+    .panel{margin-top:28px;padding:28px;border:1px solid rgba(109,127,79,.16);border-radius:var(--radius);background:rgba(255,253,248,.82);box-shadow:0 18px 50px rgba(39,49,45,.08)}
+    .section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+    .section-title h2{font-family:Georgia,"Times New Roman","Noto Serif TC",serif;color:var(--ocean);font-size:30px;margin:0}
+    .section-title p{margin:8px 0 0;color:var(--muted);line-height:1.7}
+    .game-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+    .game-card{background:#fff;border:1px solid rgba(15,77,99,.12);border-radius:26px;padding:24px;min-height:430px;position:relative;overflow:hidden}
+    .progress-wrap{height:10px;background:#eef2eb;border-radius:999px;overflow:hidden;margin:12px 0 24px}
+    .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .35s ease;border-radius:999px}
+    .question-kicker{color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}
+    .question-title{font-size:25px;line-height:1.45;color:var(--ink);font-weight:900;margin:0 0 20px}
+    .answers{display:grid;gap:12px}
+    .answer{
+      display:flex;gap:12px;align-items:flex-start;padding:15px 15px;border:1px solid #e7dfcd;border-radius:18px;background:#fffdf8;cursor:pointer;
+      transition:.18s border,.18s background,.18s transform,.18s box-shadow;
+    }
+    .answer:hover{border-color:rgba(47,122,139,.5);transform:translateY(-1px);box-shadow:0 12px 30px rgba(39,49,45,.08)}
+    .answer input{margin-top:4px;accent-color:var(--ocean);transform:scale(1.08)}
+    .answer strong{display:block;color:var(--ocean);margin-bottom:3px}.answer span{color:var(--muted);font-size:14px;line-height:1.55}
+    .answer.selected{background:#edf6f4;border-color:rgba(47,122,139,.65)}
+    .game-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .side-card{background:#fff;border:1px solid rgba(15,77,99,.12);border-radius:26px;padding:20px;position:sticky;top:16px}
+    .meter{height:190px;border-radius:26px;background:#eef6f4;border:1px solid rgba(15,77,99,.14);position:relative;overflow:hidden;display:flex;align-items:end;margin:16px 0}
+    .meter-fill{width:100%;height:6%;background:linear-gradient(180deg,rgba(47,122,139,.45),rgba(15,77,99,.85));transition:height .45s ease;position:relative}
+    .meter-fill:before{content:"";position:absolute;left:-20%;right:-20%;top:-12px;height:24px;background:rgba(255,255,255,.55);border-radius:50%;animation:wave 3.5s ease-in-out infinite}
+    @keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(34px)}}
+    .meter-label{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;color:var(--ocean);font-weight:900;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+    .category-list{display:grid;gap:10px;margin-top:12px}
+    .cat-row{display:grid;grid-template-columns:78px 1fr 32px;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+    .cat-bar{height:9px;background:#f1eadb;border-radius:999px;overflow:hidden}.cat-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .35s ease}
+    .result{display:none}.result.active{display:block}
+    .result-hero{display:block}
+    .result-card{background:linear-gradient(135deg,#fff,#f7fbfa);border:1px solid rgba(15,77,99,.12);border-radius:28px;padding:28px;box-shadow:0 18px 50px rgba(39,49,45,.08)}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:#eef6f4;color:var(--ocean);border:1px solid rgba(47,122,139,.18);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:900;margin-bottom:12px}
+    .result-title{font-family:Georgia,"Times New Roman","Noto Serif TC",serif;color:var(--ocean);font-size:36px;line-height:1.2;margin:0 0 14px}
+    .result-desc{font-size:17px;line-height:1.85;color:rgba(38,49,45,.78);margin:0}
+    .score-circle{width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--gold) 0deg,var(--gold) 0deg,#edf2ed 0deg 360deg);display:grid;place-items:center;margin:auto;box-shadow:inset 0 0 0 18px #fff,0 18px 50px rgba(39,49,45,.10)}
+    .score-circle div{text-align:center}.score-circle b{display:block;color:var(--ocean);font-size:42px}.score-circle span{font-size:13px;color:var(--muted)}
+    .insights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.insight{background:#fff;border:1px solid rgba(15,77,99,.10);border-radius:20px;padding:17px}.insight b{display:block;color:var(--ocean);margin-bottom:6px}.insight p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+    .missions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.mission{background:#fffdf8;border:1px solid #e7dfcd;border-radius:20px;padding:16px}.mission label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.mission input{accent-color:var(--ocean);margin-top:4px}.mission strong{color:var(--ocean);display:block}.mission span{color:var(--muted);font-size:14px;line-height:1.55;display:block;margin-top:4px}
+    .share-box{background:#102f3a;color:#fff;border-radius:24px;padding:20px;margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.share-box p{margin:0;line-height:1.65;color:rgba(255,255,255,.82)}
+    .progress-summary{margin-top:16px;padding:24px 18px;border-radius:22px;background:linear-gradient(145deg,#eef6f4,#fff8e8);text-align:center;border:1px solid rgba(15,77,99,.12)}.progress-summary b{display:block;color:var(--ocean);font-size:38px;line-height:1.1}.progress-summary span{display:block;color:var(--muted);margin-top:7px}.reward-gate{margin-top:22px;padding:24px;border-radius:26px;background:linear-gradient(135deg,#102f3a,#164d58);color:#fff;box-shadow:0 18px 48px rgba(15,77,99,.18)}.reward-gate h3{font-family:Georgia,"Times New Roman","Noto Serif TC",serif;font-size:26px;margin:18px 0 8px}.reward-gate p{margin:0;color:rgba(255,255,255,.78);line-height:1.7}.reward-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.reward-step{border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:11px 12px;color:rgba(255,255,255,.68);font-size:13px;font-weight:900}.reward-step.active{background:#fff7df;color:#765212;border-color:#e4b85f}.reward-step.done{background:#dff4ea;color:#155844;border-color:#8fceb7}.reward-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.reward-actions .btn:disabled{cursor:not-allowed;opacity:.45;transform:none}.reward-status{min-height:25px;margin-top:12px!important;font-weight:800}.reward-status.success{color:#c8f2de}.reward-status.error{color:#ffd3cd}
+    .fortune{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#fff;border:1px dashed rgba(199,154,62,.65);border-radius:20px;padding:16px}.fortune b{color:var(--gold);display:block;margin-bottom:4px}.fortune p{margin:0;color:var(--muted);line-height:1.65}
+    .utility-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;max-width:660px}.utility-actions .btn{min-height:42px;padding:10px 16px;font-size:14px}.save-status{font-size:13px;color:var(--muted);line-height:1.5;flex-basis:100%;text-align:right}.file-input{display:none}.btn-danger{background:#fff;color:#9b3f3a;border:1px solid rgba(184,101,97,.35)}.btn-danger:hover{background:#fff6f5}.backup-note{margin-top:14px;background:#fffdf8;border:1px dashed rgba(15,77,99,.22);border-radius:18px;padding:14px 16px;color:var(--muted);line-height:1.7;font-size:14px}.backup-note strong{color:var(--ocean)}
+    .table-wrap{overflow-x:auto;border-radius:22px;border:1px solid rgba(15,77,99,.10);background:#fff}.action-table{width:100%;border-collapse:collapse;min-width:760px}.action-table th,.action-table td{padding:16px 14px;text-align:left;border-bottom:1px solid #eee5d5;vertical-align:top}.action-table th{background:#eef6f4;color:var(--ocean);font-size:14px;letter-spacing:.03em}.action-table tr:last-child td{border-bottom:0}.action-table td{color:rgba(38,49,45,.80);line-height:1.65}.action-table strong{color:var(--ocean)}.action-table input{accent-color:var(--ocean);transform:scale(1.12);margin-top:5px}.day-pill{display:inline-flex;align-items:center;justify-content:center;min-width:52px;border-radius:999px;padding:6px 10px;background:#fff7df;color:#8a641f;font-weight:900}
+    .note-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.note{background:#fff;border:1px solid rgba(15,77,99,.10);border-radius:20px;padding:18px}.note h3{margin:0 0 8px;color:var(--ocean);font-size:17px}.note p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+    details{background:#fff;border:1px solid rgba(15,77,99,.10);border-radius:20px;padding:18px;margin-top:14px}summary{cursor:pointer;color:var(--ocean);font-weight:900}details ol{line-height:1.85;color:var(--muted)}
+    .cta{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(520px,1.2fr);gap:24px;align-items:center;background:linear-gradient(135deg,var(--ocean),#0c3646);color:#fff;border-radius:30px;padding:28px;margin-top:28px;box-shadow:0 24px 70px rgba(15,77,99,.20)}.cta h2{margin:0 0 8px;font-family:Georgia,"Times New Roman","Noto Serif TC",serif;font-size:30px}.cta p{margin:0;color:rgba(255,255,255,.78);line-height:1.75}.cta .btn-secondary{background:#fff;color:var(--ocean)}.cta-actions{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:12px}.cta-choice{display:flex;flex-direction:column;gap:5px;min-height:132px;padding:18px 20px;border-radius:22px;text-decoration:none;transition:.2s;box-shadow:0 12px 30px rgba(0,0,0,.12)}.cta-choice:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.18)}.cta-choice-label{font-size:12px;font-weight:900;letter-spacing:.08em;opacity:.72}.cta-choice strong{font-size:19px;line-height:1.4}.cta-choice small{font-size:13px;line-height:1.55;opacity:.78}.cta-consult{background:#fff;color:var(--ocean)}.cta-workshop{background:#f4c562;color:#193d48}.cta-utility{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.cta-utility .btn{min-height:42px;padding:10px 16px;font-size:14px}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#102f3a;color:#fff;padding:12px 18px;border-radius:999px;box-shadow:0 18px 50px rgba(0,0,0,.18);transition:.22s;z-index:20}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .hide{display:none!important}
+    @media(max-width:920px){.hero,.game-layout,.result-hero,.cta{grid-template-columns:1fr}.side-card{position:relative;top:0}.insights,.missions,.note-grid{grid-template-columns:1fr 1fr}.cta-actions,.utility-actions{justify-content:flex-start}.save-status{text-align:left}.hero{padding:24px}}
+    @media(max-width:700px){.action-table{min-width:0}.action-table thead{display:none}.action-table,.action-table tbody,.action-table tr,.action-table td{display:block;width:100%}.action-table tr{border-bottom:1px solid #eee5d5}.action-table td{border-bottom:0;padding:12px 14px}.action-table td:before{content:attr(data-label);display:block;color:var(--ocean);font-weight:900;font-size:12px;margin-bottom:3px}.cta-actions{grid-template-columns:1fr}.cta-utility{grid-column:auto}}
+    @media(max-width:640px){.wrap{padding:18px 14px 48px}.topbar{align-items:flex-start}.hero{border-radius:26px;padding:20px}.panel{padding:18px;border-radius:24px}.game-card{padding:18px}.question-title{font-size:21px}.insights,.missions,.note-grid,.stats-grid{grid-template-columns:1fr}.share-box,.fortune{grid-template-columns:1fr}.result-title{font-size:30px}.score-circle{width:190px;height:190px}.cta{padding:22px;border-radius:24px}.topbar .tag{text-align:right}.btn{width:100%}.hero-actions .btn{width:auto}.reward-steps{grid-template-columns:1fr}.reward-actions .btn{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">財</div><div>財顧芸<br><span class="tag">Golden Wealth Management</span></div></div>
+      <div class="tag">漏財體質檢測 · 互動補漏遊戲</div>
+    </header>
+
+    <section class="hero" id="home">
+      <div>
+        <p class="eyebrow">3 分鐘｜財務漏水點定位</p>
+        <h1>你的錢，<br>是怎麼偷偷流走的？</h1>
+        <p class="lead">這不是考試，也不是責備。用最接近你日常生活的答案，看看錢最容易從哪裡流走。測完後，你會拿到一張體質卡，以及本週可以馬上開始的小行動。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="startQuiz()">開始測驗 →</button>
+          <button class="btn btn-secondary" onclick="startQuiz()">完成遊戲後領取行動表</button>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="wallet">
+          <div class="coin">$</div><div class="coin">$</div><div class="coin">$</div><div class="coin">$</div>
+          <div class="wallet-body">
+            <strong style="font-size:24px">財務水庫</strong>
+            <div class="wallet-line" style="width:72%"></div>
+            <div class="wallet-line" style="width:52%"></div>
+            <p style="margin:14px 0 0;color:rgba(255,255,255,.82);line-height:1.6">先看見漏水點，再決定該堵哪一個洞。</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="mini-stat"><b>16</b><span>道生活題</span></div>
+          <div class="mini-stat"><b>4</b><span>大漏財區</span></div>
+          <div class="mini-stat"><b>7</b><span>天補漏行動</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="game">
+      <div class="section-title">
+        <div>
+          <h2>開始檢測</h2>
+          <p>每題選一個最接近你的狀況，完成後會整理出目前最值得先處理的漏財區。</p>
+        </div>
+        <div class="utility-actions" aria-label="儲存與備份操作">
+          <button class="btn btn-secondary" onclick="saveLocal(true)">儲存本機</button>
+          <button class="btn btn-ghost" onclick="exportBackup()">下載備份</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('backupInput').click()">還原備份</button>
+          <button class="btn btn-ghost" onclick="resetQuiz()">重新開始</button>
+          <button class="btn btn-danger" onclick="clearLocalSave()">清除紀錄</button>
+          <input id="backupInput" class="file-input" type="file" accept="application/json,.json" onchange="importBackup(event)">
+          <span id="saveStatus" class="save-status">尚未儲存</span>
+        </div>
+      </div>
+      <div class="backup-note"><strong>放心填寫：</strong>作答過程只存在目前瀏覽器；完成後由你按下「傳送遊戲記錄」才會傳送結果摘要，不會傳送逐題答案或分數。</div>
+
+      <div id="quizArea" class="game-layout">
+        <div class="game-card">
+          <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+          <p id="questionKicker" class="question-kicker">Question</p>
+          <h3 id="questionTitle" class="question-title"></h3>
+          <div id="answerArea" class="answers"></div>
+          <div class="game-nav">
+            <button id="prevBtn" class="btn btn-secondary" onclick="prevQuestion()">← 上一題</button>
+            <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">下一題 →</button>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <span class="badge">🧭 遊戲進度</span>
+          <div class="progress-summary"><b id="answeredCount">0/16</b><span>完成所有題目後，即可查看體質結果並領取行動表。</span></div>
+        </aside>
+      </div>
+
+      <div id="resultArea" class="result">
+        <div class="result-hero">
+          <div class="result-card">
+            <span id="resultBadge" class="badge"></span>
+            <h2 id="resultTitle" class="result-title"></h2>
+            <p id="resultDesc" class="result-desc"></p>
+          </div>
+        </div>
+
+        <div class="insights" id="insights"></div>
+
+        <div class="fortune">
+          <div><b>今日補漏卡</b><p id="fortuneText">點右邊抽一張行動提醒。</p></div>
+          <button class="btn btn-secondary" onclick="drawFortune()">抽卡</button>
+        </div>
+
+        <h3 style="color:var(--ocean);margin:24px 0 12px">本週堵漏任務：先做一個就好</h3>
+        <div class="missions" id="missions"></div>
+
+        <div class="reward-gate" id="rewardGate">
+          <div class="reward-steps" aria-label="領取行動表步驟"><div class="reward-step active" id="recordStep">1　傳送遊戲記錄</div><div class="reward-step" id="claimStep">2　按下領取</div><div class="reward-step" id="openStep">3　開啟行動表</div></div>
+          <h3>遊戲完成！先傳送這次的結果摘要</h3>
+          <p>只會傳送體質類型、主要漏財區與你選擇的任務，不包含逐題答案或分數。</p>
+          <div class="reward-actions"><button class="btn btn-secondary" id="sendGameRecordBtn" type="button" onclick="sendGameRecord()">傳送遊戲記錄</button><button class="btn btn-primary hide" id="claimActionPlanBtn" type="button" onclick="claimActionPlan()" disabled>領取 7 天補漏行動表</button></div>
+          <p class="reward-status" id="rewardStatus" role="status" aria-live="polite">傳送成功後，領取按鈕才會開啟。</p>
+          <p id="shareText" class="hide"></p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="resetQuiz()">再測一次</button>
+          <button class="btn btn-secondary" onclick="copyResult()">複製結果</button>
+          <button class="btn btn-secondary" onclick="saveLocal(true)">儲存本機</button>
+          <button class="btn btn-ghost" onclick="exportBackup()">下載備份</button>
+          <a class="btn btn-ghost" href="risk-benz/index.html">需要協助，預約聊聊</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="design">
+      <div class="section-title">
+        <div>
+          <h2>錢最常從這四個地方漏掉</h2>
+          <p>測驗會從日常花費、情緒消費、風險準備與人生目標四個角度，幫你看見最需要先補的地方。</p>
+        </div>
+      </div>
+      <div class="note-grid">
+        <div class="note"><h3>① 日常小漏水</h3><p>像是訂閱、自動扣款、外送、咖啡、手搖飲，單筆不大，但累積起來很有感。</p></div>
+        <div class="note"><h3>② 心情一來就花</h3><p>壓力大、看到特價或限時優惠時，很容易先買再說，買完才覺得其實不一定需要。</p></div>
+        <div class="note"><h3>③ 風險突然破洞</h3><p>沒有預備金、保障不清楚、分期或負債壓力，都可能讓辛苦存下來的錢被迫流走。</p></div>
+        <div class="note"><h3>④ 錢沒有方向</h3><p>知道要存錢，但不知道為了什麼存、每月該存多少，錢就容易被眼前的事帶走。</p></div>
+      </div>
+      <details>
+        <summary>查看遊戲中的 16 道生活題</summary>
+        <ol id="questionList"></ol>
+      </details>
+    </section>
+
+    <div id="rewardContent" hidden>
+    <section class="panel" id="action-plan">
+      <div class="section-title">
+        <div>
+          <h2>7 天補漏行動表</h2>
+          <p>每天只做一件小事就好。重點不是突然變得很會理財，而是先讓錢不要再默默流走。</p>
+        </div>
+        <button class="btn btn-secondary" onclick="copyActionPlan()">複製行動表</button>
+      </div>
+      <div class="table-wrap">
+        <table class="action-table" aria-label="7 天補漏行動表">
+          <thead>
+            <tr><th>天數</th><th>今天補哪裡</th><th>要做的事</th><th>完成後你會得到</th><th>完成</th></tr>
+          </thead>
+          <tbody id="actionPlanRows"></tbody>
+        </table>
+      </div>
+      <div class="backup-note"><strong>使用方式：</strong>每天花 10–15 分鐘完成一格。做不到也沒關係，隔天接著做；你不是落後，只是在把錢慢慢補回來。</div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>下一步，選一個適合你的方式</h2>
+        <p>想先釐清自己的狀況，可以預約財顧芸一對一聊聊；想用完整方法開始整理，就直接登記金錢整理工作坊。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="cta-choice cta-consult" href="consultation.html#booking" aria-label="前往預約財顧芸一對一諮詢">
+          <span class="cta-choice-label">一對一諮詢</span><strong>與財顧芸預約</strong><small>帶著測驗結果，一起找出最值得先整理的財務問題。</small>
+        </a>
+        <a class="cta-choice cta-workshop" href="https://reurl.cc/pYXk74" aria-label="前往金錢整理工作坊報名頁">
+          <span class="cta-choice-label">課程報名</span><strong>登記金錢整理工作坊</strong><small>用完整步驟整理金錢，建立可以持續執行的方法。</small>
+        </a>
+        <div class="cta-utility">
+          <button class="btn btn-secondary" onclick="startQuiz()">回到測驗</button>
+          <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="https://lin.ee/uMYPHQc">加入 LINE@ 詢問</a>
+        </div>
+      </div>
+    </section>
+    </div>
+  </div>
+  <div id="toast" class="toast">已複製</div>
+
+  <script>
+    const STORAGE_KEY = 'leakMoneyQuizGame:v3';
+    const LEGACY_STORAGE_KEYS = ['leakMoneyQuizGame:v2'];
+    const BACKUP_VERSION = 3;
+    const OPTIONS = [
+      {score:0,label:'已掌控',hint:'我有固定做，而且大致清楚。'},
+      {score:1,label:'偶爾發生',hint:'有時會這樣，但還不算嚴重。'},
+      {score:2,label:'經常發生',hint:'這已經是常態，會影響存錢。'},
+      {score:3,label:'幾乎總是',hint:'我很有感，這正是我的痛點。'}
+    ];
+    const CATS = {
+      cash:{name:'日常滲漏',emoji:'💧',color:'#2e8a86'},
+      emotion:{name:'情緒消費',emoji:'🛍️',color:'#b86561'},
+      risk:{name:'風險破口',emoji:'🛡️',color:'#0f4d63'},
+      goal:{name:'目標迷航',emoji:'🧭',color:'#c79a3e'}
+    };
+    const QUESTIONS = [
+      {cat:'cash',q:'月底看帳戶時，我常常想：「我的錢到底去哪了？」'},
+      {cat:'cash',q:'我想記帳，但常常三天打魚、兩天曬網。'},
+      {cat:'cash',q:'我有一些訂閱、自動扣款或小額固定支出，平常很少檢查。'},
+      {cat:'cash',q:'便利商店、外送、咖啡、手搖飲這類小錢，常常不知不覺累積很多。'},
+      {cat:'emotion',q:'壓力大、心情不好時，我會用購物或吃喝來安慰自己。'},
+      {cat:'emotion',q:'看到限時折扣、直播優惠、買一送一，我很容易先下單再說。'},
+      {cat:'emotion',q:'收入增加後，我的生活開銷也跟著升級，很難真正多存下來。'},
+      {cat:'emotion',q:'我常常買完才發現，這筆消費其實沒有那麼必要。'},
+      {cat:'risk',q:'我沒有準備 3–6 個月生活費的緊急預備金，或金額不確定。'},
+      {cat:'risk',q:'我不太清楚自己的醫療、意外、壽險保障是否足夠。'},
+      {cat:'risk',q:'我有信用卡分期、循環利息、親友借貸或其他高壓負債。'},
+      {cat:'risk',q:'如果我或主要收入者突然停工 1–2 個月，家庭現金流會很緊張。'},
+      {cat:'goal',q:'我知道要存錢，但沒有清楚寫下短期、中期、退休或家庭目標。'},
+      {cat:'goal',q:'我的錢沒有分清楚任務：哪些要保命、哪些要投資、哪些才是餘裕加速。'},
+      {cat:'goal',q:'家裡誰管錢、怎麼討論錢、遇到風險誰決定，還沒有明確共識。'},
+      {cat:'goal',q:'我常常只處理眼前帳單，很少回頭檢查財務藍圖與人生方向。'}
+    ];
+    const RESULT_COPY = {
+      steady:{badge:'🌿 低漏水',title:'穩健守財型',desc:'你的財務水位目前相對穩定，已經具備基礎覺察。下一步不是更用力省錢，而是建立固定巡檢：每季檢查現金流、保障、目標與配置順序。',missions:['每季固定一次財務巡檢','把自動儲蓄率提高 1%','檢查三錢配置是否仍符合人生階段']},
+      cash:{badge:'💧 日常滲漏',title:'錢包小水滴型',desc:'你不是一次花掉大錢，而是被小額支出、訂閱、自動扣款與沒有記錄的日常消費慢慢流走。先不用責備自己，先把看不見的水滴照亮。',missions:['今晚圈出 3 個自動扣款','選一項本週暫停或降級','設定本週零用金上限並追蹤 7 天']},
+      emotion:{badge:'🛍️ 情緒消費',title:'療癒購物型',desc:'你的漏財點常跟心情、壓力與即時獎勵有關。購物不是錯，但需要先讓情緒被照顧，再讓錢包被保護。',missions:['建立 24 小時冷靜清單','把購物分成必要、療癒、衝動三類','安排一個不花錢的療癒活動']},
+      risk:{badge:'🛡️ 風險破口',title:'風險破口型',desc:'真正的漏財不一定來自花太多，而是一次意外、停工、醫療或負債壓力，就可能讓多年累積被迫中斷。你最需要先把地基補起來。',missions:['估算緊急預備金目前有幾個月','列出所有保單與保障項目','整理信用卡與分期餘額，先處理利息最高者']},
+      goal:{badge:'🧭 目標迷航',title:'目標迷航型',desc:'你不是不努力，而是錢還沒有被分配任務。當目標不清楚，錢很容易被眼前需求牽走；先畫出航線圖，行動才會穩。',missions:['寫下 1 年、5 年、退休後三個目標','把其中一個目標換算成每月金額','用保命錢、投資錢、投機錢重新分類帳戶']},
+      mixed:{badge:'🌊 多點漏水',title:'多孔漏水型',desc:'你的漏財不是單一原因，而是幾個小洞一起影響現金流。不要急著一次全改，先選分數最高的一個區塊止血，效果會最明顯。',missions:['先處理最高分區塊的一個洞','連續 7 天記錄最容易漏財的場景','找一位可信任的人一起檢視現金流']}
+    };
+    const FORTUNES = [
+      '錢不是被你花掉，而是需要被重新分配任務。',
+      '先堵小洞，再談大夢想；每天少漏一點，安全感就多一點。',
+      '不要用意志力理財，用流程保護自己。',
+      '真正的存錢，不是委屈自己，而是把錢留給更重要的未來。',
+      '先求安穩，再求成長，最後才用餘裕加速。',
+      '看見問題，就是財務整理的第一步。'
+    ];
+    const ACTION_PLAN = [
+      {day:1,focus:'先看見錢流向',task:'打開最近 30 天的銀行、信用卡或電子支付紀錄，圈出 5 筆你已經不記得的消費。',gain:'知道錢最常從哪裡開始漏。'},
+      {day:2,focus:'整理固定小漏水',task:'列出所有訂閱、自動扣款、會員費與分期付款，取消或降級 1 項最不常用的支出。',gain:'每月先止住一個固定漏水點。'},
+      {day:3,focus:'幫衝動消費踩煞車',task:'建立「想買清單」。今天開始，非必要消費先放進清單，至少等 24 小時再決定。',gain:'把想買跟需要分開，錢包比較不會被情緒牽走。'},
+      {day:4,focus:'幫每一筆錢分任務',task:'把錢分成生活費、保命錢、未來錢、開心錢四類。先不用完美，今天只要寫下每類的用途。',gain:'錢有任務後，比較不會全部混在一起花掉。'},
+      {day:5,focus:'補上風險安全墊',task:'算出你目前的緊急預備金可以撐幾個月。若不足 1 個月，先設定第一階段目標：存到 1 個月生活費。',gain:'遇到突發狀況時，心裡會更穩。'},
+      {day:6,focus:'把目標換成每月金額',task:'寫下一個 1 年內想完成的財務目標，例如旅遊、進修、家庭預備金，換算成每月要存多少。',gain:'目標不再只是想法，而是每月能執行的數字。'},
+      {day:7,focus:'做一次溫柔回顧',task:'回看前 6 天，選出最常讓你漏財的一個場景，替下週訂一條簡單規則。',gain:'找到最值得維持的小習慣，讓改變可以繼續。'}
+    ];
+
+    let index = 0;
+    let answers = Array(QUESTIONS.length).fill(null);
+    let lastResult = null;
+    let missionsDone = {};
+    let actionDone = {};
+    let currentFortune = '';
+    let gameRecordSent = false;
+    let actionPlanClaimed = false;
+    let recordMessageId = '';
+
+    function startQuiz(){
+      document.getElementById('game').scrollIntoView({behavior:'smooth', block:'start'});
+      document.getElementById('quizArea').classList.remove('hide');
+      document.getElementById('resultArea').classList.remove('active');
+      renderQuestion();
+      saveLocal(false);
+    }
+    function renderQuestion(){
+      const q = QUESTIONS[index];
+      const cat = CATS[q.cat];
+      document.getElementById('questionKicker').textContent = `${cat.emoji} ${cat.name}｜第 ${index+1} / ${QUESTIONS.length} 題`;
+      document.getElementById('questionTitle').textContent = q.q;
+      const area = document.getElementById('answerArea');
+      area.innerHTML = OPTIONS.map(opt => `
+        <label class="answer ${answers[index]===opt.score?'selected':''}">
+          <input type="radio" name="answer" value="${opt.score}" ${answers[index]===opt.score?'checked':''} onchange="selectAnswer(${opt.score})">
+          <div><strong>${opt.label}</strong><span>${opt.hint}</span></div>
+        </label>`).join('');
+      document.getElementById('prevBtn').disabled = index === 0;
+      document.getElementById('nextBtn').textContent = index === QUESTIONS.length-1 ? '看我的體質 →' : '下一題 →';
+      document.getElementById('nextBtn').classList.toggle('btn-primary', answers[index] !== null);
+      updateProgress();
+    }
+    function renderActionPlan(){
+      const body = document.getElementById('actionPlanRows');
+      if(!body) return;
+      body.innerHTML = ACTION_PLAN.map(item => {
+        const key = `day${item.day}`;
+        return `<tr>
+          <td data-label="天數"><span class="day-pill">Day ${item.day}</span></td>
+          <td data-label="今天補哪裡"><strong>${escapeHtml(item.focus)}</strong></td>
+          <td data-label="要做的事">${escapeHtml(item.task)}</td>
+          <td data-label="完成後你會得到">${escapeHtml(item.gain)}</td>
+          <td data-label="完成"><label><input type="checkbox" ${actionDone[key]?'checked':''} onchange="actionDayChecked(this,'${key}')"> 已完成</label></td>
+        </tr>`;
+      }).join('');
+    }
+    function selectAnswer(score){
+      answers[index] = score;
+      renderQuestion();
+      saveLocal(false);
+    }
+    function nextQuestion(){
+      if(answers[index] === null){ showToast('請先選擇一個最接近的答案'); return; }
+      if(index < QUESTIONS.length-1){ index++; renderQuestion(); saveLocal(false); }
+      else { showResult(); }
+    }
+    function prevQuestion(){ if(index>0){ index--; renderQuestion(); saveLocal(false); } }
+    function updateProgress(){
+      const answered = answers.filter(v=>v!==null).length;
+      const pct = Math.round(answered / QUESTIONS.length * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('answeredCount').textContent = `${answered}/${QUESTIONS.length}`;
+    }
+    function getScores(){
+      const catScores = {cash:0, emotion:0, risk:0, goal:0};
+      QUESTIONS.forEach((q,i)=>{ catScores[q.cat] += answers[i] || 0; });
+      const total = Object.values(catScores).reduce((a,b)=>a+b,0);
+      return {catScores,total,max:QUESTIONS.length*3};
+    }
+    function renderCats(){
+      const {catScores} = getScores();
+      document.getElementById('categoryList').innerHTML = Object.entries(CATS).map(([key,cat])=>{
+        const pct = Math.round((catScores[key] || 0) / 12 * 100);
+        return `<div class="cat-row"><span>${cat.emoji} ${cat.name}</span><div class="cat-bar"><i style="width:${pct}%;background:${cat.color}"></i></div><b>${catScores[key]||0}</b></div>`
+      }).join('');
+    }
+    function pickType(catScores,total){
+      if(total <= 10) return 'steady';
+      const entries = Object.entries(catScores).sort((a,b)=>b[1]-a[1]);
+      if(entries[0][1] - entries[1][1] <= 2 && total >= 22) return 'mixed';
+      return entries[0][0];
+    }
+    function levelText(total){
+      if(total <= 12) return '低漏水｜保持巡檢';
+      if(total <= 24) return '微漏水｜開始補洞';
+      if(total <= 36) return '明顯漏水｜優先止血';
+      return '高度漏水｜先穩住現金流';
+    }
+    function showResult(options = {}){
+      const {scroll = true, skipSave = false} = options;
+      const {catScores,total,max} = getScores();
+      const type = pickType(catScores,total);
+      const result = RESULT_COPY[type];
+      lastResult = {type,result,total,max,catScores};
+      document.getElementById('quizArea').classList.add('hide');
+      document.getElementById('resultArea').classList.add('active');
+      document.getElementById('resultBadge').textContent = result.badge;
+      document.getElementById('resultTitle').textContent = result.title;
+      document.getElementById('resultDesc').textContent = result.desc;
+      const sorted = Object.entries(catScores).sort((a,b)=>b[1]-a[1]);
+      document.getElementById('insights').innerHTML = sorted.slice(0,3).map(([key,score],i)=>`<div class="insight"><b>${i===0?'最需要補：':'次要觀察：'}${CATS[key].emoji} ${CATS[key].name}</b><p>${catHint(key,score)}</p></div>`).join('');
+      document.getElementById('missions').innerHTML = result.missions.map((m,i)=>`<div class="mission"><label><input type="checkbox" ${missionsDone[m]?'checked':''} onchange="missionChecked(this,'${escapeAttr(m)}')"><div><strong>任務 ${i+1}</strong><span>${m}</span></div></label></div>`).join('');
+      document.getElementById('fortuneText').textContent = currentFortune || '點右邊抽一張行動提醒。';
+      updateShareText();
+      updateRewardGate();
+      if(scroll) document.getElementById('resultArea').scrollIntoView({behavior:'smooth',block:'start'});
+      if(!skipSave) saveLocal(false);
+    }
+    function catHint(key,score){
+      const high = score >= 8;
+      const mid = score >= 5;
+      const text = {
+        cash: high?'建議先檢查訂閱、自動扣款與小額消費。': mid?'可以用 7 天記錄法提高覺察。':'目前日常支出相對可控。',
+        emotion: high?'建議建立購物冷靜期與替代療癒方式。': mid?'留意壓力和消費之間的連動。':'情緒消費影響相對低。',
+        risk: high?'建議優先建立預備金與保障盤點。': mid?'可以安排一次保障與負債檢視。':'風險地基目前相對穩。',
+        goal: high?'建議把人生目標轉成每月金額與配置順序。': mid?'可以補上短中長期目標。':'目標方向相對清楚。'
+      };
+      return text[key];
+    }
+    function missionChecked(el,mission){
+      missionsDone[mission] = el.checked;
+      updateShareText();
+      saveLocal(false);
+      if(el.checked) showToast('很好，先做一個就有改變');
+    }
+    function actionDayChecked(el,key){
+      actionDone[key] = el.checked;
+      saveLocal(false);
+      if(el.checked) showToast('已記錄完成，做得很好');
+    }
+    function getSelectedMission(){
+      if(!lastResult) return '';
+      return lastResult.result.missions.find(m => missionsDone[m]) || lastResult.result.missions[0];
+    }
+    function updateShareText(mission=''){
+      if(!lastResult) return;
+      const top = Object.entries(lastResult.catScores).sort((a,b)=>b[1]-a[1])[0][0];
+      const action = mission || getSelectedMission();
+      document.getElementById('shareText').textContent = `我的漏財體質是「${lastResult.result.title}」。目前最需要補的是「${CATS[top].name}」。本週我先做：${action}。`;
+    }
+    function drawFortune(){
+      currentFortune = FORTUNES[Math.floor(Math.random()*FORTUNES.length)];
+      document.getElementById('fortuneText').textContent = currentFortune;
+      saveLocal(false);
+      showToast('已抽出補漏卡');
+    }
+    function copyText(text, successMsg){
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(text).then(()=>showToast(successMsg)).catch(()=>fallbackCopy(text, successMsg));
+      }else{
+        fallbackCopy(text, successMsg);
+      }
+    }
+    function fallbackCopy(text, successMsg){
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+    function copyResult(){
+      const text = document.getElementById('shareText').textContent;
+      copyText(text, '結果已複製');
+    }
+    function copyActionPlan(){
+      const text = ACTION_PLAN.map(item => `Day ${item.day}｜${item.focus}\n要做的事：${item.task}\n完成後：${item.gain}`).join('\n\n');
+      copyText(`7 天補漏行動表\n\n${text}`, '7 天行動表已複製');
+    }
+
+    function topCategoryKey(){
+      if(!lastResult) return '';
+      return Object.entries(lastResult.catScores).sort((a,b)=>b[1]-a[1])[0][0];
+    }
+    function updateRewardGate(){
+      const sendBtn = document.getElementById('sendGameRecordBtn');
+      const claimBtn = document.getElementById('claimActionPlanBtn');
+      const status = document.getElementById('rewardStatus');
+      const content = document.getElementById('rewardContent');
+      if(!sendBtn || !claimBtn || !status || !content) return;
+      sendBtn.disabled = gameRecordSent;
+      sendBtn.textContent = gameRecordSent ? '記錄已傳送' : '傳送遊戲記錄';
+      sendBtn.classList.toggle('hide', gameRecordSent);
+      claimBtn.disabled = !gameRecordSent || actionPlanClaimed;
+      claimBtn.classList.toggle('hide', !gameRecordSent || actionPlanClaimed);
+      document.getElementById('recordStep').className = 'reward-step ' + (gameRecordSent ? 'done' : 'active');
+      document.getElementById('claimStep').className = 'reward-step ' + (actionPlanClaimed ? 'done' : (gameRecordSent ? 'active' : ''));
+      document.getElementById('openStep').className = 'reward-step ' + (actionPlanClaimed ? 'done' : '');
+      status.className = 'reward-status' + (gameRecordSent ? ' success' : '');
+      status.textContent = actionPlanClaimed ? '已領取，7 天補漏行動表已顯示在下方。' : (gameRecordSent ? '記錄傳送成功，請按「領取 7 天補漏行動表」。' : '傳送成功後，領取按鈕才會開啟。');
+      content.hidden = !actionPlanClaimed;
+    }
+    async function sendGameRecord(){
+      if(!lastResult){ showToast('請先完成遊戲'); return; }
+      if(gameRecordSent){ updateRewardGate(); return; }
+      const sendBtn = document.getElementById('sendGameRecordBtn');
+      const status = document.getElementById('rewardStatus');
+      sendBtn.disabled = true;
+      status.className = 'reward-status';
+      status.textContent = '正在傳送遊戲記錄，請稍等…';
+      const top = topCategoryKey();
+      const mission = getSelectedMission();
+      const clientKey = 'leak_money_quiz_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8);
+      const message = `完成漏財體質遊戲｜體質：${lastResult.result.title}｜主要漏財區：${CATS[top].name}｜本週任務：${mission}`;
+      try{
+        const response = await fetch('/api/client-interactions', {method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({client_key:clientKey,client_name:'匿名遊戲訪客',source_page:'/leak-money-quiz-game.html',interaction_type:'漏財遊戲完成',customer:{},message,payload:{capture_kind:'leak_money_quiz_completion',result_type:lastResult.type,result_title:lastResult.result.title,top_category:CATS[top].name,selected_mission:mission,completed_at:new Date().toISOString(),source_url:location.href}})});
+        const output = await response.json().catch(()=>({}));
+        if(!response.ok || output.success === false) throw new Error(output.error || output.message || '傳送失敗');
+        gameRecordSent = true;
+        actionPlanClaimed = false;
+        recordMessageId = String(output.messageId || output.item?.id || '');
+        updateRewardGate();
+        saveLocal(false);
+        showToast('遊戲記錄已傳送');
+      }catch(error){
+        sendBtn.disabled = false;
+        status.className = 'reward-status error';
+        status.textContent = '傳送失敗，請確認網路後再試一次。';
+        console.warn('Game record send failed:', error);
+      }
+    }
+    function claimActionPlan(){
+      if(!gameRecordSent){ showToast('請先傳送遊戲記錄'); return; }
+      actionPlanClaimed = true;
+      updateRewardGate();
+      saveLocal(false);
+      document.getElementById('action-plan').scrollIntoView({behavior:'smooth',block:'start'});
+      showToast('已領取 7 天補漏行動表');
+    }
+    function resetQuiz(){
+      index = 0;
+      answers = Array(QUESTIONS.length).fill(null);
+      lastResult = null;
+      missionsDone = {};
+      currentFortune = '';
+      gameRecordSent = false;
+      actionPlanClaimed = false;
+      recordMessageId = '';
+      document.getElementById('quizArea').classList.remove('hide');
+      document.getElementById('resultArea').classList.remove('active');
+      updateRewardGate();
+      renderQuestion();
+      saveLocal(false);
+      showToast('已重新開始');
+      document.getElementById('game').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function buildState(){
+      const resultVisible = document.getElementById('resultArea')?.classList.contains('active') || false;
+      return {
+        app:'leak_money_quiz_game',
+        version:BACKUP_VERSION,
+        savedAt:new Date().toISOString(),
+        index,
+        answers,
+        resultVisible,
+        missionsDone,
+        actionDone,
+        currentFortune,
+        gameRecordSent,
+        actionPlanClaimed,
+        recordMessageId,
+        completed:answers.every(v=>v!==null),
+        shareText:document.getElementById('shareText')?.textContent || ''
+      };
+    }
+    function saveLocal(manual = false){
+      try{
+        const state = buildState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSaveStatus(state.savedAt);
+        if(manual) showToast('已儲存到本機瀏覽器');
+      }catch(err){
+        console.warn('Local save failed:', err);
+        if(manual) showToast('本機儲存失敗，請改用下載備份');
+      }
+    }
+    function readLocal(){
+      try{
+        const keys = [STORAGE_KEY, ...LEGACY_STORAGE_KEYS];
+        for(const key of keys){
+          const raw = localStorage.getItem(key);
+          if(raw) return JSON.parse(raw);
+        }
+        return null;
+      }catch(err){
+        console.warn('Local read failed:', err);
+        return null;
+      }
+    }
+    function updateSaveStatus(savedAt){
+      const el = document.getElementById('saveStatus');
+      if(!el) return;
+      let stamp = savedAt;
+      if(!stamp){
+        const local = readLocal();
+        stamp = local?.savedAt;
+      }
+      if(!stamp){ el.textContent = '尚未儲存'; return; }
+      const date = new Date(stamp);
+      if(Number.isNaN(date.getTime())){ el.textContent = '已儲存'; return; }
+      el.textContent = `已儲存：${date.toLocaleString('zh-TW', {hour12:false})}`;
+    }
+    function normalizeAnswers(input){
+      if(!Array.isArray(input) || input.length !== QUESTIONS.length) return null;
+      const normalized = input.map(v => {
+        if(v === null || typeof v === 'undefined') return null;
+        const num = Number(v);
+        return Number.isInteger(num) && num >= 0 && num <= 3 ? num : '__invalid__';
+      });
+      return normalized.includes('__invalid__') ? null : normalized;
+    }
+    function validateState(state){
+      if(!state || typeof state !== 'object') return false;
+      if(normalizeAnswers(state.answers) === null) return false;
+      if(typeof state.index !== 'number' || state.index < 0 || state.index >= QUESTIONS.length) return false;
+      return true;
+    }
+    function applyState(state, options = {}){
+      const {fromImport = false, silent = false} = options;
+      if(!validateState(state)){
+        showToast('備份格式不正確，無法還原');
+        return false;
+      }
+      answers = normalizeAnswers(state.answers);
+      index = Math.min(Math.max(Math.floor(state.index), 0), QUESTIONS.length - 1);
+      missionsDone = state.missionsDone && typeof state.missionsDone === 'object' ? state.missionsDone : {};
+      actionDone = state.actionDone && typeof state.actionDone === 'object' ? state.actionDone : {};
+      currentFortune = typeof state.currentFortune === 'string' ? state.currentFortune : '';
+      gameRecordSent = state.gameRecordSent === true;
+      actionPlanClaimed = gameRecordSent && state.actionPlanClaimed === true;
+      recordMessageId = typeof state.recordMessageId === 'string' ? state.recordMessageId : '';
+      lastResult = null;
+      renderActionPlan();
+
+      if(state.resultVisible && answers.every(v=>v!==null)){
+        showResult({scroll:false, skipSave:true});
+      }else{
+        document.getElementById('quizArea').classList.remove('hide');
+        document.getElementById('resultArea').classList.remove('active');
+        renderQuestion();
+      }
+      updateRewardGate();
+      updateSaveStatus(state.savedAt);
+      if(fromImport){
+        saveLocal(false);
+        if(!silent) showToast('已還原備份並儲存到本機');
+      }else if(!silent){
+        showToast('已載入上次本機進度');
+      }
+      return true;
+    }
+    function loadLocalSave(){
+      const state = readLocal();
+      if(state && validateState(state)){
+        const hasProgress = state.answers.some(v=>v!==null) || state.resultVisible || state.currentFortune || Object.values(state.actionDone || {}).some(Boolean);
+        if(hasProgress) applyState(state, {silent:false});
+        else updateSaveStatus(state.savedAt);
+      }else{
+        updateSaveStatus();
+      }
+    }
+    function exportBackup(){
+      const state = buildState();
+      state.exportedAt = new Date().toISOString();
+      try{
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSaveStatus(state.savedAt);
+      }catch(err){
+        console.warn('Local save before export failed:', err);
+      }
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0,19).replace(/[T:]/g,'-');
+      a.href = url;
+      a.download = `漏財體質問卷備份-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載備份 JSON');
+    }
+    function importBackup(event){
+      const file = event.target.files && event.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(){
+        try{
+          const state = JSON.parse(String(reader.result || ''));
+          applyState(state, {fromImport:true});
+        }catch(err){
+          console.warn('Import failed:', err);
+          showToast('讀取失敗，請確認是 JSON 備份檔');
+        }finally{
+          event.target.value = '';
+        }
+      };
+      reader.onerror = function(){
+        showToast('讀取失敗，請重新選擇備份檔');
+        event.target.value = '';
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+    function clearLocalSave(){
+      const ok = confirm('確定要清除這個瀏覽器裡的本機儲存紀錄嗎？已下載的 JSON 備份不會被刪除。');
+      if(!ok) return;
+      try{
+        localStorage.removeItem(STORAGE_KEY);
+        updateSaveStatus(null);
+        const status = document.getElementById('saveStatus');
+        if(status) status.textContent = '尚未儲存';
+        showToast('已清除本機儲存紀錄');
+      }catch(err){
+        console.warn('Clear local save failed:', err);
+        showToast('清除失敗，可能是瀏覽器限制');
+      }
+    }
+    function showToast(msg){
+      const t = document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),1900);
+    }
+    function escapeHtml(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+    function escapeAttr(str){return escapeHtml(str)}
+    function initDesign(){
+      document.getElementById('questionList').innerHTML = QUESTIONS.map((q,i)=>`<li><strong>${CATS[q.cat].name}</strong>｜${q.q}</li>`).join('');
+      renderActionPlan();
+      renderQuestion();
+      loadLocalSave();
+      updateRewardGate();
+    }
+    initDesign();
+  </script>
+  <script src="public-assets/js/fuyun-cursor.js" defer></script>
+  <script src="site-feedback-widget.js" defer></script>
+</body>
+</html>
+
+
+

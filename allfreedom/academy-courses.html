@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head><script src="offline/shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財顧芸｜課程活動總覽</title>
+
+
+<style>
+:root {
+  --cream: #FAF8F3;
+  --warm: #F3EEE4;
+  --sand: #E5DDD0;
+  --tan: #C8B89A;
+  --gold: #A8883A;
+  --gold-light: #F0E2BC;
+  --green: #4A7C5F;
+  --green-light: #D6EAE0;
+  --green-mid: #7BAF93;
+  --navy: #2B3D52;
+  --brown: #5A3D22;
+  --text: #2C1F0E;
+  --text-mid: #5C4A32;
+  --text-muted: #9C8468;
+  --white: #FFFFFF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(43,61,82,0.96);
+  backdrop-filter: blur(10px);
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+  border-bottom: 1px solid rgba(168,136,58,0.2);
+}
+.nav-left { display:flex; align-items:center; gap:14px; min-width:0; }
+.nav-back { display:inline-flex; align-items:center; gap:4px; color:#F0E2BC; text-decoration:none; font-size:12px; font-weight:700; border:1px solid rgba(240,226,188,.42); border-radius:999px; padding:5px 12px; white-space:nowrap; transition:background .2s,color .2s,border-color .2s; }
+.nav-back:hover { background:rgba(240,226,188,.14); color:#fff; border-color:#F0E2BC; }
+.nav-brand { position:relative; display:inline-flex; align-items:center; gap:4px; font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 700; color: #FAF8F3; letter-spacing: 1px; text-decoration:none; padding:6px 2px; transition: color .22s ease, transform .22s ease, text-shadow .22s ease; }
+.nav-brand em { color: #C8A95A; font-style: normal; transition: color .22s ease; }
+.nav-brand::after { content:''; position:absolute; left:2px; right:2px; bottom:2px; height:1px; background:linear-gradient(90deg, transparent, #C8A95A, transparent); transform:scaleX(0); transform-origin:center; opacity:0; transition: transform .24s ease, opacity .24s ease; }
+.nav-brand:hover, .nav-brand:focus-visible { color:#fff; transform:translateY(-2px); text-shadow:0 8px 18px rgba(200,169,90,.28); outline:none; }
+.nav-brand:hover em, .nav-brand:focus-visible em { color:#F0E2BC; }
+.nav-brand:hover::after, .nav-brand:focus-visible::after { transform:scaleX(1); opacity:1; }
+.nav-tabs { display: flex; gap: 4px; list-style: none; }
+.nav-tabs a { display: block; font-size: 12px; color: rgba(250,248,243,0.6); text-decoration: none; letter-spacing: 0.5px; padding: 6px 14px; border-radius: 16px; transition: background 0.2s, color 0.2s; }
+.nav-tabs a:hover { background: rgba(168,136,58,0.18); color: #C8A95A; }
+.hero { background: var(--navy); padding: 80px 32px 64px; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(74,124,95,0.15) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 80% 90%, rgba(168,136,58,0.1) 0%, transparent 60%); }
+.hero-kana { position: relative; display: inline-block; font-size: 11px; letter-spacing: 5px; color: var(--green-mid); border: 1px solid rgba(123,175,147,0.4); padding: 5px 18px; border-radius: 20px; margin-bottom: 24px; animation: up 0.7s ease both; }
+.hero h1 { position: relative; font-family: 'Noto Serif TC', serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 700; color: #FAF8F3; line-height: 1.4; margin-bottom: 14px; animation: up 0.7s 0.1s ease both; }
+.hero h1 span { color: #C8A95A; }
+.hero-sub { position: relative; font-size: 14px; color: rgba(250,248,243,0.55); line-height: 2; max-width: 500px; margin: 0 auto 40px; animation: up 0.7s 0.2s ease both; }
+.hero-pills { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; animation: up 0.7s 0.3s ease both; }
+.hero-pill { font-size: 11px; padding: 5px 14px; border-radius: 14px; border: 1px solid rgba(123,175,147,0.35); color: rgba(250,248,243,0.7); background: rgba(74,124,95,0.12); letter-spacing: 0.5px; }
+.zone { padding: 64px 24px; max-width: 1120px; margin: 0 auto; }
+.zone-header { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 40px; padding-bottom: 16px; border-bottom: 1px solid var(--sand); }
+.zone-num { font-family: 'Noto Serif TC', serif; font-size: 3rem; font-weight: 700; line-height: 1; color: var(--sand); letter-spacing: -2px; }
+.zone-label { font-size: 11px; letter-spacing: 3px; margin-bottom: 4px; }
+.zone-title { font-family: 'Noto Serif TC', serif; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.z1 .zone-label { color: var(--green); } .z1 .zone-title { color: var(--navy); }
+.z2 .zone-label { color: var(--gold); } .z2 .zone-title { color: var(--brown); }
+.z3 .zone-label { color: var(--navy); } .z3 .zone-title { color: var(--navy); }
+.band-warm { background: var(--warm); }
+.band-white { background: #FFF; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.cards-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card { background: var(--white); border: 1px solid var(--sand); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s, box-shadow 0.25s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(74,124,95,0.1); }
+.course-card-posters { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; padding:12px 12px 0; background:#fff; }
+.course-card-posters a { display:block; overflow:hidden; border-radius:12px; border:1px solid var(--sand); background:linear-gradient(145deg,#FFFDF8,#F3EEE4); }
+.course-card-posters img { display:block; width:100%; aspect-ratio:3/4; object-fit:contain; background:#FFFDF8; transition:transform .2s ease; }
+.course-card-posters a:hover img { transform:scale(1.025); }
+.course-card-posters a.is-image-unavailable { min-height:180px; display:grid; place-items:center; padding:20px; text-align:center; color:var(--text-muted); cursor:default; }
+.course-card-posters a.is-image-unavailable::after { content:"請參考下方課程介紹"; font-size:12px; line-height:1.7; letter-spacing:.08em; }
+.course-card-posters a.is-image-unavailable img { display:none; }
+.card-stripe { height: 5px; width: 100%; }
+.stripe-green { background: linear-gradient(90deg, var(--green), var(--green-mid)); }
+.stripe-gold  { background: linear-gradient(90deg, var(--gold), #C8A95A); }
+.stripe-navy  { background: linear-gradient(90deg, var(--navy), #3A5470); }
+.card-top { padding: 20px 20px 16px; flex: 1; }
+.card-type { font-size: 10px; letter-spacing: 2.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.course-auto-tags { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+.course-auto-tag { display:inline-flex; align-items:center; min-height:25px; padding:3px 10px; border-radius:999px; background:#EEF5F1; border:1px solid #CFE2D8; color:#35684D; font-size:11px; font-weight:800; letter-spacing:.3px; }
+.course-auto-tag.is-free { background:#FFF4D8; border-color:#E7CA7B; color:#795A13; }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dot-green { background: var(--green); } .dot-gold { background: var(--gold); } .dot-navy { background: var(--navy); }
+.card-name { font-family: 'Noto Serif TC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); line-height: 1.5; margin-bottom: 6px; }
+.card-slogan { font-size: 12px; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--sand); }
+.meta { display: flex; flex-direction: column; gap: 7px; }
+.meta-row { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text-mid); }
+.meta-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--gold); margin-top: 1px; }
+.meta-row b { color: var(--text); font-weight: 500; }
+.tbd { color: var(--tan); font-style: italic; }
+.card-highlights { padding: 14px 20px; background: var(--cream); border-top: 1px solid var(--sand); }
+.hl-label { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 8px; }
+.hl-list { display: flex; flex-direction: column; gap: 5px; }
+.hl-item { display: flex; gap: 7px; font-size: 12px; color: var(--text-mid); line-height: 1.5; }
+.hl-num { min-width: 18px; height: 18px; background: var(--green-light); color: var(--green); border-radius: 50%; font-size: 10px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.hl-num-gold { background: var(--gold-light); color: var(--gold); }
+.hl-num-navy { background: #D8E4F0; color: var(--navy); }
+.card-audience { padding: 12px 20px; border-top: 1px solid var(--sand); }
+.aud-label { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 7px; }
+.aud-list { display: flex; flex-direction: column; gap: 4px; }
+.aud-item { display: flex; gap: 6px; font-size: 11px; color: var(--text-mid); align-items: flex-start; }
+.check { color: var(--green); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+.card-footer { padding: 12px 20px; border-top: 1px solid var(--sand); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.price { font-family: 'Noto Serif TC', serif; font-size: 1rem; font-weight: 700; color: var(--brown); }
+.price-note { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.past-badge { display: inline-block; font-size: 10px; letter-spacing: 1.5px; background: var(--gold-light); color: var(--gold); padding: 3px 10px; border-radius: 10px; border: 1px solid rgba(168,136,58,0.3); margin-bottom: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; letter-spacing: 0.5px; padding: 8px 18px; border-radius: 20px; border: none; cursor: pointer; text-decoration: none; transition: transform 0.15s, background 0.2s; font-family: 'Noto Sans TC', sans-serif; }
+.btn:hover { transform: scale(1.04); }
+.btn-green { background: var(--green); color: #fff; } .btn-green:hover { background: #3A6B4F; }
+.btn-gold { background: var(--brown); color: #FAF8F3; } .btn-gold:hover { background: #452E18; }
+.btn-navy { background: var(--navy); color: #FAF8F3; } .btn-navy:hover { background: #1E2D3E; }
+.btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--sand); font-size: 11px; padding: 6px 14px; }
+.btn svg { width: 12px; height: 12px; }
+.instructor-bar { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-top: 1px solid var(--sand); background: var(--warm); }
+.instr-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif TC', serif; font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.bg-green { background: var(--green); } .bg-gold { background: var(--gold); } .bg-navy { background: var(--navy); }
+.instr-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.instr-title { font-size: 11px; color: var(--text-muted); }
+.instr-certs { font-size: 10px; color: var(--green); letter-spacing: 0.5px; }
+.cta-band { background: var(--navy); padding: 64px 24px; text-align: center; }
+.cta-band h2 { font-family: 'Noto Serif TC', serif; font-size: 1.8rem; font-weight: 700; color: #FAF8F3; margin-bottom: 10px; line-height: 1.4; }
+.cta-band h2 span { color: #C8A95A; }
+.cta-band p { font-size: 13px; color: rgba(250,248,243,0.55); margin-bottom: 28px; line-height: 1.9; }
+.cta-band .btn { font-size: 14px; padding: 12px 32px; }
+footer { background: var(--brown); color: rgba(250,248,243,0.4); text-align: center; padding: 28px 24px; font-size: 11px; letter-spacing: 1px; line-height: 2; }
+footer strong { color: rgba(250,248,243,0.7); font-weight: 500; }
+@keyframes up { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+.reveal { opacity:0; transform:translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.in { opacity:1; transform:translateY(0); }
+.loading-zone { text-align:center; padding:2rem; color:var(--text-muted); font-size:13px; grid-column:1/-1; }
+.course-zone-hidden { display:none !important; }
+.spin { display:inline-block; width:22px; height:22px; border:2.5px solid var(--sand); border-top-color:var(--green); border-radius:50%; animation:sp 0.7s linear infinite; margin-bottom:8px; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.featured-event { background: linear-gradient(180deg, #FAF8F3 0%, #F3EEE4 100%); padding: 56px 24px; border-bottom: 1px solid var(--sand); }
+.featured-wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(280px, .9fr) minmax(320px, 1.1fr); gap: 28px; align-items: center; }
+.featured-poster { background: #fff; border: 1px solid var(--sand); border-radius: 20px; padding: 12px; box-shadow: 0 18px 42px rgba(43,61,82,.12); }
+.featured-poster img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.featured-poster.is-image-unavailable { min-height:280px; display:grid; place-items:center; text-align:center; color:var(--text-muted); }
+.featured-poster.is-image-unavailable::after { content:"請參考右側活動介紹"; font-size:13px; letter-spacing:.08em; }
+.featured-poster.is-image-unavailable img { display:none; }
+.featured-copy { background: #fff; border: 1px solid var(--sand); border-radius: 24px; padding: 30px; box-shadow: 0 16px 40px rgba(43,61,82,.08); }
+.featured-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); border: 1px solid rgba(168,136,58,.36); border-radius: 999px; padding: 6px 16px; font-size: 11px; font-weight: 700; letter-spacing: 2px; margin-bottom: 16px; }
+.featured-copy h2 { font-family: 'Noto Serif TC', serif; color: var(--navy); font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.35; margin-bottom: 10px; }
+.featured-copy h2 span { color: var(--gold); }
+.featured-lead { color: var(--text-muted); font-size: 14px; line-height: 2; margin-bottom: 20px; }
+.featured-meta { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 18px 0 22px; }
+.featured-meta div { background: #B37A4C; border: 1px solid rgba(255,255,255,.28); border-radius: 14px; padding: 11px 13px; color: #FFF8EA; font-size: 13px; line-height: 1.6; text-shadow: 0 1px 2px rgba(30,18,8,.24); }
+.featured-meta b { display: block; color: #FFFFFF; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 2px; font-weight: 900; }
+.featured-lists { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-bottom: 22px; }
+.featured-lists h3 { color: var(--navy); font-size: 14px; margin-bottom: 8px; }
+.featured-lists ul { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 13px; line-height: 1.9; }
+.featured-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.featured-note { margin-top: 12px; color: var(--tan); font-size: 12px; line-height: 1.7; }
+@media (max-width: 760px) { .featured-wrap { grid-template-columns: 1fr; } .featured-copy { padding: 22px; } .featured-meta, .featured-lists { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { nav{padding:0 14px;} .nav-left{gap:8px;} .nav-back{font-size:11px;padding:5px 9px;} .nav-brand{font-size:13px;} .nav-tabs { display: none; } .zone { padding: 48px 16px; } .hero { padding: 60px 20px 48px; } }
+
+/* Readability upgrade: larger text for course overview */
+body.academy-courses-page { font-size: 16px; line-height: 1.8; }
+.academy-courses-page .nav-back { font-size: 14px; padding: 7px 14px; font-weight: 800; }
+.academy-courses-page .nav-brand { font-size: 19px; font-weight: 800; }
+.academy-courses-page .nav-tabs a { font-size: 16px; color: rgba(250,248,243,.84); padding: 9px 18px; }
+.academy-courses-page .hero { padding: 104px 32px 88px; }
+.academy-courses-page .hero-kana { font-size: 15px; padding: 8px 24px; border-radius: 999px; color: #d6e9df; }
+.academy-courses-page .hero h1 { font-size: clamp(2.75rem, 5.8vw, 4.8rem); line-height: 1.25; margin-bottom: 22px; }
+.academy-courses-page .hero-sub { font-size: clamp(18px, 1.55vw, 24px); color: rgba(250,248,243,.82); max-width: 780px; line-height: 1.9; margin-bottom: 50px; }
+.academy-courses-page .hero-pills { gap: 12px; }
+.academy-courses-page .hero-pill { border: 1px solid rgba(255,238,191,.76); background:#FFF8E6; color:#193d36; font: inherit; font-size: 15px; font-weight: 900; padding: 9px 20px; border-radius: 999px; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,.08); transition: transform .16s ease, background .16s ease, color .16s ease, border-color .16s ease; }
+.academy-courses-page .hero-pill:hover, .academy-courses-page .hero-pill:focus-visible { transform: translateY(-1px); background:#fffdf4; border-color:#d2ae54; outline: 3px solid rgba(200,169,90,.28); outline-offset: 2px; }
+.academy-courses-page .hero-pill.is-active { background:#2f6f55; color:#fff; border-color:#2f6f55; }
+.academy-courses-page .course-filter-status { margin: 18px auto 0; color: rgba(250,248,243,.88); font-size: 15px; font-weight: 800; }
+.academy-courses-page .course-search { width:min(720px, calc(100% - 32px)); margin: 24px auto 0; display:flex; gap:10px; align-items:center; justify-content:center; animation: up 0.7s 0.35s ease both; }
+.academy-courses-page .course-search input { flex:1; min-width:0; height:52px; border-radius:999px; border:1px solid rgba(255,238,191,.82); background:#fffdf4; color:#193d36; font-size:18px; font-weight:800; padding:0 22px; box-shadow:0 10px 22px rgba(0,0,0,.1); }
+.academy-courses-page .course-search input::placeholder { color:rgba(25,61,54,.58); }
+.academy-courses-page .course-search input:focus { outline:3px solid rgba(200,169,90,.35); outline-offset:2px; border-color:#d2ae54; }
+.academy-courses-page .course-search button { height:52px; border-radius:999px; border:1px solid rgba(255,238,191,.82); background:#FFF8E6; color:#193d36; font-size:15px; font-weight:900; padding:0 18px; cursor:pointer; box-shadow:0 8px 18px rgba(0,0,0,.08); }
+.academy-courses-page .course-search-help { width:min(900px,calc(100% - 32px)); margin:10px auto 0; color:rgba(250,248,243,.78); font-size:13px; line-height:1.7; text-align:center; }
+@media (max-width: 600px) { .academy-courses-page .course-search { flex-direction:column; align-items:stretch; width:calc(100% - 28px); } .academy-courses-page .course-search input, .academy-courses-page .course-search button { width:100%; } }
+.academy-courses-page .zone-label { font-size: 14px; }
+.academy-courses-page .zone-title { font-size: 2rem; }
+.academy-courses-page .card-type { font-size: 14px; }
+.academy-courses-page .course-auto-tag { font-size:13px; min-height:29px; padding:4px 12px; }
+.academy-courses-page .card-name { font-size: 1.35rem; }
+.academy-courses-page .card-slogan,
+.academy-courses-page .meta-row,
+.academy-courses-page .hl-item { font-size: 16px; }
+.academy-courses-page .hl-label,
+.academy-courses-page .aud-label,
+.academy-courses-page .price-note,
+.academy-courses-page .instr-certs { font-size: 13px; }
+.academy-courses-page .aud-item { font-size: 15px; }
+.academy-courses-page .price { font-size: 1.25rem; }
+.academy-courses-page .past-badge { font-size: 13px; padding: 5px 12px; }
+.academy-courses-page .btn { font-size: 16px; padding: 11px 24px; border-radius: 999px; }
+.academy-courses-page .btn-ghost { font-size: 15px; padding: 10px 20px; }
+.academy-courses-page .instr-name { font-size: 16px; }
+.academy-courses-page .instr-title { font-size: 14px; }
+.academy-courses-page .featured-copy { padding: 36px; }
+.academy-courses-page .featured-tag { font-size: 15px; padding: 8px 20px; }
+.academy-courses-page .featured-copy h2 { font-size: clamp(2rem, 3.8vw, 3rem); }
+.academy-courses-page .featured-lead { font-size: 18px; color: var(--text-mid); }
+.academy-courses-page .featured-meta div { font-size: 16px; line-height: 1.7; }
+.academy-courses-page .featured-meta b { font-size: 13px; }
+.academy-courses-page .featured-lists h3 { font-size: 18px; }
+.academy-courses-page .featured-lists ul { font-size: 16px; }
+.academy-courses-page .featured-note { font-size: 15px; }
+@media (max-width: 600px) {
+  .academy-courses-page .nav-back { font-size: 13px; padding: 6px 10px; }
+  .academy-courses-page .nav-brand { font-size: 16px; }
+  .academy-courses-page .hero { padding: 76px 20px 58px; }
+  .academy-courses-page .hero h1 { font-size: clamp(2.25rem, 12vw, 3.2rem); }
+  .academy-courses-page .hero-sub { font-size: 18px; }
+  .academy-courses-page .hero-pill { font-size: 14px; }
+}
+
+
+/* Course navigation and featured activity switcher */
+.academy-courses-page .course-calendar { background:#FAF8F3; padding:42px 24px 34px; border-bottom:1px solid var(--sand); scroll-margin-top:78px; }
+.academy-courses-page .calendar-wrap { width:min(1120px, 100%); margin:0 auto; }
+.academy-courses-page .calendar-head { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:18px; }
+.academy-courses-page .calendar-head h2 { font-family:'Noto Serif TC',serif; color:var(--navy); font-size:clamp(1.8rem,3vw,2.45rem); line-height:1.3; margin:0; }
+.academy-courses-page .calendar-head p { color:var(--text-muted); font-size:16px; line-height:1.8; margin:4px 0 0; }
+.academy-courses-page .calendar-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.academy-courses-page .calendar-card { display:grid; grid-template-columns:96px minmax(0,1fr); gap:16px; align-items:center; background:#fff; border:1px solid var(--sand); border-radius:18px; padding:18px; box-shadow:0 12px 28px rgba(43,61,82,.08); text-decoration:none; color:var(--text); }
+.academy-courses-page .calendar-date { display:grid; place-items:center; min-height:96px; border-radius:16px; background:linear-gradient(180deg,#FFF7E5,#F1DEC2); color:var(--brown); font-family:'Noto Serif TC',serif; font-weight:900; }
+.academy-courses-page .calendar-date b { display:block; font-size:2rem; line-height:1; }
+.academy-courses-page .calendar-date span { display:block; font-size:14px; letter-spacing:1px; margin-top:6px; }
+.academy-courses-page .calendar-card h3 { font-family:'Noto Serif TC',serif; font-size:1.25rem; line-height:1.4; color:var(--navy); margin:0 0 6px; }
+.academy-courses-page .calendar-card p { font-size:15px; line-height:1.7; color:var(--text-muted); margin:0; }
+.academy-courses-page .calendar-card em { display:inline-flex; margin-top:10px; color:var(--green); font-style:normal; font-weight:800; font-size:15px; }
+.academy-courses-page .calendar-group + .calendar-group { margin-top:34px; padding-top:28px; border-top:1px solid var(--sand); }
+.academy-courses-page .calendar-group-title { margin:0 0 14px; color:var(--navy); font:900 clamp(1.35rem,2.5vw,1.75rem)/1.4 'Noto Serif TC',serif; }
+.academy-courses-page .calendar-card.is-past { background:#FCFAF5; box-shadow:none; }
+.academy-courses-page .calendar-card.is-past .calendar-date { background:#F2EEE5; color:#756A59; }
+.academy-courses-page .calendar-empty { grid-column:1/-1; padding:24px; border:1px dashed var(--sand); border-radius:18px; background:#fff; color:var(--text-muted); text-align:center; }
+.academy-courses-page .featured-hub { background:#F3EEE4; padding:34px 24px 0; border-bottom:1px solid var(--sand); scroll-margin-top:78px; }
+.academy-courses-page .featured-hub-inner { width:min(1120px,100%); margin:0 auto; display:flex; align-items:flex-end; justify-content:space-between; gap:16px; }
+.academy-courses-page .featured-hub h2 { font-family:'Noto Serif TC',serif; color:var(--navy); font-size:clamp(1.8rem,3vw,2.4rem); margin:0; line-height:1.3; }
+.academy-courses-page .featured-hub p { color:var(--text-muted); font-size:16px; margin:4px 0 0; }
+.academy-courses-page .featured-tabs { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+.academy-courses-page .featured-tab { border:1px solid var(--sand); background:#fff; color:var(--navy); border-radius:999px; padding:10px 18px; font:inherit; font-size:15px; font-weight:800; cursor:pointer; }
+.academy-courses-page .featured-tab.is-active { background:var(--navy); color:#fff; border-color:var(--navy); }
+.academy-courses-page .featured-event.featured-panel { display:none; padding-top:30px; }
+.academy-courses-page .featured-event.featured-panel.is-active { display:block; }
+.academy-courses-page .featured-panel .featured-wrap { animation: featuredFade .28s ease both; }
+.academy-courses-page .featured-panel .reveal { opacity:1; transform:none; }
+.academy-courses-page .featured-panel { scroll-margin-top:72px; }
+@keyframes featuredFade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width: 820px) {
+  .academy-courses-page .calendar-head,
+  .academy-courses-page .featured-hub-inner { align-items:flex-start; flex-direction:column; }
+  .academy-courses-page .calendar-grid { grid-template-columns:1fr; }
+  .academy-courses-page .calendar-card { grid-template-columns:82px minmax(0,1fr); }
+  .academy-courses-page .calendar-date { min-height:82px; }
+}
+
+
+
+/* Course share menu */
+.academy-courses-page .share-menu { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+.academy-courses-page .share-label { color:var(--text-muted); font-size:14px; font-weight:800; }
+.academy-courses-page .share-btn { display:inline-flex; align-items:center; justify-content:center; min-height:36px; border-radius:999px; padding:7px 13px; border:1px solid var(--sand); background:#fff; color:var(--navy); text-decoration:none; font-size:14px; font-weight:900; cursor:pointer; }
+.academy-courses-page .share-line { background:#06c755; border-color:#06c755; color:#fff; }
+.academy-courses-page .share-fb { background:#1877f2; border-color:#1877f2; color:#fff; }
+.academy-courses-page .share-copy { background:#fffaf0; color:var(--brown); }
+.academy-courses-page .card-share { padding:0 20px 14px; margin-top:-4px; }
+
+
+.academy-courses-page nav{gap:16px}
+.academy-courses-page .nav-tabs{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.academy-courses-page .nav-tabs::-webkit-scrollbar{display:none}
+.academy-courses-page .nav-tabs li{flex:0 0 auto}/* Unified course filters and results */
+.academy-courses-page .hero-pills{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));width:min(1160px,100%);margin-left:auto;margin-right:auto;gap:12px}
+.academy-courses-page .hero-pill{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;line-height:1.35}
+.academy-courses-page .course-search{width:min(900px,calc(100% - 32px))}
+.academy-courses-page .course-results-section{background:linear-gradient(180deg,#f8f4eb 0%,#fff 100%)}
+.academy-courses-page .course-results-head{align-items:flex-start;margin-bottom:28px}
+.academy-courses-page .course-results-summary{margin-top:8px;color:var(--text-muted);font-size:16px;line-height:1.7}
+.academy-courses-page .course-results-grid{align-items:start}
+.academy-courses-page .course-results-grid .card{height:100%}
+.academy-courses-page .course-filter-empty{grid-column:1/-1;background:#fff;border:1px dashed var(--sand);border-radius:18px;padding:44px 24px;text-align:center;color:var(--text-muted);font-size:17px}
+.academy-courses-page .course-recommendation-guide{grid-column:1/-1;display:grid;gap:8px;margin:0 0 6px;padding:22px 24px;border:1px solid rgba(74,124,95,.28);border-left:5px solid var(--green);border-radius:18px;background:linear-gradient(135deg,#f2f8f4,#fffaf0)}
+.academy-courses-page .course-recommendation-guide span{width:max-content;padding:5px 11px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:800;letter-spacing:.08em}
+.academy-courses-page .course-recommendation-guide strong{color:var(--navy);font:800 clamp(20px,3vw,27px)/1.45 'Noto Serif TC',serif}
+.academy-courses-page .course-recommendation-guide p{margin:0;color:var(--text-muted);font-size:15px;line-height:1.7}
+.academy-courses-page .course-recommendation-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.academy-courses-page .course-recommendation-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid rgba(15,91,79,.28);border-radius:999px;background:#fff;color:var(--green);font-size:14px;font-weight:800;text-decoration:none}
+.academy-courses-page .course-recommendation-actions a:hover{background:var(--green);color:#fff}
+.academy-courses-page .course-recommendations-head{grid-column:1/-1;margin-top:12px;padding-top:28px;border-top:1px solid var(--sand)}
+.academy-courses-page .course-recommendations-head h3{margin:0;color:var(--navy);font:800 24px/1.4 'Noto Serif TC',serif}
+.academy-courses-page .course-recommendations-head p{margin:7px 0 0;color:var(--text-muted);font-size:15px}
+@media(max-width:980px){.academy-courses-page .hero-pills{grid-template-columns:repeat(3,minmax(145px,1fr))}}
+@media(max-width:640px){.academy-courses-page .hero-pills{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.academy-courses-page .hero-pill{font-size:13px;padding:9px 8px}.academy-courses-page .course-results-summary{font-size:15px}.academy-courses-page .course-recommendation-actions a{width:100%}}
+@media(max-width:390px){.academy-courses-page .hero-pills{grid-template-columns:1fr}}</style>
+  <link rel="stylesheet" href="shen-theme.css">
+  <link rel="stylesheet" href="fuyun-clarity.css">
+  <link rel="stylesheet" href="public-assets/css/site-usability.css">
+</head>
+<body class="academy-courses-page">
+
+<nav>
+  <div class="nav-left">
+    <a class="nav-back" href="academy.html">‹ 回上頁</a>
+    <a class="nav-brand" href="index.html" aria-label="回到財顧芸首頁">馥芸 <em>財富學苑</em></a>
+  </div>
+  <ul class="nav-tabs">
+    <li><a href="#featured-events">焦點活動</a></li>
+    <li><a href="#course-calendar">課程行事曆</a></li>
+    <li><a href="lecture-invitation.html" style="color:#F0D59A!important;">講座邀約</a></li>
+    <li><a href="#zone1">課程分類</a></li>
+    <li><a href="#zone1" data-course-topic="馥芸專屬課程" style="color:#F0D59A!important;">馥芸專屬課程</a></li>
+    <li><a href="#zone1" data-course-topic="免費課程" style="color:#F0D59A!important;">免費課程</a></li>
+    <li><a href="#zone1" data-course-topic="第二曲線" style="color:#F0D59A!important;">第二曲線</a></li>
+    <li><a href="#zone1" data-course-topic="頂尖會所VIP課程" style="color:#F0D59A!important;">頂尖會所VIP課程</a></li>
+    <li><a href="https://www.allfreedom.info/academy-students.html" style="color:#C8A95A!important;">學員作品集</a></li>
+    <li><a href="#zone1" data-course-topic="品味生活" style="color:#F0D59A!important;">品味生活</a></li>
+  </ul>
+  <a class="site-academy-link" href="academy-courses.html">財顧芸</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-kana">財顧芸 · 課程活動總覽</div>
+  <h1>看懂錢・整理錢<br><span>讓未來更安心</span></h1>
+  <p class="hero-sub">第二曲線 × 退休傳承 × 財商桌遊 × 女性成長 × AI應用 × 手作體驗<br>依需求快速找到適合的課程，所有結果集中呈現</p>
+  <div class="hero-pills" role="group" aria-label="課程分類篩選">
+    <button class="hero-pill is-active" type="button" data-course-topic="全部課程">全部課程</button>
+    <button class="hero-pill" type="button" data-course-topic="馥芸專屬課程">馥芸專屬課程</button>
+    <button class="hero-pill" type="button" data-course-topic="免費課程">免費課程</button>
+    <button class="hero-pill" type="button" data-course-topic="第二曲線">第二曲線</button>
+    <button class="hero-pill" type="button" data-course-topic="頂尖會所VIP課程">頂尖會所VIP課程</button>
+    <button class="hero-pill" type="button" data-course-topic="退休規劃">退休規劃</button>
+    <button class="hero-pill" type="button" data-course-topic="財富傳承">財富傳承</button>
+    <button class="hero-pill" type="button" data-course-topic="財商桌遊">財商桌遊</button>
+    <button class="hero-pill" type="button" data-course-topic="女性成長">女性成長</button>
+    <button class="hero-pill" type="button" data-course-topic="AI應用">AI應用</button>
+    <button class="hero-pill" type="button" data-course-topic="手作&amp;體驗">手作&amp;體驗</button>
+    <button class="hero-pill" type="button" data-course-topic="品味生活">品味生活</button>
+  </div>
+  <div class="course-search" role="search" aria-label="課程關鍵字查詢">
+    <input id="courseKeyword" type="search" autocomplete="off" placeholder="輸入課名、講師姓名、地點或主題，例如：曾冠銘、AI、宜蘭">
+    <button id="courseKeywordClear" type="button">清除</button>
+  </div>
+  <p class="course-search-help">搜尋規則：輸入關鍵字會查詢全部與過往課程，可搜尋課名、講師、主辦單位、地點、主題與課程內容；點選上方分類時，會切換為該分類的課程。</p>
+  <div class="course-filter-status" id="courseFilterStatus" aria-live="polite">目前顯示全部課程</div>
+</section>
+
+
+<section class="course-calendar" id="course-calendar">
+  <div class="calendar-wrap">
+    <div class="calendar-head">
+      <div>
+        <h2>課程行事曆</h2>
+        <p>先看日期與地點，再選擇想了解的課程內容。</p>
+      </div>
+      <a class="btn btn-ghost" href="#featured-events">查看焦點活動</a><a class="btn btn-green" href="academy-top-club.html">頂尖會所VIP課程</a>
+    </div>
+    <div class="calendar-group" id="calendar-upcoming-group">
+      <h3 class="calendar-group-title">近期課程</h3>
+      <div class="calendar-grid" id="calendar-upcoming"><div class="calendar-empty">正在整理近期課程資訊……</div></div>
+    </div>
+    <div class="calendar-group" id="calendar-past-group">
+      <h3 class="calendar-group-title">過往課程資訊</h3>
+      <div class="calendar-grid" id="calendar-past"><div class="calendar-empty">正在整理過往課程資訊……</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-hub" id="featured-events">
+  <div class="featured-hub-inner">
+    <div>
+      <h2>焦點活動</h2>
+      <p>請點選右側課程，下方會立即顯示課程海報、內容與報名入口。</p>
+    </div>
+    <div class="featured-tabs" role="tablist" aria-label="焦點活動切換">
+      <button class="featured-tab" type="button" data-featured-target="featured-financial-benchmark-brand">焦點活動｜金融專業品牌</button>
+      <button class="featured-tab is-active" type="button" data-featured-target="featured-college-finance">免費課程｜大專生理財第一課</button>
+      <button class="featured-tab" type="button" data-featured-target="featured-money-serves-life">第二曲線｜財務系列講座</button>
+      <button class="featured-tab" type="button" data-featured-target="featured-career-transition">第二曲線課程｜職涯轉型講座</button>
+    </div>
+  </div>
+</section>
+
+<section class="featured-event featured-panel is-active" id="featured-college-finance">
+  <div class="featured-wrap">
+    <figure class="featured-poster reveal">
+      <img src="public-assets/img/courses/college-finance-20260815.png" alt="財務力，是你改變人生的第一份實力，大專生理財第一課課程海報" loading="eager" decoding="async">
+    </figure>
+    <article class="featured-copy reveal">
+      <div class="featured-tag">免費課程 · 焦點活動 · 大專生理財第一課</div>
+      <h2>財務力，<br><span>是你改變人生的第一份實力！</span></h2>
+      <p class="featured-lead">別讓未來的你，為現在的選擇買單。這堂課從理財思維、消費選擇到智慧投資，陪大專生建立可以帶著走的財務基本功。</p>
+      <div class="featured-meta">
+        <div><b>時間</b>115 年 8 月 15 日（六）14:00 - 16:00</div>
+        <div><b>地點</b>台北市大同區南京西路 62 號 13 樓（中山捷運站 6 號出口）</div>
+        <div><b>講師</b>曾冠銘｜資深顧問／教授級講師</div>
+        <div><b>對象</b>大專院校學生、想開始理財的年輕朋友、想提早規劃未來的你</div>
+      </div>
+      <div class="featured-lists">
+        <div>
+          <h3>你將學到</h3>
+          <ul><li>通往財富自由的方法</li><li>打造財富累積的第一桶金</li><li>大學生也能開始的投資方法</li><li>財務規劃與風險管理</li></ul>
+        </div>
+        <div>
+          <h3>課程核心</h3>
+          <ul><li>理財思維：破解金錢迷思，建立正確觀念</li><li>消費選擇：聰明消費，讓錢花在刀口上</li><li>智慧投資：學會投資工具，讓錢為你工作</li></ul>
+        </div>
+      </div>
+      <div class="featured-actions">
+        <a href="academy-registration.html?course=college-finance-20260815" class="btn btn-green">我要報名</a>
+        <a href="#zone2" class="btn btn-ghost">查看合作活動</a>
+      </div>
+      <div class="share-menu"><span class="share-label">分享活動</span><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.allfreedom.info%2Facademy-registration.html%3Fcourse%3Dcollege-finance-20260815">LINE</a><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.allfreedom.info%2Facademy-registration.html%3Fcourse%3Dcollege-finance-20260815">FB</a><button class="share-btn share-copy" type="button" data-share-copy="https://www.allfreedom.info/academy-registration.html?course=college-finance-20260815">複製連結</button></div>
+      <p class="featured-note">填寫報名資料後，請加入官方 LINE 並貼上摘要，團隊會協助確認名額、上課資訊與後續通知。</p>
+    </article>
+  </div>
+</section>
+
+<section class="featured-event featured-panel" id="featured-financial-benchmark-brand">
+  <div class="featured-wrap">
+    <figure class="featured-poster reveal"><img src="public-assets/img/courses/financial-benchmark-brand-20260828.jpg" alt="邁向金融業標竿品牌講座海報" loading="lazy" decoding="async"></figure>
+    <article class="featured-copy reveal">
+      <div class="featured-tag">焦點活動 · 第二曲線 · 金融專業品牌</div>
+      <h2>邁向金融業<br><span>標竿品牌</span></h2>
+      <p class="featured-lead">想讓專業被看見，也讓品牌成為長期信任的起點？蔡聖威董事長將親自分享金融品牌經營、專業價值與未來發展。</p>
+      <div class="featured-meta"><div><b>時間</b>2026.8.28（五）13:30 - 15:00</div><div><b>地點</b>羅東業務中心</div><div><b>主講人</b>蔡聖威｜董事長</div><div><b>主題</b>打造金融專業品牌、提升市場競爭力</div></div>
+      <div class="featured-lists"><div><h3>你會帶走</h3><ul><li>看懂金融專業品牌的經營方向</li><li>把專業價值轉化為市場信任</li><li>掌握品牌競爭力與未來發展</li></ul></div><div><h3>適合對象</h3><ul><li>金融保險主管與團隊夥伴</li><li>想提升個人品牌的專業顧問</li><li>正在思考下一階段發展的人</li></ul></div></div>
+      <div class="featured-actions"><a href="academy-registration.html?course=financial-benchmark-brand-20260828" class="btn btn-green">我要報名</a><a href="academy-second-curve.html#financial-benchmark-brand-20260828" class="btn btn-gold">查看完整講座介紹</a></div>
+      <div class="share-menu"><span class="share-label">分享活動</span><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.allfreedom.info%2Facademy-registration.html%3Fcourse%3Dfinancial-benchmark-brand-20260828">LINE</a><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.allfreedom.info%2Facademy-registration.html%3Fcourse%3Dfinancial-benchmark-brand-20260828">FB</a><button class="share-btn share-copy" type="button" data-share-copy="https://www.allfreedom.info/academy-registration.html?course=financial-benchmark-brand-20260828">複製連結</button></div>
+      <p class="featured-note">送出本站報名資料後，團隊會協助確認主辦單位的「+1」登記與活動通知；最終名額及場地資訊以主辦單位通知為準。</p>
+    </article>
+  </div>
+</section><section class="featured-event featured-panel" id="featured-money-serves-life">
+  <div class="featured-wrap">
+    <figure class="featured-poster reveal"><img src="public-assets/img/courses/money-serves-life-20260815.png" alt="讓錢為人生服務，而不是為錢奔波財務系列講座海報" loading="lazy" decoding="async"></figure>
+    <article class="featured-copy reveal">
+      <div class="featured-tag">第二曲線課程 · 財務系列講座 · 宜蘭</div>
+      <h2>讓錢為人生服務<br><span>而不是為錢奔波</span></h2>
+      <p class="featured-lead">學會財務管理、掌握現金流，從個人與家庭的財務全貌開始，打造更有選擇權的人生。</p>
+      <div class="featured-meta"><div><b>時間</b>2026.8.15（六）13:30 - 15:00</div><div><b>地點</b>宜蘭市舊城南路 50 號 4 樓（台灣銀行宜蘭分行 4 樓）</div><div><b>講師</b>謝惠瑛｜首席顧問</div><div><b>主題</b>理清財務結構、做好投資前準備、建立家庭財務藍圖</div></div>
+      <div class="featured-lists"><div><h3>你將學到</h3><ul><li>掌握個人與家庭的收支全貌</li><li>投資前必做的關鍵準備</li><li>從實戰案例建立專屬財務藍圖</li></ul></div><div><h3>適合對象</h3><ul><li>想理清財務結構與現金流的人</li><li>準備開始投資、希望避開常見陷阱的人</li><li>希望家庭理財更有方向與選擇權的人</li></ul></div></div>
+      <div class="featured-actions"><a href="academy-registration.html?course=money-serves-life-20260815" class="btn btn-green">我要報名</a><a href="academy-second-curve.html#money-serves-life-20260815" class="btn btn-gold">查看完整課程介紹</a></div>
+      <div class="share-menu"><span class="share-label">分享活動</span><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.allfreedom.info%2Facademy-registration.html%3Fcourse%3Dmoney-serves-life-20260815">LINE</a><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.allfreedom.info%2Facademy-registration.html%3Fcourse%3Dmoney-serves-life-20260815">FB</a><button class="share-btn share-copy" type="button" data-share-copy="https://www.allfreedom.info/academy-registration.html?course=money-serves-life-20260815">複製連結</button></div>
+      <p class="featured-note">填寫報名資料後，請加入官方 LINE 並貼上摘要，團隊會協助確認名額、上課資訊與後續通知。</p>
+    </article>
+  </div>
+</section>
+<section class="featured-event featured-panel" id="featured-career-transition">
+  <div class="featured-wrap">
+    <figure class="featured-poster reveal">
+      <img src="public-assets/img/courses/career-transition-20260730.png" alt="家辦時代來臨，專業顧問的下一個成長曲線職涯轉型講座海報" loading="lazy" decoding="async">
+    </figure>
+    <article class="featured-copy reveal">
+      <div class="featured-tag">第二曲線課程 · 職涯轉型講座</div>
+      <h2>家辦時代來臨<br><span>專業顧問的下一個成長曲線</span></h2>
+      <p class="featured-lead">從個人理財走向家庭財務與家族傳承，這堂課陪專業顧問看懂財富管理新趨勢，找到顧問職涯第二曲線。</p>
+      <div class="featured-meta">
+        <div><b>時間</b>07.30（四）13:30 - 15:00</div>
+        <div><b>地點</b>宜蘭市黎明三路一段 82 號</div>
+        <div><b>講師</b>楊振和｜財務顧問講師</div>
+        <div><b>主題</b>選對賽道，打造顧問職涯第二曲線</div>
+      </div>
+      <div class="featured-lists">
+        <div>
+          <h3>你會看見</h3>
+          <ul>
+            <li>財富管理從個人理財走向家庭財務與家族傳承</li>
+            <li>專業顧問從商品銷售升級為家庭財務顧問</li>
+            <li>如何打造可持續經營的事業平台</li>
+          </ul>
+        </div>
+        <div>
+          <h3>適合對象</h3>
+          <ul>
+            <li>想升級服務價值的保險、理財與財務顧問</li>
+            <li>正在尋找職涯第二曲線的專業人士</li>
+            <li>關注家庭財務、資產傳承與顧問事業經營的人</li>
+          </ul>
+        </div>
+      </div>
+      <div class="featured-actions">
+        <a href="academy-registration.html?course=career-transition-20260730" class="btn btn-green">我要報名</a>
+        <a href="academy-second-curve.html" class="btn btn-gold">第二曲線課程總覽</a>
+        <a href="teacher-recruitment.html" class="btn btn-ghost">認識財顧職涯</a>
+      </div>
+      
+            <div class="share-menu"><span class="share-label">分享活動</span><a class="share-btn share-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.allfreedom.info%2Facademy-registration.html%3Fcourse%3Dcareer-transition-20260730">LINE</a><a class="share-btn share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.allfreedom.info%2Facademy-registration.html%3Fcourse%3Dcareer-transition-20260730">FB</a><button class="share-btn share-copy" type="button" data-share-copy="https://www.allfreedom.info/academy-registration.html?course=career-transition-20260730">複製連結</button></div>
+<p class="featured-note">填寫報名資料後，請加入官方 LINE 並貼上摘要，團隊會協助確認名額、上課資訊與後續通知。</p>
+    </article>
+  </div>
+</section>
+<!-- 統一課程查詢結果 -->
+<section class="band-warm course-results-section" id="zone1">
+<div class="zone z1">
+  <div class="zone-header course-results-head">
+    <div>
+      <div class="zone-label">COURSE RESULTS</div>
+      <div class="zone-title" id="courseResultsTitle">全部課程</div>
+      <p class="course-results-summary" id="courseResultsSummary">所有課程集中顯示，方便快速比較與選擇。</p>
+    </div>
+  </div>
+  <div class="cards-grid course-results-grid" id="cards-all"><div class="loading-zone"><span class="spin"></span><br>課程載入中…</div></div>
+</div>
+</section>
+<section style="background:#fff; padding:64px 24px;" id="showcase">
+<div style="max-width:1120px; margin:0 auto; text-align:center;">
+  <p style="font-size:11px;letter-spacing:3px;color:var(--green);margin-bottom:8px;">STUDENT WORKS</p>
+  <h2 style="font-family:'Noto Serif TC',serif;font-size:1.5rem;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.4;">學員網站作品集</h2>
+  <p style="font-size:13px;color:var(--text-muted);line-height:1.9;margin-bottom:36px;">看看學員們在課程中實際完成的作品<br>每一個網頁都是學習與成長的見證</p>
+  <a href="https://www.allfreedom.info/academy-students.html" style="display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#FAF8F3;font-size:14px;font-weight:500;padding:14px 36px;border-radius:28px;text-decoration:none;font-family:'Noto Sans TC',sans-serif;letter-spacing:0.5px;">瀏覽學員作品集
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
+  <div style="margin-top:48px;border-radius:16px;overflow:hidden;border:1px solid var(--sand);box-shadow:0 8px 40px rgba(43,61,82,0.08);">
+    <div style="background:var(--warm);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--sand);">
+      <div style="width:10px;height:10px;border-radius:50%;background:#FF5F57;"></div><div style="width:10px;height:10px;border-radius:50%;background:#FFBD2E;"></div><div style="width:10px;height:10px;border-radius:50%;background:#28C840;"></div>
+      <div style="flex:1;background:#fff;border-radius:6px;padding:4px 12px;font-size:11px;color:var(--text-muted);margin-left:8px;text-align:left;">academy-students.html</div>
+    </div>
+    <iframe src="https://www.allfreedom.info/academy-students.html" style="width:100%;height:480px;border:none;display:block;" title="學員網站作品集預覽" loading="lazy"></iframe>
+  </div>
+</div>
+</section>
+
+<section class="cta-band">
+  <h2>準備好踏出第一步了嗎？<br><span>選一堂最適合你的課</span></h2>
+  <p>名額有限，把握機會<br>每一場課都是改變財務未來的契機</p>
+  <a href="#zone1" class="btn btn-green" style="font-size:14px; padding:13px 36px; border-radius:28px;">查看所有課程</a>
+</section>
+
+<footer>
+  <strong>馥芸財富學苑</strong><br>
+  財務規劃 × AI應用 × 親子財商 × 女性財富成長<br>
+  陳芸琪｜財顧芸　MDRT · RFC · RFA · RFP · 兒少財商桌遊訓練師<br><br>
+  © 2025 馥芸財富學苑 · 版權所有
+</footer>
+
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycby-WSJSkuGKujuOzGCLMj5N72pOqYRT78CC3KfX-OTm3Zau9aF5D_4veEBXim5aO78NpA/exec';
+var SHEET = 'COURSE';
+
+var ICON = {
+  cal:'<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  loc:'<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>',
+  ppl:'<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>',
+  link:'<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>'
+};
+var COURSE_CARD_CONFIG = {
+  course:{grid:'cards-course', stripe:'stripe-green', dot:'dot-green', cat:'var(--green)', hl:'hl-num', chk:'var(--green)', instr:'bg-green', icon:''},
+  partner:{grid:'cards-partner', stripe:'stripe-navy', dot:'dot-navy', cat:'var(--navy)', hl:'hl-num-navy', chk:'var(--navy)', instr:'bg-navy', icon:'var(--navy)'},
+  past:{grid:'cards-past', stripe:'stripe-gold', dot:'dot-gold', cat:'var(--gold)', hl:'hl-num-gold', chk:'var(--gold)', instr:'bg-gold', icon:''},
+  coming:{grid:'cards-coming', stripe:'', dot:'dot-green', cat:'var(--green)', hl:'hl-num', chk:'var(--green)', instr:'bg-green', icon:''}
+};
+
+var COURSE_SEARCH_SUPPORT_SECTIONS = ['course-calendar','featured-events','featured-college-finance','featured-financial-benchmark-brand','featured-money-serves-life','featured-career-transition'];
+
+var LOCAL_COURSES = [
+  {
+    zone: "course",
+    curated: true,
+    category: "品味生活｜AI 應用｜手作體驗",
+    topics: "品味生活|AI應用|手作&體驗",
+    title: "香香玩 AI｜精油 DIY × 手機 AI 貼圖體驗會（台北場）",
+    slogan: "一邊玩香氣、一邊玩 AI，做出自己的療癒小物和專屬貼圖。",
+    date: "2026.10.10（六）",
+    time: "14:00 - 16:00",
+    location: "台北市新店區德正街 21 巷 2 號 1 樓（壺芽，有低消）",
+    organizer: "悠樂芳精油 × 財顧芸 Angie",
+    points_label: "體驗內容",
+    points: "精油體驗與簡單聞香|DIY 香氛滾珠或香氛噴霧|用手機和自己的照片製作 AI 貼圖|作品分享與美好回憶",
+    audience: "喜歡精油與香氛手作的人|想用手機製作可愛貼圖的人|沒有 AI 基礎也想輕鬆體驗的人",
+    speaker: "財顧芸 Angie（陳芸琪）",
+    speaker_title: "幸福財務領航員／AI 應用講師",
+    price: "報名費 NT$ 200／人",
+    price_note: "自備 YL 精油者僅收材料費 NT$ 50",
+    link: "academy-registration.html?course=fragrance-ai-taipei-20261010",
+    link_text: "立即報名",
+    status: "名額有限｜額滿為止",
+    posters: ["public-assets/img/courses/fragrance-ai-experience-202610.png"]
+  },
+  {
+    zone: "course",
+    curated: true,
+    category: "品味生活｜AI 應用｜手作體驗",
+    topics: "品味生活|AI應用|手作&體驗",
+    title: "香香玩 AI｜精油 DIY × 手機 AI 貼圖體驗會（宜蘭場）",
+    slogan: "一邊玩香氣、一邊玩 AI，做出自己的療癒小物和專屬貼圖。",
+    date: "2026.10.18（日）",
+    time: "14:00 - 16:00",
+    location: "宜蘭（詳細地點報名後另行通知）",
+    organizer: "悠樂芳精油 × 財顧芸 Angie",
+    points_label: "體驗內容",
+    points: "精油體驗與簡單聞香|DIY 香氛滾珠或香氛噴霧|用手機和自己的照片製作 AI 貼圖|作品分享與美好回憶",
+    audience: "喜歡精油與香氛手作的人|想用手機製作可愛貼圖的人|沒有 AI 基礎也想輕鬆體驗的人",
+    speaker: "財顧芸 Angie（陳芸琪）",
+    speaker_title: "幸福財務領航員／AI 應用講師",
+    price: "報名費 NT$ 200／人",
+    price_note: "自備 YL 精油者僅收材料費 NT$ 50",
+    link: "academy-registration.html?course=fragrance-ai-yilan-20261018",
+    link_text: "立即報名",
+    status: "名額有限｜額滿為止",
+    posters: ["public-assets/img/courses/fragrance-ai-experience-202610.png"]
+  },
+  {
+    zone: "course",
+    curated: true,
+    category: "馥芸專屬課程｜AI 共學｜個人品牌",
+    topics: "馥芸專屬課程|AI應用|第二曲線|個人品牌",
+    title: "AI 賦能｜從零開始的 AI 個人品牌十堂課",
+    slogan: "10 堂課、10 個作品，從零一步一步做出自己的 AI 個人品牌。",
+    date: "2026/10/27～2027/1/18（10 堂）",
+    time: "每堂 14:00 - 16:00",
+    location: "實體小班｜地點請洽官方 LINE",
+    organizer: "財顧芸 AI 共學",
+    points_label: "十堂實作成果",
+    points: "個人 LINE 貼圖|AI 萬用指示詞與安全紅線|品牌形象照與電子名片|年節祝福影片|30 秒真人短片|招生海報與圖卡|配音字幕配樂|AI 小助理|一頁式網站與簡報|LINE 官方帳號與品牌發表",
+    audience: "完全沒用過 AI 的初學者|想建立個人品牌的講師、顧問與服務工作者|想用手機完成可立即使用作品的人",
+    speaker: "財顧芸 Angie（陳芸琪）",
+    speaker_title: "AI 財務建築師／馥芸財富學苑創辦人",
+    price: "10 堂全修 NT$ 4,800",
+    price_original: "原價 NT$ 8,000",
+    price_note: "5 堂 NT$ 2,700｜3 堂 NT$ 1,680｜單堂體驗 NT$ 600｜複訓 NT$ 300",
+    intro_link: "academy-course-ai-personal-brand-2026.html",
+    intro_text: "查看十堂課完整介紹 →",
+    link: "https://lin.ee/oOvyuwU",
+    link_text: "加 LINE 私訊報名",
+    status: "招生中｜6 人開班",
+    posters: ["public-assets/img/courses/ai-personal-brand-10-lessons-202610-poster.png","public-assets/img/courses/ai-line-sticker-workshop-20261027.png"]
+  },
+  {
+    zone: "course",
+    curated: true,
+    category: "馥芸專屬課程｜AI 應用｜小班實作",
+    topics: "馥芸專屬課程|AI應用",
+    title: "AI 個人品牌影像實作課",
+    slogan: "不露臉、不錄音，也能用一張照片做出自己的品牌短影音。",
+    date: "2026/9/21（一）",
+    time: "13:30 - 15:30",
+    location: "雷神基地",
+    organizer: "財顧芸 Angie",
+    points_label: "兩小時完成",
+    points: "一張 9:16 個人品牌形象圖|一支會開口說話的 15 秒短影音|一套可重複使用的四句口播公式|完整指示詞與免費額度使用方式|課後一週群組陪跑",
+    audience: "金融、保險及財務規劃工作者|講師、顧問、教練及專業服務者|想開始做短影音，卻不敢面對鏡頭的人|學了很多 AI，卻還沒有真正作品的人",
+    speaker: "財顧芸 Angie",
+    speaker_title: "家族生活顧問／收費制理財顧問／AI 應用講師",
+    price: "600 元",
+    price_original: "800 元",
+    price_note: "6 人即開班，小班手把手教學",
+    link: "https://reurl.cc/27QMZE",
+    link_text: "查看課程 / 報名",
+    status: "招生中",
+    posters: ["public-assets/img/courses/leishen-ai-brand-video-20260921.png"]
+  },
+  {
+    zone: 'course',
+    category: '免費課程｜焦點活動｜大專生理財第一課',
+    topics: '免費課程',
+    title: '財務力，是你改變人生的第一份實力！',
+    slogan: '別讓未來的你，為現在的選擇買單。從理財思維、消費選擇到智慧投資，建立可以帶著走的財務基本功。',
+    date: '115 年 8 月 15 日（六）',
+    time: '14:00 - 16:00',
+    location: '台北市大同區南京西路 62 號 13 樓（中山捷運站 6 號出口）',
+    organizer: '課程主辦單位',
+    points_label: '課程核心',
+    points: '理財思維：破解金錢迷思，建立正確觀念|消費選擇：聰明消費，讓錢花在刀口上|智慧投資：學會投資工具，讓錢為你工作|財務規劃與風險管理',
+    audience: '大專院校學生|想開始理財的年輕朋友|想提早規劃未來的你',
+    speaker: '曾冠銘',
+    speaker_title: '資深顧問／教授級講師',
+    price: '免費課程',
+    price_note: '焦點活動，大專生理財第一課',
+    intro_link: '#featured-college-finance',
+    link: 'academy-registration.html?course=college-finance-20260815',
+    link_text: '我要報名'
+  },
+  {
+    zone: 'partner',
+    category: '免費課程｜945AI 線上直播',
+    topics: '免費課程|AI應用',
+    title: 'AI漫劇直播課程',
+    slogan: '從角色設定、腳本創意到分鏡生成，帶你開始製作自己的 AI 漫劇作品。',
+    date: '場次請見 945AI 頁面',
+    time: '線上直播',
+    location: '線上直播｜945AI',
+    organizer: '945AI獲客大聯盟 × 財顧芸推薦',
+    points_label: '課程亮點',
+    points: 'AI 漫劇實作入門|角色設定、腳本與分鏡生成|適合想把靈感做成作品的新手',
+    audience: '想學 AI 漫劇創作|想製作個人品牌或社群內容|想從零開始完成 AI 漫劇作品',
+    speaker: 'Ark 葉小星',
+    speaker_title: 'AI 漫劇與內容創作講師',
+    price: '免費課程',
+    price_note: '課程場次與內容依 945AI 頁面公告為準',
+    intro_link: 'https://945ai.com/mgm/OSKu1O',
+    link: 'https://945ai.com/mgm/OSKu1O',
+    link_text: '查看課程 / 報名'
+  },
+  {
+    zone: 'partner',
+    category: '免費課程｜945AI 線上直播',
+    topics: '免費課程|AI應用',
+    title: 'AI電影短劇直播課程',
+    slogan: '從 AI 影音創作切入，體驗電影短劇的腳本、畫面與生成流程。',
+    date: '場次請見 945AI 頁面',
+    time: '線上直播',
+    location: '線上直播｜945AI',
+    organizer: '945AI獲客大聯盟 × 財顧芸推薦',
+    points_label: '課程亮點',
+    points: 'AI電影短劇工作流體驗|適合想入門 AI 影音、短劇與內容創作的人|可用專屬連結查看課程與完成報名',
+    audience: '想學 AI 影片與短劇創作|想把 AI 應用在個人品牌或內容經營|想了解 945AI 線上直播課程',
+    speaker: '945AI 講師團隊',
+    speaker_title: 'AI 影音與內容創作線上課程',
+    price: '免費課程',
+    price_note: '課程場次與內容依 945AI 頁面公告為準',
+    intro_link: 'https://945ai.com/mgm/L8Ce9S',
+    link: 'https://945ai.com/mgm/L8Ce9S',
+    link_text: '查看課程 / 報名'
+  },
+  {
+    zone: 'partner',
+    category: '免費課程｜945AI 線上直播',
+    topics: '免費課程|AI應用',
+    title: '全民學AI直播課程',
+    slogan: '用容易理解的方式認識 AI 工具與日常應用，建立實際可用的 AI 基礎。',
+    date: '場次請見 945AI 頁面',
+    time: '線上直播',
+    location: '線上直播｜945AI',
+    organizer: '945AI獲客大聯盟 × 財顧芸推薦',
+    points_label: '課程亮點',
+    points: 'AI 工具與基礎觀念|生活與工作上的 AI 應用|適合第一次接觸 AI 的學習者',
+    audience: '想認識 AI 的一般學習者|想提升工作與生活效率|想從基礎開始學會使用 AI 工具',
+    speaker: '945AI 講師團隊',
+    speaker_title: 'AI 工具與應用線上課程',
+    price: '免費課程',
+    price_note: '課程場次與內容依 945AI 頁面公告為準',
+    intro_link: 'https://945ai.com/mgm/L4WPCO',
+    link: 'https://945ai.com/mgm/L4WPCO',
+    link_text: '查看課程 / 報名'
+  }
+];
+
+LOCAL_COURSES = LOCAL_COURSES.concat([
+  {
+    zone: 'past',
+    year: '2026',
+    curated: true,
+    category: '直播帶貨｜實戰經驗課程',
+    topics: '第二曲線',
+    title: '蝦皮帶貨直播實戰經驗課程',
+    slogan: '從新手到進階，打造你的直播帶貨力。實戰學習與互動交流。',
+    date: '2026.9.27（日）',
+    time: '10:00 開放學員提早到場交流與互動 QA｜13:00 正式課程開始',
+    location: '圓山捷運站附近，步行可到的教室場地',
+    points_label: '課程重點',
+    points: '新手：開播設備與開播前準備|成長：節奏控制與內容架構|進階：個人 IP 經營|直播履歷製作方式與講品架構邏輯|互動操作手法、直播禁忌與危機處理|實際練習：寫開場、介紹商品、帶優惠結帳',
+    speaker: '克里斯汀、七七',
+    speaker_title: '蝦皮官方認證／合作直播主',
+    status: '報名結束',
+    link: '',
+    link_text: '報名結束',
+    posters: ['public-assets/img/courses/shopee-live-commerce-20260927.jpg']
+  },
+  {
+    zone: 'past',
+    year: '2026',
+    curated: true,
+    category: '不動產規劃｜財富傳承',
+    topics: '財富傳承',
+    title: '不動產一次就上手',
+    slogan: '買賣、繼承、傳承、持有：財務規劃案例及不動產稅務處理。',
+    date: '2026.10.3（六）',
+    time: '14:00 - 16:00',
+    location: '台北市大同區南京西路62號13樓',
+    organizer: '公勝財富管理顧問',
+    points_label: '講座重點',
+    points: '持有不動產常見的稅務問題有哪些？|不動產繼承有哪些重要眉角？|從資產配置角度重新看懂「房子」這項資產|財務規劃實際案例解析',
+    speaker: '劉先蕙、廖苑玲',
+    speaker_certs: '劉先蕙：地政士／CFP｜廖苑玲：CFP',
+    speaker_title: '劉先蕙：不動產稅務顧問｜廖苑玲：財務規劃顧問',
+    status: '報名結束',
+    link: '',
+    link_text: '報名結束',
+    posters: ['public-assets/img/courses/real-estate-first-step-20261003.jpg']
+  },
+  {
+    zone: 'past',
+    year: '2026',
+    curated: true,
+    category: '親子財商・兒少財商・夏令營課程',
+    topics: '財商桌遊|親子財商',
+    title: '救國團親子財商課程',
+    status: '課程已結束',
+    link: '',
+    link_text: '課程已結束'
+  },  {
+    zone: 'course',
+    category: '第二曲線｜收費財顧實戰養成班',
+    topics: '第二曲線|職涯探索|專業養成',
+    title: '收費財顧實戰養成班｜十二期市政專班',
+    slogan: '從定位溝通、規劃問診到個案陪同，建立可實際運用的收費財顧服務流程。',
+    date: '2026.8.12 起｜報名截至 7/31（五）',
+    time: '第一、二階段 10:00 - 17:00｜實戰練功坊 10:00 - 16:00',
+    location: '市政業務中心',
+    organizer: '課程主辦單位',
+    points_label: '課程重點',
+    points: '定位溝通、確認決心與報告書展示|財顧 SOP 面談技巧、財務規劃問診與報告書遞交|市場實務探討與個案陪同輔導',
+    audience: '想建立收費財顧服務流程的顧問|希望透過實戰演練強化專業能力者',
+    speaker: '謝惠瑛、黃雅玲、傅麗玲、張佳瑩',
+    speaker_title: '首席輔導總監／資深顧問',
+    price: '分階段收費',
+    price_note: '新生與回訓方案依海報及主辦單位確認',
+    intro_link: 'academy-second-curve.html#fee-advisor-training-20260812',
+    link: 'academy-registration.html?course=fee-advisor-training-20260812',
+    link_text: '我要報名'
+  },
+  {
+    zone: 'course',
+    category: '焦點活動｜第二曲線｜金融專業品牌',
+    topics: '焦點活動|第二曲線|金融品牌|專業價值|市場競爭力',
+    title: '邁向金融業標竿品牌',
+    slogan: '從品牌經營、專業價值到未來發展，讓金融專業被市場理解、信任與選擇。',
+    date: '2026.8.28（五）',
+    time: '13:30 - 15:00',
+    location: '羅東業務中心',
+    organizer: '公勝保險經紀人',
+    points_label: '講座重點',
+    points: '金融專業品牌的經營方向|把專業價值轉化為市場信任|掌握品牌競爭力與未來發展',
+    audience: '金融保險主管與團隊夥伴|想提升個人品牌的專業顧問|正在思考下一階段發展的人',
+    speaker: '蔡聖威',
+    speaker_title: '董事長',
+    price: '活動資訊請洽主辦單位',
+    intro_link: 'academy-second-curve.html#financial-benchmark-brand-20260828',
+    link: 'academy-registration.html?course=financial-benchmark-brand-20260828',
+    link_text: '我要報名',
+    posters: ['public-assets/img/courses/financial-benchmark-brand-20260828.jpg']
+  },  {
+    zone: 'course',
+    category: '第二曲線｜財務系列講座',
+    topics: '第二曲線|財務管理|現金流|投資入門|家庭理財',
+    title: '讓錢為人生服務，而不是為錢奔波',
+    slogan: '學會財務管理、掌握現金流，打造更有選擇權的人生。',
+    date: '2026.8.15（六）',
+    time: '13:30 - 15:00',
+    location: '宜蘭市舊城南路 50 號 4 樓（台灣銀行宜蘭分行 4 樓）',
+    organizer: '課程主辦單位',
+    points_label: '課程重點',
+    points: '理清個人與家庭的收支全貌|掌握投資前必做的關鍵準備|從家庭理財案例建立專屬財務藍圖',
+    audience: '想理清財務結構與現金流的人|準備開始投資、希望避開常見陷阱的人|希望打造更有選擇權人生的人',
+    speaker: '謝惠瑛',
+    speaker_title: '首席顧問',
+    price: '詳情請洽主辦單位',
+    intro_link: 'academy-second-curve.html#money-serves-life-20260815',
+    link: 'academy-registration.html?course=money-serves-life-20260815',
+    link_text: '我要報名',
+    posters: ['public-assets/img/courses/money-serves-life-20260815.png']
+  },
+  {
+    zone: 'course',
+    category: '第二曲線｜職涯轉型講座',
+    topics: '第二曲線|免費課程',
+    title: '家辦時代來臨，專業顧問的下一個成長曲線',
+    slogan: '看懂財富管理新趨勢，找到顧問職涯的第二曲線。',
+    date: '2026.7.30（四）',
+    time: '13:30 - 15:00',
+    location: '宜蘭市黎明三路一段 82 號',
+    organizer: '課程主辦單位',
+    points_label: '課程重點',
+    points: '財富管理從個人理財走向家庭財務與家族傳承|專業顧問從商品銷售升級為家庭財務顧問|打造可持續經營的事業平台',
+    audience: '正在尋找職涯第二曲線的專業人士|想升級服務價值的保險、理財與財務顧問',
+    speaker: '楊振和',
+    speaker_title: '財務顧問講師',
+    price: '免費講座',
+    intro_link: 'academy-second-curve.html#career-transition-20260730',
+    link: 'academy-registration.html?course=career-transition-20260730',
+    link_text: '我要報名'
+  },
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜財富傳承', topics:'頂尖會所VIP課程|財富傳承', title:'101 個財富傳承故事｜婚姻篇', slogan:'用故事看懂財富布局，用專業完成世代傳承。', date:'2026.11.13（五）', time:'13:30 - 15:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'課程亮點', points:'101 個真實案例|專業解析與實戰策略', speaker:'賴雅津', speaker_title:'艾唯思管理顧問 總經理', price:'預約候補', intro_link:'academy-top-club.html#marriage-legacy', link:'academy-registration.html?course=top-club-marriage-legacy-20261113', link_text:'預約候補', posters:['public-assets/img/courses/top-club-marriage-legacy-20261113.jpg']},
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜財富傳承', topics:'頂尖會所VIP課程|財富傳承', title:'節稅的布局｜高資產傳承規劃', slogan:'從財產安排與傳承需求出發，了解高資產家庭的節稅布局。', date:'2026.11.20（五）', time:'13:30 - 15:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'課程亮點', points:'節稅的布局|高資產傳承規劃', speaker:'胡碩勻', speaker_title:'信達聯合會計師事務所 所長', price:'預約候補', intro_link:'academy-top-club.html#high-asset-legacy', link:'academy-registration.html?course=top-club-high-asset-legacy-20261120', link_text:'預約候補', posters:['public-assets/img/courses/top-club-high-asset-legacy-20261120.jpg']},
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜贈與規劃', topics:'頂尖會所VIP課程|財富傳承', title:'善用贈與規劃｜放大資產傳承效益', slogan:'別讓稅賦成為資產傳承的鴻溝，善用贈與規劃，將愛與財富最大化。', date:'2026.11.24（二）', time:'13:30 - 15:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'課程亮點', points:'贈與規劃|資產傳承效益|頂尖會員、尊爵會員專屬', audience:'頂尖會員|尊爵會員', speaker:'洪紹凱', speaker_title:'識河國際財務顧問有限公司 總經理', price:'預約候補', intro_link:'academy-top-club.html#gift-planning', link:'academy-registration.html?course=top-club-gift-planning-20261124', link_text:'預約候補', posters:['public-assets/img/courses/top-club-gift-planning-20261124.jpg']},
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜財富傳承', topics:'頂尖會所VIP課程|財富傳承', title:'傳承 × 稅務整合性規劃', slogan:'從不動產、投資公司、不同信託方案與關鍵民稅法，認識傳承與稅務規劃的整合性思維。', date:'2026.11.25（三）', time:'13:30 - 15:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'課程亮點', points:'不動產與投資公司|不同信託方案|關鍵民稅法與整合性思維', speaker:'劉育誠', speaker_title:'全資產規劃應用（股）公司 創辦人', price:'預約候補', intro_link:'academy-top-club.html#integrated-legacy-tax', link:'academy-registration.html?course=top-club-integrated-legacy-tax-20261125', link_text:'預約候補', posters:['public-assets/img/courses/top-club-integrated-legacy-tax-20261125.jpg']},
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜財富傳承', topics:'頂尖會所VIP課程|財富傳承', title:'101 個財富傳承故事｜地雷篇', slogan:'用故事看懂財富布局，用專業完成世代傳承。', date:'2026.12.03（四）', time:'13:30 - 15:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'課程亮點', points:'101 個真實案例|專業解析|實戰策略', speaker:'賴雅津', speaker_title:'艾唯思管理顧問 總經理', price:'預約候補', intro_link:'academy-top-club.html#landmine-legacy', link:'academy-registration.html?course=top-club-landmine-legacy-20261203', link_text:'預約候補', posters:['public-assets/img/courses/top-club-landmine-legacy-20261203.jpg']},
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜家族傳承', topics:'頂尖會所VIP課程|財富傳承', title:'留愛，不留財務難題', slogan:'用案例看懂資產傳承，讓財富安排更安心、更從容。', date:'2026.12.10（四）', time:'13:30 - 15:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'課程亮點', points:'家族資產安排|傳承案例|家族辦公室觀點', speaker:'王瑞鴻', speaker_title:'勤業眾信家族辦公室服務負責人', price:'預約候補', intro_link:'academy-top-club.html#family-legacy', link:'academy-registration.html?course=top-club-family-legacy-20261210', link_text:'預約候補', posters:['public-assets/img/courses/top-club-family-legacy-20261210.jpg']},
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜品味生活', topics:'頂尖會所VIP課程|品味生活', title:'金璨微醺｜聖誕午宴', slogan:'法義氣泡美學、聖誕繽紛特調與頂級火腿起司餐宴，共度閃耀的微醺午後。', date:'2026.12.18（五）', time:'13:30 - 15:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'活動亮點', points:'聖誕特調迎賓 Punch|義法頂級香檳與奢華餐酒搭配|四大基酒微醺專屬特調', speaker:'彭俊瑋 Peter', speaker_title:'City Super 酒水採購副理／SSI 國際日本酒學講師', price:'預約候補', intro_link:'academy-top-club.html#christmas-luncheon', link:'academy-registration.html?course=top-club-christmas-luncheon-20261218', link_text:'預約候補', posters:['public-assets/img/courses/top-club-christmas-luncheon-20261218.jpg']},
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜稅務傳承', topics:'頂尖會所VIP課程|財富傳承', title:'從五大傳承工具、股東債權談稅務與傳承', slogan:'從遺囑、信託、保險、閉鎖性公司、家族辦公室及股東往來債權，掌握關鍵稅務與傳承策略。', date:'2026.12.30（三）', time:'13:30 - 16:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'課程亮點', points:'五大傳承工具|股東往來債權|關鍵稅務與傳承策略', speaker:'劉育誠', speaker_title:'全資產規劃應用（股）公司 創辦人', price:'預約候補', intro_link:'academy-top-club.html#five-tools-tax', link:'academy-registration.html?course=top-club-five-tools-tax-20261230', link_text:'預約候補', posters:['public-assets/img/courses/top-club-five-tools-tax-20261230.jpg']},
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜品牌文化', topics:'頂尖會所VIP課程|品味生活', title:'品牌定位與在地文化深度融合', slogan:'從品牌認同與在地連結出發，創造永續成長。', date:'2026.10.07（三）', time:'13:30 - 15:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'課程亮點', points:'品牌定位|在地文化|飯店服務與生活品味', speaker:'陳建政', speaker_title:'高階專業經理人', price:'預約候補', intro_link:'academy-top-club.html#local-brand', link:'academy-registration.html?course=top-club-local-brand-20261007', link_text:'預約候補', posters:['public-assets/img/courses/top-club-local-brand-20261007.jpg']},
+  {zone:'course', curated:true, category:'頂尖會所VIP課程｜影像表達', topics:'頂尖會所VIP課程|品味生活', title:'手機攝影實戰進階班', slogan:'從認識美、學會美，到構圖與短影音操作，提升手機影像表達力。', date:'2026.10.16（五）', time:'13:30 - 15:30', location:'公勝頂尖會所｜台北市中正區中華路一段39號8樓', points_label:'課程亮點', points:'認識美與學會美|構圖技巧升級|短影音操作', speaker:'顏大峰', speaker_title:'日本攝影大賞攝影師', price:'預約候補', intro_link:'academy-top-club.html#mobile-photography', link:'academy-registration.html?course=top-club-mobile-photography-20261016', link_text:'預約候補', posters:['public-assets/img/courses/top-club-mobile-photography-20261016.jpg']},
+  {
+    zone: 'course',
+    category: '頂尖會所VIP課程｜親子財商',
+    topics: '頂尖會所VIP課程|財商桌遊|手作&體驗|品味生活',
+    title: '小廚神大掌櫃｜孩子學創意，爸媽學理財',
+    slogan: '孩子動手學創意，爸媽一起認識生活中的財商選擇。',
+    date: '2026.8.7（五）',
+    time: '13:30 - 15:30',
+    location: '公勝頂尖會所｜台北市中正區中華路一段39號8樓',
+    points_label: '課程亮點',
+    points: '創意料理實驗室|爸媽也要學的理財課|親子共同完成生活財商體驗',
+    audience: '想陪孩子學習金錢觀念的家庭|喜歡親子共學與動手體驗',
+    speaker: '陳伯誠、曾彥熙',
+    speaker_title: '小廚神講師／大掌櫃講師',
+    price: '預約候補',
+    intro_link: 'academy-top-club.html#kitchen',
+    link: 'academy-registration.html?course=top-club-kitchen-20260807',
+    link_text: '預約候補'
+  },
+  {
+    zone: 'course',
+    category: '頂尖會所VIP課程｜財富傳承',
+    topics: '頂尖會所VIP課程|財富傳承',
+    title: '繼承篇｜用故事看懂財富布局',
+    slogan: '用真實故事理解財富布局，讓世代傳承更有方向。',
+    date: '2026.8.14（五）',
+    time: '13:30 - 15:30',
+    location: '公勝頂尖會所｜台北市中正區中華路一段39號8樓',
+    points_label: '課程亮點',
+    points: '101 個真實案例|繼承常見問題解析|財富布局與傳承策略',
+    audience: '關心家族財富傳承的人|需要提前理解繼承安排的家庭',
+    speaker: '賴雅津',
+    speaker_title: '艾唯思管理顧問總經理',
+    price: '預約候補',
+    intro_link: 'academy-top-club.html#legacy',
+    link: 'academy-registration.html?course=top-club-legacy-20260814',
+    link_text: '預約候補'
+  },
+  {
+    zone: 'course',
+    category: '頂尖會所VIP課程｜財務韌性',
+    topics: '頂尖會所VIP課程',
+    title: '大賺錢時代，關鍵的財務韌性',
+    slogan: '從市場趨勢理解攻擊性與防禦性資產配置。',
+    date: '2026.8.19（三）',
+    time: '13:30 - 15:30',
+    location: '公勝頂尖會所｜台北市中正區中華路一段39號8樓',
+    points_label: '課程亮點',
+    points: 'AI 革命下的台灣機運|攻擊性資產配置|防禦性資產配置',
+    audience: '希望掌握市場趨勢的人|重視資產配置與風險管理的人',
+    speaker: '管清智',
+    speaker_title: '實佳機構市場研究發展部負責人',
+    price: '預約候補',
+    intro_link: 'academy-top-club.html#resilience',
+    link: 'academy-registration.html?course=top-club-resilience-20260819',
+    link_text: '預約候補'
+  },
+  {
+    zone: 'course',
+    category: '頂尖會所VIP課程｜健康風險',
+    topics: '頂尖會所VIP課程|退休規劃',
+    title: '活得久更要活得清醒｜腦健康與失智風險管理',
+    slogan: '從腦健康理解高資產人士的長壽與失智風險管理。',
+    date: '2026.8.28（五）',
+    time: '13:30 - 15:30',
+    location: '公勝頂尖會所｜台北市中正區中華路一段39號8樓',
+    points_label: '課程亮點',
+    points: '為何會得失智症|腦年齡如何預測失智風險|如何養腦不失智',
+    audience: '重視退休生活品質的人|關心長壽與健康風險管理的家庭',
+    speaker: '曾文毅',
+    speaker_title: '上頂醫學影像科技共同創辦人暨執行長',
+    price: '預約候補',
+    intro_link: 'academy-top-club.html#brain-health',
+    link: 'academy-registration.html?course=top-club-brain-health-20260828',
+    link_text: '預約候補'
+  },
+  {
+    zone: 'coming',
+    curated: true,
+    category: '馥芸專屬課程｜金錢整理',
+    topics: '馥芸專屬課程|金錢整理|手作&體驗',
+    title: '金錢整理工作坊',
+    slogan: '從收支與金錢使用習慣開始，整理自己的財務方向。',
+    time: '3 小時',
+    points_label: '課程重點',
+    points: '盤點目前的金錢流向|整理收支與消費習慣|建立下一步可執行的財務方向',
+    audience: '想重新整理財務狀況的人|想建立清楚收支觀念的人',
+    price: 'NT$ 3,600 / 人',
+    link: 'academy-registration.html?course=money-organizing-workshop',
+    link_text: '站內預約',
+    status: '預約開辦中',
+    posters: [
+      'public-assets/img/courses/money-organizing-workshop-poster.png'
+    ]
+  },
+  {
+    zone: 'course',
+    curated: true,
+    category: '馥芸專屬課程｜財務健診',
+    topics: '馥芸專屬課程|金錢整理|財務健診',
+    title: '財富人生的三個錦囊妙計｜預見美好的自己',
+    slogan: '告別財務困境，掌握自己的選擇權，建立清晰理財觀念。',
+    points_label: '體驗講座內容',
+    points: '家庭現金流檢核表，可帶回家持續追蹤|「省、留、增」實用理財框架|三步驟盤點收入、支出與資產負債',
+    audience: '想梳理家庭現金流的人|希望改善財務焦慮並建立行動方向的人',
+    speaker: '財顧芸（陳芸琪）',
+    speaker_title: '馥芸財富學苑創辦人／RFP 美國註冊財務策劃師',
+    price: '報名費 NT$ 300 / 人',
+    link: 'academy-registration.html?course=wealth-life-three-tips',
+    link_text: '站內報名',
+    status: '開放報名',
+    posters: [
+      'public-assets/img/courses/wealth-life-three-tips-poster.png'
+    ]
+  },
+  {
+    zone: 'coming',
+    curated: true,
+    category: '馥芸專屬課程｜風險管理',
+    topics: '馥芸專屬課程|風險管理',
+    title: '風險管理實戰班',
+    aliases: ['風險觀測實戰班'],
+    slogan: '從需求分析到風險盤點，把保障觀念轉成可執行的管理方法。',
+    time: '3 小時',
+    points_label: '課程重點',
+    points: '辨識家庭與個人的主要風險|練習保障需求分析|建立風險管理行動方向',
+    audience: '想釐清保障需求的人|希望提升風險管理能力的人',
+    price: 'NT$ 3,600 / 人',
+    link: 'academy-registration.html?course=risk-management-workshop',
+    link_text: '站內預約',
+    status: '預約開辦中'
+  },
+  {
+    zone: 'coming',
+    curated: true,
+    category: '馥芸專屬課程｜財富傳承',
+    topics: '馥芸專屬課程|財富傳承|退休規劃',
+    title: '50+ 家族傳承',
+    slogan: '為人生下半場整理家庭資產、傳承溝通與預先安排。',
+    time: '3 小時',
+    points_label: '課程重點',
+    points: '盤點家庭資產與重要安排|建立家族溝通共識|理解傳承規劃的準備方向',
+    audience: '45 歲以上想提早安排的人|關心家庭資產與傳承的人',
+    price: 'NT$ 3,600 / 人',
+    intro_link: 'lifecycle-legacy.html#second-half-blueprint',
+    link: 'academy-registration.html?course=family-legacy-50plus',
+    link_text: '站內預約',
+    status: '預約開辦中'
+  },
+  {
+    zone: 'coming',
+    curated: true,
+    category: '馥芸專屬課程｜退休規劃',
+    topics: '馥芸專屬課程|退休規劃',
+    title: '勞工保險退休金試算',
+    slogan: '看懂勞保退休金規則，試算退休收入並提早掌握可能缺口。',
+    time: '3 小時',
+    points_label: '課程重點',
+    points: '認識勞保退休金基本規則|實作個人退休金試算|整理退休收入與生活需求缺口',
+    audience: '想了解勞保退休金的人|正在準備退休規劃的人',
+    price: 'NT$ 3,600 / 人',
+    link: 'academy-registration.html?course=labor-insurance-retirement',
+    link_text: '站內預約',
+    status: '預約開辦中'
+  },
+  {
+    zone: 'coming',
+    curated: true,
+    category: '馥芸專屬課程｜親子財商',
+    topics: '馥芸專屬課程|財商桌遊|親子財商',
+    title: '馥芸學苑財商課程｜孩子的第一堂理財課',
+    slogan: '透過桌遊與情境任務，陪孩子建立儲蓄、消費、收入與投資觀念。',
+    time: '8 堂課，共 12 小時',
+    points_label: '課程特色',
+    points: '8 堂情境式財商學習|從遊戲中練習儲蓄、消費、收入與投資|報名贈送愛瑪尼桌遊 1 組',
+    audience: '6 至 12 歲兒童|希望陪孩子建立金錢習慣的家庭',
+    price: '特價 NT$ 8,500 / 人',
+    price_note: '8 堂課共 12 小時，贈桌遊 1 組',
+    intro_link: 'academy-course-kids-first-finance.html',
+    intro_text: '查看站內課程介紹 →',
+    link: 'academy-registration.html?course=kids-first-finance',
+    link_text: '站內預約',
+    status: '預約開辦中',
+    posters: [
+      'public-assets/img/courses/kids-first-finance-course-promo.jpg',
+      'public-assets/img/courses/kids-first-finance-course-overview.jpg',
+      'public-assets/img/courses/kids-first-finance-course-syllabus.jpg'
+    ]
+  },
+  {
+    zone: 'course',
+    curated: true,
+    category: '馥芸專屬課程｜財商桌遊',
+    topics: '馥芸專屬課程|財商桌遊|理財入門|現金流',
+    title: '人生金錢偵探｜破解學校沒教的 10 個金錢秘密',
+    aliases: ['金錢偵探-破解學校的十個金錢秘密','金錢偵探－破解學校的十個金錢秘密'],
+    slogan: '把理財課，變成一場金錢尋寶。',
+    date: '2026/12/7、12/14、12/21；2027/1/4、1/11（週一）',
+    time: '14:00 - 16:00',
+    location: '台北・西門雷神基地（捷運西門站）',
+    points_label: '五堂課程路線',
+    points: '金錢偵探入門|時間的秘密|金錢流向調查|工具寶庫|結案報告',
+    audience: '零基礎也能參加|想看懂資產與負債的人|想完成現金流行動計畫的人',
+    price: '早鳥優惠 NT$ 12,000',
+    price_original: '課程原價 NT$ 15,000',
+    price_note: '加贈 60 分鐘個人財務諮詢｜首堂體驗 NT$ 2,500，14 天內升級全額折抵',
+    speaker: '財顧芸（陳芸琪）',
+    intro_link: 'academy-course-life-money-detective.html',
+    intro_text: '查看站內課程介紹 →',
+    link: 'academy-registration.html?course=life-money-detective-20261207',
+    link_text: '我要報名',
+    status: '開放報名｜滿 6 人開班',
+    posters: ['public-assets/img/courses/life-money-detective-202612-poster.png']
+  }
+]);
+function mergeLocalCourses(rows){
+  var merged = rows.slice();
+  LOCAL_COURSES.forEach(function(local){
+    var existing = merged.find(function(row){
+      var sameSession = !row.date || !local.date || row.date === local.date;
+      return (sameSession && (row.title === local.title || (local.aliases || []).indexOf(row.title) !== -1)) || (local.link && row.link === local.link) || (local.intro_link && row.intro_link === local.intro_link);
+    });
+    if(existing){
+      if(local.topics) existing.topics = Array.from(new Set(splitList(existing.topics).concat(splitList(local.topics)))).join('|');
+      ['zone','year','category','title','slogan','date','time','location','organizer','points_label','points','audience','speaker','speaker_certs','speaker_title','price','price_original','price_note','intro_link','intro_text','link','link_text','status','posters'].forEach(function(key){
+        if(local.curated && Object.prototype.hasOwnProperty.call(local,key)) existing[key] = local[key];
+        else if((!existing[key] || key === 'title') && local[key]) existing[key] = local[key];
+      });
+    } else {
+      merged.push(local);
+    }
+  });
+  return merged;
+}
+function esc(s){return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function escAttr(s){return esc(s).replace(/"/g,'&quot;');}
+function splitList(s){return (s||'').toString().split('|').map(function(x){return x.trim();}).filter(Boolean);}
+var ALL_COURSE_ROWS = [];
+var ACTIVE_COURSE_TOPIC = '全部課程';
+var ACTIVE_COURSE_QUERY = '';
+var COURSE_TOPIC_KEYWORDS = {
+  '馥芸專屬課程': ['馥芸專屬課程'],
+  '免費課程': ['免費','免費體驗'],
+  '第二曲線': ['第二曲線','職涯轉型','增員','財顧 OPP','OPP','家辦'],
+  '頂尖會所VIP課程': ['頂尖會所','VIP','專屬課程','預約候補'],
+  '退休規劃': ['退休','退休金','養老','長壽風險'],
+  '財富傳承': ['財富傳承','傳承','繼承','遺產','守富','傳富'],
+  '財商桌遊': ['財商桌遊','桌遊','大掌櫃','金錢偵探','親子財商','兒少財商'],
+  '女性成長': ['女性成長','女性財富','女人要有錢','財富花園'],
+  'AI應用': ['AI應用','AI 應用','人工智慧','945AI','AI漫劇','AI電影短劇','全民學AI'],
+  '手作&體驗': ['手作','體驗','工作坊','花藝','香氛','烘焙','料理','咖啡','品酒'],
+  '品味生活': ['品味生活']
+};
+var requestedCourseTopic = new URLSearchParams(location.search).get('topic');
+if(requestedCourseTopic && (requestedCourseTopic === '全部課程' || COURSE_TOPIC_KEYWORDS[requestedCourseTopic])){
+  ACTIVE_COURSE_TOPIC = requestedCourseTopic;
+}
+function inferCourseTopics(row){
+  var explicit = splitList(row.topics);
+  var topClub = isTopClubCourse(row);
+  if(explicit.length) return explicit.filter(function(topic,index,list){
+    return list.indexOf(topic) === index && !(topClub && topic === '免費課程');
+  });
+  var fullText = [row.category,row.title,row.slogan,row.points,row.audience,row.price,row.price_note].join(' ');
+  var primaryText = [row.category,row.title,row.slogan,row.price,row.price_note].join(' ');
+  var topics = [];
+  var price = String(row.price || '').trim();
+  if(!topClub && (price === '0' || /免費課程|免費體驗|免費講座|(^|[｜·\s])免費($|[｜·\s])/.test(primaryText))) topics.push('免費課程');
+  Object.keys(COURSE_TOPIC_KEYWORDS).forEach(function(topic){
+    if(topic === '頂尖會所VIP課程') { if(topClub) topics.push(topic); return; }
+    if(topic === '免費課程' || topic === '手作&體驗') return;
+    if(COURSE_TOPIC_KEYWORDS[topic].some(function(keyword){ return fullText.toLowerCase().indexOf(keyword.toLowerCase()) !== -1; })) topics.push(topic);
+  });
+  if(/手作|工作坊|花藝|香氛|烘焙|料理|咖啡|品酒|DIY|桌遊體驗|體驗班/i.test(primaryText)) topics.push('手作&體驗');
+  return topics.filter(function(topic,index,list){ return list.indexOf(topic) === index; });
+}
+function courseSearchText(row){
+  return normalizeCourseSearchValue([row.zone,row.category,row.topics,row.title,row.slogan,row.date,row.time,row.location,row.points_label,row.points,row.audience,row.organizer,row.speaker,row.speaker_certs,row.speaker_title,row.price,row.price_original,row.price_note,row.status,row.link_text].concat(inferCourseTopics(row)).join(' '));
+}
+function isTopClubCourse(row){
+  return /頂尖會所/.test(row.category || '') || splitList(row.topics).indexOf('頂尖會所VIP課程') !== -1 || /(?:\?|&)course=top-club-/.test(row.link || '') || /academy-top-club\.html/.test(row.intro_link || '');
+}
+function filterCourseRows(rows, topic, query){
+  var words = courseQueryWords(query);
+  var selectedTopic = (!topic || topic === '全部課程') ? '' : topic;
+  return rows.filter(function(row){
+    var text = courseSearchText(row);
+    var compactText = text.replace(/\s+/g,'');
+    var topClub = isTopClubCourse(row);
+    var topicOk = !selectedTopic || (selectedTopic === '頂尖會所VIP課程' ? topClub : inferCourseTopics(row).indexOf(selectedTopic) !== -1);
+    if(selectedTopic === '免費課程' && topClub) topicOk = false;
+    var queryOk = !words.length || words.every(function(word){
+      var found = text.indexOf(word) !== -1 || compactText.indexOf(word.replace(/\s+/g,'')) !== -1;
+      return /頂尖/.test(word) ? topClub && (word === '頂尖' || found) : found;
+    });
+    return topicOk && queryOk;
+  });
+}
+function setCourseRows(rows){
+  ALL_COURSE_ROWS = rows.slice();
+  renderCourseCalendar(ALL_COURSE_ROWS);
+  applyCourseTopic(ACTIVE_COURSE_TOPIC, false);
+}
+function applyCourseTopic(topic, shouldScroll){
+  ACTIVE_COURSE_TOPIC = topic || '全部課程';
+  document.querySelectorAll('[data-course-topic]').forEach(function(btn){
+    btn.classList.toggle('is-active', btn.dataset.courseTopic === ACTIVE_COURSE_TOPIC);
+    btn.setAttribute('aria-pressed', btn.dataset.courseTopic === ACTIVE_COURSE_TOPIC ? 'true' : 'false');
+  });
+  var input = document.getElementById('courseKeyword');
+  ACTIVE_COURSE_QUERY = input ? input.value : ACTIVE_COURSE_QUERY;
+  var filtered = filterCourseRows(ALL_COURSE_ROWS, ACTIVE_COURSE_TOPIC, ACTIVE_COURSE_QUERY);
+  renderAll(filtered);
+  var status = document.getElementById('courseFilterStatus');
+  if(status) {
+    var parts = [];
+    if(ACTIVE_COURSE_TOPIC && ACTIVE_COURSE_TOPIC !== '全部課程') parts.push(ACTIVE_COURSE_TOPIC);
+    if((ACTIVE_COURSE_QUERY || '').trim()) parts.push('關鍵字「' + ACTIVE_COURSE_QUERY.trim() + '」');
+    status.textContent = parts.length ? '已篩選：' + parts.join('、') + '（' + filtered.length + ' 個項目）' : '目前顯示全部課程（' + filtered.length + ' 個項目）';
+  }
+  if(shouldScroll){
+    var target = getFirstVisibleCourseSection();
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+document.addEventListener('click', function(event){
+  var btn = event.target.closest('[data-course-topic]');
+  if(!btn) return;
+  if(event.preventDefault) event.preventDefault();
+  var input = document.getElementById('courseKeyword');
+  if(input) input.value = '';
+  ACTIVE_COURSE_QUERY = '';
+  applyCourseTopic(btn.dataset.courseTopic, true);
+});
+var courseKeywordInput = document.getElementById('courseKeyword');
+var courseKeywordClear = document.getElementById('courseKeywordClear');
+if(courseKeywordInput){
+  courseKeywordInput.addEventListener('input', function(){ applyCourseTopic('全部課程', false); });
+}
+if(courseKeywordClear){
+  courseKeywordClear.addEventListener('click', function(){
+    if(courseKeywordInput) courseKeywordInput.value = '';
+    applyCourseTopic(ACTIVE_COURSE_TOPIC, true);
+    if(courseKeywordInput) courseKeywordInput.focus();
+  });
+}
+function isUrl(s){var value=(s||'').trim();if(!value||/^(?:javascript|data|vbscript):/i.test(value))return false;try{var url=new URL(value,location.origin);return url.protocol==='http:'||url.protocol==='https:';}catch(error){return false;}}
+function tbdWrap(v){ return /待(公布|補|確認)$/.test(v.trim()) && v.trim().length<=6 ? '<span class="tbd">'+esc(v)+'</span>' : esc(v); }
+
+function metaRow(icon, val, iconColor){
+  var ic = icon.replace('class="meta-icon"', 'class="meta-icon"'+(iconColor?' style="color:'+iconColor+'"':''));
+  return '<div class="meta-row">'+ic+'<span>'+tbdWrap(val)+'</span></div>';
+}
+function metaRowLink(val, url, iconColor){
+  var ic = ICON.link.replace('class="meta-icon"', 'class="meta-icon"'+(iconColor?' style="color:'+iconColor+'"':''));
+  return '<div class="meta-row">'+ic+'<a href="'+escAttr(url)+'" style="color:var(--green);text-decoration:underline;text-underline-offset:3px;">'+esc(val)+'</a></div>';
+}
+
+
+function absoluteCourseUrl(url){try{return new URL(url || location.pathname, location.origin).href}catch(e){return location.href}}
+function shareLinks(url){var u=encodeURIComponent(absoluteCourseUrl(url));return {line:'https://social-plugins.line.me/lineit/share?url='+u,fb:'https://www.facebook.com/sharer/sharer.php?u='+u};}
+function courseShareHtml(title,url,extraClass){var links=shareLinks(url);var safeUrl=escAttr(absoluteCourseUrl(url));return '<div class="share-menu '+(extraClass||'')+'"><span class="share-label">分享活動</span><a class="share-btn share-line" href="'+links.line+'">LINE</a><a class="share-btn share-fb" href="'+links.fb+'">FB</a><button class="share-btn share-copy" type="button" data-share-copy="'+safeUrl+'">複製連結</button></div>';}
+async function copyShareLink(url,btn){try{await navigator.clipboard.writeText(url);if(btn){var old=btn.textContent;btn.textContent='已複製';setTimeout(function(){btn.textContent=old;},1600);}}catch(e){prompt('請複製活動連結',url)}}
+document.addEventListener('click',function(event){var btn=event.target.closest('[data-share-copy]');if(!btn)return;copyShareLink(btn.dataset.shareCopy,btn);});
+
+function markCourseImageUnavailable(img){
+  if(!(img instanceof HTMLImageElement)) return;
+  var cardLink=img.closest('.course-card-posters a');
+  if(cardLink){
+    img.hidden=true;
+    cardLink.classList.add('is-image-unavailable');
+    cardLink.removeAttribute('href');
+    cardLink.setAttribute('aria-label','請參考下方課程介紹');
+  }
+  var featured=img.closest('.featured-poster');
+  if(featured){
+    img.hidden=true;
+    featured.classList.add('is-image-unavailable');
+  }
+}
+document.addEventListener('error',function(event){
+  if(event.target instanceof HTMLImageElement) markCourseImageUnavailable(event.target);
+},true);
+window.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.course-card-posters img,.featured-poster img').forEach(function(img){
+    if(img.complete && !img.naturalWidth) markCourseImageUnavailable(img);
+  });
+});
+
+function renderCard(it, zone){
+  var c = COURSE_CARD_CONFIG[zone] || COURSE_CARD_CONFIG.course;
+  var html = '<div class="card reveal">';
+  // stripe
+  if(zone==='coming') html += '<div class="card-stripe" style="background:linear-gradient(90deg,#5A9E7A,#8FC4A8);"></div>';
+  else html += '<div class="card-stripe '+c.stripe+'"></div>';
+  if(Array.isArray(it.posters) && it.posters.length){
+    html += '<div class="course-card-posters" aria-label="課程圖片">';
+    it.posters.forEach(function(src,index){
+      var viewerUrl = 'course-image-viewer.html?src=' + encodeURIComponent(src) + '&title=' + encodeURIComponent(it.title);
+      html += '<a href="'+escAttr(viewerUrl)+'" aria-label="查看課程圖片 '+(index+1)+'"><img src="'+escAttr(src)+'" alt="'+escAttr(it.title)+' 課程圖片 '+(index+1)+'" loading="lazy"></a>';
+    });
+    html += '</div>';
+  }
+  html += '<div class="card-top">';
+  // badges
+  if(zone==='past'){
+    html += '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;"><div class="past-badge">過往講座實績</div>'+(it.year?'<div class="past-badge" style="background:#FFF7E6;color:#B5813A;border-color:rgba(181,129,58,0.3);">'+esc(it.year)+'</div>':'')+'</div>';
+  }
+  if(zone==='coming'){
+    html += '<div style="display:inline-flex;align-items:center;gap:5px;font-size:10px;letter-spacing:1.5px;background:#EAF5EF;color:#3A7A58;border:1px solid #B8DFC9;padding:3px 10px;border-radius:10px;margin-bottom:10px;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'+esc(it.status||'預計開辦')+'</div>';
+  }
+  // category
+  if(it.category) html += '<div class="card-type"><span class="dot '+c.dot+'"></span><span style="color:'+c.cat+'">'+esc(it.category)+'</span></div>';
+  var autoTopics = inferCourseTopics(it);
+  if(autoTopics.length){
+    html += '<div class="course-auto-tags" aria-label="系統自動分類">';
+    autoTopics.forEach(function(topic){ html += '<span class="course-auto-tag'+(topic==='免費課程'?' is-free':'')+'">'+esc(topic)+'</span>'; });
+    html += '</div>';
+  }
+  // name
+  html += '<div class="card-name">'+esc(it.title)+'</div>';
+  if(zone === 'past' || /報名結束/.test(it.status || '')){
+    html += '<div class="card-slogan" role="note" style="margin-top:12px;padding:12px 14px;background:#fff7e6;border:1px solid #e5cf9e;border-radius:12px;color:#6b4a20"><strong>報名結束</strong><br>本場課程已結束，保留課程介紹與海報供您參考，目前不開放報名。</div>';
+  }
+  // slogan
+  if(it.slogan) html += '<div class="card-slogan">'+esc(it.slogan)+'</div>';
+  // meta
+  var meta='';
+  var dt = [it.date, it.time].filter(Boolean).join('　');
+  if(dt) meta += metaRow(ICON.cal, dt, c.icon);
+  if(it.location) meta += metaRow(ICON.loc, it.location, c.icon);
+  if(it.organizer) meta += metaRow(ICON.ppl, it.organizer, c.icon);
+  var introUrl = it.intro_link || it.link;
+  if(introUrl && isUrl(introUrl)) meta += metaRowLink(it.intro_text||'查看課程簡介 →', introUrl, c.icon);
+  if(meta) html += '<div class="meta">'+meta+'</div>';
+  html += '</div>'; // card-top
+  // highlights
+  var pts = splitList(it.points);
+  if(pts.length){
+    html += '<div class="card-highlights"><div class="hl-label">'+esc(it.points_label||'課程重點')+'</div><div class="hl-list">';
+    pts.forEach(function(p,i){ html += '<div class="hl-item"><span class="hl-num '+(c.hl==='hl-num'?'':c.hl)+'">'+(i+1)+'</span><span>'+esc(p)+'</span></div>'; });
+    html += '</div></div>';
+  }
+  // audience
+  var aud = splitList(it.audience);
+  if(aud.length){
+    html += '<div class="card-audience"><div class="aud-label">適合對象</div><div class="aud-list">';
+    aud.forEach(function(a){ html += '<div class="aud-item"><span class="check" style="color:'+c.chk+'">✓</span><span>'+esc(a)+'</span></div>'; });
+    html += '</div></div>';
+  }
+  // instructor
+  if(it.speaker){
+    var initial = /芸|Angie/i.test(it.speaker) ? '芸' : it.speaker.charAt(0);
+    html += '<div class="instructor-bar"><div class="instr-avatar '+c.instr+'">'+esc(initial)+'</div><div>'
+      +'<div class="instr-name">'+esc(it.speaker)+'</div>'
+      +(it.speaker_certs?'<div class="instr-certs">'+esc(it.speaker_certs)+'</div>':'')
+      +(it.speaker_title?'<div class="instr-title">'+esc(it.speaker_title)+'</div>':'')
+      +'</div></div>';
+  }
+  // footer
+  var left='';
+  if(it.price) left += '<div class="price"'+(/待/.test(it.price)?' style="color:var(--tan)"':'')+'>'+esc(it.price)+'</div>';
+  if(it.price_original || it.price_note){
+    var note='';
+    if(it.price_original) note += '<s style="color:var(--tan);font-weight:400;">原價 '+esc(it.price_original)+'</s>　';
+    note += esc(it.price_note||'');
+    left += '<div class="price-note">'+note+'</div>';
+  }
+  var btn='';
+  if(isUrl(it.link)){
+    var bcls = zone==='partner' ? 'btn-navy' : 'btn-green';
+    btn = '<a href="'+escAttr(it.link)+'" class="btn '+bcls+'">'+esc(it.link_text||'我要報名')
+      +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>';
+  } else if(it.link_text){
+    btn = '<span class="btn btn-ghost" aria-disabled="true">'+esc(it.link_text)+'</span>';
+  }
+  if(left || btn) html += '<div class="card-footer"><div>'+left+'</div>'+btn+'</div>';
+  html += '<div class="card-share">'+courseShareHtml(it.title, isUrl(it.link)?it.link:location.href, '')+'</div>'; 
+  html += '</div>'; // card
+  return html;
+}
+
+function parseCourseDateValue(value){
+  var text = String(value || '').trim();
+  if(!text || /另行公告|待定|預計|COMING/i.test(text)) return null;
+  var m = text.match(/(\d{2,3})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+  if(m){
+    var year = Number(m[1]);
+    if(year < 1911) year += 1911;
+    return new Date(year, Number(m[2]) - 1, Number(m[3]), 23, 59, 59);
+  }
+  m = text.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);
+  if(m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59);
+  var shortMatches = Array.from(text.matchAll(/(^|[^\d])(\d{1,2})\s*\/\s*(\d{1,2})(?!\d)/g));
+  if(shortMatches.length){
+    return shortMatches.map(function(parts){ return new Date(2026, Number(parts[2]) - 1, Number(parts[3]), 23, 59, 59); })
+      .sort(function(a,b){ return b - a; })[0];
+  }
+  return null;
+}
+
+function isCourseDatePast(row){
+  var dt = parseCourseDateValue(row.date);
+  if(!dt) return false;
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return dt < today;
+}
+
+function renderCourseCalendar(rows){
+  var upcomingBox = document.getElementById('calendar-upcoming');
+  var pastBox = document.getElementById('calendar-past');
+  var pastGroup = document.getElementById('calendar-past-group');
+  if(!upcomingBox || !pastBox) return;
+  var seen = new Set();
+  var datedRows = rows.map(function(row){ return Object.assign({},row); }).filter(function(row){
+    var dt = parseCourseDateValue(row.date);
+    if(!dt || !row.title) return false;
+    var key = [row.title,row.date,row.location].join('|');
+    if(seen.has(key)) return false;
+    seen.add(key);
+    row._calendarDate = dt;
+    row._calendarEnded = row.zone === 'past' || isCourseDatePast(row) || /報名結束|課程已結束|取消|額滿/.test(row.status || '');
+    return true;
+  });
+  var upcoming = datedRows.filter(function(row){ return !row._calendarEnded; }).sort(function(a,b){ return a._calendarDate - b._calendarDate; });
+  var past = datedRows.filter(function(row){ return row._calendarEnded; }).sort(function(a,b){ return b._calendarDate - a._calendarDate; });
+  function card(row, ended){
+    var dt = row._calendarDate;
+    var dateLabel = (dt.getMonth() + 1) + '/' + dt.getDate();
+    var weekday = ['週日','週一','週二','週三','週四','週五','週六'][dt.getDay()];
+    var href = row.intro_link || row.link || '#zone1';
+    var details = [row.location,row.category,row.time].filter(Boolean).join('｜');
+    var action = ended ? '查看過往課程資訊' : (row.link_text || '查看課程與報名');
+    return '<a class="calendar-card'+(ended?' is-past':'')+'" href="'+escAttr(href)+'"><div class="calendar-date"><b>'+esc(dateLabel)+'</b><span>'+weekday+'</span></div><div><h3>'+esc(row.title)+'</h3><p>'+esc(details)+'</p><em>'+esc(action)+'</em></div></a>';
+  }
+  upcomingBox.innerHTML = upcoming.length ? upcoming.map(function(row){ return card(row,false); }).join('') : '<div class="calendar-empty">目前沒有近期課程，歡迎先查看過往課程資訊。</div>';
+  pastBox.innerHTML = past.map(function(row){ return card(row,true); }).join('');
+  if(pastGroup) pastGroup.hidden = !past.length;
+}
+
+function markCourseEnded(row){
+  row.link = '';
+  row.link_text = '報名結束';
+  row.status = '報名結束';
+  return row;
+}
+function normalizeCourseRow(row){
+  if(/女人要有錢|從0開始的財務整理|財務整理\s*[×xX]\s*AI實戰/.test([row.title, row.category, row.slogan].join(' '))){
+    row.zone = 'partner';
+  }
+  if(/金錢偵探/.test(row.title || '')){
+    row.zone = 'coming';
+    row.date = '日期另行公告';
+    row.time = '';
+    row.status = '預計開辦';
+    row.link_text = row.link_text || '預先登記';
+  }
+  if(row.zone === 'past' || /報名結束/.test(row.status || '') || /打造你的財務安全系統/.test(row.title || '') || /創富.*守富.*傳富/.test(row.title || '') || isCourseDatePast(row)){
+    markCourseEnded(row);
+  }
+  return row;
+}
+function setCourseSectionVisible(id, visible){
+  var section = document.getElementById(id);
+  if(section) section.classList.toggle('course-zone-hidden', !visible);
+}
+function setSearchSupportVisible(visible){
+  COURSE_SEARCH_SUPPORT_SECTIONS.forEach(function(id){ setCourseSectionVisible(id, visible); });
+}
+function getFirstVisibleCourseSection(){
+  return document.getElementById('zone1') || document.getElementById('course-calendar');
+}
+function courseResultSort(a,b){
+  function rank(row){
+    if(/報名結束/.test(row.status || '') || row.zone === 'past') return 2;
+    if(row.zone === 'coming') return 1;
+    return 0;
+  }
+  var rankDiff = rank(a) - rank(b);
+  if(rankDiff) return rankDiff;
+  var da = parseCourseDateValue(a.date);
+  var db = parseCourseDateValue(b.date);
+  if(da && db) return da - db;
+  if(da) return -1;
+  if(db) return 1;
+  return String(a.title || '').localeCompare(String(b.title || ''),'zh-Hant');
+}
+function courseQueryWords(query){
+  var normalized = normalizeCourseSearchValue(query);
+  if(!normalized) return [];
+  var cleaned = normalized
+    .replace(/(?:請問|我想找|我要找|想找|幫我找|搜尋|查詢)/g,' ')
+    .replace(/(?:講師|老師|主講人|課程名稱|課名|地點|主題)\s*/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+  var source = cleaned || normalized;
+  return source.split(/\s+/).filter(Boolean);
+}
+function normalizeCourseSearchValue(value){
+  var text = String(value || '').toLowerCase();
+  if(text.normalize) text = text.normalize('NFKC');
+  return text.replace(/[，,、；;｜|／/（）()【】\[\]：:]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function courseSearchScore(row, query){
+  var words = courseQueryWords(query);
+  if(!words.length) return 0;
+  var title = normalizeCourseSearchValue(row.title);
+  var category = normalizeCourseSearchValue(row.category);
+  var topics = normalizeCourseSearchValue(inferCourseTopics(row).join(' '));
+  var speaker = normalizeCourseSearchValue([row.speaker,row.speaker_title].join(' '));
+  var organizer = normalizeCourseSearchValue(row.organizer);
+  var location = normalizeCourseSearchValue(row.location);
+  var all = courseSearchText(row);
+  return words.reduce(function(score, word){
+    if(speaker.indexOf(word) !== -1) return score + 18;
+    if(title.indexOf(word) !== -1) return score + 14;
+    if(category.indexOf(word) !== -1 || topics.indexOf(word) !== -1) return score + 8;
+    if(organizer.indexOf(word) !== -1) return score + 6;
+    if(location.indexOf(word) !== -1) return score + 5;
+    return score + (all.indexOf(word) !== -1 ? 1 : 0);
+  }, 0);
+}
+function renderAll(rows){
+  rows = rows.map(function(row){ return normalizeCourseRow(Object.assign({},row)); }).sort(function(a,b){
+    var scoreDiff = courseSearchScore(b, ACTIVE_COURSE_QUERY) - courseSearchScore(a, ACTIVE_COURSE_QUERY);
+    return scoreDiff || courseResultSort(a,b);
+  });
+  var box = document.getElementById('cards-all');
+  var title = document.getElementById('courseResultsTitle');
+  var summary = document.getElementById('courseResultsSummary');
+  var query = (ACTIVE_COURSE_QUERY || '').trim();
+  var hasTopic = ACTIVE_COURSE_TOPIC !== '全部課程';
+  var isFiltering = hasTopic || !!query;
+  setSearchSupportVisible(!isFiltering);
+  if(title) title.textContent = hasTopic ? ACTIVE_COURSE_TOPIC : (query ? '關鍵字搜尋結果' : '全部課程');
+  if(summary){
+    var criteria = [];
+    if(hasTopic) criteria.push('「' + ACTIVE_COURSE_TOPIC + '」');
+    if(query) criteria.push('關鍵字「' + query + '」');
+    summary.textContent = !isFiltering
+      ? '共 ' + rows.length + ' 門課程，所有課程集中顯示。'
+      : (rows.length
+        ? '找到 ' + rows.length + ' 門符合' + criteria.join('與') + '的課程；下方推薦不計入此筆數。'
+        : '目前沒有符合' + criteria.join('與') + '的課程，您可以調整條件或參考下方推薦。');
+  }
+  if(!box) return;
+  var hasFree945Recommendation = ACTIVE_COURSE_TOPIC === '免費課程' && rows.some(function(row){
+    return /945AI/i.test(courseSearchText(row));
+  });
+  var hasLifestyleCourses = ACTIVE_COURSE_TOPIC === '品味生活' && rows.length > 0;
+  var hasSecondCurveCourses = ACTIVE_COURSE_TOPIC === '第二曲線' && rows.length > 0;
+  if(!rows.length){
+    var recommendations = recentCourseRecommendations(ALL_COURSE_ROWS, ACTIVE_COURSE_TOPIC, ACTIVE_COURSE_QUERY);
+    box.innerHTML = '<div class="course-filter-empty"><strong>目前沒有符合條件的課程</strong><p>可以調整分類或關鍵字，也可以看看下方推薦課程。</p></div>';
+    box.innerHTML += '<div class="course-recommendations-head"><h3>推薦課程</h3><p>以下是其他近期可報名課程，供您繼續參考。</p></div>';
+    if(recommendations.length){
+      box.innerHTML += recommendations.map(function(it){return renderCard(it, COURSE_CARD_CONFIG[it.zone] ? it.zone : 'course');}).join('');
+    } else {
+      box.innerHTML += '<div class="course-filter-empty">目前沒有其他可推薦的近期課程，歡迎稍後再來查看。</div>';
+    }
+  } else {
+    var guideHtml = '';
+    if(hasFree945Recommendation){
+      guideHtml = '<div class="course-recommendation-guide"><span>推薦課程</span><strong>目前免費課推薦：945AI 線上直播課程</strong><p>可先從 AI 漫劇、AI 電影短劇或全民學 AI 開始，點選下方課程查看最新場次與報名資訊。</p></div>';
+    } else if(hasLifestyleCourses){
+      guideHtml = '<div class="course-recommendation-guide"><span>品味生活</span><strong>以頂尖會所的軟性活動為主</strong><p>收錄手機攝影、品牌文化、親子體驗與生活美學等主題，讓學習貼近興趣與日常生活。</p></div>';
+    } else if(hasSecondCurveCourses){
+      guideHtml = '<div class="course-recommendation-guide"><span>第二曲線</span><strong>退休不是退場，而是讓專業換一個舞台繼續發光</strong><p>教師累積的教學、表達、陪伴與人生智慧，可以延伸到財商教育、家庭財務規劃、收費財顧服務與知識分享；財顧培訓協助建立服務流程，AI 工具則能協助整理內容與提升工作效率，讓新的專業舞台更容易開始。</p><div class="course-recommendation-actions"><a href="teacher-recruitment.html">了解退休教師的第二曲線</a><a href="academy-second-curve.html#fee-advisor-training-20260812">查看財顧培訓課程</a><a href="?topic=AI應用#zone1">查看 AI 應用課程</a></div></div>';
+    }
+    box.innerHTML = guideHtml;
+    box.innerHTML += rows.map(function(it){
+      var zone = COURSE_CARD_CONFIG[it.zone] ? it.zone : 'course';
+      return renderCard(it, zone);
+    }).join('');
+    var aiReferenceCourses = [];
+    if(hasSecondCurveCourses){
+      var shownKeys = new Set(rows.map(function(row){ return (row.link || row.title) + '|' + row.date; }));
+      aiReferenceCourses = ALL_COURSE_ROWS.map(function(row){ return normalizeCourseRow(Object.assign({},row)); }).filter(function(row){
+        var key = (row.link || row.title) + '|' + row.date;
+        return !shownKeys.has(key) && inferCourseTopics(row).indexOf('AI應用') !== -1 && row.zone !== 'past' && !isCourseDatePast(row) && !/報名結束|取消|額滿/.test(row.status || '') && isUrl(row.link);
+      }).sort(courseResultSort).slice(0,3);
+      if(aiReferenceCourses.length){
+        box.innerHTML += '<div class="course-recommendations-head"><h3>AI 應用課程參考</h3><p>把 AI 當成第二曲線的實用工具，從內容整理、影像創作到工作效率，選擇適合自己的課程開始練習。</p></div>' + aiReferenceCourses.map(function(it){
+          return renderCard(it, COURSE_CARD_CONFIG[it.zone] ? it.zone : 'course');
+        }).join('');
+      }
+    }
+    if(isFiltering){
+      var recommendationExclusions = rows.concat(aiReferenceCourses);
+      var filteredRecommendations = recentCourseRecommendations(ALL_COURSE_ROWS, ACTIVE_COURSE_TOPIC, ACTIVE_COURSE_QUERY, recommendationExclusions);
+      var recommendationTitle = (hasFree945Recommendation || hasLifestyleCourses || hasSecondCurveCourses) ? '更多推薦課程' : '推薦課程';
+      if(filteredRecommendations.length){
+        box.innerHTML += '<div class="course-recommendations-head"><h3>' + recommendationTitle + '</h3><p>以上是符合條件的課程；以下是其他近期課程，供您繼續參考。</p></div>' + filteredRecommendations.map(function(it){
+          return renderCard(it, COURSE_CARD_CONFIG[it.zone] ? it.zone : 'course');
+        }).join('');
+      } else {
+        box.innerHTML += '<div class="course-recommendations-head"><h3>' + recommendationTitle + '</h3><p>以上是符合條件的課程。</p></div><div class="course-filter-empty">目前沒有其他可推薦的近期課程。</div>';
+      }
+    }
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e,i){ if(e.isIntersecting){ setTimeout(function(){e.target.classList.add('in');}, i*45); io.unobserve(e.target); } });
+    }, {threshold:0.06});
+    document.querySelectorAll('#cards-all .reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('#cards-all .reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+}
+function recentCourseRecommendations(rows, topic, query, excludedRows){
+  var topOnly = topic === '頂尖會所VIP課程' || /頂尖/.test(query || '');
+  var selectedTopic = (!topic || topic === '全部課程') ? '' : topic;
+  var excluded = new Set((excludedRows || []).map(function(row){ return (row.link || row.title) + '|' + row.date; }));
+  var seen = new Set();
+  return rows.map(function(row){return normalizeCourseRow(Object.assign({},row));}).filter(function(row){
+    var dt = parseCourseDateValue(row.date);
+    if(!dt || isCourseDatePast(row) || row.zone === 'past' || /報名結束|取消|額滿/.test(row.status || '') || !isUrl(row.link) || (topOnly && !isTopClubCourse(row))) return false;
+    var key = (row.link || row.title) + '|' + row.date;
+    if(excluded.has(key) || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).map(function(row){
+    row._recommendationScore = courseSearchScore(row, query);
+    if(selectedTopic && inferCourseTopics(row).indexOf(selectedTopic) !== -1) row._recommendationScore += 20;
+    return row;
+  }).sort(function(a,b){
+    return b._recommendationScore - a._recommendationScore || parseCourseDateValue(a.date) - parseCourseDateValue(b.date);
+  }).slice(0,3);
+}
+function load(){
+  fetch(API_URL+'?sheet='+SHEET)
+    .then(function(r){return r.json();})
+    .then(function(data){
+      var rows = (data||[]).map(function(r){
+        var o={}; ['zone','year','category','topics','title','slogan','date','time','location','organizer','points_label','points','audience','speaker','speaker_certs','speaker_title','price','price_original','price_note','intro_link','link','link_text','status'].forEach(function(k){ o[k]=(r[k]||'').toString().trim(); });
+        return o;
+      }).filter(function(r){return r.zone && r.title;});
+      setCourseRows(mergeLocalCourses(rows));
+    })
+    .catch(function(){
+      setCourseRows(LOCAL_COURSES);
+    });
+}
+setCourseRows(LOCAL_COURSES);
+load();
+
+(function(){
+  var sectionIds = ['course-calendar','featured-events'];
+  function revealCourseSection(sectionId, event){
+    if(event) event.preventDefault();
+    var target = document.getElementById(sectionId);
+    if(!target) return;
+    var keyword = document.getElementById('courseKeyword');
+    if(keyword) keyword.value = '';
+    applyCourseTopic('全部課程', false);
+    var hash = '#' + sectionId;
+    if(location.hash !== hash) history.replaceState(null, '', hash);
+    requestAnimationFrame(function(){
+      target.scrollIntoView({behavior:event ? 'smooth' : 'auto', block:'start'});
+    });
+  }
+  sectionIds.forEach(function(sectionId){
+    document.querySelectorAll('a[href="#'+sectionId+'"]')
+      .forEach(function(link){ link.addEventListener('click', function(event){ revealCourseSection(sectionId, event); }); });
+  });
+  var initialSection = sectionIds.find(function(sectionId){ return location.hash === '#' + sectionId; });
+  if(!initialSection) return;
+  revealCourseSection(initialSection);
+  window.addEventListener('load', function(){
+    setTimeout(function(){ revealCourseSection(initialSection); }, 80);
+  }, {once:true});
+})();
+
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-featured-target]'));
+  if(!tabs.length) return;
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.featured-panel'));
+  function activate(id, shouldScroll){
+    tabs.forEach(function(btn){ btn.classList.toggle('is-active', btn.dataset.featuredTarget === id); });
+    panels.forEach(function(panel){ panel.classList.toggle('is-active', panel.id === id); });
+    if(shouldScroll){
+      var hub = document.getElementById('featured-events');
+      if(hub) hub.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+  tabs.forEach(function(btn){ btn.addEventListener('click', function(){ activate(btn.dataset.featuredTarget, true); }); });
+  document.querySelectorAll('a[href="#featured-college-finance"],a[href="#featured-financial-benchmark-brand"],a[href="#featured-money-serves-life"],a[href="#featured-career-transition"]').forEach(function(link){
+    link.addEventListener('click', function(){ activate(link.getAttribute('href').slice(1), false); });
+  });
+  if(location.hash === '#featured-financial-benchmark-brand') activate('featured-financial-benchmark-brand', false);
+  if(location.hash === '#featured-money-serves-life') activate('featured-money-serves-life', false);
+  if(location.hash === '#featured-career-transition') activate('featured-career-transition', false);
+})();
+
+</script>  <script src="public-assets/js/image-loader.js" defer></script>
+  <script src="assets/report.js" defer></script>
+<script src="assets/footer-recruitment-link-v1.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

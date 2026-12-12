@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><script src="offline/shim.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宜蘭退休金試算｜勞工保險退休專家</title>
+  <style>
+    :root{--deep:#123f2a;--green:#1f633d;--gold:#c79b35;--cream:#fbf7ed;--paper:#fffef8;--line:#e5d3ad;--muted:#5d6f64;--text:#173b2a;--soft:#eef7ef;--warn:#fff7e8}
+    *{box-sizing:border-box} body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.75} a{color:inherit}.hero{background:linear-gradient(135deg,#0f3324,var(--green));color:#fff;padding:46px 20px 54px;text-align:center}.eyebrow{display:inline-flex;padding:6px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#f4d889;font-weight:900;letter-spacing:.08em}.hero h1{margin:16px 0 10px;font-size:clamp(34px,6vw,58px);line-height:1.15}.hero p{margin:0 auto;max-width:780px;font-size:20px;color:#f7ead0}.wrap{width:min(1120px,92vw);margin:-26px auto 72px}.nav,.panel,.result,.record{background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 44px rgba(18,63,42,.08)}.nav{padding:18px;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:#fffaf0;text-decoration:none;font-weight:900;font-size:18px;cursor:pointer}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:#11281b}.btn:disabled{opacity:.55;cursor:not-allowed}.panel{padding:28px;margin-bottom:22px}h2{margin:0 0 10px;font-size:clamp(28px,4vw,40px);color:var(--deep)}.lead{margin:0;color:#40564a;font-size:18px}.step{display:flex;align-items:center;gap:12px;margin:26px 0 14px}.stepNo{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-size:22px;font-weight:900}.step h3{margin:0;font-size:26px;color:var(--deep)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-weight:900;color:var(--deep);font-size:18px}.hint{font-size:14px;color:var(--muted)}input,select,textarea{width:100%;border:2px solid #dccca9;border-radius:14px;background:#fff;padding:13px 14px;font-size:20px;font-family:inherit}textarea{min-height:104px;resize:vertical}.inline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.result{padding:26px;margin-bottom:22px}.summaryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.metric{background:var(--soft);border:1px solid #cbe1cf;border-radius:18px;padding:18px;text-align:center}.metric strong{display:block;font-size:30px;color:var(--deep);line-height:1.2}.metric span{display:block;font-size:16px;color:#40564a;margin-top:4px}.tableWrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:16px}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:12px 14px;border-bottom:1px solid #efe3c9;text-align:left}th{background:#f4ecd8;color:var(--deep)}.best{background:#ecf8ed;font-weight:900}.note{background:var(--warn);border-left:6px solid var(--gold);padding:16px 18px;border-radius:16px;margin-top:16px;color:#694b12}.record{padding:26px}.recordGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.status{margin-top:14px;font-weight:900;color:#a57200}.small{font-size:15px;color:var(--muted)}@media (max-width:900px){.grid,.summaryGrid,.recordGrid{grid-template-columns:1fr}.inline{grid-template-columns:1fr}.hero p{font-size:18px}.panel,.result,.record{padding:22px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="eyebrow">宜蘭協會專用</span>
+    <h1>宜蘭退休金試算</h1>
+    <p>把勞保月領、勞退帳戶與每月生活目標放在同一頁，先看大方向，再留下自己的退休規劃記錄。</p>
+  </header>
+  <main class="wrap">
+    <nav class="nav" aria-label="頁面連結">
+      <a class="btn" href="https://www.allfreedom.info/labor-query-temp-page.html">回勞保工具平台</a>
+      <a class="btn" href="labor-retirement-expert/index.html">回專案首頁</a>
+      <a class="btn" href="index.html">財顧芸</a>
+    </nav>
+
+    <section class="panel">
+      <h2>一步一步填資料</h2>
+      <p class="lead">這些數字，勞保局的網站上都查得到。查不到沒關係，先照現有資料填，之後再改。</p>
+      <div class="step"><span class="stepNo">1</span><h3>基本資料</h3></div>
+      <div class="grid">
+        <div class="field"><label for="birthYear">出生民國年</label><input id="birthYear" type="number" value="64" min="1" max="120"><span class="hint">例如民國 64 年就填 64。</span></div>
+        <div class="field"><label for="ageNow">目前年齡</label><input id="ageNow" type="number" value="51" min="1" max="100"><span class="hint">系統會用來估算還能準備多久。</span></div>
+        <div class="field"><label for="workUntil">預計工作到幾歲</label><input id="workUntil" type="number" value="65" min="50" max="80"><span class="hint">不知道就先填 65。</span></div>
+      </div>
+      <div class="step"><span class="stepNo">2</span><h3>勞保與勞退</h3></div>
+      <div class="grid">
+        <div class="field"><label for="senYears">勞保年資</label><input id="senYears" type="number" value="25" min="0" max="50"><span class="hint">目前累積幾年。</span></div>
+        <div class="field"><label for="salary">平均投保薪資</label><input id="salary" type="number" value="45800" min="0" max="45800"><span class="hint">最高先以 45,800 元估算。</span></div>
+        <div class="field"><label for="lifeAge">想先看到幾歲</label><select id="lifeAge"><option value="77">77 歲</option><option value="85" selected>85 歲</option><option value="90">90 歲</option><option value="95">95 歲</option></select><span class="hint">用來比較總領回金額。</span></div>
+        <div class="field"><label for="laborBalance">勞退目前帳戶金額</label><input id="laborBalance" type="number" value="300000" min="0"></div>
+        <div class="field"><label for="laborWage">勞退提繳薪資</label><input id="laborWage" type="number" value="45800" min="0"></div>
+        <div class="field"><label for="returnRate">預估年報酬率</label><select id="returnRate"><option value="0">保守 0%</option><option value="1" selected>穩健 1%</option><option value="2">成長 2%</option><option value="3">積極 3%</option></select></div>
+      </div>
+      <div class="step"><span class="stepNo">3</span><h3>每月生活目標</h3></div>
+      <div class="grid">
+        <div class="field"><label for="needLife">每月生活費</label><input id="needLife" type="number" value="30000" min="0"></div>
+        <div class="field"><label for="needCare">醫療與照護預留</label><input id="needCare" type="number" value="5000" min="0"></div>
+        <div class="field"><label for="needOther">其他固定支出</label><input id="needOther" type="number" value="0" min="0"></div>
+      </div>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <h2>試算結果</h2>
+      <p class="lead">以下是概算結果，適合現場討論與初步規劃。正式金額仍以勞保局、勞退個人專戶與實際核定為準。</p>
+      <div class="summaryGrid">
+        <div class="metric"><strong id="legalAgeText">-</strong><span>法定請領年齡</span></div>
+        <div class="metric"><strong id="bestAgeText">-</strong><span>目前試算較佳年齡</span></div>
+        <div class="metric"><strong id="bestMonthlyText">-</strong><span>勞保月領概算</span></div>
+        <div class="metric"><strong id="gapMonthlyText">-</strong><span>每月可能缺口</span></div>
+      </div>
+      <div class="tableWrap"><table><thead><tr><th>請領年齡</th><th>每月勞保概算</th><th>領到目標年齡的總額</th><th>提醒</th></tr></thead><tbody id="pensionRows"></tbody></table></div>
+      <div class="summaryGrid">
+        <div class="metric"><strong id="laborMonthlyText">-</strong><span>勞退每月可用概算</span></div>
+        <div class="metric"><strong id="incomeMonthlyText">-</strong><span>勞保 + 勞退</span></div>
+        <div class="metric"><strong id="needMonthlyText">-</strong><span>每月目標支出</span></div>
+        <div class="metric"><strong id="bestTotalText">-</strong><span>勞保總領回概算</span></div>
+      </div>
+      <div class="note">提醒：這是一個協助理解的估算工具，不是投資、保險或稅務建議。實際退休規劃仍要依個人家庭、健康與收入狀況調整。</div>
+    </section>
+
+    <section class="record">
+      <h2>記錄我的退休規劃</h2>
+      <p class="lead">送出後會建立一筆規劃記錄，方便後續回顧與討論。若後台暫時連不上，系統會先協助複製摘要。</p>
+      <div class="recordGrid" style="margin-top:16px">
+        <div class="field"><label for="clientName">姓名</label><input id="clientName" autocomplete="name" placeholder="請輸入姓名"></div>
+        <div class="field"><label for="clientMobile">手機</label><input id="clientMobile" autocomplete="tel" inputmode="tel" placeholder="請輸入手機號碼"></div>
+      </div>
+      <div class="field" style="margin-top:16px"><label for="clientNote">想補充的重點</label><textarea id="clientNote" placeholder="例如：想知道幾歲開始領比較適合、退休後每月想保留多少生活費。"></textarea></div>
+      <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input id="clientConsent" type="checkbox" style="width:auto;margin-top:6px">我同意將本次試算內容作為後續規劃討論記錄。</label>
+      <div class="nav" style="box-shadow:none;margin:16px 0 0;padding:0;border:0;background:transparent">
+        <button class="btn" id="copySummaryBtn" type="button">複製規劃摘要</button>
+        <button class="btn primary" id="submitRecordBtn" type="button">送出規劃記錄</button>
+      </div>
+      <div id="recordStatus" class="status"></div>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => Math.round(Number(n) || 0).toLocaleString('zh-TW');
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const ids = ['birthYear','ageNow','workUntil','senYears','salary','lifeAge','laborBalance','laborWage','returnRate','needLife','needCare','needOther'];
+
+    function legalAge(birthYear){
+      const y = Number(birthYear) || 0;
+      if (y <= 46) return 60;
+      if (y >= 51) return 65;
+      return 60 + (y - 46);
+    }
+    function monthlyLaborPension(age, legal, salary, years){
+      const baseSalary = Math.min(Number(salary) || 0, 45800);
+      const y = Math.max(0, Number(years) || 0);
+      const formulaA = baseSalary * y * 0.00775 + 3000;
+      const formulaB = baseSalary * y * 0.0155;
+      const base = Math.max(formulaA, formulaB);
+      const adjust = clamp(1 + (age - legal) * 0.04, 0.8, 1.2);
+      return Math.max(0, base * adjust);
+    }
+    function laborRetirementMonthly(){
+      const age = Number($('ageNow').value) || 0;
+      const workUntil = Number($('workUntil').value) || 65;
+      const years = Math.max(0, workUntil - age);
+      const balance = Number($('laborBalance').value) || 0;
+      const wage = Number($('laborWage').value) || 0;
+      const rate = (Number($('returnRate').value) || 0) / 100;
+      let total = balance;
+      for (let i = 0; i < years; i += 1) total = total * (1 + rate) + wage * 0.06 * 12;
+      const life = Number($('lifeAge').value) || 85;
+      const months = Math.max(1, (life - Math.max(workUntil, 60)) * 12);
+      return total / months;
+    }
+    function answers(){
+      return {
+        birth_year: $('birthYear').value,
+        age_now: $('ageNow').value,
+        work_until: $('workUntil').value,
+        labor_insurance_years: $('senYears').value,
+        average_salary: $('salary').value,
+        life_age: $('lifeAge').value,
+        labor_pension_balance: $('laborBalance').value,
+        labor_pension_wage: $('laborWage').value,
+        return_rate: $('returnRate').value,
+        need_life: $('needLife').value,
+        need_care: $('needCare').value,
+        need_other: $('needOther').value,
+        note: $('clientNote').value.trim()
+      };
+    }
+    let currentResult = {};
+    function calculate(){
+      const legal = legalAge($('birthYear').value);
+      const salary = Number($('salary').value) || 0;
+      const years = Number($('senYears').value) || 0;
+      const life = Number($('lifeAge').value) || 85;
+      const start = Math.max(60, legal - 5);
+      const end = Math.min(70, legal + 5);
+      const rows = [];
+      for (let age = start; age <= end; age += 1){
+        const monthly = monthlyLaborPension(age, legal, salary, years);
+        const total = monthly * Math.max(0, (life - age) * 12);
+        rows.push({age, monthly, total});
+      }
+      const best = rows.reduce((a,b)=> b.total > a.total ? b : a, rows[0]);
+      const laborMonthly = laborRetirementMonthly();
+      const need = (Number($('needLife').value)||0) + (Number($('needCare').value)||0) + (Number($('needOther').value)||0);
+      const income = best.monthly + laborMonthly;
+      const gap = need - income;
+      $('legalAgeText').textContent = `${legal} 歲`;
+      $('bestAgeText').textContent = `${best.age} 歲`;
+      $('bestMonthlyText').textContent = `${fmt(best.monthly)} 元`;
+      $('bestTotalText').textContent = `${fmt(best.total)} 元`;
+      $('laborMonthlyText').textContent = `${fmt(laborMonthly)} 元`;
+      $('incomeMonthlyText').textContent = `${fmt(income)} 元`;
+      $('needMonthlyText').textContent = `${fmt(need)} 元`;
+      $('gapMonthlyText').textContent = gap > 0 ? `${fmt(gap)} 元` : '已足夠';
+      $('pensionRows').innerHTML = rows.map(r => `<tr class="${r.age===best.age?'best':''}"><td>${r.age} 歲</td><td>${fmt(r.monthly)} 元</td><td>${fmt(r.total)} 元</td><td>${r.age===best.age?'目前試算較佳':'可列入比較'}</td></tr>`).join('');
+      currentResult = {legal_age: legal, best_age: best.age, best_monthly: Math.round(best.monthly), best_total: Math.round(best.total), labor_retirement_monthly: Math.round(laborMonthly), income_monthly: Math.round(income), need_monthly: Math.round(need), gap_monthly: Math.round(gap)};
+    }
+    function summaryText(){
+      const name = $('clientName').value.trim() || '未填姓名';
+      const mobile = $('clientMobile').value.trim() || '未填手機';
+      return `【宜蘭退休金試算】\n姓名：${name}\n手機：${mobile}\n法定請領年齡：${currentResult.legal_age} 歲\n目前試算較佳請領：${currentResult.best_age} 歲\n勞保月領概算：${fmt(currentResult.best_monthly)} 元\n勞退每月可用概算：${fmt(currentResult.labor_retirement_monthly)} 元\n每月目標支出：${fmt(currentResult.need_monthly)} 元\n每月可能缺口：${currentResult.gap_monthly > 0 ? fmt(currentResult.gap_monthly) + ' 元' : '已足夠'}\n補充：${$('clientNote').value.trim() || '無'}`;
+    }
+    async function copySummary(){
+      const text = summaryText();
+      try { await navigator.clipboard.writeText(text); $('recordStatus').textContent = '已複製規劃摘要，可貼到 LINE 保存。'; }
+      catch (err) { $('recordStatus').textContent = text; }
+    }
+    async function submitRecord(){
+      const name = $('clientName').value.trim();
+      const mobile = $('clientMobile').value.trim();
+      if (!name || !mobile){ $('recordStatus').textContent = '請先輸入姓名與手機，再送出規劃記錄。'; return; }
+      if (!$('clientConsent').checked){ $('recordStatus').textContent = '請先勾選同意記錄本次試算內容。'; return; }
+      const message = summaryText();
+      const payload = {
+        client_key: `pension_yilan_${mobile || name}`,
+        client_name: name,
+        customer: { name, mobile, line_id: '', email: '', source: '宜蘭退休金試算' },
+        interaction_type: '退休金試算',
+        questionnaire_type: 'pension_calculator',
+        questionnaire_label: '宜蘭退休金試算',
+        message,
+        source_page: location.pathname,
+        payload: {
+          questionnaire: { type: 'pension_calculator', label: '宜蘭退休金試算', answers: answers(), results: currentResult },
+          questionnaire_type: 'pension_calculator',
+          capture_kind: 'yilan_retirement_calculator',
+          answers: answers(),
+          results: currentResult,
+          consents: { personal_data: true },
+          source_url: location.href
+        }
+      };
+      try {
+        const res = await fetch('/api/client-interactions', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        $('recordStatus').textContent = '已送出規劃記錄，後台可以查詢。';
+      } catch (err) {
+        await copySummary();
+        $('recordStatus').textContent = '目前無法連上後台，已協助複製摘要，請先貼到 LINE@ 保存。';
+      }
+    }
+    ids.forEach(id => $(id).addEventListener('input', calculate));
+    ids.forEach(id => $(id).addEventListener('change', calculate));
+    $('copySummaryBtn').addEventListener('click', copySummary);
+    $('submitRecordBtn').addEventListener('click', submitRecord);
+    calculate();
+  </script>
+  <script src="site-feedback-widget.js" defer></script>
+</body>
+</html>

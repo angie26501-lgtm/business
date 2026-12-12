@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><script src="../offline/shim.js"></script>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>勞工保險退休專家｜登入查詢平台</title>
+  <style>
+    :root { --deep:#123f2a; --green:#1f633d; --blue:#1458a8; --gold:#c79b35; --cream:#fbf7ed; --paper:#fffef8; --line:#e5d3ad; --muted:#5d6f64; --text:#173b2a; --danger:#a53c27; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:var(--cream); color:var(--text); line-height:1.72; }
+    a { color: inherit; }
+    .hero { min-height:520px; display:grid; grid-template-columns:minmax(0,1.1fr) 420px; gap:44px; align-items:center; padding:64px min(7vw,92px); background:linear-gradient(132deg,rgba(20,88,168,.96),rgba(31,99,61,.88) 58%,rgba(251,247,237,.96) 58.2%),radial-gradient(circle at 16% 18%,rgba(255,255,255,.22),transparent 34%); color:#fff; }
+    .eyebrow { display:inline-flex; padding:6px 14px; border:1px solid rgba(255,255,255,.38); border-radius:999px; color:#f7df9d; font-weight:900; letter-spacing:.08em; margin-bottom:16px; }
+    h1 { margin:0 0 18px; font-size:clamp(38px,6vw,68px); line-height:1.12; letter-spacing:0; }
+    .lead { max-width:760px; margin:0; font-size:clamp(21px,2.4vw,30px); font-weight:800; color:#fffaf0; }
+    .sublead { max-width:720px; margin:22px 0 0; font-size:19px; color:rgba(255,255,255,.86); }
+    .feature-list { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; padding:0; list-style:none; }
+    .feature-list li { padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.16); font-weight:800; }
+    .auth-card { background:rgba(255,254,248,.98); color:var(--text); border:1px solid rgba(229,211,173,.9); border-radius:24px; padding:28px; box-shadow:0 26px 64px rgba(18,63,42,.2); }
+    .auth-card h2 { margin:0 0 8px; font-size:28px; color:var(--deep); }
+    .auth-card p { margin:0 0 18px; color:var(--muted); font-size:16px; }
+    label { display:block; margin:14px 0 6px; font-weight:900; color:var(--deep); }
+    input { width:100%; min-height:50px; padding:10px 14px; border:1px solid #d8c79f; border-radius:10px; font:inherit; background:#fff; }
+    .password-wrap { position:relative; }
+    
+    .consent-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0 6px;
+      padding: 12px;
+      border: 1px solid #d9e9dc;
+      border-radius: 14px;
+      background: #f4fbf5;
+      color: #0f432b;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+    .consent-line input {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      margin-top: 3px;
+      accent-color: #1f6b43;
+    }
+    .consent-note {
+      display: block;
+      margin-top: 4px;
+    }
+.password-wrap input { position:relative; z-index:1; padding-right:86px; }
+    .toggle-password { position:absolute; z-index:2; right:10px; top:50%; width:auto; max-width:76px; transform:translateY(-50%); min-height:34px; padding:4px 10px; border-radius:8px; background:#fffaf0; color:var(--deep); font-size:15px; touch-action:manipulation; }
+    .hint { display:block; margin-top:6px; color:var(--muted); font-size:14px; }
+    .button-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    button,.btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 18px; border-radius:10px; border:1px solid var(--line); background:#fffaf0; color:var(--deep); font:inherit; font-weight:900; text-decoration:none; cursor:pointer; }
+    button.primary,.btn.primary { background:var(--green); border-color:var(--green); color:#fff; }
+    button.secondary { background:#e8f0fb; border-color:#d5e3f5; color:#123f66; }
+    .status { display:none; margin-top:16px; padding:12px 14px; border-radius:12px; background:#eaf5ea; color:var(--deep); font-weight:800; }
+    .status.error { background:#fff0e8; color:var(--danger); }
+    .wrap { width:min(1120px,92vw); margin:44px auto 80px; }
+    .section-head { display:flex; justify-content:space-between; gap:18px; align-items:end; margin-bottom:18px; }
+    h2.title { margin:0; font-size:clamp(30px,4vw,42px); color:var(--deep); }
+    .panel,.card,.note { background:var(--paper); border:1px solid var(--line); border-radius:24px; box-shadow:0 18px 44px rgba(18,63,42,.08); }
+    .panel { padding:24px; margin-bottom:24px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .card { padding:24px; display:flex; flex-direction:column; gap:12px; min-height:270px; }
+    .tag { align-self:flex-start; display:inline-flex; padding:5px 12px; border-radius:999px; background:#eaf5ea; color:var(--deep); font-weight:900; }
+    .card h3 { margin:0; color:var(--deep); font-size:25px; }
+    .card p,.panel p,.note li { margin:0; color:#40564a; font-size:17px; }
+    .card .btn { margin-top:auto; width:100%; border-radius:999px; }
+    .disabled { opacity:.48; pointer-events:none; filter:grayscale(.35); }
+    .unavailable { opacity:.76; }
+    .unavailable p { font-size:22px; font-weight:900; color:var(--muted); }
+    .note { padding:24px; border-left:7px solid var(--gold); }
+    .note h3 { margin:0 0 10px; font-size:25px; color:var(--deep); }
+    ul { margin:10px 0 0; padding-left:1.4em; }
+    .account-bar { display:none; margin-bottom:18px; padding:14px 18px; border-radius:16px; background:#eaf5ea; border:1px solid #c9dfc9; color:var(--deep); font-weight:900; }
+    .account-bar.visible { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+    .admin-panel { display:none; border-left:7px solid var(--blue); }
+    .admin-panel.visible { display:block; }
+    .admin-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; }
+    .admin-links a { justify-content:flex-start; min-height:54px; border-radius:14px; }
+    .admin-note { margin-top:12px; color:var(--muted); font-weight:800; }
+    .login-status-panel { display:none; margin-top:18px; padding:18px; border-radius:18px; background:#f8fbf4; border:1px solid #d8e6cf; }
+    .login-status-panel.visible { display:block; }
+    .status-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:12px; }
+    .status-item { padding:14px; border-radius:14px; background:#fffef8; border:1px solid var(--line); }
+    .status-item strong { display:block; color:var(--deep); font-size:15px; }
+    .status-item span { display:block; margin-top:6px; font-size:18px; font-weight:900; overflow-wrap:anywhere; }
+    @media (max-width:960px) { .hero { grid-template-columns:1fr; padding:44px 20px; } .auth-card { max-width:560px; } .grid { grid-template-columns:1fr; } .section-head { align-items:start; flex-direction:column; } }
+    .remember-hint { margin-top:10px; padding:10px 12px; border-radius:12px; background:#eaf5ea; color:var(--deep); font-weight:900; }
+    @media (max-width:700px) {
+      body { font-size:18px; overflow-x:hidden; }
+      .hero { display:block; min-height:auto; padding:26px 16px 34px; background:linear-gradient(145deg, rgba(20,88,168,.96), rgba(31,99,61,.92) 58%, rgba(251,247,237,.98) 58.2%); }
+      .hero h1 { font-size:clamp(40px,13vw,62px); line-height:1.14; }
+      .lead { font-size:24px; line-height:1.48; }
+      .sublead, .auth-card p { font-size:18px; line-height:1.72; }
+      .feature-list { gap:8px; }
+      .feature-list li { font-size:16px; padding:8px 12px; }
+      .auth-card { margin-top:24px; padding:24px 18px; border-radius:22px; }
+      .auth-card h2 { font-size:34px; line-height:1.22; }
+      label { font-size:20px; margin-top:18px; }
+      input { min-height:60px; font-size:20px; border:2px solid #d8c79f; border-radius:14px; }
+      input:focus { outline:3px solid rgba(199,155,53,.35); border-color:var(--gold); }
+      .hint { font-size:16px; line-height:1.65; }
+      .button-row { display:grid; grid-template-columns:1fr; gap:12px; }
+      button, .btn { width:100%; min-height:58px; font-size:19px; border-radius:14px; }
+      .password-wrap input { padding-right:92px; }
+      .toggle-password { width:auto; max-width:80px; min-height:42px; min-width:70px; font-size:16px; }
+      .wrap { width:100%; margin:26px auto 60px; padding:0 14px; }
+      .account-bar { flex-direction:column; align-items:stretch; }
+      .grid, .admin-links, .status-grid { grid-template-columns:1fr; }
+      .panel, .card, .note { border-radius:20px; }
+      .panel, .card { padding:22px 16px; }
+    }
+    .member-roster-panel { margin-top:18px; padding:18px; border:1px solid var(--border); border-left:8px solid var(--green); border-radius:18px; background:#fffdf6; }
+    .member-roster-panel h3 { margin:0 0 6px; font-size:24px; color:var(--deep); }
+    .member-roster-panel p { margin:0; color:var(--muted); }
+    .section-head.compact { margin-bottom:14px; gap:12px; }
+    .roster-list { display:grid; gap:12px; }
+    .roster-item { border:1px solid var(--border); border-radius:16px; padding:14px 16px; background:#fff; }
+    .roster-item strong { display:block; font-size:1.08rem; color:var(--deep); }
+    .roster-meta { margin-top:6px; color:var(--muted); line-height:1.75; }
+    .roster-empty { border:1px dashed var(--border); border-radius:16px; padding:16px; background:#fffaf0; color:#6b5a32; }
+    .status-note { margin:12px 0; color:var(--muted); line-height:1.7; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <section>
+      <div class="eyebrow">勞工保險退休專家</div>
+      <h1>登入後，保存你的退休查詢記錄</h1>
+      <p class="lead">依據勞保、勞退與退休金試算，協助你先查、先算、先留下可回來修改的規劃資料。</p>
+      <p class="sublead">使用 Email 登入後，可以開啟目前可使用的退休查詢工具，之後也方便回來繼續查看。</p>
+      <ul class="feature-list">
+        <li>查詢工具</li><li>退休試算</li><li>可保存草稿</li><li>可回來修改</li>
+      </ul>
+    </section>
+    <aside class="auth-card" aria-label="登入或建立查詢紀錄">
+      <h2>登入或建立紀錄</h2>
+      <p>建立查詢紀錄後，可以保存退休試算資料，並在這台裝置保留登入狀態 30 天，方便下次繼續使用。</p>
+      <label for="name">姓名</label>
+      <input id="name" type="text" autocomplete="name" placeholder="請輸入姓名">
+      <label for="phone">手機號碼</label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例如：0912345678">
+      <label for="nickname">暱稱（選填）</label>
+      <input id="nickname" type="text" autocomplete="nickname" placeholder="例如：Angie">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="例如：name@email.com">
+      <label for="password">密碼</label>
+      <div class="password-wrap"><input id="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="請輸入密碼"><button class="toggle-password" id="togglePassword" type="button" aria-pressed="false">顯示</button></div>
+      <span class="hint">密碼至少 8 碼，且需包含英文字母及數字。密碼只用於登入，不會顯示在退休試算內容中。</span>
+      <span class="hint remember-hint">這台裝置會記住登入狀態 30 天；使用公用手機請記得登出。</span>
+      <label class="consent-line" for="memberConsent"><input id="memberConsent" type="checkbox"><span>我同意將姓名、手機與 Email 用於建立及保存本次查詢紀錄。</span></label>
+      <div class="button-row">
+        <button class="primary" id="loginBtn" type="button">登入</button>
+        <button class="secondary" id="registerBtn" type="button">建立紀錄</button>
+      </div>
+      <div class="status" id="status"></div>
+    </aside>
+  </header>
+  <main class="wrap">
+    <div class="account-bar" id="accountBar">
+      <span id="accountText">尚未登入</span>
+      <button type="button" id="logoutBtn">登出</button>
+    </div>
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2 class="title">我的查詢入口</h2>
+          <p>登入後可使用目前開放的退休金試算工具。</p>
+        </div>
+        <a class="btn" href="../index.html">回財顧芸</a>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">目前開放</span>
+          <h3>退休金試算</h3>
+          <p>登入後開啟退休金試算工具。</p>
+          <a class="btn primary toolLink disabled" href="../retirement-calculator-fuyun.html">登入後開啟</a>
+        </article>
+        <article class="card unavailable">
+          <span class="tag">暫不開放</span>
+          <h3>宜蘭退休金試算</h3>
+          <p>暫不開放</p>
+        </article>
+        <article class="card unavailable">
+          <span class="tag">暫不開放</span>
+          <h3>其他查詢工具</h3>
+          <p>暫不開放</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    const STORAGE_KEY = "laborExpertUser";
+
+
+    const MEMBER_UPSERT_API = "/api/labor-retirement/members/upsert";
+    const REMEMBER_DAYS = 30;
+    const REMEMBER_MS = REMEMBER_DAYS * 24 * 60 * 60 * 1000;
+    const $ = (id) => document.getElementById(id);
+
+    function showStatus(message, isError = false) {
+      const box = $("status");
+      if (!box) return;
+      box.textContent = message;
+      box.className = "status " + (isError ? "error" : "ok");
+    }
+
+    function isHosted() {
+      return location.protocol === "http:" || location.protocol === "https:";
+    }
+
+    function escapeForHtml(value) {
+      return String(value || "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]));
+    }
+
+    function normalizeEmail(value) {
+      return String(value || "").trim().toLowerCase();
+    }
+
+    function phoneDigits(value) {
+      return String(value || "").replace(/\D/g, "");
+    }
+
+    function readForm() {
+      const consent = Boolean($("memberConsent")?.checked);
+      return {
+        name: $("name")?.value.trim() || "",
+        phone: $("phone")?.value.trim() || "",
+        nickname: $("nickname")?.value.trim() || "",
+        email: normalizeEmail($("email")?.value),
+        password: $("password")?.value || "",
+        consent,
+        consentAt: consent ? new Date().toISOString() : ""
+      };
+    }
+
+    function validateIdentity(requireStrongPassword = false) {
+      const data = readForm();
+      if (!data.name) {
+        showStatus("請先輸入姓名。", true);
+        return null;
+      }
+      if (phoneDigits(data.phone).length < 9) {
+        showStatus("請輸入完整手機號碼，方便建立正確的查詢紀錄。", true);
+        return null;
+      }
+      if (!data.email || !data.email.includes("@")) {
+        showStatus("請輸入有效的 Email。", true);
+        return null;
+      }
+      if (!data.password) {
+        showStatus("請輸入密碼。", true);
+        return null;
+      }
+      if (!data.consent) {
+        showStatus("請先勾選同意建立並保存查詢紀錄，才能繼續。", true);
+        return null;
+      }
+      if (requireStrongPassword && (data.password.length < 8 || !/[A-Za-z]/.test(data.password) || !/\d/.test(data.password))) {
+        showStatus("建立紀錄時，密碼至少 8 碼，且需包含英文字母及數字。", true);
+        return null;
+      }
+      return data;
+    }
+
+    async function syncMemberProfile(eventType, data) {
+      const localProfile = {
+        email: data.email,
+        name: data.name,
+        phone: data.phone,
+        nickname: data.nickname,
+        sourceProgram: "勞工保險退休專家",
+        sourceSystem: "labor-retirement-expert",
+        tags: ["勞工保險退休專家", "退休試算"],
+        consent: data.consent,
+        consentAt: data.consentAt,
+        lastConsentAt: data.consentAt,
+        lastLoginAt: new Date().toISOString(),
+        syncStatus: isHosted() ? "pending" : "local-preview"
+      };
+      if (!isHosted()) return localProfile;
+      const response = await fetch(MEMBER_UPSERT_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: data.email,
+          name: data.name,
+          phone: data.phone,
+          nickname: data.nickname,
+          sourceProgram: "勞工保險退休專家",
+          eventType
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "系統暫時無法建立紀錄，請稍後再試。");
+      }
+      return { ...localProfile, ...result.member, syncStatus: "synced" };
+    }
+
+    function setLoggedIn(profile, message) {
+      const saved = {
+        ...profile,
+        savedAt: Date.now(),
+        expiresAt: Date.now() + REMEMBER_MS
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      fillProfileFields(saved);
+      updateUi();
+      showStatus(message || "已登入，這台裝置會記住 30 天。");
+    }
+
+    function getProfile() {
+      try {
+        const profile = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (!profile || !profile.email) return null;
+        if (!profile.expiresAt) {
+          profile.expiresAt = Date.now() + REMEMBER_MS;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+        }
+        if (Date.now() > Number(profile.expiresAt)) {
+          localStorage.removeItem(STORAGE_KEY);
+          return null;
+        }
+        return profile;
+      } catch (error) {
+        localStorage.removeItem(STORAGE_KEY);
+        return null;
+      }
+    }
+
+    function fillProfileFields(profile) {
+      if (!profile) return;
+      if ($("name")) $("name").value = profile.name || "";
+      if ($("phone")) $("phone").value = profile.phone || "";
+      if ($("nickname")) $("nickname").value = profile.nickname || "";
+      if ($("email")) $("email").value = profile.email || "";
+      if ($("memberConsent")) $("memberConsent").checked = Boolean(profile.consent);
+    }
+
+    async function handleAuth(eventType) {
+      const data = validateIdentity(eventType === "register");
+      if (!data) return;
+      try {
+        const profile = await syncMemberProfile(eventType, data);
+        setLoggedIn(profile, profile.syncStatus === "local-preview" ? "已在這台裝置記住 30 天。" : "已建立查詢紀錄，並記住這台裝置 30 天。");
+      } catch (error) {
+        showStatus(error.message || "登入失敗，請稍後再試。", true);
+      }
+    }
+
+    function updateUi() {
+      const profile = getProfile();
+      fillProfileFields(profile);
+      $("accountBar").classList.toggle("visible", Boolean(profile));
+      $("accountText").textContent = profile ? `目前登入：${profile.name || profile.email}` : "尚未登入";
+      document.querySelectorAll(".toolLink").forEach((link) => {
+        link.classList.toggle("disabled", !profile);
+        link.textContent = profile ? "開啟工具" : "登入後開啟";
+      });
+    }
+
+    const passwordToggle = $("togglePassword");
+
+    const passwordField = $("password");
+    if (passwordToggle && passwordField) {
+      passwordToggle.type = "button";
+      passwordToggle.setAttribute("aria-label", "顯示密碼");
+      passwordToggle.setAttribute("aria-pressed", "false");
+      passwordToggle.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const shouldShow = passwordField.getAttribute("type") === "password";
+        passwordField.setAttribute("type", shouldShow ? "text" : "password");
+        passwordToggle.textContent = shouldShow ? "隱藏" : "顯示";
+        passwordToggle.setAttribute("aria-label", shouldShow ? "隱藏密碼" : "顯示密碼");
+        passwordToggle.setAttribute("aria-pressed", String(shouldShow));
+      });
+    }
+    $("loginBtn").addEventListener("click", () => handleAuth("login"));
+    $("registerBtn").addEventListener("click", () => handleAuth("register"));
+    $("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      updateUi();
+      showStatus("已登出。若是公用手機，這樣就不會保留資料。即使不登出，30 天後也會自動清除。");
+    });
+    document.querySelectorAll(".toolLink").forEach((link) => {
+
+      link.addEventListener("click", (event) => {
+        if (!getProfile()) {
+          event.preventDefault();
+          showStatus("請先輸入姓名、手機、Email 並登入，就能開啟工具。", true);
+        }
+      });
+    });
+    updateUi();
+    function formatLocalTime(value) {
+      if (!value) return "--";
+      const date = typeof value === "number" ? new Date(value) : new Date(value);
+      if (Number.isNaN(date.getTime())) return "--";
+      return date.toLocaleString("zh-TW", { year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit" });
+    }
+        updateUi();
+  </script>
+
+  <script src="../site-feedback-widget.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

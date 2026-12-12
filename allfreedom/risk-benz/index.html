@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- =====================================================================
+  風險賓士圖 · 互動問診單 — 前端基底(交接給 Codex)
+  品牌:財顧芸 / 財顧芸
+
+  這支檔案是「客戶端問診流程」的完整前端,目前可單機運作(純前端、無後端)。
+  要上線成「可加購、可收費」的產品,請 Codex 補上:
+    1. 後端 API:提交問診結果 POST /api/diagnosis → 存資料庫(可用 window.collectData() 取整份資料)。
+    2. 加購購物車 + 結帳:讀 CONFIG.PRODUCTS 顯示商品,結帳 POST /api/checkout → 串金流
+       (綠界 ECPay / 藍新 NewebPay / LINE Pay,先 sandbox);付款成功 callback 驗章後建立訂單。
+    3. 顧問後台(需登入):檢視問診結果、不列入項目與備註、訂單與付款狀態,可匯出 PDF。
+    4. 個資:同意紀錄(含時間戳)入庫;全站 HTTPS;所有密鑰走環境變數。
+  部署:Zeabur(連 GitHub repo → 加 PostgreSQL → 設環境變數 → 綁自訂網域)。
+
+  ★ 可調整的東西都集中在 script 區塊最上方的 CONFIG:
+     · CONFIG.BRAND     名稱、顧問、logo 圖片網址
+     · CONFIG.DEFAULTS  各欄位預設金額(載入時自動套用)
+     · CONFIG.PRODUCTS  加購服務商品清單與價格(購物車用)
+     · 品牌色在 <style> 的 :root(--gold / --resp / --med / --crit …)
+  ★ 資料蒐集點:window.collectData() 回傳整份問診結果(含基本資料、各項應備輸入、
+     不列入考慮與備註、已備、預算),供 Codex 直接 POST 給後端。
+===================================================================== -->
+<head><script src="../offline/shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>風險賓士圖 ‧ 需求問診(客戶版)</title>
+
+
+
+<style>
+  :root{ /* ★ 品牌色 — 換色改這裡(--gold 主金、--resp/--med/--crit 三大架構色) */
+    --paper:#f6f1e8;--paper-2:#efe7d8;--card:rgba(255,255,255,.78);
+    --ink:#2a2520;--ink-soft:#6c6358;--line:#e0d6c4;--gold:#bd9851;
+    --resp:#cb6736;--resp-soft:#ecc1a3;--resp-deep:#a44e1e;
+    --med:#7c9a3e;--med-soft:#d6deae;--med-deep:#5f7a2c;
+    --crit:#3f6fa3;--crit-soft:#b3c8de;--crit-deep:#2c5681;
+    --shadow:0 18px 48px -22px rgba(60,45,25,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(120% 90% at 12% 0%,#fbf7ef 0%,var(--paper) 42%,var(--paper-2) 100%);min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:clamp(18px,4vw,40px) clamp(14px,4vw,30px) 48px}
+
+  .top{margin-bottom:1.2rem}
+  .eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.04em;font-size:1rem}
+  h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.6rem,4.6vw,2.4rem);letter-spacing:.05em;line-height:1.2;margin:.1rem 0 .2rem}
+  h1 .d{color:var(--resp)}
+  .prog{height:7px;background:rgba(0,0,0,.06);border-radius:99px;overflow:hidden;margin-top:.9rem}
+  .progbar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--resp));border-radius:99px;transition:width .4s ease}
+  .pmeta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-soft);margin-top:.4rem;letter-spacing:.03em}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,4vw,38px);backdrop-filter:blur(5px)}
+  .wstep{display:none;animation:fade .45s ease both}
+  .wstep.on{display:block}
+  .kicker{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.04em;font-size:.95rem}
+  .stitle{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.4rem,3.6vw,2rem);letter-spacing:.04em;line-height:1.2;margin:.1rem 0}
+  .sbar{width:46px;height:4px;border-radius:4px;background:var(--gold);margin:.6rem 0 1.3rem}
+  .say{font-size:1.05rem;color:var(--ink);margin-bottom:1rem}
+  .lead{color:var(--ink-soft);font-size:1rem;margin-bottom:1.3rem}
+
+  /* question cards */
+  .q{border:1px solid rgba(168,127,34,.38);border-radius:18px;background:rgba(255,255,255,.74);padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:0 12px 28px -24px rgba(45,36,29,.45)}
+  .q .ask,.field>.ask{position:relative;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.12rem,2.6vw,1.36rem);line-height:1.65;display:flex;align-items:flex-start;gap:.72rem;color:var(--ink);background:linear-gradient(90deg,rgba(168,127,34,.16),rgba(255,250,240,.72));border:1px solid rgba(168,127,34,.28);border-left:6px solid var(--gold);border-radius:14px;padding:.82rem .92rem .82rem .86rem;margin-bottom:.75rem;letter-spacing:.01em}
+  .q .ask::after,.field>.ask::after{content:"請回答這一題";position:absolute;right:.78rem;top:-.72rem;background:var(--paper);border:1px solid rgba(168,127,34,.34);border-radius:999px;color:#8f5f19;font-family:"Noto Sans TC",system-ui,sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:.12rem .55rem}
+  .q .ask .mk,.field>.ask .mk{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;font-weight:700;line-height:1;flex:0 0 auto;box-shadow:0 8px 18px -12px rgba(45,36,29,.65)}
+  .q .resp{font-size:.96rem;color:var(--ink-soft);margin-top:.65rem;padding-left:0}
+  .q .resp b{color:var(--crit-deep);font-weight:700}
+
+  /* input rows */
+  .field{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.55);padding:1.1rem 1.15rem;margin-bottom:.85rem;transition:.2s}
+  .field:focus-within{background:rgba(255,255,255,.9);box-shadow:0 8px 24px -18px rgba(60,45,25,.6)}
+  .field .ask{font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.02rem;line-height:1.6;margin-bottom:.7rem;display:flex;gap:.55rem}
+  .field .ask .mk{color:var(--gold);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;flex:0 0 auto}
+  .inrow{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;font-size:.95rem;color:var(--ink-soft)}
+  .inrow input{font-size:1.05rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:104px;text-align:right}
+  .inrow input.sm{width:74px}
+  .inrow .eq{margin-left:auto;font-family:"Noto Serif TC",serif;font-weight:700;color:var(--resp-deep);white-space:nowrap}
+  .inrow .eq b{font-family:"Cormorant Garamond",serif;font-size:1.2rem;color:var(--gold)}
+  .ref{margin-top:.6rem;font-size:.82rem;color:var(--ink-soft)}
+  .ref select{margin-left:.4rem;padding:.3rem .45rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:.82rem;max-width:210px}
+  .exrow{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:.7rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+  .exrow label{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+  .exrow input[type=checkbox]{width:16px;height:16px;accent-color:var(--resp);cursor:pointer}
+  .exrow input[type=text]{flex:1;min-width:150px;font-size:.85rem;padding:.4rem .55rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  .field.excluded{opacity:.5}
+  .field.excluded .inrow input:not([type=checkbox]):not([type=text]){text-decoration:line-through;color:var(--ink-soft)}
+  .field.excluded .exrow{opacity:1}
+
+  .savebox{margin-top:1rem;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.68);padding:1rem 1.1rem}
+  .savebox .save-title{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--ink);margin-bottom:.35rem}
+  .savebox .save-text{font-size:.92rem;color:var(--ink-soft);margin-bottom:.8rem}
+  .save-status{font-size:.9rem;color:var(--ink-soft);margin-top:.65rem;min-height:1.8em}
+  .save-status.ok{color:var(--med-deep);font-weight:700}
+  .save-status.err{color:var(--resp-deep);font-weight:700}
+  .choices{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+  .choice{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:.55rem 1.2rem;font-size:1rem;font-family:"Noto Sans TC";font-weight:700;transition:.2s}
+  .choice:hover{border-color:var(--gold);transform:translateY(-1px)}
+  .choice.sel{background:var(--resp);color:#fff;border-color:var(--resp);box-shadow:0 8px 20px -10px var(--resp)}
+  .choice-resp{display:none}
+  .choice-resp.on{display:block;animation:fade .35s ease both}
+  .choice-note{margin-top:.85rem;border-top:1px dashed var(--line);padding-top:.85rem}
+  .choice-note label{display:block;font-family:"Noto Serif TC",serif;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+  .choice-note textarea{width:100%;min-height:88px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.86);color:var(--ink);font-size:1rem;line-height:1.7;padding:.7rem .85rem;font-family:"Noto Sans TC",system-ui,sans-serif}
+  .choice-note textarea:focus{outline:2px solid rgba(189,152,81,.28);border-color:var(--gold)}
+  .choice-note .hint{font-size:.86rem;color:var(--ink-soft);margin-top:.35rem}
+  .sub{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem;padding:.7rem .95rem;border-radius:12px;background:rgba(189,152,81,.12)}
+  .sub span{font-family:"Noto Serif TC",serif;font-weight:700}
+  .sub b{font-family:"Noto Serif TC",serif;font-size:1.2rem}
+
+  /* wheel */
+  .wheelbox{display:flex;flex-direction:column;align-items:center}
+  svg.wheel{width:100%;max-width:340px;height:auto;display:block;filter:drop-shadow(var(--shadow))}
+  .seg{cursor:pointer;transition:opacity .3s,filter .2s}
+  .seg:hover{filter:brightness(.97)}
+  .seg.dim{opacity:.3}
+  .seg text{pointer-events:none;font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.06em}
+  .story{margin-top:1rem;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.7);padding:1.1rem 1.2rem;min-height:96px}
+  .story .t{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.15rem;margin-bottom:.4rem}
+  .story p{font-size:.98rem;color:#403a32}
+
+  /* result */
+  .rcat{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem;background:rgba(255,255,255,.55)}
+  .rcat .h{font-family:"Noto Serif TC",serif;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+  .rcat .h b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold)}
+  .rcat .d{font-size:.85rem;color:var(--ink-soft);margin-top:.2rem}
+  .total{background:linear-gradient(180deg,rgba(189,152,81,.16),rgba(255,255,255,.5));border:1px solid var(--gold);border-radius:18px;padding:1.2rem;text-align:center;margin-top:.5rem}
+  .total .big{font-family:"Cormorant Garamond",serif;font-size:2.4rem;color:var(--resp-deep);line-height:1.1}
+  .total .lbl{font-size:.9rem;color:var(--ink-soft)}
+
+  .ntab{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+  .ntab th,.ntab td{padding:.5rem .4rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  .ntab th{font-family:"Noto Serif TC";font-weight:700;color:var(--ink-soft);font-size:.78rem;border-bottom:2px solid var(--line)}
+  .ntab td.lbl,.ntab th.lbl{text-align:left;font-family:"Noto Serif TC";font-weight:700}
+  .ntab input{width:96px;padding:.32rem .4rem;border:1px solid var(--line);border-radius:8px;text-align:right;background:#fff;color:var(--ink);font-size:.86rem}
+  .scroll{overflow-x:auto}
+
+  .note{margin-top:1rem;font-size:.88rem;color:var(--ink-soft);border-left:3px solid var(--gold);padding-left:.8rem}
+
+  /* nav */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.1rem}
+  @media(max-width:520px){.grid2{grid-template-columns:1fr}}
+  .fld{display:flex;flex-direction:column;gap:.3rem}
+  .fld.span2{grid-column:1/-1}
+  .fld label{font-size:.82rem;color:var(--ink-soft)}
+  .fld input,.fld select{font-size:1rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .consent{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.6);padding:1.1rem 1.2rem}
+  .consent-t{font-family:"Noto Serif TC";font-weight:900;font-size:1.05rem;margin-bottom:.6rem}
+  .consent-b{max-height:190px;overflow-y:auto;font-size:.86rem;color:#403a32;border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;background:#fff;margin-bottom:.8rem}
+  .consent-b p{margin-bottom:.6rem}
+  .agree{display:flex;align-items:flex-start;gap:.5rem;font-size:.92rem;cursor:pointer}
+  .agree input{width:18px;height:18px;margin-top:.2rem;accent-color:var(--resp);cursor:pointer}
+  .ranklist{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem}
+  .ranklist li{display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.7);padding:.65rem .85rem}
+  .ranklist .rk{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.05rem;display:grid;place-items:center}
+  .ranklist .rn{flex:1;font-family:"Noto Serif TC";font-weight:700}
+  .ranklist .rb{display:flex;gap:.3rem}
+  .ranklist .rb button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:30px;font-size:.78rem;color:var(--ink-soft);transition:.15s}
+  .ranklist .rb button:hover{border-color:var(--gold);color:var(--ink)}
+  .pbadge{display:none;margin-left:.45rem;font-family:"Noto Sans TC";font-weight:700;font-size:.66rem;color:#fff;background:var(--resp);border-radius:99px;padding:.12rem .55rem;vertical-align:middle;white-space:nowrap}
+  .pbadge.on{display:inline-block}
+  .ntab tr.prio{background:rgba(203,103,54,.08)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.4rem;gap:1rem}
+  .btn{font-family:"Noto Sans TC";font-weight:700;letter-spacing:.05em;border:none;cursor:pointer;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;transition:.2s}
+  .btn.prev{background:transparent;border:1px solid var(--line);color:var(--ink-soft)}
+  .btn.prev:hover{border-color:var(--gold);color:var(--ink)}
+  .btn.next{background:var(--ink);color:var(--paper);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+  .btn.next:hover{transform:translateY(-2px)}
+  .btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .appointment-section{margin-top:2.4rem;padding-top:2rem;border-top:1px solid var(--line)}.appointment-section.is-locked{display:none}
+  .appt-hero,.appt-card,.appt-form,.appt-fee{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,4vw,36px);margin-top:1rem}
+  .appt-eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:1.05rem;letter-spacing:.04em}
+  .appt-title{font-family:"Noto Serif TC",serif;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.22;color:var(--ink);font-weight:900;margin:.25rem 0 1rem}
+  .appt-lead{font-size:1.08rem;color:var(--ink);line-height:1.95;white-space:pre-line}
+  .appt-card h3,.appt-form h3,.appt-fee h3{font-family:"Noto Serif TC",serif;font-size:1.35rem;margin-bottom:.55rem;color:var(--ink)}
+  .appt-price{font-family:"Cormorant Garamond",serif;font-size:2.2rem;color:var(--resp-deep);font-weight:600;margin:.2rem 0 .7rem}
+  .appt-list{list-style:none;display:grid;gap:.45rem;margin:.8rem 0 0;color:var(--ink)}.payment-note{margin-top:1rem;border-left:4px solid var(--gold);border-radius:12px;background:rgba(168,127,34,.1);padding:.85rem .95rem;color:var(--ink-soft);line-height:1.7}.payment-note b{color:var(--ink)}.appt-list li::before{content:"✓";color:var(--gold);font-weight:900;margin-right:.45rem}.appt-philosophy{background:linear-gradient(135deg,#fffaf0,#f7efe2);border-color:#d2a956}.appt-philosophy p{margin:.35rem 0;color:#5b5047;line-height:1.9}.appt-reference{margin-top:.9rem!important}.appt-reference a{color:#8f5f19;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(168,127,34,.45)}
+  .fit-grid{display:grid;gap:.75rem;margin-top:1rem}.fit-card{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.58);padding:1rem}.fit-card b{font-family:"Noto Serif TC",serif;font-size:1.08rem;color:var(--resp-deep)}.fit-card p{color:var(--ink-soft);margin-top:.35rem;font-size:.96rem}
+  .form-block{border-top:1px dashed var(--line);padding-top:1rem;margin-top:1rem}.form-block h4{font-family:"Noto Serif TC",serif;font-size:1.08rem;margin-bottom:.65rem;color:var(--ink)}
+  .form-grid{display:grid;gap:.75rem}.form-help{color:var(--ink-soft);font-size:.98rem;line-height:1.75;margin:-.15rem 0 .9rem}.schedule-grid{display:grid;gap:.7rem;margin-bottom:.9rem}.schedule-grid label{display:flex;align-items:flex-start;gap:.65rem;border:1px solid rgba(168,127,34,.3);border-radius:16px;background:rgba(255,255,255,.72);padding:.85rem .9rem;color:var(--ink);cursor:pointer;transition:.18s}.schedule-grid label:hover{border-color:var(--gold);box-shadow:0 12px 26px -22px rgba(45,36,29,.5);transform:translateY(-1px)}.schedule-grid input{width:20px;height:20px;margin-top:.18rem;accent-color:var(--gold);flex:0 0 auto}.schedule-grid b{display:block;font-size:1.04rem;color:var(--ink);line-height:1.35}.schedule-grid small{display:block;color:var(--ink-soft);font-size:.88rem;line-height:1.45;margin-top:.15rem}.schedule-note{margin-top:.5rem}.appt-field label,.choice-group .cg-title{display:block;font-weight:700;color:var(--ink);margin-bottom:.28rem}
+  .appt-field input,.appt-field select,.appt-field textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-size:1rem;padding:.72rem .85rem;font-family:"Noto Sans TC",system-ui,sans-serif}.appt-field textarea{min-height:132px;resize:vertical;line-height:1.7}
+  .check-grid{display:grid;grid-template-columns:1fr;gap:.45rem}.check-grid label,.radio-row label,.consent-row{display:flex;gap:.45rem;align-items:flex-start;color:var(--ink-soft);font-size:.96rem;line-height:1.55}.check-grid input,.radio-row input,.consent-row input{margin-top:.28rem;accent-color:var(--resp)}.radio-row{display:flex;flex-wrap:wrap;gap:.75rem 1rem}
+  .conditional-note{display:none;margin-top:.7rem;border-left:4px solid var(--gold);background:rgba(189,152,81,.1);border-radius:12px;padding:.8rem;color:var(--ink-soft)}.conditional-note.on{display:block}
+
+  .health-disclosure{display:grid;gap:.9rem}.health-intro{border-left:4px solid var(--gold);border-radius:14px;background:rgba(189,152,81,.1);padding:.9rem 1rem;color:var(--ink-soft);line-height:1.75}.health-item{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.64);padding:1rem}.health-item .ask{font-weight:900;color:var(--ink);margin-bottom:.65rem}.health-options{display:flex;flex-wrap:wrap;gap:.55rem}.health-options label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid rgba(168,127,34,.28);border-radius:999px;background:#fff;padding:.5rem .85rem;color:var(--ink-soft);font-weight:800;cursor:pointer}.health-options input{accent-color:var(--gold)}.health-note{width:100%;min-height:112px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-size:1rem;line-height:1.7;padding:.75rem .85rem;font-family:"Noto Sans TC",system-ui,sans-serif}.health-help{font-size:.9rem;color:var(--ink-soft);margin-top:.55rem;line-height:1.65}
+  .appt-submit{margin-top:1.2rem;width:100%;min-height:58px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:1.08rem;font-weight:900;box-shadow:0 14px 32px -18px rgba(0,0,0,.55);cursor:pointer}.appt-status{margin-top:.8rem;color:var(--ink-soft);font-weight:700;min-height:1.6em}.appt-status.ok{color:var(--med-deep)}.appt-status.err{color:var(--resp-deep)}
+  @media(min-width:720px){.fit-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,1fr)}.check-grid{grid-template-columns:repeat(2,1fr)}.schedule-grid{grid-template-columns:repeat(2,1fr)}.schedule-grid .wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div id="brandbar" style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem"></div><!-- ★ LOGO/品牌列:由 CONFIG.BRAND 帶入 -->
+    <div class="eyebrow">For You ‧ 一起把「剛好」找出來</div>
+    <h1>風險賓士圖 ‧ 需求問診<span class="d">.</span></h1>
+    <div class="prog"><div class="progbar" id="progbar"></div></div>
+    <div class="pmeta"><span id="pname">開場</span><span id="pcount">第 1 / 8 步</span></div>
+  </div>
+
+  <div class="card">
+    <!-- 0 基本資料 + 個資聲明 -->
+    <section class="wstep on" data-name="基本資料">
+      <div class="kicker">Step 1 ‧ 開始之前</div>
+      <div class="stitle">先留個基本資料</div>
+      <div class="sbar"></div>
+      <div class="lead">這些資料只用於本次風險需求規劃與後續服務聯繫,請放心填寫。</div>
+      <div class="grid2">
+        <div class="fld"><label>姓名</label><input id="cust_name" type="text" placeholder="您的大名"></div>
+        <div class="fld"><label>性別</label><select id="cust_sex"><option value="">—</option><option>男</option><option>女</option></select></div>
+        <div class="fld"><label>生日</label><input id="cust_bd" type="date"></div>
+        <div class="fld"><label>婚姻狀況</label><select id="cust_marry"><option value="">—</option><option>未婚</option><option>已婚</option></select></div>
+        <div class="fld"><label>子女人數</label><input id="cust_kids" type="number" value="0"></div>
+        <div class="fld"><label>聯絡電話</label><input id="cust_tel" type="tel" placeholder="09xx-xxx-xxx"></div>
+        <div class="fld"><label>Email</label><input id="cust_email" type="email" placeholder="you@example.com"></div>
+        <div class="fld"><label>LINE ID</label><input id="cust_line" type="text"></div>
+        <div class="fld span2"><label>問診日期</label><input id="cust_date" type="date"></div>
+      </div>
+      <div class="consent">
+        <div class="consent-t">個人資料蒐集、處理及利用同意聲明</div>
+        <div class="consent-b">
+          <p>為提供您風險需求規劃分析與後續財務顧問服務,本顧問及所屬公司將於上述特定目的範圍內,蒐集、處理及利用您所提供之個人資料(包含姓名、聯絡方式,以及家庭、健康與財務狀況等)。</p>
+          <p>您的資料僅用於本次規劃分析、建議製作與聯繫之用,不會用於其他目的,亦不會在未經您同意下提供予第三方;法令另有規定者除外。</p>
+          <p>依《個人資料保護法》,您得隨時向本顧問查詢、閱覽、複製、補充、更正您的個人資料,或要求停止蒐集、處理、利用及刪除。是否提供資料由您自由決定,惟若不提供,可能無法進行完整的需求分析。</p>
+        </div>
+        <label class="agree"><input type="checkbox" id="cust_agree"> 我已閱讀並<b>同意</b>上述個人資料蒐集、處理與利用聲明。</label>
+      </div>
+      <div class="note" id="agree_hint" style="color:var(--resp-deep)">請先勾選同意,才能開始問診。</div>
+    </section>
+
+    <!-- 1 開場 -->
+    <section class="wstep" data-name="開場">
+      <div class="kicker">Step 2 ‧ 先聊幾句</div>
+      <div class="stitle">在開始之前</div>
+      <div class="sbar"></div>
+      <div class="say">我們每天努力工作,都是為了把自己和最愛的人照顧好。但有件事值得我們一起想一想——</div>
+      <div class="q"><div class="ask"><span class="mk">Q</span>你覺得「風險管理」重要嗎?為什麼?</div>
+        <div class="choices">
+          <button type="button" class="choice" data-r="沒錯,大多數人都是「怕萬一」——這份心意,正是規劃的起點。">重要</button>
+          <button type="button" class="choice" data-r="其實每個家庭都有「怕萬一」的時候——今天就一起把它看清楚。">還好</button>
+          <button type="button" class="choice" data-r="沒關係,看完這張賓士圖,你會更有感覺——我們一起看看。">不重要</button>
+        </div>
+        <div class="resp choice-resp"></div></div>
+      <div class="q"><div class="ask"><span class="mk">Q</span>萬一風險真的發生了,可能會出現什麼狀況?那時候怎麼辦?</div>
+        <div class="choices">
+          <button type="button" class="choice" data-r="對——會造成財務上的負擔。當初買保險,就是為了解決這個問題,對吧?">要花一筆錢</button>
+          <button type="button" class="choice" data-r="動用積蓄,會讓你努力存下的水位往下掉——所以才需要先準備好。">動用積蓄</button>
+          <button type="button" class="choice" data-r="很好!當初買保險,就是為了解決這個財務負擔,對吧?">我有買保險</button>
+        </div>
+        <div class="resp choice-resp"></div></div>
+      <div class="q"><div class="ask"><span class="mk">Q</span>那,保險什麼時候會用得到?等狀況發生了,再來評估買得夠不夠,來得及嗎?</div>
+        <div class="choices">
+          <button type="button" class="choice" data-r="其實往往來不及了……所以更要「事先評估」。">來得及</button>
+          <button type="button" class="choice" data-r="對——用到的時候往往來不及了,所以「事先評估」很重要。">來不及</button>
+        </div>
+        <div class="resp choice-resp"></div></div>
+      <div class="q" id="q_fit"><div class="ask"><span class="mk">Q</span>我們幫人看保單時常發現:有人買太多、有人買太少、有人剛好。如果是你,希望是哪一種?</div>
+        <div class="choices">
+          <button type="button" class="choice" data-r="買太多會排擠到其他人生目標的預算——我們會幫你修到「剛好」。">買太多</button>
+          <button type="button" class="choice" data-r="買太少,真的發生時保障可能不夠、家人受影響——我們會幫你補到「剛好」。">買太少</button>
+          <button type="button" class="choice" data-r="沒錯,當然是剛好!那「剛好」是多少?——這就是今天要一起找出來的。">買剛好</button>
+        </div>
+        <div class="resp choice-resp" id="fit_resp"></div></div>
+      <div class="note">接下來用一張「賓士圖」,帶你看清楚萬一收入中斷時的三種狀況,再一塊一塊把你想準備的金額填進去。準備好就往下走。</div>
+    </section>
+
+    <!-- 1 三種狀況 -->
+    <section class="wstep" data-name="三種狀況">
+      <div class="kicker">Step 3 ‧ 內圈賓士圖</div>
+      <div class="stitle">萬一收入中斷,會碰到三件事</div>
+      <div class="sbar"></div>
+      <div class="lead">這三塊,都是因為「工作收入進不來」而產生的。點點看每一塊,先了解它在說什麼。</div>
+      <div class="wheelbox">
+        <svg class="wheel" id="wheel" viewBox="0 0 600 600"></svg>
+        <div class="story" id="story"><div class="t">點上面的三塊看看</div><p>責任、醫療、重病/失能——我們一塊一塊聊。</p></div>
+      </div>
+    </section>
+
+    <!-- 2 責任 -->
+    <section class="wstep" data-name="責任">
+      <div class="kicker">Step 4 ‧ 責任</div>
+      <div class="stitle">萬一你不在,家還要過下去</div>
+      <div class="sbar" style="background:var(--resp)"></div>
+      <div class="lead">房貸、孩子、爸媽、生活開銷……這些責任不會因為你不在就停止。一項一項,告訴我你想為家人準備多少。</div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一你不在,家裡每個月的生活開銷要繼續吧?大概多少?希望幫家人準備幾年安心度過?</div>
+        <div class="inrow">每月 <input id="liv_m" type="number" inputmode="numeric" value="30000"> 元 × 12 × <input id="liv_y" class="sm" type="number" value="10"> 年 <span class="eq">應備 <b id="liv_r">—</b></span></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>房貸或房租,萬一你不在還是得付吧?每月多少?還要付幾年?</div>
+        <div class="inrow">每月 <input id="loan_m" type="number" value="25000"> 元 × 12 × <input id="loan_y" class="sm" type="number" value="15"> 年 <span class="eq">應備 <b id="loan_r">—</b></span></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>孩子還要幾年才大學畢業、能獨立?這段期間每月教育費大約多少?</div>
+        <div class="inrow">每月 <input id="edu_m" type="number" value="20000"> 元 × 12 × <input id="edu_y" class="sm" type="number" value="10"> 年 <span class="eq">應備 <b id="edu_r">—</b></span></div>
+        <div class="ref">參考級距:<select id="ref_edu"><option value="">選一個帶入…</option><option value="12000">全程公立(節省) ≈ 月 12,000</option><option value="14000">公立+補習 ≈ 月 14,000</option><option value="25000">私立為主 ≈ 月 25,000</option><option value="40000">雙語/國際 ≈ 月 40,000</option></select></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>你希望每個月給父母多少孝養金?想照顧他們幾年?</div>
+        <div class="inrow">每月 <input id="par_m" type="number" value="10000"> 元 × 12 × <input id="par_y" class="sm" type="number" value="20"> 年 <span class="eq">應備 <b id="par_r">—</b></span></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>想為自己預留一筆身後費用(喪葬等)嗎?</div>
+        <div class="inrow">每人 <input id="fin_w" class="sm" type="number" value="30"> 萬 × <input id="fin_n" class="sm" type="number" value="1"> 人 <span class="eq">應備 <b id="fin_r">—</b></span></div></div>
+
+      <div class="sub"><span style="color:var(--resp-deep)">你的「責任」需求</span><b id="resp_total">—</b></div>
+    </section>
+
+    <!-- 3 醫療 -->
+    <section class="wstep" data-name="醫療">
+      <div class="kicker">Step 5 ‧ 醫療</div>
+      <div class="stitle">萬一住院,收入停、開銷來</div>
+      <div class="sbar" style="background:var(--med)"></div>
+      <div class="lead">住院期間薪水會停,還要付病房、看護和雜費。這些「每天」的開銷,你希望準備多少?</div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一住院,你會想住哪種病房?每天的差額大約多少?</div>
+        <div class="inrow">病房費 <input id="ward_d" type="number" value="2000"> 元 / 天</div>
+        <div class="ref">參考級距:<select id="ref_ward"><option value="">選一個帶入…</option><option value="0">健保房 0</option><option value="2500">雙人房 差額 ≈ 2,500</option><option value="4000">單人房 差額 ≈ 4,000</option><option value="6000">單人房(醫學中心) ≈ 6,000</option><option value="8000">特等房 ≈ 8,000</option></select></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>住院若需要請看護,每天大約多少?(家裡若沒有 24 小時免費的人手就會用到)</div>
+        <div class="inrow">看護費 <input id="care_d" type="number" value="2000"> 元 / 天</div>
+        <div class="ref">參考金額：24 小時看護常見約 NT$2,800-3,500/天；實際依地區、醫院規定與照護難度調整。</div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>住院期間薪水會停掉,希望每天補多少,把收入缺口補上?</div>
+        <div class="inrow">薪資補償 <input id="sal_d" type="number" value="2000"> 元 / 天</div></div>
+
+      <div class="sub"><span style="color:var(--med-deep)">每天的醫療需求(病房+看護+薪資)</span><b id="med_day">—</b></div>
+
+      <div class="field" style="margin-top:.85rem"><div class="ask"><span class="mk">Q</span>其他自費的醫療雜費(藥材、特殊治療…),想預留多少?</div>
+        <div class="inrow">一次預留 <input id="misc_w" class="sm" type="number" value="20"> 萬 <span class="eq">應備 <b id="misc_r">—</b></span></div></div>
+    </section>
+
+    <!-- 4 重病/失能 -->
+    <section class="wstep" data-name="重病/失能">
+      <div class="kicker">Step 6 ‧ 重病 / 失能</div>
+      <div class="stitle">最沉重的一塊:長期照顧</div>
+      <div class="sbar" style="background:var(--crit)"></div>
+      <div class="lead">萬一重病或意外,出院後還要人長期照顧一輩子——收入進不來,開銷反而更大。我們把它先準備好。</div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一需要長期被照顧,每個月的照顧費(看護+生活)大約要多少?要準備幾年?</div>
+        <div class="inrow">每月 <input id="dis_m" type="number" value="50000"> 元 × 12 × <input id="dis_y" class="sm" type="number" value="10"> 年 <span class="eq">應備 <b id="dis_r">—</b></span></div>
+        <div class="ref">長照參考:<select id="ref_ltc"><option value="">選一個帶入…</option><option value="20000">居家照顧服務 ≈ 20,000</option><option value="26000">外籍看護(含相關費) ≈ 26,000</option><option value="38000">養護機構 ≈ 38,000</option><option value="48000">護理之家 ≈ 48,000</option><option value="70000">本國 24h 看護 ≈ 70,000</option></select></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一罹患重病/癌症,要先停下工作專心治療。想用年收入的幾倍當「救命錢」?另外為標靶等自費治療預留多少?</div>
+        <div class="inrow">年收入 <input id="income" type="number" value="600000"> 元 ×
+          <select id="mult" style="padding:.45rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)"><option value="2">2 倍</option><option value="3" selected>3 倍</option><option value="4">4 倍</option><option value="5">5 倍</option></select>
+          + 一次金 <input id="cancer_w" class="sm" type="number" value="100"> 萬 <span class="eq">應備 <b id="crit_r">—</b></span></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一因意外造成傷殘,希望準備多少保障?(基本常見 300 萬)</div>
+        <div class="inrow">保額 <input id="acc_v" type="number" value="3000000"> 元 <span class="eq">應備 <b id="acc_r">—</b></span></div></div>
+
+      <div class="sub"><span style="color:var(--crit-deep)">你的「重病/失能」需求</span><b id="crit_total">—</b></div>
+    </section>
+
+    <!-- 5 你的需求 -->
+    <section class="wstep" data-name="你的需求">
+      <div class="kicker">Step 7 ‧ 你的需求</div>
+      <div class="stitle">這是你為家人準備的安心金額</div>
+      <div class="sbar"></div>
+      <div class="rcat"><div class="h"><span style="color:var(--resp-deep)">責任(本金)</span><b id="s_resp">—</b></div><div class="d">生活費 + 房貸 + 教育 + 孝養 + 最後費用</div></div>
+      <div class="rcat"><div class="h"><span style="color:var(--med-deep)">醫療 ‧ 每天</span><b id="s_day">—</b></div><div class="d">病房 + 看護 + 薪資補償(住院期間,以「日額」準備)</div></div>
+      <div class="rcat"><div class="h"><span style="color:var(--med-deep)">醫療雜費(一次性)</span><b id="s_misc">—</b></div></div>
+      <div class="rcat"><div class="h"><span style="color:var(--crit-deep)">重病/失能(本金)</span><b id="s_crit">—</b></div><div class="d">重大疾病 + 意外傷殘 + 長期照顧</div></div>
+      <div class="total"><div class="big" id="s_prin">—</div><div class="lbl">本金需求合計(這是你的「需求標準線」)</div></div>
+      <div class="note">先別擔心數字大小——接下來看看你「已經準備好的」有多少,我們只補不足的那一段。</div>
+    </section>
+
+    <!-- 6 已備與缺口 -->
+    <section class="wstep" data-name="已備與缺口">
+      <div class="kicker">Step 8 ‧ 已備與缺口</div>
+      <div class="stitle">現在已經準備了多少?</div>
+      <div class="sbar"></div>
+      <div class="lead">把現在已經有的保單,各類大約有多少保障填進來(沒有就填 0)。我們算出還差多少。</div>
+
+      <div class="svc">
+        <div class="svc-h">
+          <div class="svc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div><div class="svc-t">不想自己一筆筆填?交給顧問幫你整理</div><div class="svc-s">上傳保單截圖,我們幫你整理成各類「已備」金額,並一起找出缺口。</div></div>
+        </div>
+        <ul class="svc-list">
+          <li>上傳你的保單截圖(手機畫面、保單明細都可以)</li>
+          <li>顧問協助整理成責任 / 醫療 / 重病失能各類已備</li>
+          <li><b>含 1 小時一對一諮詢</b>,一起看缺口與規劃方向</li>
+        </ul>
+        <div class="svc-up">
+          <label class="svc-pick">＋ 選擇保單截圖<input type="file" id="polshots" accept="image/*" multiple hidden></label>
+          <div class="svc-thumbs" id="thumbs"></div>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-price">費用 <b id="svc_price">NT$ 4,500</b> ‧ 含 1 小時諮詢</div>
+          <button type="button" class="btn next svc-cta" id="bookbtn">我要預約整理服務</button>
+        </div>
+        <div class="svc-msg" id="svc_msg"></div>
+      </div>
+
+      <div class="orline"><span>或 — 自己填以下表格</span></div>
+
+      <div class="scroll">
+      <table class="ntab">
+        <thead><tr><th class="lbl">項目</th><th>需要(應備)</th><th>已備</th><th>還差</th><th>完成率</th></tr></thead>
+        <tbody>
+          <tr id="row_resp"><td class="lbl">責任<span class="pbadge" id="pb_resp"></span></td><td class="num" id="t_resp_ab">—</td><td><input id="resp_have" type="number" value="0"></td><td id="t_resp_gap">—</td><td id="t_resp_pct">—</td></tr>
+          <tr id="row_med"><td class="lbl">醫療 / 日<span class="pbadge" id="pb_med"></span></td><td class="num" id="t_med_ab">—</td><td><input id="medday_have" type="number" value="0"></td><td id="t_med_gap">—</td><td id="t_med_pct">—</td></tr>
+          <tr id="row_misc"><td class="lbl">醫療雜費<span class="pbadge" id="pb_misc"></span></td><td class="num" id="t_misc_ab">—</td><td><input id="misc_have" type="number" value="0"></td><td id="t_misc_gap">—</td><td id="t_misc_pct">—</td></tr>
+          <tr id="row_crit"><td class="lbl">重大疾病<span class="pbadge" id="pb_crit"></span></td><td class="num" id="t_crit_ab">—</td><td><input id="crit_have" type="number" value="0"></td><td id="t_crit_gap">—</td><td id="t_crit_pct">—</td></tr>
+          <tr id="row_acc"><td class="lbl">意外/傷殘<span class="pbadge" id="pb_acc"></span></td><td class="num" id="t_acc_ab">—</td><td><input id="acc_have" type="number" value="0"></td><td id="t_acc_gap">—</td><td id="t_acc_pct">—</td></tr>
+          <tr id="row_dis"><td class="lbl">長期照顧<span class="pbadge" id="pb_dis"></span></td><td class="num" id="t_dis_ab">—</td><td><input id="dis_have" type="number" value="0"></td><td id="t_dis_gap">—</td><td id="t_dis_pct">—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="sub" style="margin-top:1rem"><span>整體完成率</span><b id="t_pct">—</b></div>
+      <div class="note">紅字表示還有缺口;標示「建議優先補強」的,是依你在下一步排的保障優先順序、目前還有缺口的前兩項。別急,我們會在你的預算裡優先把它們補起來。</div>
+    </section>
+
+    <!-- 7 預算與共識 -->
+    <section class="wstep" data-name="預算與共識">
+      <div class="kicker">Step 9 ‧ 預算與共識</div>
+      <div class="stitle">在你的預算裡,做到最安心</div>
+      <div class="sbar"></div>
+      <div class="q"><div class="ask"><span class="mk">Q</span>看完這些,你會想把家人照顧好,對吧?這些準備,是你真心想做的嗎?</div></div>
+      <div class="field"><div class="ask"><span class="mk">Q</span>每個月可以撥多少預算來準備?</div>
+        <div class="inrow">每月預算 <input id="budget_m" type="number" value="6000"> 元</div></div>
+      <div class="sub"><span>建議的保費安全值(年收入 10–15%)</span><b id="safe_range">—</b></div>
+      <div class="note" id="safe_note" style="margin-top:.7rem"></div>
+
+      <div class="field" style="margin-top:1rem"><div class="ask"><span class="mk">Q</span>如果在你的預算範圍內就能做到,整個保費還有沒有往上一點的空間?一個月多多少還可以接受?</div>
+        <div style="font-size:.9rem;color:var(--ink-soft);margin:.2rem 0 .8rem">有些人買太多、有些買太少、有些剛好。在<b style="color:var(--crit-deep)">不增加太多預算</b>的前提下,我們把「符合需求」放第一,<b style="color:var(--crit-deep)">以不造成損失為原則</b>;真的要取捨,也把影響降到最低。</div>
+        <div class="inrow">一個月可多 <input id="raise_m" type="number" value="0"> 元</div>
+        <div class="ref">如果不行也沒關係——我們就<b style="color:var(--ink)">以不增加保費為原則</b>,在現有預算內,把最重要的責任先補起來。</div></div>
+
+      <div class="q"><div class="ask"><span class="mk">Q</span>預算有限時,你最想優先補強哪些保障?請排出順序。</div>
+        <div style="font-size:.9rem;color:var(--ink-soft);margin:.3rem 0 .2rem">用 ▲▼ 調整順序,<b style="color:var(--resp-deep)">1 代表最優先</b>。我們會依這個順序,在你的預算內優先補起來。</div>
+        <ul class="ranklist" id="ranklist">
+          <li data-k="resp"><span class="rk">1</span><span class="rn">責任 ‧ 留愛不留債</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+          <li data-k="med"><span class="rk">2</span><span class="rn">醫療 ‧ 住院開銷</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+          <li data-k="crit"><span class="rk">3</span><span class="rn">重大疾病 / 癌症</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+          <li data-k="dis"><span class="rk">4</span><span class="rn">長期照顧 / 失能</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+          <li data-k="acc"><span class="rk">5</span><span class="rn">意外傷殘</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+        </ul></div>
+
+      <div class="total" style="margin-top:1rem"><div class="big" id="b_total">—</div><div class="lbl">每月可投入合計(預算 + 可多的空間)</div></div>
+
+
+      <div class="note">這份結果,會交給你的財務顧問,一起把「剛好」的規劃做出來。謝謝你願意為家人想這麼多。</div>
+
+    </section>
+
+
+    <!-- 10 投保健告 -->
+    <section class="wstep" data-name="投保健告">
+      <div class="kicker">Step 10 ‧ 投保健告</div>
+      <div class="stitle">最後簡單確認投保健告</div>
+      <div class="sbar"></div>
+      <div class="health-disclosure">
+        <div class="health-intro">以下不是醫療診斷，也不代表一定能不能投保；只是先協助顧問知道後續送件時，哪些健康或生活狀況可能需要誠實告知、補資料或先安排檢視。</div>
+        <div class="health-item" data-health-q="recent_treatment">
+          <div class="ask"><span class="mk">Q</span>最近 2 年內，是否曾住院、手術、連續門診追蹤，或健康檢查有異常需要複查？</div>
+          <div class="health-options"><label><input type="radio" name="health_recent_treatment" value="否">否</label><label><input type="radio" name="health_recent_treatment" value="是">是</label><label><input type="radio" name="health_recent_treatment" value="不確定">不確定</label></div>
+        </div>
+        <div class="health-item" data-health-q="chronic_medication">
+          <div class="ask"><span class="mk">Q</span>目前是否有慢性病、長期服藥或固定追蹤？例如高血壓、糖尿病、心血管、肝腎、甲狀腺、精神睡眠等。</div>
+          <div class="health-options"><label><input type="radio" name="health_chronic_medication" value="否">否</label><label><input type="radio" name="health_chronic_medication" value="是">是</label><label><input type="radio" name="health_chronic_medication" value="不確定">不確定</label></div>
+        </div>
+        <div class="health-item" data-health-q="major_history">
+          <div class="ask"><span class="mk">Q</span>過去 5 年是否曾被診斷重大疾病、癌症、腫瘤，或被醫師建議切片、手術、定期追蹤？</div>
+          <div class="health-options"><label><input type="radio" name="health_major_history" value="否">否</label><label><input type="radio" name="health_major_history" value="是">是</label><label><input type="radio" name="health_major_history" value="不確定">不確定</label></div>
+        </div>
+        <div class="health-item" data-health-q="lifestyle_risk">
+          <div class="ask"><span class="mk">Q</span>是否有抽菸、常喝酒、特殊職業或高風險嗜好？例如重機、潛水、登山、賽車、高空作業等。</div>
+          <div class="health-options"><label><input type="radio" name="health_lifestyle_risk" value="否">否</label><label><input type="radio" name="health_lifestyle_risk" value="是">是</label><label><input type="radio" name="health_lifestyle_risk" value="不確定">不確定</label></div>
+        </div>
+        <div class="health-item" data-health-q="documents_ready">
+          <div class="ask"><span class="mk">Q</span>如果有以上狀況，是否方便後續補充病名、就診時間、醫院、檢查報告或用藥資料？</div>
+          <div class="health-options"><label><input type="radio" name="health_documents_ready" value="可以補充">可以補充</label><label><input type="radio" name="health_documents_ready" value="需要協助整理">需要協助整理</label><label><input type="radio" name="health_documents_ready" value="目前沒有資料">目前沒有資料</label></div>
+        </div>
+        <div class="health-item">
+          <div class="ask"><span class="mk">Q</span>想先補充的健康狀況或投保顧慮（選填）</div>
+          <textarea id="health_note" class="health-note" placeholder="例如：去年健康檢查血壓偏高，目前有回診追蹤；或曾住院、手術、用藥，想請顧問協助判斷如何告知。"></textarea>
+          <div class="health-help">提醒：正式投保仍以保險公司健康告知書、核保規則與實際病歷資料為準。</div>
+        </div>
+      </div>
+
+      <div class="savebox">
+        <div class="save-title">傳送本次問診紀錄</div>
+        <div class="save-text">完成問診後，請按下方按鍵傳送資料；系統會同步儲存到問卷管理中心與問卷記錄中心。</div>
+        <button class="btn next" type="button" id="saveDiagnosis">傳送並儲存問診紀錄</button>
+        <div class="save-status" id="saveStatus">尚未傳送。</div>
+      </div>
+      <div class="note">投保時最重要的是「誠實告知」。先整理清楚，顧問才能協助你選擇比較合適的送件方式與規劃方向。</div>
+    </section>
+
+    <div class="nav">
+      <button class="btn prev" id="prev">‹ 上一步</button>
+      <button class="btn next" id="next">下一步 ›</button>
+    </div>
+  </div>
+</div>
+
+
+<section class="appointment-section is-locked" id="policy-review-service" aria-hidden="true">
+  <div class="appt-hero"><div class="appt-eyebrow">Private Advisory Service</div><div class="appt-title">讓保單回歸看得懂的語言</div><div class="appt-lead">很多人繳了十幾年保費，
+卻說不清楚自己到底買了什麼。
+
+透過專業需求分析與保單整理，
+協助您盤點現況、找出缺口、建立未來規劃方向。
+
+不是賣商品，
+而是先把保障與人生目標整理清楚。</div></div>
+  <div class="appt-card appt-philosophy"><h3>財務規劃，是持續更新的安心感</h3><p>財務規劃不會一蹴即成，只能與時俱進。<br>不是一次到位，而是次次到點。<br>今日打底，明日調整，財務才能長大。<br>會變動的，是市場；要更新的，是規劃。<br>長期主線＋即時微調，才叫財務安心。</p><p class="appt-reference"><a href="../consultation.html#booking">前往預約諮詢頁</a></p></div>
+  <div class="appt-card"><h3>量身訂製需求分析＋問診訪談</h3><div class="appt-price">NT$4,500／次</div><ul class="appt-list"><li>風險需求分析</li><li>現有保單整理</li><li>保障缺口盤點</li><li>家庭責任分析</li><li>退休與長照風險討論</li><li>一對一專業問診訪談</li><li>初步規劃建議書</li><li>線上或實體諮詢皆可</li></ul></div>
+  <div class="appt-card"><h3>適合哪些人</h3><div class="fit-grid"><div class="fit-card"><b>① 保單很多看不懂</b><p>買了很多年，卻不知道哪些保障已經有、哪些其實重複。</p></div><div class="fit-card"><b>② 擔心保障不足</b><p>遇到重大疾病、失能、長照風險時，不知道是否足夠。</p></div><div class="fit-card"><b>③ 即將退休</b><p>希望重新檢視退休前的保障與現金流。</p></div><div class="fit-card"><b>④ 想為家人做好準備</b><p>希望讓另一半、子女了解自己的保障規劃。</p></div><div class="fit-card"><b>⑤ 想進行資產傳承規劃</b><p>希望從保障、退休、傳承角度重新盤點。</p></div></div></div>
+  <form class="appt-form" id="policyReviewForm"><h3>預約保單整理與需求分析服務</h3>
+    <div class="form-block"><h4>一、基本資料</h4><div class="form-grid"><div class="appt-field"><label>姓名（必填）</label><input name="name" required></div><div class="appt-field"><label>性別</label><select name="gender"><option value="">請選擇</option><option>女性</option><option>男性</option><option>不便透露</option></select></div><div class="appt-field"><label>出生年月日</label><input name="birthday" type="date"></div><div class="appt-field"><label>手機（必填）</label><input name="mobile" required inputmode="tel"></div><div class="appt-field"><label>LINE ID（必填）</label><input name="line_id" required></div><div class="appt-field"><label>Email</label><input name="email" type="email"></div><div class="appt-field"><label>居住縣市</label><input name="city"></div></div></div>
+    <div class="form-block"><h4>二、諮詢方式</h4><div class="radio-row"><label><input type="radio" name="method" value="線上諮詢">線上諮詢</label><label><input type="radio" name="method" value="實體諮詢">實體諮詢</label><label><input type="radio" name="method" value="皆可，由顧問安排">皆可，由顧問安排</label></div><div class="conditional-note" id="onsiteRegion"><b>希望地區</b><div class="radio-row"><label><input type="radio" name="region" value="羅東">羅東</label><label><input type="radio" name="region" value="宜蘭">宜蘭</label><label><input type="radio" name="region" value="其他">其他</label></div></div></div>
+    <div class="form-block schedule-block"><h4>三、希望預約時間</h4><p class="form-help">先勾選你比較方便的時段即可，不需要現在就決定精準日期。送出後，顧問會再私訊與你確認實際時間。</p><div class="schedule-grid"><label><input type="checkbox" name="schedule_pref" value="平日白天"><span><b>平日白天</b><small>週一至週五・上午或下午</small></span></label><label><input type="checkbox" name="schedule_pref" value="平日晚上"><span><b>平日晚上</b><small>下班後較方便</small></span></label><label><input type="checkbox" name="schedule_pref" value="假日白天"><span><b>假日白天</b><small>週六日・上午或下午</small></span></label><label><input type="checkbox" name="schedule_pref" value="假日晚上"><span><b>假日晚上</b><small>假日晚間可安排</small></span></label><label class="wide"><input type="checkbox" name="schedule_pref" value="時間彈性，由顧問私訊安排"><span><b>時間彈性，由顧問私訊安排</b><small>如果不確定時間，先讓顧問協助協調</small></span></label></div><div class="appt-field schedule-note"><label>其他時間補充（選填）</label><input name="schedule_note" placeholder="例如：平日 19:00 後、週六下午較方便、希望先用 LINE 約時間"></div></div>
+    <div class="form-block"><h4>四、目前保單數量</h4><div class="radio-row" id="policyCountRadios"><label><input type="radio" name="policy_count" value="1～5張">1～5張</label><label><input type="radio" name="policy_count" value="6～10張">6～10張</label><label><input type="radio" name="policy_count" value="11～15張">11～15張</label><label><input type="radio" name="policy_count" value="16～20張">16～20張</label><label><input type="radio" name="policy_count" value="21張以上">21張以上</label></div><div class="conditional-note" id="policyCountNotice">您的案件可能涉及較大量保單整理。顧問將於確認資料後，依案件複雜度提供客製化服務內容與報價。</div></div>
+    <div class="form-block"><h4>五、想諮詢／整理的項目</h4><div class="check-grid" data-checks="needs"></div></div><div class="form-block"><h4>六、目前最困擾的問題</h4><div class="check-grid" data-checks="problems"></div></div>
+    <div class="form-block"><h4>七、保單資料準備狀況</h4><div class="radio-row"><label><input type="radio" name="preparation" value="已經準備好保單資料">已經準備好保單資料</label><label><input type="radio" name="preparation" value="可以提供保單截圖">可以提供保單截圖</label><label><input type="radio" name="preparation" value="需要協助整理資料">需要協助整理資料</label><label><input type="radio" name="preparation" value="想先諮詢再決定">想先諮詢再決定</label></div></div>
+    <div class="form-block"><h4>八、備註說明</h4><div class="appt-field"><textarea name="notes" placeholder="請簡單描述：您目前最擔心的問題、家庭狀況、退休規劃、傳承需求，或希望顧問事先了解的內容。"></textarea></div></div>
+    <div class="appt-fee"><h3>服務費用說明</h3><p><b>標準方案 NT$4,500／次</b><br>包含保單整理、需求分析、問診訪談與初步規劃方向建議。適用保單15張（含）以內。</p><p style="margin-top:.8rem"><b>客製方案</b><br>保單超過15張、多家公司整合、夫妻保單整合、家庭保障、家族資產傳承或高資產稅務規劃，將由顧問另行評估與報價。</p><div class="payment-note"><b>付款資訊備註（選填）</b><br>若已完成匯款或轉帳，請在下方留下付款日期、付款帳號後四碼，或註明付款截圖已透過 LINE 傳給顧問，方便後續對帳。</div></div><div class="form-block payment-block"><h4>九、付款資訊備註（選填）</h4><div class="form-grid"><div class="appt-field"><label>付款日期</label><input type="date" name="payment_date"></div><div class="appt-field"><label>付款帳號後四碼</label><input name="payment_last4" inputmode="numeric" maxlength="4" placeholder="例如：1234"></div></div><div class="appt-field" style="margin-top:.75rem"><label>付款方式／截圖備註</label><textarea name="payment_note" placeholder="例如：已於 6/20 轉帳，帳號後四碼 1234；或付款截圖已透過 LINE 傳給顧問。"></textarea></div></div>
+    <div class="form-block"><h4>個資同意</h4><label class="consent-row"><input type="checkbox" name="personal_data" required>我同意提供上述資料，供財顧芸進行需求分析、保單整理、預約聯繫及後續顧問服務使用。</label><label class="consent-row"><input type="checkbox" name="paid_service" required>我了解本服務為付費顧問服務，標準方案費用為NT$4,500，保單超過15張或特殊案件另行報價。</label></div><button class="appt-submit" type="submit">立即預約需求分析</button><div class="appt-status" id="policyReviewStatus"></div>
+  </form>
+</section>
+<script>
+/* ===== CONFIG ─ 給 Codex / 顧問調整的唯一入口 ===================== */
+const CONFIG={
+  // ── 品牌(換名/換 logo 改這裡;換色改 <style> 的 :root)──
+  BRAND:{ name:'財顧芸', advisor:'財顧芸', logoUrl:'' /* 放 logo 圖片網址;留空則顯示品牌文字 */ },
+
+  // ── 各欄位預設金額(載入時自動套用到對應輸入框)──
+  DEFAULTS:{ liv_m:30000, liv_y:10, loan_m:25000, loan_y:15, edu_m:20000, edu_y:10,
+    par_m:10000, par_y:20, fin_w:30, fin_n:1, ward_d:2000, care_d:2000, sal_d:2000,
+    misc_w:20, dis_m:50000, dis_y:10, income:600000, cancer_w:100, acc_v:3000000,
+    resp_have:0, medday_have:0, misc_have:0, crit_have:0, acc_have:0,
+    dis_have:0, budget_m:6000, raise_m:0 },
+
+  // ── 加購服務商品(購物車用;價格先留 0,由後台/Codex 設定;結帳串金流)──
+  PRODUCTS:[
+    {id:'policy_sort', name:'保單整理服務', desc:'上傳保單截圖,顧問整理成已備明細', price:4500, note:'含 1 小時一對一諮詢', unit:'次'},
+    {id:'proposal',    name:'第二次面談建議書', desc:'量身訂做的全方位風險規劃報告書', price:0, unit:'份'},
+    {id:'will',        name:'遺囑規劃服務', desc:'協助預立遺囑與傳承安排', price:0, unit:'件'},
+    {id:'trust',       name:'信託諮詢', desc:'信託架構與資產移轉諮詢', price:0, unit:'次'},
+    {id:'pnc',         name:'產險評估', desc:'房屋、車輛、責任險評估', price:0, unit:'次'},
+    {id:'checkup',     name:'深度財務健檢', desc:'收支、投資、風險全面健檢', price:0, unit:'次'}
+  ]
+};
+/* TODO(Codex):用 CONFIG.PRODUCTS 做加購購物車(可勾選、算總額),結帳 POST /api/checkout → 金流。 */
+
+/* 整份問診結果(供 Codex POST 給後端:fetch('/api/diagnosis',{method:'POST',body:JSON.stringify(window.collectData())})) */
+function collectChoiceNotes(){
+  return [...document.querySelectorAll('.choices')].map((group,index)=>{
+    const box=group.parentElement;
+    const ask=box&&box.querySelector('.ask')?box.querySelector('.ask').textContent.trim():'';
+    const selected=group.querySelector('.choice.sel');
+    const note=document.getElementById('choice_note_'+index);
+    return {index,question:ask,selected:selected?selected.textContent.trim():'',note:note?note.value.trim():''};
+  });
+}
+
+function collectHealthDisclosure(){
+  const answer=name=>{const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';};
+  const noteEl=document.getElementById('health_note');
+  return {
+    recentTreatment:answer('health_recent_treatment'),
+    chronicMedication:answer('health_chronic_medication'),
+    majorHistory:answer('health_major_history'),
+    lifestyleRisk:answer('health_lifestyle_risk'),
+    documentsReady:answer('health_documents_ready'),
+    note:noteEl?noteEl.value.trim():''
+  };
+}
+function collectData(){
+  const v=id=>{const e=document.getElementById(id);return e?e.value:'';};
+  const ck=id=>{const e=document.getElementById(id);return !!(e&&e.checked);};
+  const it=k=>({excluded:ck(k+'_x'),note:v(k+'_note')});
+  return {
+    brand:CONFIG.BRAND,
+    customer:{name:v('cust_name'),sex:v('cust_sex'),birthday:v('cust_bd'),marriage:v('cust_marry'),kids:+v('cust_kids'),tel:v('cust_tel'),email:v('cust_email'),line:v('cust_line'),date:v('cust_date'),consent:ck('cust_agree')},
+    responsibility:{liv:{m:+v('liv_m'),y:+v('liv_y'),...it('liv')},loan:{m:+v('loan_m'),y:+v('loan_y'),...it('loan')},edu:{m:+v('edu_m'),y:+v('edu_y'),...it('edu')},par:{m:+v('par_m'),y:+v('par_y'),...it('par')},fin:{wan:+v('fin_w'),n:+v('fin_n'),...it('fin')}},
+    medical:{ward:{d:+v('ward_d'),...it('ward')},care:{d:+v('care_d'),...it('care')},sal:{d:+v('sal_d'),...it('sal')},misc:{wan:+v('misc_w'),...it('misc')}},
+    critical:{dis:{m:+v('dis_m'),y:+v('dis_y'),...it('dis')},crit:{income:+v('income'),mult:+v('mult'),cancer_wan:+v('cancer_w'),...it('crit')},acc:{amount:+v('acc_v'),...it('acc')}},
+    have:{resp:+v('resp_have'),medday:+v('medday_have'),misc:+v('misc_have'),crit:+v('crit_have'),acc:+v('acc_have'),dis:+v('dis_have')},
+    budget:{monthly:+v('budget_m'),raise:+v('raise_m')},
+    healthDisclosure:collectHealthDisclosure(),
+    priority:[...document.querySelectorAll('#ranklist li')].map(li=>li.dataset.k),
+    choiceNotes:collectChoiceNotes()
+  };
+}
+window.collectData=collectData;
+/* ================================================================= */
+
+const fmt=n=>(Math.round(n)||0).toLocaleString();
+const g=id=>{const e=document.getElementById(id);return e?(+e.value||0):0;};
+const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=fmt(v);};
+const pct=(id,v)=>{const e=document.getElementById(id);if(!e)return;e.textContent=(isFinite(v)?Math.round(v):0)+'%';e.style.color=v>=100?'var(--med-deep)':'var(--resp-deep)';};
+const gap=(id,v)=>{const e=document.getElementById(id);if(!e)return;e.textContent=fmt(v);e.style.color=v<0?'var(--resp-deep)':'var(--ink)';};
+
+function recompute(){
+  const ex=id=>{const e=document.getElementById(id);return !!(e&&e.checked);};
+  const si=(id,v,x)=>{const e=document.getElementById(id);if(e)e.textContent=x?'不列入':fmt(v);};
+  const liv=ex('liv_x')?0:g('liv_m')*12*g('liv_y');
+  const loan=ex('loan_x')?0:g('loan_m')*12*g('loan_y');
+  const edu=ex('edu_x')?0:g('edu_m')*12*g('edu_y');
+  const par=ex('par_x')?0:g('par_m')*12*g('par_y');
+  const fin=ex('fin_x')?0:g('fin_w')*10000*g('fin_n');
+  const resp=liv+loan+edu+par+fin;
+  const ward=ex('ward_x')?0:g('ward_d'),care=ex('care_x')?0:g('care_d'),sal=ex('sal_x')?0:g('sal_d'),medDay=ward+care+sal;
+  const misc=ex('misc_x')?0:g('misc_w')*10000;
+  const crit=ex('crit_x')?0:(g('income')*g('mult')+g('cancer_w')*10000),acc=ex('acc_x')?0:g('acc_v'),dis=ex('dis_x')?0:g('dis_m')*12*g('dis_y'),critT=crit+acc+dis;
+  si('liv_r',liv,ex('liv_x'));si('loan_r',loan,ex('loan_x'));si('edu_r',edu,ex('edu_x'));si('par_r',par,ex('par_x'));si('fin_r',fin,ex('fin_x'));set('resp_total',resp);
+  set('med_day',medDay);si('misc_r',misc,ex('misc_x'));
+  si('crit_r',crit,ex('crit_x'));si('acc_r',acc,ex('acc_x'));si('dis_r',dis,ex('dis_x'));set('crit_total',critT);
+  // result page
+  set('s_resp',resp);set('s_day',medDay);set('s_misc',misc);set('s_crit',critT);
+  const prin=resp+misc+critT;set('s_prin',prin);
+  // needs table
+  const rows={resp:resp,med:medDay,misc:misc,crit:crit,acc:acc,dis:dis};
+  let pAb=0,pHave=0;
+  Object.entries(rows).forEach(([k,a])=>{
+    const have=g(k+'_have');
+    set('t_'+k+'_ab',a);gap('t_'+k+'_gap',have-a);pct('t_'+k+'_pct',a?have/a*100:0);
+    if(k!=='med'){pAb+=a;pHave+=have;}
+  });
+  pct('t_pct',pAb?pHave/pAb*100:0);
+  // 依客戶優先排序,標出仍有缺口的前兩項為「建議優先補強」
+  const short={resp:g('resp_have')<resp,med:g('medday_have')<medDay,misc:g('misc_have')<misc,crit:g('crit_have')<crit,acc:g('acc_have')<acc,dis:g('dis_have')<dis};
+  const order=[...document.querySelectorAll('#ranklist li')].map(li=>li.dataset.k);
+  const top=order.filter(k=>short[k]).slice(0,2);
+  ['resp','med','misc','crit','acc','dis'].forEach(k=>{
+    const pb=document.getElementById('pb_'+k),row=document.getElementById('row_'+k),on=top.includes(k);
+    if(pb){pb.textContent=on?'建議優先補強':'';pb.classList.toggle('on',on);}
+    if(row)row.classList.toggle('prio',on);
+  });
+  // budget
+  const inc=g('income'),lo=Math.round(inc*.1),hi=Math.round(inc*.15);
+  set('safe_range',0);document.getElementById('safe_range').textContent=fmt(lo)+' ~ '+fmt(hi)+' 元 / 年';
+  const bm=g('budget_m');
+  const sn=document.getElementById('safe_note');
+  const moLo=Math.round(lo/12),moHi=Math.round(hi/12);
+  sn.textContent=`換算每月約 ${fmt(moLo)} ~ ${fmt(moHi)} 元。你目前的每月預算是 ${fmt(bm)} 元——`+(bm>=moLo?'在安全值範圍內,很穩健。':'略低於建議值,我們先把最重要的責任補起來。');
+  set('b_total',bm+g('raise_m'));
+}
+
+/* wheel (3 segments) */
+const SVGNS='http://www.w3.org/2000/svg',CX=300,CY=300,R_HUB=60,R_OUT=270,G=2;
+const pt=(r,d)=>{const a=d*Math.PI/180;return[CX+r*Math.cos(a),CY-r*Math.sin(a)];};
+function sector(rIn,rOut,a0,a1){const[xa,ya]=pt(rOut,a0),[xb,yb]=pt(rOut,a1),[xc,yc]=pt(rIn,a1),[xd,yd]=pt(rIn,a0);const f=n=>n.toFixed(2);return `M${f(xa)} ${f(ya)} A${rOut} ${rOut} 0 0 0 ${f(xb)} ${f(yb)} L${f(xc)} ${f(yc)} A${rIn} ${rIn} 0 0 1 ${f(xd)} ${f(yd)} Z`;}
+const STORY={
+  resp:{t:'責任',c:'var(--resp-deep)',p:'萬一有一天你不在了,家還是要過下去——房貸要繳、孩子要養、爸媽要照顧、生活開銷不能停。這些「責任」,需要先準備好。'},
+  med:{t:'醫療',c:'var(--med-deep)',p:'萬一住院,薪水會停,卻要付病房費、看護費和一堆雜費。這段期間的開銷,要怎麼接得住?'},
+  crit:{t:'重病 / 失能',c:'var(--crit-deep)',p:'萬一重病或意外,出院後還需要人長期照顧一輩子——收入進不來,開銷反而更大。這是最沉重、最該先準備的一塊。'}
+};
+function buildWheel(){
+  const svg=document.getElementById('wheel');if(!svg||svg.dataset.done)return;svg.dataset.done='1';
+  const defs=document.createElementNS(SVGNS,'defs');defs.innerHTML='<radialGradient id="y" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#f8f3c2"/><stop offset="100%" stop-color="#ebe28c"/></radialGradient>';svg.appendChild(defs);
+  const segs=[['resp',-30,90,'責任','#cb6736'],['med',90,210,'醫療','#7c9a3e'],['crit',210,330,'重病/失能','#3f6fa3']];
+  segs.forEach(([id,a0,a1,label,col])=>{
+    const grp=document.createElementNS(SVGNS,'g');grp.setAttribute('class','seg');grp.dataset.id=id;
+    const p=document.createElementNS(SVGNS,'path');p.setAttribute('d',sector(R_HUB,R_OUT,a0+G,a1-G));p.setAttribute('fill','url(#y)');p.setAttribute('stroke','#fff');p.setAttribute('stroke-width','3');grp.appendChild(p);
+    const mid=(a0+a1)/2,[x,y]=pt((R_HUB+R_OUT)/2,mid);
+    const t=document.createElementNS(SVGNS,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','middle');t.setAttribute('font-size',id==='crit'?24:30);t.setAttribute('fill',col);t.textContent=label;grp.appendChild(t);
+    grp.addEventListener('click',()=>{segs.forEach(s=>{});[...svg.querySelectorAll('.seg')].forEach(s=>s.classList.toggle('dim',s.dataset.id!==id));const s=STORY[id];document.getElementById('story').innerHTML=`<div class="t" style="color:${s.c}">${s.t}</div><p>${s.p}</p>`;});
+    svg.appendChild(grp);
+  });
+  const hc=document.createElementNS(SVGNS,'circle');hc.setAttribute('cx',CX);hc.setAttribute('cy',CY);hc.setAttribute('r',R_HUB-4);hc.setAttribute('fill','#fff');hc.setAttribute('stroke','var(--line)');hc.setAttribute('stroke-width','1.5');svg.appendChild(hc);
+  const ht=document.createElementNS(SVGNS,'text');ht.setAttribute('x',CX);ht.setAttribute('y',CY);ht.setAttribute('text-anchor','middle');ht.setAttribute('dominant-baseline','middle');ht.setAttribute('font-size','15');ht.setAttribute('fill','var(--ink-soft)');ht.setAttribute('font-family','Noto Serif TC');ht.textContent='收入中斷';svg.appendChild(ht);
+}
+
+/* wizard */
+const steps=[...document.querySelectorAll('.wstep')];
+const appointmentSection=document.getElementById('policy-review-service');
+let cur=0;
+let analysisCompleted=false;
+function autofillAppointmentFromDiagnosis(){
+  const form=document.getElementById('policyReviewForm');
+  if(!form)return;
+  const read=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
+  const fill=(field,value)=>{if(field&&!field.value&&value)field.value=value;};
+  fill(form.name,read('cust_name'));
+  fill(form.birthday,read('cust_bd'));
+  fill(form.mobile,read('cust_tel'));
+  fill(form.email,read('cust_email'));
+  fill(form.line_id,read('cust_line'));
+  const sexMap={男:'男性',女:'女性',男性:'男性',女性:'女性'};
+  const sex=sexMap[read('cust_sex')];
+  if(form.gender&&!form.gender.value&&sex)form.gender.value=sex;
+}
+function revealAppointment(scrollToSection=true){
+  analysisCompleted=true;
+  autofillAppointmentFromDiagnosis();
+  if(!appointmentSection)return;
+  appointmentSection.classList.remove('is-locked');
+  appointmentSection.setAttribute('aria-hidden','false');
+  if(scrollToSection)appointmentSection.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function show(){
+  steps.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  document.getElementById('progbar').style.width=((cur+1)/steps.length*100)+'%';
+  document.getElementById('pname').textContent=steps[cur].dataset.name;
+  document.getElementById('pcount').textContent=`第 ${cur+1} / ${steps.length} 步`;
+  document.getElementById('prev').disabled=cur===0;
+  const nx=document.getElementById('next');nx.textContent=cur===steps.length-1?'完成 ✓':'下一步 ›';
+  const isBasic=steps[cur].dataset.name==='基本資料';
+  const agreed=!!(document.getElementById('cust_agree')&&document.getElementById('cust_agree').checked);
+  nx.disabled=isBasic&&!agreed;
+  const hint=document.getElementById('agree_hint');if(hint)hint.style.display=(isBasic&&!agreed)?'block':'none';
+  if(steps[cur].dataset.name==='三種狀況')buildWheel();
+  recompute();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('prev').addEventListener('click',()=>{if(cur>0){cur--;show();}});
+document.getElementById('next').addEventListener('click',()=>{if(cur<steps.length-1){cur++;show();}else{revealAppointment(true);}});
+const bookButton=document.getElementById('bookbtn');
+if(bookButton)bookButton.addEventListener('click',()=>{
+  const msg=document.getElementById('svc_msg');
+  if(msg)msg.textContent='已為你開啟預約諮詢表單，請往下填寫基本資料與希望時間。';
+  revealAppointment(true);
+});
+
+/* 不列入考慮 + 選填備註 — inject into each needs field */
+[['liv','liv_m'],['loan','loan_m'],['edu','edu_m'],['par','par_m'],['fin','fin_w'],['ward','ward_d'],['care','care_d'],['sal','sal_d'],['misc','misc_w'],['dis','dis_m'],['crit','income'],['acc','acc_v']].forEach(([k,anchor])=>{
+  const a=document.getElementById(anchor);if(!a)return;const f=a.closest('.field');if(!f)return;
+  const row=document.createElement('div');row.className='exrow';
+  row.innerHTML=`<label><input type="checkbox" id="${k}_x"> 不列入考慮</label><input type="text" id="${k}_note" placeholder="備註(選填):原因…">`;
+  f.appendChild(row);
+  document.getElementById(k+'_x').addEventListener('change',e=>{f.classList.toggle('excluded',e.target.checked);recompute();});
+});
+
+/* reference selects + live recompute */
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',recompute));
+const linkRef=(s,t)=>{const el=document.getElementById(s);if(el)el.addEventListener('change',()=>{if(el.value!==''){document.getElementById(t).value=el.value;recompute();}});};
+linkRef('ref_ward','ward_d');linkRef('ref_ltc','dis_m');linkRef('ref_edu','edu_m');
+
+/* 開場互動選填:所有選項題通用 */
+document.querySelectorAll('.choices').forEach((group,index)=>{
+  const box=group.parentElement;
+  const resp=box.querySelector('.choice-resp');
+  if(!box.querySelector('.choice-note')){
+    const wrap=document.createElement('div');
+    wrap.className='choice-note';
+    const label=document.createElement('label');
+    label.setAttribute('for','choice_note_'+index);
+    label.textContent='\u5099\u8a3b\uff08\u9078\u586b\uff09';
+    const textarea=document.createElement('textarea');
+    textarea.id='choice_note_'+index;
+    textarea.name='choice_note_'+index;
+    textarea.placeholder='\u5982\u679c\u9858\u610f\uff0c\u53ef\u4ee5\u7c21\u55ae\u5beb\u4e0b\u70ba\u4ec0\u9ebc\u3002';
+    const hint=document.createElement('div');
+    hint.className='hint';
+    hint.textContent='\u9019\u80fd\u8b93\u6211\u5011\u66f4\u4e86\u89e3\u4f60\u7684\u50f9\u503c\u89c0\uff0c\u66f4\u80fd\u91cf\u8eab\u8a02\u88fd\u9700\u6c42\u8207\u5206\u6790\u3002';
+    wrap.appendChild(label);
+    wrap.appendChild(textarea);
+    wrap.appendChild(hint);
+    box.appendChild(wrap);
+  }
+  group.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+    group.querySelectorAll('.choice').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    if(resp){resp.innerHTML=b.dataset.r||'';resp.classList.add('on');}
+  }));
+});
+
+/* 保障優先排序:▲▼ 重排並重新編號 */
+(function(){
+  const list=document.getElementById('ranklist');if(!list)return;
+  const renum=()=>[...list.children].forEach((li,i)=>li.querySelector('.rk').textContent=i+1);
+  list.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const li=b.closest('li');
+    if(b.classList.contains('up')&&li.previousElementSibling)list.insertBefore(li,li.previousElementSibling);
+    else if(b.classList.contains('down')&&li.nextElementSibling)list.insertBefore(li.nextElementSibling,li);
+    renum();recompute();
+  });
+  renum();
+})();
+
+/* 基本資料:同意才能往下 + 問診日期帶今天 */
+const ag=document.getElementById('cust_agree');
+if(ag)ag.addEventListener('change',()=>{
+  if(steps[cur].dataset.name==='基本資料'){
+    document.getElementById('next').disabled=!ag.checked;
+    document.getElementById('agree_hint').style.display=ag.checked?'none':'block';
+  }
+});
+const cd=document.getElementById('cust_date');if(cd&&!cd.value)cd.value=new Date().toISOString().slice(0,10);
+
+/* 套用品牌與預設值(Codex:改 CONFIG 即可,不必動 HTML) */
+(function(){
+  const bb=document.getElementById('brandbar');
+  if(bb)bb.innerHTML=CONFIG.BRAND.logoUrl
+    ?`<a href="/" aria-label="回到首頁" style="display:inline-flex;align-items:center;text-decoration:none"><img src="${CONFIG.BRAND.logoUrl}" alt="${CONFIG.BRAND.name}" style="height:40px" loading="lazy" decoding="async" fetchpriority="low"></a>`
+    :`<a href="/" aria-label="回到首頁" style="font-family:'Noto Serif TC';font-weight:900;font-size:1.05rem;color:var(--gold);text-decoration:none">${CONFIG.BRAND.name}</a>`;
+  Object.entries(CONFIG.DEFAULTS).forEach(([id,val])=>{const e=document.getElementById(id);if(e)e.value=val;});
+})();
+
+
+function resultText(id){
+  const el=document.getElementById(id);
+  return el ? el.textContent.trim() : '';
+}
+function numericText(id){
+  const raw=resultText(id).replace(/[^0-9.-]/g,'');
+  return raw ? Number(raw) : 0;
+}
+function buildDiagnosisPayload(){
+  recompute();
+  const data=collectData();
+  const excluded={};
+  ['liv','loan','edu','par','fin','ward','care','sal','misc','dis','crit','acc'].forEach(k=>{
+    const x=document.getElementById(k+'_x');
+    const n=document.getElementById(k+'_note');
+    if(x&&x.checked)excluded[k]={excluded:true,note:n?n.value:''};
+  });
+  return {
+    questionnaire_type:'risk_benz',
+    questionnaire_label:'風險賓士問診',
+    source_page:location.pathname,
+    source_url:location.href,
+    customer:data.customer,
+    consent:{
+      agreed:!!data.customer.consent,
+      agreedAt:new Date().toISOString(),
+      text:'客戶同意進行保障需求分析，並同意留下本次問診紀錄供後續諮詢使用。'
+    },
+    answers:{
+      questionnaire_type:'risk_benz',
+      questionnaire_label:'風險賓士問診',
+      brand:data.brand,
+      responsibility:data.responsibility,
+      medical:data.medical,
+      critical:data.critical,
+      have:data.have,
+      budget:data.budget,
+      priority:data.priority,
+      choiceNotes:data.choiceNotes,
+      healthDisclosure:data.healthDisclosure
+    },
+    results:{
+      responsibilityNeed:numericText('s_resp'),
+      medicalDailyNeed:numericText('s_day'),
+      medicalMiscNeed:numericText('s_misc'),
+      criticalNeed:numericText('s_crit'),
+      principalNeed:numericText('s_prin'),
+      completionRate:resultText('t_pct'),
+      budgetTotal:numericText('b_total')
+    },
+    excluded
+  };
+}
+async function submitDiagnosis(){
+  const btn=document.getElementById('saveDiagnosis');
+  const status=document.getElementById('saveStatus');
+  const payload=buildDiagnosisPayload();
+  status.className='save-status';
+  if(!payload.consent.agreed){
+    status.textContent='請先勾選同意，再傳送並儲存問診紀錄。';
+    status.classList.add('err');
+    return;
+  }
+  if(!payload.customer.name && !payload.customer.tel && !payload.customer.email){
+    status.textContent='請至少填寫姓名、電話或 Email，方便辨識本次紀錄。';
+    status.classList.add('err');
+    return;
+  }
+  btn.disabled=true;
+  const oldText=btn.textContent;
+  btn.textContent='傳送中...';
+  status.textContent='正在傳送問診紀錄，並同步寫入問卷管理中心，請稍候。';
+  try{
+    localStorage.setItem('riskBenzLastDraft',JSON.stringify(payload));
+    const res=await fetch('/api/consultations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const json=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(json.error||'save failed');
+    status.textContent='已傳送並儲存到問卷管理中心，紀錄編號：'+(json.publicId||json.consultationId||'已建立');
+    status.classList.add('ok');
+    revealAppointment(false);
+  }catch(err){
+    status.textContent='目前無法連線到伺服器，資料已暫存在這台裝置，尚未同步到問卷管理中心。請稍後再試。';
+    status.classList.add('err');
+  }finally{
+    btn.disabled=false;
+    btn.textContent=oldText;
+  }
+}
+const saveDiagnosisButton=document.getElementById('saveDiagnosis');
+if(saveDiagnosisButton)saveDiagnosisButton.addEventListener('click',submitDiagnosis);
+
+function initPolicyReviewForm(){
+  const form=document.getElementById('policyReviewForm');
+  if(!form)return;
+  const needs=['財務健診，了解自己的財務體質','風險管理：保單健診、醫療保障規劃、壽險規劃','全面性財務規劃，加速幫自己贖身','累積資產，提早開除老闆','月月配息，創造生活小確幸','頭款規劃，讓你有多桶金','股票、基金、ETF','資源整合，減輕房貸負擔','保單整理與保障缺口盤點','退休與長照風險討論','資產傳承規劃','其他'];
+  const problems=['保單太多看不懂','不知道保障夠不夠','保費壓力太大','即將退休','擔心長照風險','想做家庭責任規劃','想做資產傳承規劃','想做稅務規劃','其他'];
+  const fillChecks=(name,items)=>{const box=form.querySelector(`[data-checks="${name}"]`);if(!box)return;box.innerHTML=items.map(v=>`<label><input type="checkbox" name="${name}" value="${v}">${v}</label>`).join('');};
+  fillChecks('needs',needs);fillChecks('problems',problems);
+  const onsite=document.getElementById('onsiteRegion');
+  form.querySelectorAll('input[name="method"]').forEach(el=>el.addEventListener('change',()=>{if(onsite)onsite.classList.toggle('on',el.value==='實體諮詢'&&el.checked);}));
+  const countNotice=document.getElementById('policyCountNotice');
+  form.querySelectorAll('input[name="policy_count"]').forEach(el=>el.addEventListener('change',()=>{if(countNotice)countNotice.classList.toggle('on',['16～20張','21張以上'].includes(el.value)&&el.checked);}));
+  const vals=name=>[...form.querySelectorAll(`[name="${name}"]:checked`)].map(i=>i.value);
+  const one=name=>{const el=form.querySelector(`[name="${name}"]:checked`);return el?el.value:'';};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const status=document.getElementById('policyReviewStatus');
+    const btn=form.querySelector('.appt-submit');
+    status.className='appt-status';
+    const payload={
+      customer:{name:form.name.value.trim(),gender:form.gender.value,birthday:form.birthday.value,mobile:form.mobile.value.trim(),line_id:form.line_id.value.trim(),email:form.email.value.trim(),city:form.city.value.trim()},
+      consultation:{method:one('method'),region:one('region')},
+      schedule:{preferences:vals('schedule_pref'),note:form.schedule_note.value.trim()},
+      policy:{count:one('policy_count')},
+      needs:vals('needs'),problems:vals('problems'),preparation:one('preparation'),notes:form.notes.value.trim(),
+      payment:{date:form.payment_date.value,last4:form.payment_last4.value.trim(),note:form.payment_note.value.trim()},
+      consents:{personal_data:!!form.personal_data.checked,paid_service:!!form.paid_service.checked}
+    };
+    if(!payload.customer.name||!payload.customer.mobile||!payload.customer.line_id){status.textContent='請填寫姓名、手機與 LINE ID。';status.classList.add('err');return;}
+    if(!payload.consents.personal_data||!payload.consents.paid_service){status.textContent='請勾選個資與服務費用同意。';status.classList.add('err');return;}
+    btn.disabled=true;const old=btn.textContent;btn.textContent='送出中...';status.textContent='正在送出預約申請。';
+    try{
+      const res=await fetch('/api/policy-review-appointments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const json=await res.json().catch(()=>({}));
+      if(!res.ok||!json.success)throw new Error(json.error||'submit failed');
+      form.reset();if(onsite)onsite.classList.remove('on');if(countNotice)countNotice.classList.remove('on');
+      status.textContent='預約申請已送出。紀錄編號：'+json.publicId+'。我們將於 1~2 個工作天內與您聯繫。';status.classList.add('ok');
+    revealAppointment(false);
+    }catch(err){status.textContent='目前無法送出，請稍後再試或截圖給顧問協助。';status.classList.add('err');}
+    finally{btn.disabled=false;btn.textContent=old;}
+  });
+}
+initPolicyReviewForm();
+show();
+</script>
+  <script src="../site-feedback-widget.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

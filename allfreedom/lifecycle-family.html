@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!--
+  財顧芸人生航海圖 — 生命週期系列〈成家立業〉第 2 階段。
+  沿用 article-template.html 結構。部署：與 index.html 同資料夾。
+  待補：封面圖 lifecycle-family-cover.png。上一篇接 lifecycle-newgrad.html、下一篇接 lifecycle-midlife.html。
+-->
+<html lang="zh-Hant">
+<head><script src="offline/shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成家立業：財務從「一個人」變成「一家人」——房子、車子、家庭的佈局期｜財顧芸人生航海圖</title>
+<meta name="description" content="成家立業，責任開始加重，財務從一個人變成一家人。建立家庭財務地圖共識、補上責任型保障、為長期目標及早累積，走好邁向風險熱區前的關鍵佈局。">
+<script>window.tailwind={}</script>
+
+
+
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { paper:'#fffdf8', moss:'#3f6b4f', gold:'#c79a4a', rose:'#cf7f73', ocean:'#1b4751', sea:'#e6efee', ink:'#2e3a33' },
+    fontFamily: { serif:['"Noto Serif TC"','serif'], sans:['"Noto Sans TC"','sans-serif'] },
+  } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background-color:#fffdf8; color:#2e3a33; }
+  .bearing { letter-spacing:.32em; font-size:.72rem; font-weight:500; }
+  #progress { position:fixed; top:0; left:0; height:3px; width:0; background:#c79a4a; z-index:60; transition:width .1s linear; }
+  .prose h2 { font-family:"Noto Serif TC",serif; font-weight:600; color:#1b4751; font-size:1.5rem; margin:2.2rem 0 .9rem; scroll-margin-top:90px; }
+  .prose h3 { font-family:"Noto Serif TC",serif; font-weight:600; color:#3f6b4f; font-size:1.18rem; margin:1.6rem 0 .6rem; scroll-margin-top:90px; }
+  .prose p  { line-height:1.95; margin:.9rem 0; color:rgba(46,58,51,.88); }
+  .prose ul { margin:.8rem 0; padding-left:1.2rem; list-style:disc; }
+  .prose li { line-height:1.9; margin:.3rem 0; color:rgba(46,58,51,.85); }
+  .prose strong { color:#1b4751; }
+  .chip { display:inline-block; background:#e6efee; color:#1b4751; border:1px solid rgba(63,107,79,.18); border-radius:9999px; padding:.15rem .7rem; margin:.15rem .15rem; font-size:.86rem; font-weight:500; }
+  .formula { background:#fff; border:1px solid rgba(63,107,79,.16); border-radius:1rem; padding:1rem 1.1rem; margin:1.1rem 0; line-height:2.1; }
+  .reminder { position:relative; background:#fffaf0; border:1px solid rgba(199,154,74,.4); border-left:4px solid #c79a4a; border-radius:1rem; padding:1.5rem 1.6rem 1.6rem; margin:2rem 0; }
+  .reminder .seal { position:absolute; top:-16px; left:20px; height:36px; width:36px; border-radius:9999px; background:#c79a4a; color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Noto Serif TC",serif; box-shadow:0 4px 10px -4px rgba(199,154,74,.7); }
+  .reminder .label { font-size:.74rem; letter-spacing:.2em; color:#c79a4a; font-weight:600; }
+  .reminder p { font-family:"Noto Serif TC",serif; color:#5a4a2a; line-height:1.95; margin-top:.5rem; font-size:1.06rem; }
+  .ai-box { background:#10241f; color:#e9efe9; border-radius:1rem; padding:1.3rem 1.4rem; margin:1.4rem 0; }
+  .ai-box .head { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .ai-box .title { font-weight:600; color:#e7c987; }
+  .ai-box pre { white-space:pre-wrap; word-break:break-word; font-size:.9rem; line-height:1.75; margin-top:.8rem; color:#d6e0d8; font-family:inherit; }
+  .copy-btn { flex:none; background:#c79a4a; color:#10241f; border:none; border-radius:9999px; padding:.4rem .9rem; font-size:.82rem; font-weight:600; cursor:pointer; transition:background .2s; }
+  .copy-btn:hover { background:#d8ab5b; }
+  .toc a { display:block; padding:5px 0; color:rgba(46,58,51,.7); font-size:.9rem; border-left:2px solid transparent; padding-left:12px; transition:color .2s,border-color .2s; }
+  .toc a:hover { color:#1b4751; } .toc a.lvl3 { padding-left:26px; font-size:.85rem; } .toc a.active { color:#1b4751; border-left-color:#c79a4a; }
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  .card-lift { transition:transform .25s ease, box-shadow .25s ease; }
+  .card-lift:hover { transform:translateY(-4px); box-shadow:0 14px 30px -18px rgba(27,71,81,.45); }
+  a:focus-visible, button:focus-visible { outline:2px solid #1b4751; outline-offset:3px; border-radius:4px; }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .reveal{opacity:1;transform:none;transition:none} .card-lift{transition:none} }
+  :root { font-size: 112.5%; }
+  body { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+
+  .nav-hint { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .nav-hint::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 12px);
+    transform: translate(-50%, 6px);
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    background: #1b4751;
+    color: #fffdf8;
+    border: 1px solid rgba(199,154,74,.35);
+    border-radius: 999px;
+    padding: .42rem .72rem;
+    font-size: .78rem;
+    line-height: 1;
+    box-shadow: 0 14px 30px -18px rgba(27,71,81,.55);
+    transition: opacity .18s ease, transform .18s ease;
+    z-index: 80;
+  }
+  .nav-hint:hover::after,
+  .nav-hint:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+  .nav-disabled { cursor: default; color: rgba(46,58,51,.55); }
+</style>
+<link rel="stylesheet" href="offline/tw-b2c672c2.css"></head>
+<body class="font-sans antialiased">
+
+<div id="progress"></div>
+
+<header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-moss/15">
+  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <div class="flex items-baseline gap-2">
+      <a href="about-angie-profile.html" class="font-serif text-xl font-700 text-ocean tracking-wide no-underline">財顧芸</a>
+      <details class="relative block group">
+        <summary class="list-none cursor-pointer text-sm text-moss/70 hover:text-ocean transition select-none" style="list-style:none">人生航海圖 ▾</summary>
+        <div class="absolute left-0 mt-3 w-64 rounded-2xl border border-moss/15 bg-paper shadow-xl p-2 text-sm text-ink/80 z-50">
+          <a href="index.html" class="block rounded-xl px-3 py-2 hover:bg-sea/60 hover:text-ocean transition">回首頁</a>
+          <a href="garden.html" class="block rounded-xl px-3 py-2 hover:bg-sea/60 hover:text-ocean transition">財富花園</a>
+          <a href="detective.html" class="block rounded-xl px-3 py-2 hover:bg-sea/60 hover:text-ocean transition">人生金錢偵探社</a>
+          <a href="koguti.html" class="block rounded-xl px-3 py-2 hover:bg-sea/60 hover:text-ocean transition">人生考古題</a>
+          <a href="comic.html" class="block rounded-xl px-3 py-2 hover:bg-sea/60 hover:text-ocean transition">胖胖幣財商漫畫</a>
+          <a href="observatory.html" class="block rounded-xl px-3 py-2 hover:bg-sea/60 hover:text-ocean transition">財顧芸觀察室</a>
+          <a href="teacher-recruitment.html" class="block rounded-xl px-3 py-2 hover:bg-sea/60 hover:text-ocean transition">第二曲線</a>
+          <a href="lifecycle-legacy.html#second-half-blueprint" class="block rounded-xl px-3 py-2 hover:bg-sea/60 hover:text-ocean transition">50+傳承規劃</a>
+        </div>
+      </details>
+    </div>
+        <ul class="hidden lg:flex items-center gap-5 text-[0.9rem] text-ink/80">
+      <li><span class="hover:text-ocean transition nav-hint nav-disabled" data-tip="建置中" tabindex="0">會員專區</span></li>
+      <li><a href="academy-courses.html" class="hover:text-ocean transition nav-hint" data-tip="查看近期講座與課程資訊">課程查詢</a></li>
+      <li><a href="teacher-recruitment.html" title="退休後的專業延續與第二人生方向" class="hover:text-ocean transition nav-hint" data-tip="退休後的專業延續與第二人生方向">第二曲線</a></li>
+      <li><a href="lifecycle-legacy.html#second-half-blueprint" class="hover:text-ocean transition nav-hint" data-tip="打造人生下半場幸福藍圖">50+傳承規劃</a></li>
+      <li><a href="asset-checkup-lite.html" class="hover:text-ocean transition nav-hint" data-tip="開始 60 秒財務體質快篩">財務健診</a></li>
+      <li><a href="https://www.allfreedom.info/login.html" class="hover:text-ocean transition nav-hint" data-tip="進入神助理工作台">神助理</a></li>
+    </ul>
+    <a href="consultation.html#booking" class="inline-flex items-center rounded-full bg-ocean text-paper text-sm px-4 py-2 hover:bg-ocean/90 transition">預約諮詢</a>
+  </nav>
+</header>
+
+<main>
+  <div class="max-w-6xl mx-auto px-5 pt-8 pb-16 md:pb-24">
+
+    <nav class="text-sm text-ink/55 reveal" aria-label="麵包屑">
+      <a href="index.html" class="hover:text-ocean">首頁</a><span class="mx-1.5">/</span>
+      <a href="index.html#latest" class="hover:text-ocean">整理種子</a><span class="mx-1.5">/</span>
+      <span class="text-ink/70">成家立業</span>
+    </nav>
+
+    <header class="mt-6 reveal">
+      <span class="text-sm text-rose font-500">整理種子 · 生命週期系列 ② 成家立業</span>
+      <h1 class="font-serif font-700 text-ocean text-3xl md:text-4xl leading-tight mt-2">
+        成家立業：財務從「一個人」變成「一家人」
+      </h1>
+      <p class="font-serif font-600 text-gold text-lg md:text-xl mt-2">房貸、孩子、父母，人生財務三明治</p>
+      <p class="text-ink/65 mt-3 leading-relaxed">房子、車子、家庭陸續到位，責任開始加重。這是邁向風險熱區之前，最關鍵的一段佈局期。</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-5 text-sm text-ink/60">
+        <span class="flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 rounded-full bg-ocean/10 text-ocean items-center justify-center font-serif">芸</span>
+          <span class="text-ink/80 font-500">財顧芸</span>
+        </span>
+        <span class="hidden sm:flex flex-wrap gap-1">
+          <span class="text-xs rounded-full bg-ocean/8 text-ocean px-2 py-0.5">MDRT</span>
+          <span class="text-xs rounded-full bg-ocean/8 text-ocean px-2 py-0.5">RFC</span>
+          <span class="text-xs rounded-full bg-ocean/8 text-ocean px-2 py-0.5">RFA</span>
+          <span class="text-xs rounded-full bg-ocean/8 text-ocean px-2 py-0.5">RFP</span>
+        </span>
+        <span>·</span><span>2026/06/29</span><span>·</span><span>閱讀 6 分鐘</span>
+      </div>
+    </header>
+
+    <figure class="mt-7 reveal">
+      <div class="w-full aspect-[16/7] rounded-2xl bg-ocean/10 flex items-center justify-center text-ocean/40 font-serif">封面圖</div>
+    </figure>
+
+    <div class="mt-6 reveal">
+      <div class="flex flex-wrap items-center gap-2 text-sm">
+        <span class="text-ink/50">生命週期五階段：</span>
+        <span class="chip">社會新鮮人</span>
+        <span class="chip" style="background:#c79a4a;color:#fff;border-color:#c79a4a;">成家立業 ←你在這</span>
+        <span class="chip">中壯年</span>
+        <span class="chip">退休準備</span>
+        <span class="chip">退休生活</span>
+      </div>
+    </div>
+
+    <div class="mt-8 grid lg:grid-cols-[1fr_260px] gap-10">
+
+      <article id="articleBody" class="prose max-w-none reveal">
+        <p>有對剛結婚、準備買房的年輕夫妻來找我，太太說：「我們兩個人收入加起來其實還不錯，可是自從要一起規劃房子、又在計畫生小孩，反而覺得錢怎麼都不夠用，也常常為了花錢的事有點摩擦。」</p>
+        <p>這很正常。成家立業最大的轉變，是<strong>財務從「一個人的事」，變成「一家人的事」</strong>——收入可能變多了，但要照顧的人、要扛的責任，也第一次真正出現了。</p>
+
+        <h2>成家立業，財務從「一個人」變成「一家人」</h2>
+        <p>單身時，錢怎麼花、要不要存，基本上是自己的事。但成家之後，多了一個（或好幾個）你要為他著想的人——伴侶、孩子，可能還有一起揹的房貸。<strong>你的財務決定，從此會影響到別人。</strong></p>
+        <p>在「生命週期風險曲線」上，這是第二個階段：責任開始往上爬，正朝著中壯年那個「風險熱區」走。這段路怎麼佈局，決定了你進入熱區時，是從容還是手忙腳亂。</p>
+
+        <h2>這個階段，最該做對的三件事</h2>
+
+        <h3>一、建立「家庭財務地圖」的共識</h3>
+        <p>成家後第一個功課，不是投資，是<strong>兩個人坐下來，一起把錢攤開來看</strong>。收入多少、固定支出多少、有哪些目標（買房頭期、生養小孩、教育金），先有共識，才不會各花各的、為錢起爭執。</p>
+        <p>帳戶可以用簡單的方式分流——例如把家用、儲蓄、各自零用分開，讓錢一進來就各就各位（這就是「ABC 帳戶法」的精神）。重點不是誰管錢，是<strong>兩個人對「我們的錢要往哪裡去」有同一張地圖</strong>。</p>
+
+        <h3>二、補上「責任型」的保障</h3>
+        <p>單身時，保障的重點在自己的醫療意外。但成家之後，多了一件以前不需要的事：<strong>萬一你倒下，那些依靠你的人怎麼辦？</strong>這時候「責任型」的保障第一次變得重要——房貸、家庭生活費、未來的教育金，這些「還沒完成的責任」，需要有保障在背後接住。</p>
+        <p>檢查時記得<strong>以個人為單位算</strong>：夫妻各自的收入責任不同，保障需求也不同。揹房貸的一方，責任型保障通常要更完整。</p>
+
+        <h3>三、為長期目標及早累積</h3>
+        <p>成家階段最容易發生的事，是<strong>所有錢都被「眼前的支出」吃光</strong>——房貸、車貸、奶粉錢、補習費，一筆接一筆，長期的累積就被無限延後。</p>
+        <p>但教育金、退休金這些大目標，都是<strong>越早開始、時間幫你越多忙</strong>。所以即使支出變多，也要留一條長期累積的線持續跑著，用定期定額讓它在背景默默長大。別讓短期的必要支出，吃掉長期的重要準備。</p>
+
+        <h2>一個成家階段的簡單檢查</h2>
+        <p>先把家庭的現金流和目標對起來：</p>
+        <div class="formula">
+          <div><span class="chip">家庭月結餘</span> ＝ 家庭總收入 −（固定支出 ＋ 生活支出）</div>
+          <div class="mt-2">月結餘再分流：<span class="chip">緊急預備金</span>（先補滿 3～6 個月）→ <span class="chip">長期目標累積</span>（頭期、教育、退休）→ <span class="chip">彈性花費</span></div>
+        </div>
+        <p>同時，把夫妻雙方的「責任型保障缺口」各估一次，確認萬一有人倒下，家庭撐得住。</p>
+
+        <div class="reminder reveal">
+          <span class="seal">芸</span>
+          <p class="label">財顧芸提醒</p>
+          <p>成家後談錢，最珍貴的不是技巧，是「兩個人願意坐下來，攤開同一張地圖」。很多家庭的財務問題，其實不是錢不夠，而是兩個人從沒對齊過方向。先把共識建立起來，保障補上、長期的線留好——你們會發現，理財也可以是一種一起前進的默契。</p>
+        </div>
+
+        <h2>現在就能做的第一步</h2>
+        <p>這週找個輕鬆的晚上，和另一半做一件事：<strong>各自寫下「未來三到五年，我們最想完成的三個財務目標」，再對照一次</strong>。光是把彼此的想法攤開來、排出順序，你們的家庭財務地圖就有了第一個輪廓。</p>
+
+        <div class="ai-box reveal">
+          <div class="head">
+            <span class="title">🎨 AI 生成指示詞（封面圖）</span>
+            <button class="copy-btn" id="copyPrompt">複製</button>
+          </div>
+          <pre id="promptText">A warm, minimal editorial illustration of a young couple planting a small tree together in front of a cosy house, a parked car and a stroller nearby, soft daylight. Conveys building a family, shared goals and growing responsibilities. Flat vector style, soft textures, muted palette of moss green, warm gold and cream paper tones, generous negative space, no text. 16:7 banner composition.</pre>
+        </div>
+      </article>
+
+      <aside class="lg:sticky lg:top-24 self-start reveal">
+        <div class="bg-white rounded-2xl border border-moss/12 p-5">
+          <button id="tocToggle" class="w-full flex items-center justify-between text-left" aria-expanded="true">
+            <span class="font-serif font-600 text-ocean">文章目錄</span>
+            <svg id="tocChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b4751" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <nav id="toc" class="toc mt-3" aria-label="文章目錄"></nav>
+        </div>
+      </aside>
+    </div>
+
+    <section class="mt-12 bg-ocean text-paper rounded-2xl p-8 md:p-10 reveal">
+      <p class="bearing text-gold uppercase mb-2">下一步</p>
+      <h2 class="font-serif font-600 text-2xl md:text-3xl">想和另一半一起畫出家庭財務地圖？</h2>
+      <p class="text-paper/85 mt-3 leading-relaxed">我可以陪你們把收支與目標攤開、設定帳戶分流，並補上責任型保障，讓兩個人朝同一個方向前進。</p>
+      <div class="flex flex-col sm:flex-row gap-3 mt-6">
+        <a href="consultation.html#booking" class="inline-flex items-center justify-center rounded-full bg-paper text-ocean px-7 py-3 font-500 hover:bg-paper/90 transition">預約諮詢</a>
+        <a href="newsletter/index.html" class="inline-flex items-center justify-center rounded-full border border-paper/40 text-paper px-7 py-3 font-500 hover:bg-paper/10 transition">訂閱航海日誌</a>
+      </div>
+      <p class="text-paper/55 text-xs mt-5">＊本文為一般家庭理財觀念分享，非個別投資或投保建議；實際規劃請依個人狀況評估，或與專業人員討論。</p>
+    </section>
+
+    <nav class="mt-10 grid sm:grid-cols-2 gap-4 reveal" aria-label="上一篇與下一篇">
+      <a href="lifecycle-newgrad.html" class="card-lift bg-white rounded-2xl border border-moss/12 p-6">
+        <span class="text-xs text-ink/50">← 上一篇 · 生命週期 ①</span>
+        <p class="font-serif font-600 text-ink mt-1 leading-snug">社會新鮮人：薪水不多，更要先贏在「時間」</p>
+      </a>
+      <a href="lifecycle-midlife.html" class="card-lift bg-white rounded-2xl border border-moss/12 p-6 sm:text-right">
+        <span class="text-xs text-ink/50">下一篇 · 生命週期 ③ →</span>
+        <p class="font-serif font-600 text-ink mt-1 leading-snug">中壯年：曲線最高點的「風險熱區」</p>
+      </a>
+    </nav>
+
+    <section class="mt-14 reveal">
+      <h2 class="font-serif font-600 text-ocean text-2xl mb-6">整理種子 · 你可能也想看</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="#" class="card-lift bg-white rounded-2xl border border-moss/12 overflow-hidden">
+          <div class="h-32 bg-moss/10 flex items-center justify-center text-moss/40 font-serif text-sm">封面圖</div>
+          <div class="p-5">
+            <span class="text-xs text-rose font-500">整理種子 · 記帳</span>
+            <h3 class="font-serif font-600 text-ink mt-1.5 leading-snug">不用記帳，也能管好一家的錢：ABC 帳戶法</h3>
+            <p class="text-ink/55 text-xs mt-2">財顧芸 · 2026/05 · 閱讀 5 分鐘</p>
+          </div>
+        </a>
+        <a href="lifecycle-newgrad.html" class="card-lift bg-white rounded-2xl border border-moss/12 overflow-hidden">
+          <div class="h-32 bg-gold/10 flex items-center justify-center text-gold/60 font-serif text-sm">封面圖</div>
+          <div class="p-5">
+            <span class="text-xs text-rose font-500">觀念種子 · 財商</span>
+            <h3 class="font-serif font-600 text-ink mt-1.5 leading-snug">社會新鮮人：薪水不多，更要先贏在「時間」</h3>
+            <p class="text-ink/55 text-xs mt-2">財顧芸 · 2026/06/29 · 閱讀 6 分鐘</p>
+          </div>
+        </a>
+        <a href="lifecycle-midlife.html" class="card-lift bg-white rounded-2xl border border-moss/12 overflow-hidden">
+          <div class="h-32 bg-rose/10 flex items-center justify-center text-rose/50 font-serif text-sm">封面圖</div>
+          <div class="p-5">
+            <span class="text-xs text-rose font-500">守護種子 · 中壯年</span>
+            <h3 class="font-serif font-600 text-ink mt-1.5 leading-snug">中壯年：曲線最高點的「風險熱區」</h3>
+            <p class="text-ink/55 text-xs mt-2">財顧芸 · 2026/06/29 · 閱讀 7 分鐘</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="bg-ocean text-paper/80">
+  <div class="max-w-6xl mx-auto px-5 py-12">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+      <div>
+        <p class="font-serif text-lg text-paper">財顧芸人生航海圖</p>
+        <p class="text-paper/60 text-sm mt-2">幸福財務領航員 · Angie｜陪你航向更有選擇權的人生。</p>
+      </div>
+      <nav class="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+        <a href="https://www.facebook.com/IFA.Fans/" class="hover:text-paper transition">Facebook 粉專</a>
+        <a href="https://open.spotify.com/show/1us537rWraGs4qdY8beG5a" class="hover:text-paper transition">Podcast · 心海羅盤幸福航行誌</a>
+        <a href="https://www.youtube.com/@IFA-Fans" class="hover:text-paper transition">YouTube</a>
+        <a href="https://lin.ee/uMYPHQc" class="hover:text-paper transition">LINE@ 官方群組</a>
+      </nav>
+    </div>
+    <p class="text-paper/45 text-xs mt-10">© <span id="year"></span> 馥芸財富學苑. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const progress = document.getElementById('progress');
+  const onScroll = () => { const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; progress.style.width = max>0?(h.scrollTop/max*100)+'%':'0%'; };
+  document.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+  const body=document.getElementById('articleBody'), toc=document.getElementById('toc');
+  const heads=Array.from(body.querySelectorAll('h2, h3'));
+  const slug=(t,i)=>'sec-'+i+'-'+t.trim().replace(/\s+/g,'-').replace(/[^\w\u4e00-\u9fa5-]/g,'').slice(0,24);
+  const links=[];
+  heads.forEach((h,i)=>{ if(!h.id) h.id=slug(h.textContent,i);
+    const a=document.createElement('a'); a.href='#'+h.id; a.textContent=h.textContent;
+    if(h.tagName==='H3') a.classList.add('lvl3');
+    a.addEventListener('click',(e)=>{ e.preventDefault(); document.getElementById(h.id).scrollIntoView({behavior:'smooth'}); });
+    toc.appendChild(a); links.push({a, el:h}); });
+  const tocToggle=document.getElementById('tocToggle'), tocChevron=document.getElementById('tocChevron');
+  tocToggle.addEventListener('click', ()=>{ const open=toc.style.display!=='none'; toc.style.display=open?'none':'block';
+    tocToggle.setAttribute('aria-expanded',String(!open)); tocChevron.style.transform=open?'rotate(-90deg)':'none'; });
+  const spy=new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.a.classList.toggle('active', l.el===e.target)); } }); }, { rootMargin:'-80px 0px -70% 0px', threshold:0 });
+  heads.forEach(h=>spy.observe(h));
+  const copyBtn=document.getElementById('copyPrompt');
+  copyBtn.addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(document.getElementById('promptText').textContent.trim());
+    copyBtn.textContent='已複製 ✓'; setTimeout(()=>copyBtn.textContent='複製',1800); }catch(e){ copyBtn.textContent='請手動選取'; } });
+</script>
+  <script src="public-assets/js/fuyun-cursor.js" defer></script>
+  <script src="assets/article-share.js" defer></script>
+<script src="assets/report.js" defer></script>
+<script src="assets/footer-recruitment-link-v1.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

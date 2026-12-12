@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head><script src="offline/shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>50+ 家庭財務盤點｜3 分鐘找到整理起點</title>
+<meta name="description" content="五個生活化問題，先看看家裡的錢誰知道、誰能用，需要時誰能接手。免費、不需留下個資，完成後立即看見適合先整理的第一步。">
+<meta name="theme-color" content="#F7F2E7">
+<link rel="canonical" href="family-checkup.html">
+<meta property="og:url" content="https://www.allfreedom.info/family-checkup.html">
+<meta property="og:title" content="50+ 家庭財務盤點｜3 分鐘找到整理起點">
+<meta property="og:description" content="先看看家裡的錢誰知道、誰能用，需要時誰能接手。免費，不需留下個資就能看結果。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+
+
+<!-- ═══════════════════════════════════════════════
+     ★ 設定區：只要改這裡 ★
+     ═══════════════════════════════════════════════ -->
+<script>
+const CFG = {
+  lineUrl : 'https://lin.ee/pajsB7X',   // LINE@ 官方帳號
+  columnUrl: '/'                       // 專欄首頁
+};
+</script>
+
+<style>
+:root{
+  --gold:#C2A24E; --gold2:#9E7A34; --gold-pale:#FBF6EC;
+  --ink:#4A3B2A; --ink-soft:rgba(74,59,42,.78); --ink-mute:rgba(74,59,42,.45);
+  --bg:#F7F2E7; --card:#FFFDF9; --band:#F1EADB;
+  --bark:#8A6A44; --green:#5C8A66; --coral:#BC6A48;
+  --line:rgba(150,120,70,.20); --line2:rgba(150,120,70,.42); --r:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',sans-serif;
+  font-size:1.125rem;line-height:1.95;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+
+.top{background:#FBF7EF;border-bottom:1px solid var(--line)}
+.top-in{max-width:640px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.logo{font-family:'Noto Serif TC',serif;font-weight:900;font-size:1.125rem;line-height:1.15}
+.logo small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:0.5938rem;letter-spacing:3px;
+  color:var(--gold2);font-weight:400;margin-top:3px}
+.top a.back{margin-left:auto;font-size:0.875rem;color:var(--ink-mute)}
+
+/* 進度 */
+.bar{height:4px;background:var(--band);position:sticky;top:0;z-index:40}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+
+.stage{padding:34px 0 70px}
+.hidden{display:none!important}
+
+/* 開場 */
+.intro h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(1.5625rem,5.6vw,2.125rem);line-height:1.5}
+.intro .eyebrow{font-size:0.7188rem;letter-spacing:5px;color:var(--gold2);margin-bottom:16px}
+.intro p{margin-top:20px;color:var(--ink-soft);font-size:1.0312rem}
+.facts{margin:26px 0 0;padding:0;list-style:none}
+.facts li{position:relative;padding:8px 0 8px 26px;font-size:1rem;color:var(--ink-soft)}
+.facts li::before{content:'';position:absolute;left:4px;top:19px;width:7px;height:7px;
+  border-radius:50%;background:var(--gold)}
+
+/* 題目 */
+.qno{font-size:0.75rem;letter-spacing:4px;color:var(--gold2);margin-bottom:14px}
+.qt{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(1.3125rem,4.6vw,1.6875rem);line-height:1.6}
+.qhint{margin-top:14px;font-size:0.9688rem;color:var(--ink-mute);line-height:1.85}
+.opts{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.opt{
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);
+  padding:19px 20px;font-size:1.0625rem;line-height:1.7;text-align:left;color:var(--ink);
+  transition:.15s;width:100%;display:flex;align-items:flex-start;gap:13px;
+}
+.opt:hover{border-color:var(--gold);background:var(--gold-pale)}
+.opt.sel{border-color:var(--gold2);background:var(--gold-pale);box-shadow:inset 0 0 0 1px var(--gold2)}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex-shrink:0;margin-top:5px;
+  display:flex;align-items:center;justify-content:center;transition:.15s}
+.opt.sel .dot{border-color:var(--gold2);background:var(--gold2)}
+.opt.sel .dot::after{content:'';width:8px;height:8px;border-radius:50%;background:#FFFDF9}
+
+.navrow{display:flex;gap:12px;align-items:center;margin-top:30px}
+.lnk{background:none;border:none;font-size:0.9375rem;color:var(--ink-mute);padding:10px 4px}
+.lnk:hover{color:var(--gold2)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--gold2);color:#FFFDF9;border:none;padding:16px 30px;border-radius:var(--r);
+  font-family:'Noto Serif TC',serif;font-size:1.0625rem;font-weight:700;letter-spacing:1px;transition:.15s;
+}
+.btn:hover{background:var(--bark)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.line{background:#06C755;color:#fff}
+.btn.line:hover{background:#05a948}
+.btn.ghost{background:none;border:1.5px solid var(--line2);color:var(--gold2)}
+.btn.ghost:hover{background:rgba(194,162,78,.1)}
+.btn.full{width:100%}
+
+/* 結果 */
+.verdict{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--vc,var(--gold));
+  border-radius:var(--r);padding:28px 24px;margin-bottom:8px}
+.vlabel{font-size:0.7188rem;letter-spacing:4px;color:var(--gold2);margin-bottom:12px}
+.vtitle{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(1.375rem,4.6vw,1.75rem);line-height:1.5}
+.vscore{margin-top:16px;font-size:0.9375rem;color:var(--ink-mute)}
+.vscore b{font-family:'Noto Serif TC',serif;font-size:1.625rem;color:var(--vc,var(--gold2));font-weight:900}
+.vtext{margin-top:16px;font-size:1.0312rem;color:var(--ink-soft)}
+
+.rsec{margin-top:38px}
+.rsec h3{font-family:'Noto Serif TC',serif;font-weight:900;font-size:1.25rem;margin-bottom:6px}
+.rsec .sub{font-size:0.9062rem;color:var(--ink-mute);margin-bottom:18px}
+
+.ritem{background:var(--bgc);border:1px solid var(--ic);border-radius:var(--r);
+  padding:20px 22px;margin-bottom:14px;border-left:8px solid var(--ic)}
+.ritem[data-lv="ok"]{--ic:#3D6B47;--bgc:#F0F6F1}
+.ritem[data-lv="mid"]{--ic:#8A6A12;--bgc:#FBF3DE}
+.ritem[data-lv="gap"]{--ic:#A34526;--bgc:#FBEBE4}
+.rhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rtag{font-size:0.75rem;letter-spacing:2px;padding:3px 10px;border-radius:3px;
+  background:var(--ic);color:#FFFDF9;font-weight:700;flex-shrink:0}
+.rstate{font-size:0.8125rem;font-weight:700;color:var(--ic);flex-shrink:0;display:flex;align-items:center;gap:6px}
+.rstate i{width:9px;height:9px;border-radius:50%;background:var(--ic);display:block}
+.rq{font-family:'Noto Serif TC',serif;font-weight:700;font-size:1.0625rem;line-height:1.6;width:100%;color:var(--ink)}
+.rmsg{font-size:0.9688rem;color:var(--ink-soft);line-height:1.85}
+
+.first{background:var(--band);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;margin-top:34px}
+.first .lb{font-size:0.7188rem;letter-spacing:4px;color:var(--gold2);margin-bottom:12px}
+.first h4{font-family:'Noto Serif TC',serif;font-weight:900;font-size:1.1875rem;line-height:1.6}
+.first p{margin-top:12px;font-size:1rem;color:var(--ink-soft)}
+
+.handoff{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:28px 24px;margin-top:34px}
+.handoff h3{font-family:'Noto Serif TC',serif;font-weight:900;font-size:1.25rem;line-height:1.55}
+.handoff p{margin-top:12px;font-size:1rem;color:var(--ink-soft)}
+.handoff .btnrow{display:flex;flex-direction:column;gap:11px;margin-top:22px}
+.tiny{margin-top:16px;font-size:0.8125rem;line-height:1.85;color:var(--ink-mute)}
+.privacy-note{margin-top:18px;padding:14px 16px;border:1px solid var(--line);background:var(--card);font-size:0.875rem;line-height:1.8;color:var(--ink-soft)}
+.send-status{margin-top:16px;padding:12px 14px;border-radius:var(--r);background:#EEF6F0;color:#315B3B;font-size:0.875rem;line-height:1.7}
+.send-status.error{background:#FFF2EC;color:#8A442D}
+
+.disc{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:0.8125rem;line-height:1.9;color:var(--ink-mute)}
+
+/* 字級調整 */
+.fs{display:flex;align-items:center;gap:.25rem;margin-left:.5rem}
+.fs b{font-size:.6875rem;letter-spacing:.125rem;color:var(--ink-mute);font-weight:400;margin-right:.125rem}
+.fs button{
+  width:2rem;height:2rem;border:1px solid var(--line2);background:var(--card);color:var(--gold2);
+  border-radius:var(--r);font-family:'Noto Serif TC',serif;font-weight:700;line-height:1;
+  display:flex;align-items:center;justify-content:center;padding:0;transition:.15s;
+}
+.fs button:hover{background:var(--gold-pale);border-color:var(--gold)}
+.fs button[aria-pressed="true"]{background:var(--gold2);color:#FFFDF9;border-color:var(--gold2)}
+.fs button:nth-child(2){font-size:.75rem}
+.fs button:nth-child(3){font-size:.9375rem}
+.fs button:nth-child(4){font-size:1.125rem}
+@media (max-width:640px){.fs{margin-left:0;margin-top:.25rem}}
+
+@media (max-width:640px){
+  body{font-size:1.0625rem}
+  .wrap{padding:0 18px}
+  .opt{padding:17px 17px;font-size:1.0312rem}
+  .btn{width:100%;padding:16px 20px}
+  .navrow{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="public-assets/css/site-usability.css">
+<link rel="stylesheet" href="public-assets/css/allfreedom-content.css">
+<link rel="stylesheet" href="assets/public-site-navigation.css">
+</head>
+<body>
+
+<header class="af-site-header"><div class="af-nav"><a class="af-brand" href="index.html">財顧芸</a><nav class="af-links" aria-label="主要導覽"><a href="index.html#channels">四片海域</a><a href="ilan-care.html">長照234</a><a href="knowledge-calendar.html">知識日曆</a><a href="observatory.html">財顧芸觀察室</a><a href="academy-courses.html">財顧芸</a></nav><details class="af-menu"><summary>選單</summary><nav class="af-mobile" aria-label="手機導覽"><a href="index.html">首頁</a><a href="index.html#channels">四片海域</a><a href="ilan-care.html">長照234</a><a href="knowledge-calendar.html">知識日曆</a><a href="observatory.html">財顧芸觀察室</a><a href="academy-courses.html">財顧芸</a></nav></details></div></header>
+<div class="bar"><i id="bar"></i></div>
+
+<main class="stage">
+
+<!-- ══ 開場 ══ -->
+<section class="wrap intro" id="scIntro">
+  <div class="eyebrow">財顧芸．家庭安心五問</div>
+  <h1>不知道退休、長照與家裡的錢<br>該先整理哪一件？</h1>
+  <p>用 3 分鐘回答 5 個問題，找出最適合先整理的起點。這不是考試，只是陪你把家裡平常不容易說清楚的事，先想過一遍。</p>
+  <ul class="facts">
+    <li>5 個問題，大約 3 分鐘</li>
+    <li>完成後，答案與分數會自動傳送給財顧芸</li>
+    <li>不用填姓名、電話，也不會問資產金額</li>
+  </ul>
+  <p class="privacy-note">開始前提醒：完成五題後，系統會匿名記錄你的選項、分數與完成時間，讓財顧芸了解大家最常卡在哪裡；不會收集姓名、電話或資產金額。</p>
+  <div class="navrow">
+    <button class="btn" id="btnStart">開始 3 分鐘家庭財務盤點</button>
+  </div>
+</section>
+
+<!-- ══ 題目 ══ -->
+<section class="wrap hidden" id="scQuiz">
+  <div class="qno" id="qno"></div>
+  <h2 class="qt" id="qt"></h2>
+  <p class="qhint" id="qhint"></p>
+  <div class="opts" id="opts"></div>
+  <div class="navrow">
+    <button class="lnk hidden" id="btnPrev">← 上一題</button>
+  </div>
+</section>
+
+<!-- ══ 結果 ══ -->
+<section class="wrap hidden" id="scResult">
+
+  <div class="verdict" id="verdict">
+    <div class="vlabel">你的整理結果</div>
+    <div class="vtitle" id="vtitle"></div>
+    <div class="vscore">目前整理程度 <b id="vnum"></b> / 10</div>
+    <p class="vtext" id="vtext"></p>
+  </div>
+  <p class="send-status" id="sendStatus" aria-live="polite">正在安全傳送你的匿名結果…</p>
+
+  <div class="rsec">
+    <h3>每一題，可以怎麼往前</h3>
+    <p class="sub">依照你的回答，分成：<strong>已說清楚</strong>、<strong>再補一點</strong>、<strong>先從這裡開始</strong>。</p>
+    <div id="rlist"></div>
+  </div>
+
+  <div class="first" id="firstBox">
+    <div class="lb">如果今天只做一件事</div>
+    <h4 id="firstT"></h4>
+    <p id="firstP"></p>
+  </div>
+
+  <div class="handoff">
+    <h3>想找出你家適合開始的第一步？</h3>
+    <p>匿名答案已自動記錄。若希望我知道是你、再依你家的情況回覆，按下面的按鈕，結果會先複製，再開啟 LINE 讓你確認後傳送。</p>
+    <div class="btnrow">
+      <button class="btn line full" id="btnLine">把結果傳給芸，陪我找第一步</button>
+      <button class="btn ghost full" id="btnCopy">先把結果留給自己</button>
+    </div>
+    <p class="tiny">自動傳送的資料不包含姓名、電話或資產金額；只有你主動從 LINE 聯絡，我才知道這份結果是你的。</p>
+
+
+    </div>
+  </div>
+
+  <div class="navrow">
+    <button class="lnk" id="btnAgain">重新看一次</button>
+  </div>
+
+  <p class="disc">
+    本檢核為財務規劃觀念之自我提醒，不構成法律、稅務或個別投資建議。實際涉及產權、繼承、稅負之個案，請諮詢律師、地政士或會計師。
+  </p>
+</section>
+
+</main>
+
+<script>
+/* ══════════ 題目資料 ══════════
+   score: 2=清楚 1=大概 0=不確定
+   ok/mid/gap: 對應三種分數的回饋文字
+   ════════════════════════════ */
+const Q = [
+  {
+    tag:'房子',
+    t:'我家的房子，登記在誰的名下？',
+    hint:'包含自住的房子，以及其他不動產。',
+    o:[
+      {label:'很清楚，權狀我自己看過', s:2},
+      {label:'知道大概，但沒真的看過權狀', s:1},
+      {label:'不太確定', s:0}
+    ],
+    ok:'這一項是穩的。知道登記在誰名下，是所有後續安排的起點。',
+    mid:'知道大概就好一半了。找個時間把權狀拿出來看一次，確認登記名義與持分比例，很多誤會是在這一步發現的。',
+    gap:'這是最值得先補的一項。房子通常是家庭最大的資產，如果連登記名義都不確定，後面的退休、傳承安排都會建立在猜測上。'
+  },
+  {
+    tag:'貸款',
+    t:'家裡的貸款還剩多少、由誰負責繳？',
+    hint:'房貸、信貸、車貸，還有替別人作保的部分。',
+    o:[
+      {label:'餘額和繳款人我都清楚', s:2},
+      {label:'知道有貸款，但不確定還剩多少', s:1},
+      {label:'不太確定', s:0}
+    ],
+    ok:'很好。貸款餘額直接決定退休後每個月真正能用的錢有多少。',
+    mid:'建議查一次餘額和剩餘年限。很多人退休才發現房貸還要繳到七十歲，那時候調整空間就小了。',
+    gap:'貸款是會吃掉退休現金流的。而且房屋所有權人和貸款債務人可以是不同的人——這一點很多夫妻是在出事之後才知道。'
+  },
+  {
+    tag:'備用金',
+    t:'我有沒有一筆自己可以隨時動用的現金？',
+    hint:'指自己名下、不需要跟任何人商量就能動用的錢。',
+    o:[
+      {label:'有，大約三個月生活費以上', s:2},
+      {label:'有，但不到三個月生活費', s:1},
+      {label:'目前沒有', s:0}
+    ],
+    ok:'這就是「人生轉身金」的核心。有這筆錢，遇到事情時你說的是「我這邊撐得住」。',
+    mid:'已經有起頭了。先把目標訂在三個月生活費，之後再談投資和退休配置，順序才不會亂。',
+    gap:'這一項值得優先處理，而且門檻沒有想像中高。先開一個自己的帳戶，每月固定放一點進去，三個月生活費是第一個里程碑。'
+  },
+  {
+    tag:'交接',
+    t:'如果有一方失能或離世，另一方有辦法處理這些資產嗎？',
+    hint:'帳戶、保單與投資資料放在哪裡，由誰接手；密碼不必直接寫出來，但要有安全的取用方式。',
+    o:[
+      {label:'可以，資料都有整理過', s:2},
+      {label:'大概可以，但要花很久去找', s:1},
+      {label:'恐怕沒辦法', s:0}
+    ],
+    ok:'這一項多數家庭做不到，你做到了。這在真的發生事情時，差別非常大。',
+    mid:'「找得到但要很久」在急用錢的時候是很吃力的。做一份家庭財務清單，一張 A4 就夠，放在兩個人都知道的地方。',
+    gap:'這是比離婚更常發生、卻更少人準備的情況。尤其如果家裡是一個人在管錢，另一個人完全不碰，風險會集中在同一個人身上。'
+  },
+  {
+    tag:'照顧',
+    t:'如果家人突然需要照顧，我知道第一筆費用要從哪裡來嗎？',
+    hint:'像是看護、輔具、交通、復健，或臨時請假造成的收入減少。',
+    o:[
+      {label:'有，已經留好或知道從哪一筆支出', s:2},
+      {label:'大概知道，但還沒有真正留出來', s:1},
+      {label:'還沒想過，也不確定', s:0}
+    ],
+    ok:'這一項有先想過，遇到事情時就不必一邊照顧、一邊臨時找錢。接下來可以再和家人確認由誰處理、目前大約可以支撐多久。',
+    mid:'方向已經有了，下一步是把「哪一筆錢、可以用多久」寫清楚，才不會真的需要時才發現彼此想得不一樣。',
+    gap:'可以先不用抓很大的數字。從一個月可能增加的照顧費用開始，看看家裡目前能不能承受，再決定要補現金、保障或分工。'
+  }
+];
+
+const LV = ['gap','mid','ok'];
+let cur = 0;
+const ans = new Array(Q.length).fill(null);
+
+const $ = id => document.getElementById(id);
+
+/* ── 流程 ── */
+$('btnStart').onclick = () => { cur = 0; show('quiz'); render(); };
+$('btnPrev').onclick  = () => { if(cur>0){ cur--; render(); } };
+$('btnAgain').onclick = () => { ans.fill(null); cur = 0; show('intro'); bar(0); window.scrollTo(0,0); };
+
+function show(v){
+  $('scIntro').classList.toggle('hidden', v!=='intro');
+  $('scQuiz').classList.toggle('hidden',  v!=='quiz');
+  $('scResult').classList.toggle('hidden',v!=='result');
+}
+function bar(p){ $('bar').style.width = p + '%'; }
+
+function render(){
+  const q = Q[cur];
+  bar(Math.round(cur / Q.length * 100));
+  $('qno').textContent = '第 ' + (cur+1) + ' 題　共 ' + Q.length + ' 題';
+  $('qt').textContent = q.t;
+  $('qhint').textContent = q.hint;
+  $('btnPrev').classList.toggle('hidden', cur === 0);
+
+  const box = $('opts');
+  box.innerHTML = '';
+  q.o.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (ans[cur] === i ? ' sel' : '');
+    b.innerHTML = '<span class="dot"></span><span>' + o.label + '</span>';
+    b.onclick = () => pick(i);
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function pick(i){
+  ans[cur] = i;
+  document.querySelectorAll('.opt').forEach((el,k)=>el.classList.toggle('sel',k===i));
+  setTimeout(()=>{
+    if(cur < Q.length - 1){ cur++; render(); }
+    else { bar(100); result(); }
+  }, 260);
+}
+
+/* ── 結果 ── */
+function score(){
+  return ans.reduce((sum, a, i) => sum + (a === null ? 0 : Q[i].o[a].s), 0);
+}
+
+function result(){
+  const sc = score();
+  const v = $('verdict');
+
+  let title, text, color;
+  if(sc >= 8){
+    title = '你家的財務地基是穩的';
+    text  = '你已經把多數關鍵資訊整理得很清楚。接下來可以往前一步，看看退休現金流怎麼安排、照顧需要怎麼分工，也把家人的意願提早說清楚。';
+    color = '#5C8A66';
+  } else if(sc >= 4){
+    title = '大方向有，細節有幾個空格';
+    text  = '你對家裡的狀況不是完全不清楚，但有幾項停在「大概知道」。這個階段最有效的做法不是急著買什麼，而是先把資料補齊——很多缺口在整理的過程中就會自己浮出來。';
+    color = '#C2A24E';
+  } else {
+    title = '值得從頭好好盤一次';
+    text  = '有幾項目前還沒有整理，現在看見就是很好的開始。不必一次全部完成，先從今天最容易找到的一份資料或最容易開口的一件事開始。';
+    color = '#BC6A48';
+  }
+
+  v.style.setProperty('--vc', color);
+  $('vtitle').textContent = title;
+  $('vnum').textContent = sc;
+  $('vtext').textContent = text;
+
+  const list = $('rlist');
+  list.innerHTML = '';
+  Q.forEach((q, i) => {
+    const s = ans[i] === null ? 0 : q.o[ans[i]].s;
+    const lv = LV[s];
+    const d = document.createElement('div');
+    d.className = 'ritem';
+    d.setAttribute('data-lv', lv);
+    var ST = {ok:'已說清楚', mid:'再補一點', gap:'先從這裡開始'};
+    d.innerHTML =
+      '<div class="rhead"><span class="rtag">' + q.tag + '</span>' +
+      '<span class="rstate"><i></i>' + ST[lv] + '</span>' +
+      '<span class="rq">' + q.t + '</span></div>' +
+      '<p class="rmsg">' + q[lv] + '</p>';
+    list.appendChild(d);
+  });
+
+  // 最該先補的一項：分數最低者，同分取排序在前的
+  let worst = 0, min = 9;
+  Q.forEach((q, i) => {
+    const s = ans[i] === null ? 0 : q.o[ans[i]].s;
+    if(s < min){ min = s; worst = i; }
+  });
+  if(min === 2){
+    $('firstT').textContent = '你目前沒有明顯缺口';
+    $('firstP').textContent = '那下一步就不是補洞，而是往前推進：把每個月真正進得來的現金流算出來，看退休後撐不撐得住想過的生活。';
+  } else {
+    $('firstT').textContent = Q[worst].t;
+    $('firstP').textContent = Q[worst][LV[min]];
+  }
+
+  show('result');
+  sendResult();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ── 匿名自動傳送 ── */
+async function sendResult(){
+  const status = $('sendStatus');
+  const completedAt = new Date().toISOString();
+  const answers = Q.map((q, i) => {
+    const choice = ans[i];
+    return {
+      question: q.t,
+      answer: choice === null ? '未作答' : q.o[choice].label,
+      score: choice === null ? 0 : q.o[choice].s
+    };
+  });
+  status.classList.remove('error');
+  status.textContent = '正在安全傳送你的匿名結果…';
+  try{
+    const response = await fetch('/api/client-interactions', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      credentials:'same-origin',
+      body:JSON.stringify({
+        client_key:'family-checkup-anonymous',
+        client_name:'匿名家庭',
+        source_page:'/family-checkup.html',
+        interaction_type:'家庭財務盤點',
+        customer:{},
+        message:'匿名家庭已完成 50+ 家庭財務盤點，目前整理程度 ' + score() + ' / 10。',
+        payload:{
+          questionnaire_type:'family_financial_checkup',
+          questionnaire_label:'50+ 家庭財務盤點',
+          answers,
+          score:score(),
+          completed_at:completedAt,
+          anonymous:true
+        }
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if(!response.ok || !data.success) throw new Error(data.error || '傳送失敗');
+    status.textContent = '答案與分數已自動傳送給財顧芸。未包含姓名、電話或資產金額。';
+  }catch(error){
+    status.classList.add('error');
+    status.textContent = '答案目前還沒送出。你可以稍後再試，或用下方 LINE 傳送結果。';
+  }
+}
+/* ── 摘要文字 ── */
+function summary(){
+  let t = '【50+ 家庭財務盤點｜我的檢核結果】\n\n';
+  t += '目前整理程度：' + score() + ' / 10\n\n';
+  Q.forEach((q, i) => {
+    const a = ans[i];
+    t += (i+1) + '. ' + q.t + '\n　→ ' + (a === null ? '未作答' : q.o[a].label) + '\n';
+  });
+  t += '\n芸，我做完檢核了，想請你幫我看一下該從哪裡開始。';
+  return t;
+}
+
+/* ── 複製 ── */
+function copy(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).catch(() => fallback(text));
+  }
+  return Promise.resolve(fallback(text));
+}
+function fallback(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0;top:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
+}
+
+$('btnLine').onclick = () => {
+  copy(summary()).then(() => {
+    alert('結果已複製。接著會開啟 LINE，請先確認內容，再決定是否貼上傳送。');
+    window.location.href = CFG.lineUrl;
+  });
+};
+$('btnCopy').onclick = () => {
+  copy(summary()).then(() => {
+    const b = $('btnCopy');
+    b.textContent = '已複製 ✓';
+    setTimeout(() => b.textContent = '先把結果留給自己', 2200);
+  });
+};
+
+</script>
+<script>
+(function(){
+  var KEY='yp-fs';
+  function apply(v){
+    document.documentElement.style.fontSize=v+'%';
+    document.querySelectorAll('.fs button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.fs===String(v)?'true':'false');
+    });
+  }
+  var saved=null;
+  try{ saved=localStorage.getItem(KEY); }catch(e){}
+  if(saved) apply(saved);
+  document.querySelectorAll('.fs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.dataset.fs;
+      apply(v);
+      try{ localStorage.setItem(KEY,v); }catch(e){}
+    });
+  });
+})();
+</script>
+
+<footer class="af-site-footer"><p>財顧芸・幸福財務領航員</p><p>馥芸財富學苑｜<a href="academy-courses.html">課程與講座</a></p></footer>
+<script src="assets/public-site-navigation.js"></script>
+<script src="assets/report.js" defer></script>
+<script src="assets/footer-recruitment-link-v1.js" defer></script>
+</body>
+</html>

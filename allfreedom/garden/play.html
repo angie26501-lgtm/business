@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><script src="../offline/shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的財富花園｜課前互動</title>
+
+<style>
+:root{--green:#2E5E3A;--deep:#173F2B;--leaf:#4E7A57;--leaf2:#75A765;--gold:#A87F22;--cream:#F7EFDB;--mint:#EDF4E6;--paper:#FFFDF8;--ink:#2C2A25;--soft:#6B665C;--line:#E5D8BD;--rose:#B75C48;--sky:#DCEEE8;--shadow:0 10px 28px rgba(46,94,58,.11)}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.65}button,input,textarea,select{font:inherit}.top{background:var(--green);color:white;padding:16px 18px;text-align:center}.top b{font-size:20px}.top span{display:block;color:#F1DCAC;font-size:13px}.wrap{max-width:1020px;margin:0 auto;padding:18px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}.panel{background:white;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:18px}.intro{background:linear-gradient(135deg,var(--mint),#fff)}h1{margin:0 0 8px;color:var(--green);font-size:30px;line-height:1.25}.lead{color:var(--soft);margin:0}.form{display:grid;gap:10px;margin-top:14px}label{font-weight:900;color:var(--green);font-size:15px}input,textarea{width:100%;border:2px solid var(--line);border-radius:8px;padding:12px;background:white;color:var(--ink)}textarea{min-height:92px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary,.ghost,.small{border:0;border-radius:8px;font-weight:900;cursor:pointer}.primary{background:var(--green);color:white;padding:13px 16px}.primary:disabled{opacity:.55;cursor:not-allowed;background:#9fb19f;color:#fff}.ghost{background:var(--cream);color:var(--green);padding:11px 14px;border:1px solid var(--line)}.small{background:white;color:var(--green);border:1px solid var(--line);padding:8px 10px;font-size:14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid var(--line);background:white;color:var(--green);border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer}.tab.active{background:var(--green);color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.task{display:flex;flex-direction:column;gap:8px}.task.locked{background:#f8f6ef;color:var(--soft);opacity:.82}.task.locked h3{color:#57705d}.task.locked textarea,.task.locked .choice{pointer-events:none;background:#f4f0e7;color:var(--soft)}.task.locked .primary{background:#d6c8aa;color:#6b5d42;cursor:not-allowed}.lock-note{border-left:4px solid var(--gold);background:#fff9ea;border-radius:8px;padding:9px;color:#6b5d42;font-weight:900}.appointment-task{grid-column:1/-1}.task h3{margin:0;color:var(--green);font-size:19px}.meta{color:var(--gold);font-weight:900}.muted{color:var(--soft);font-size:14px}.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.stat{background:var(--mint);border-radius:8px;padding:12px;text-align:center}.stat strong{display:block;font-size:25px;color:var(--green)}.stage{border-left:5px solid var(--gold);background:#fff9ea}.msg{min-height:28px;color:var(--gold);font-weight:900;margin-top:10px}.list{display:grid;gap:8px}.rank{display:grid;grid-template-columns:48px 1fr 80px 88px;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;background:white}.rank b{color:var(--green)}.hide{display:none!important}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 10px}.section-title h2{font-size:22px;color:var(--green);margin:0}.notice{background:#FFF2E8;border:1px solid #EAC2AC;color:#7A3D2E;border-radius:8px;padding:10px;margin:12px 0}.navlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.navlinks a{color:var(--green);font-weight:900;text-decoration:none;border-bottom:2px solid var(--gold)}
+.garden-board{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}.garden-stage{position:relative;min-height:300px;overflow:hidden;background:linear-gradient(#dff1f0 0 52%,#f8f1d9 52% 100%);border:1px solid var(--line);border-radius:8px}.sun{position:absolute;right:22px;top:20px;width:54px;height:54px;border-radius:50%;background:#f7c948;box-shadow:0 0 0 14px rgba(247,201,72,.18)}.ground{position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(#b58b4d,#8d6735)}.garden-line{position:absolute;left:10%;right:10%;bottom:88px;border-top:3px dashed rgba(46,94,58,.25)}.plant{position:absolute;left:50%;bottom:76px;width:210px;height:210px;transform:translateX(-50%);transform-origin:50% 100%}.seed{position:absolute;left:50%;bottom:0;width:44px;height:28px;transform:translateX(-50%);border-radius:50%;background:#7c552f;box-shadow:inset -8px -3px 0 rgba(0,0,0,.12);animation:pulseSeed 2.2s ease-in-out infinite}.sprout,.trunk,.leaf,.flower,.fruit{position:absolute;opacity:0;transition:opacity .6s ease,transform .6s ease}.sprout{left:50%;bottom:18px;width:18px;height:78px;transform:translateX(-50%) scaleY(.5);border-radius:999px;background:var(--leaf)}.leaf{width:58px;height:34px;border-radius:56px 8px 56px 8px;background:var(--leaf2);box-shadow:inset 6px -5px 0 rgba(46,94,58,.13)}.leaf.a{left:98px;bottom:78px;transform:rotate(-28deg) scale(.3)}.leaf.b{left:54px;bottom:108px;transform:rotate(158deg) scale(.3)}.leaf.c{left:104px;bottom:132px;transform:rotate(24deg) scale(.3)}.trunk{left:94px;bottom:16px;width:24px;height:130px;border-radius:18px;background:linear-gradient(90deg,#7b542d,#a17442);transform:scaleY(.35);transform-origin:50% 100%}.canopy{position:absolute;left:28px;bottom:112px;width:154px;height:112px;opacity:0;transform:scale(.35);transition:opacity .6s ease,transform .6s ease}.canopy:before,.canopy:after{content:"";position:absolute;border-radius:50%;background:var(--leaf2)}.canopy:before{width:128px;height:96px;left:14px;top:15px}.canopy:after{width:90px;height:90px;left:44px;top:-2px;box-shadow:-42px 34px 0 -8px var(--leaf2),42px 35px 0 -10px var(--leaf2)}.flower{width:18px;height:18px;border-radius:50%;background:#f6bfd0;box-shadow:10px 0 0 #f6bfd0,-10px 0 0 #f6bfd0,0 10px 0 #f6bfd0,0 -10px 0 #f6bfd0}.flower:after{content:"";position:absolute;left:5px;top:5px;width:8px;height:8px;border-radius:50%;background:#e0a322}.flower.f1{left:54px;bottom:178px}.flower.f2{left:134px;bottom:176px}.flower.f3{left:95px;bottom:205px}.fruit{width:20px;height:23px;border-radius:50% 50% 58% 58%;background:#d98a2b;box-shadow:0 2px 0 rgba(0,0,0,.08)}.fruit.r1{left:72px;bottom:152px}.fruit.r2{left:124px;bottom:158px}.fruit.r3{left:104px;bottom:126px}.stage-seedling .seed{opacity:1}.stage-sprout .sprout,.stage-growing .sprout,.stage-blooming .sprout,.stage-harvest .sprout{opacity:1;transform:translateX(-50%) scaleY(1)}.stage-sprout .leaf.a,.stage-sprout .leaf.b{opacity:1;transform:rotate(-28deg) scale(.72)}.stage-sprout .leaf.b{transform:rotate(158deg) scale(.72)}.stage-growing .trunk,.stage-blooming .trunk,.stage-harvest .trunk{opacity:1;transform:scaleY(1)}.stage-growing .canopy,.stage-blooming .canopy,.stage-harvest .canopy{opacity:1;transform:scale(1);animation:sway 4s ease-in-out infinite}.stage-growing .leaf,.stage-blooming .leaf,.stage-harvest .leaf{opacity:1}.stage-growing .seed,.stage-blooming .seed,.stage-harvest .seed{opacity:.25}.stage-blooming .flower,.stage-harvest .flower{opacity:1;animation:bloom 2.6s ease-in-out infinite}.stage-harvest .fruit{opacity:1;animation:fruitDrop 3s ease-in-out infinite}.garden-info{display:grid;gap:10px;align-content:start}.progress-wrap{background:#f8f1d9;border:1px solid var(--line);border-radius:999px;overflow:hidden;height:18px}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--gold));transition:width .7s ease}.stage-badges{display:flex;gap:6px;flex-wrap:wrap}.badge{border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:13px;color:var(--soft);background:white}.badge.active{background:var(--green);color:white;border-color:var(--green)}.record-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:12px}.record-counts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mini-stat{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fffdf8}.mini-stat strong{display:block;color:var(--green);font-size:22px}.timeline{display:grid;gap:8px;max-height:360px;overflow:auto;padding-right:4px}.record{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:8px;padding:10px;background:white}.record-dot{width:13px;height:13px;border-radius:50%;background:var(--gold);margin-top:8px}.record b{color:var(--green)}.record small{display:block;color:var(--soft)}.record .pts{color:var(--gold);font-weight:900;white-space:nowrap}.response{grid-column:2/4;color:#5b5145;background:#fff9ea;border-radius:8px;padding:8px;margin-top:2px;font-size:14px}.empty{border:1px dashed var(--line);border-radius:8px;padding:14px;color:var(--soft);background:#fffdf8}.next-guide{margin-top:12px;border:2px solid #d7b15a;background:#fff8e8;border-radius:10px;padding:12px;color:#5f4610}.next-guide h4{margin:0 0 8px;color:var(--green);font-size:18px}.next-guide p{margin:0 0 8px;color:#6b5d42;font-size:14px}.next-list{display:grid;gap:8px}.next-item{border:1px solid var(--line);border-radius:8px;background:white;padding:10px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.next-item b{display:block;color:var(--green)}.next-item small{display:block;color:var(--soft);font-size:13px}.next-action{border:0;border-radius:999px;background:var(--green);color:white;font-weight:900;padding:8px 12px;text-decoration:none;cursor:pointer;white-space:nowrap}.next-done{border:1px solid #b8d8bb;background:#edf8ee;color:var(--green);border-radius:8px;padding:10px;font-weight:900}
+.appointment-guide{display:grid;gap:12px;margin-top:4px}.guide-step{border:1px solid var(--line);border-radius:8px;background:#fffdf8;padding:12px}.guide-step b{display:block;color:var(--green);margin-bottom:8px}.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.choice{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:10px;cursor:pointer}.choice:hover,.choice.selected{border-color:var(--green);background:var(--mint)}.choice .pic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--cream);color:var(--green);font-size:24px}.choice .txt{display:grid;line-height:1.35}.choice .txt small{color:var(--soft);font-size:12px}.guide-preview{border-left:4px solid var(--gold);background:#fff9ea;border-radius:8px;padding:10px;color:#5b5145;font-size:14px}
+@media(max-width:760px){.choice-grid{grid-template-columns:1fr}.choice{grid-template-columns:auto 1fr}.choice .pic{width:38px;height:38px;font-size:22px}}.quick-nav{max-width:1020px;margin:12px auto 0;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap}.quick-nav button,.quick-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--line);border-radius:999px;background:white;color:var(--green);font-weight:900;text-decoration:none;padding:8px 13px;box-shadow:0 6px 18px rgba(46,94,58,.08);cursor:pointer}.quick-nav button:hover,.quick-nav a:hover{background:var(--mint)}@keyframes pulseSeed{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.08)}}@keyframes sway{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.02) rotate(1deg)}}@keyframes bloom{0%,100%{transform:scale(.92)}50%{transform:scale(1.08)}}@keyframes fruitDrop{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(max-width:760px){body{font-size:17px}.hero,.grid,.row,.score,.garden-board,.record-grid{grid-template-columns:1fr}.wrap{padding:14px}.rank{grid-template-columns:38px 1fr 64px}.rank .stageName{display:none}h1{font-size:26px}.garden-stage{min-height:270px}.plant{width:190px;height:205px}.record-counts{grid-template-columns:repeat(2,1fr)}}
+.backup-reminder{border:2px solid #d7b15a;background:#fff8e8;border-radius:10px;padding:12px;margin-top:10px;color:#5f4610}.backup-reminder b{display:block;color:var(--green);font-size:17px;margin-bottom:4px}.backup-reminder span{display:block;font-size:14px;color:#6b5d42;line-height:1.5}.backup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.restore-panel{margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:#fff9ea;padding:12px;display:grid;gap:8px}.restore-panel textarea{min-height:96px}.restore-panel .restore-actions{display:flex;gap:8px;flex-wrap:wrap}.restore-panel p{margin:0;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><b>女人要有錢 · 財富花園</b><span>課前互動集點｜2026-07-15 可用版</span></header>
+<nav class="quick-nav" aria-label="頁面導覽"><button type="button" onclick="history.length>1?history.back():location.href='../garden-greenhouse.html'">← 上一頁</button><a href="https://www.allfreedom.info/garden/worksheet.html">填學習單</a><a href="../index.html">財顧芸網站</a><a href="../garden.html">財富花園課程連結</a></nav>
+<main class="wrap">
+  <section class="hero">
+    <div class="panel intro">
+      <h1 id="pageTitle">我的財富花園</h1>
+      <p class="lead" id="pageSub">每天來澆水，讓你的錢慢慢長大。</p>
+      <div class="navlinks"><a href="https://www.allfreedom.info/garden/worksheet.html">填學習單</a><a href="https://www.allfreedom.info/garden/admin.html">老師後台</a><a href="https://www.allfreedom.info/garden/live.html">課堂計分</a></div>
+      <div class="notice">只需要姓名、電話與暱稱。公開排行榜會遮住姓名，不顯示電話。</div>
+    </div>
+    <div class="panel">
+      <b style="color:var(--green);font-size:20px">先建立我的花園</b>
+      <div class="form">
+        <div><label>姓名</label><input id="name" maxlength="16" placeholder="請輸入姓名"></div>
+        <div class="row"><div><label>手機號碼</label><input id="phone3" maxlength="15" inputmode="tel" autocomplete="tel" placeholder="例：0912345678"></div><div><label>暱稱（選填）</label><input id="lineNick" maxlength="20" placeholder="方便老師辨識"></div></div>
+        <button class="primary" id="checkinBtn" type="button" onclick="checkin()">今天簽到</button><div class="backup-reminder"><b>本機紀錄提醒</b><span>簽到後系統會記住你的姓名、手機號碼與暱稱 30 天。若換手機或清除瀏覽器資料，請先備份紀錄。</span><div class="backup-actions"><button class="small" type="button" onclick="downloadMyRecord()">備份我的紀錄</button><button class="small" type="button" onclick="toggleRestorePanel(true)">匯入備份</button></div></div>
+        <div class="msg" id="profileMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="score" id="myScore">
+    <div class="stat"><strong id="total">0</strong>總分</div>
+    <div class="stat"><strong id="stageName">播種期</strong>目前階段</div>
+    <div class="stat"><strong id="recentCount">0</strong>完成紀錄</div>
+  </section>
+
+  <section class="panel garden-board" aria-label="我的花園成長">
+    <div class="garden-stage stage-seedling" id="gardenStage">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="garden-line" aria-hidden="true"></div>
+      <div class="plant" aria-hidden="true">
+        <div class="seed"></div><div class="sprout"></div><div class="trunk"></div><div class="canopy"></div>
+        <div class="leaf a"></div><div class="leaf b"></div><div class="leaf c"></div>
+        <div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div>
+        <div class="fruit r1"></div><div class="fruit r2"></div><div class="fruit r3"></div>
+      </div>
+      <div class="ground" aria-hidden="true"></div>
+    </div>
+    <div class="garden-info">
+      <div>
+        <h2 style="margin:0;color:var(--green);font-size:22px">我的成長進度</h2>
+        <p class="muted" id="gardenMessage">每天簽到和完成任務，種子會慢慢長大。</p>
+      </div>
+      <div class="progress-wrap" aria-label="成長進度"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="stage-badges" id="stageBadges"></div>
+      <div class="panel stage" id="stageHint">每天來簽到、完成一個小任務，就能發芽。</div>
+    </div>
+  </section>
+
+  <div class="section-title"><h2>今日與本週任務</h2><button class="small" onclick="loadAll()">更新</button></div>
+  <div class="tabs" id="tabs"></div>
+  <section class="grid" id="tasks"></section>
+
+  <div class="section-title"><h2>我的紀錄</h2><span><button class="small" onclick="refreshMe()">重新整理</button> <button class="small" onclick="downloadMyRecord()">備份我的紀錄</button> <button class="small" onclick="toggleRestorePanel()">匯入備份</button> <button class="small" onclick="copyMyLineText()">複製 LINE 文字</button></span></div>
+  <div class="restore-panel hide" id="restorePanel"><p>貼上備份檔內容後再按「確認還原」。不需要還原時，直接按取消即可繼續操作。</p><textarea id="restoreText" placeholder="貼上 fuqi_garden_my_record.json 內容"></textarea><div class="restore-actions"><button class="primary" type="button" onclick="restoreMyProfile()">確認還原</button><button class="small" type="button" onclick="toggleRestorePanel(false)">取消</button></div></div>
+  <section class="panel record-grid">
+    <div>
+      <h3 style="margin:0 0 10px;color:var(--green)">完成統計</h3>
+      <div class="record-counts" id="recordCounts"></div>
+      <div class="next-guide" id="nextGuide"><h4>還可以完成</h4><p>輸入姓名與手機後，這裡會提醒你下一步。</p></div>
+    </div>
+    <div>
+      <h3 style="margin:0 0 10px;color:var(--green)">最近完成</h3>
+      <div class="timeline" id="recordList"><div class="empty">輸入姓名與手機號碼後，就能看到自己的簽到、任務與學習單紀錄。</div></div>
+    </div>
+  </section>
+
+  <div class="section-title"><h2>財富花園排行榜</h2><button class="small" onclick="loadLeaderboard()">重新整理</button></div>
+  <section class="list" id="leaderboard"></section>
+</main>
+
+<script>
+const STORE='fuqi_garden_profile';
+const PROFILE_TTL=30*24*60*60*1000;
+let content=null, selectedDate='';
+const $=id=>document.getElementById(id);
+const catLabels={checkin:'簽到',daily_task:'任務',reflection:'反思',worksheet:'學習單',appointment:'預約',attendance:'出席',answer:'回答',game:'工具',manual:'調整'};
+const stageOrder=['seedling','sprout','growing','blooming','harvest'];
+const stageNames={seedling:'播種期',sprout:'發芽期',growing:'成長期',blooming:'開花期',harvest:'豐收期'};
+function rememberProfile(data){localStorage.setItem(STORE,JSON.stringify({...data,savedAt:Date.now()}));}
+function readRememberedProfile(){try{const p=JSON.parse(localStorage.getItem(STORE)||'{}');if(p.savedAt&&Date.now()-Number(p.savedAt)>PROFILE_TTL){localStorage.removeItem(STORE);return {};}if(!p.savedAt&&Object.keys(p).length){rememberProfile(p);}return p;}catch(e){localStorage.removeItem(STORE);return {};}}
+function cleanPhone(v){return String(v||'').replace(/\D/g,'').slice(0,15);}
+function saveProfile(){rememberProfile({name:$('name').value.trim(),phone3:cleanPhone($('phone3').value),lineNick:$('lineNick').value.trim()});}
+function loadProfile(){const p=readRememberedProfile();$('name').value=p.name||'';$('phone3').value=p.phone3||'';$('lineNick').value=p.lineNick||'';}
+function profile(){return {name:$('name').value.trim(),phone3:cleanPhone($('phone3').value),lineNick:$('lineNick').value.trim()};}
+function needName(){const p=profile();if(!p.name){$('profileMsg').textContent='請先輸入姓名';$('name').focus();return null;}if(!p.phone3){$('profileMsg').textContent='請先輸入完整手機號碼';$('phone3').focus();return null;}$('phone3').value=p.phone3;saveProfile();return p;}
+async function parseApiResponse(r){const text=await r.text();let data={};try{data=text?JSON.parse(text):{};}catch(e){throw new Error('伺服器回應異常，請稍後再試或按右下角回報問題。');}if(!r.ok||data.ok===false){throw new Error(data.error||data.message||'目前連不上資料庫，請稍後再試。');}return data;}
+async function post(action,payload){const r=await fetch('api?action='+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload||{})});return parseApiResponse(r);}
+async function get(action,params){const qs=new URLSearchParams(params||{});const r=await fetch('api?action='+action+(qs.toString()?'&'+qs.toString():''));return parseApiResponse(r);}
+const fallbackDates=['2026-07-11','2026-07-12','2026-07-13','2026-07-14','2026-07-15'];
+async function loadContent(){
+  let notice='';
+  try{
+    const d=await get('content');
+    content=d.content||null;
+  }catch(e){
+    notice='目前資料庫連線不穩，先顯示每日任務清單。簽到或送出時，系統會再嘗試寫入資料庫。';
+  }
+  if(!content){
+    try{
+      const r=await fetch('data/fuqi_garden_content.json',{cache:'no-store'});
+      content=await r.json();
+    }catch(e2){
+      content={ui_text:{student_home:{}},daily_activities:[]};
+      notice='目前任務資料暫時讀不到，請稍後按更新。';
+    }
+  }
+  content.daily_activities=Array.isArray(content.daily_activities)?content.daily_activities:[];
+  const ui=content.ui_text&&content.ui_text.student_home||{};
+  $('pageTitle').textContent=ui.page_title||'我的財富花園';
+  $('pageSub').textContent=ui.page_subtitle||'每天來澆水，讓你的錢慢慢長大。';
+  renderStageBadges();
+  const dates=[...new Set(content.daily_activities.filter(a=>a.activity_date).map(a=>a.activity_date))];
+  const visibleDates=dates.length?dates:fallbackDates;
+  selectedDate=visibleDates.includes(today())?today():(visibleDates[0]||'weekly');
+  $('tabs').innerHTML=visibleDates.map(d=>`<button class="tab ${d===selectedDate?'active':''}" onclick="selectDate('${d}',this)">${d.slice(5)}</button>`).join('')+`<button class="tab" onclick="selectDate('weekly',this)">本週</button>`;
+  renderTasks(notice);
+}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function selectDate(d,btn){selectedDate=d;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderTasks();}
+function activityStartDate(dateText){if(!dateText)return null;const parts=String(dateText).split('-').map(Number);if(parts.length!==3||parts.some(Number.isNaN))return null;return new Date(parts[0],parts[1]-1,parts[2],0,0,0,0);}
+function isLockedActivity(a){const start=activityStartDate(a&&a.activity_date);return !!(start&&Date.now()<start.getTime());}
+function unlockMessage(a){const start=activityStartDate(a&&a.activity_date);if(!start)return '';const diff=Math.max(0,start.getTime()-Date.now());const days=Math.floor(diff/86400000);const hours=Math.floor((diff%86400000)/3600000);const mins=Math.ceil((diff%3600000)/60000);let left='';if(days>0)left=`${days} 天 ${hours} 小時`;else if(hours>0)left=`${hours} 小時 ${mins} 分鐘`;else left=`${Math.max(1,mins)} 分鐘`;return `這個任務會在 ${String(start.getMonth()+1).padStart(2,'0')}/${String(start.getDate()).padStart(2,'0')} 開放，還有 ${left} 才能解鎖。`;}
+function renderTasks(notice){
+  if(!content){$('tasks').innerHTML='<div class="panel muted">任務資料讀取中，請稍候。</div>';return;}
+  const all=Array.isArray(content.daily_activities)?content.daily_activities:[];
+  let items=all.filter(a=>selectedDate==='weekly'?!a.activity_date:a.activity_date===selectedDate);
+  if(!items.length)items=all.filter(a=>!a.activity_date);
+  const noticeHtml=notice?`<div class="panel muted">${escapeHtml(notice)}</div>`:'';
+  const emptyHtml='<div class="panel muted">這一天目前沒有任務，請切換其他日期或按更新。</div>';
+  $('tasks').innerHTML=noticeHtml+(items.length?items.map(a=>{const locked=isLockedActivity(a);const lockNote=locked?`<div class="lock-note">${unlockMessage(a)}</div>`:'';const disabled=(locked||a.activity_type==='reflection')?' disabled aria-disabled="true"':'';return `<article class="panel task ${a.activity_type==='appointment'?'appointment-task':''} ${locked?'locked':''}"><div class="meta">+${a.points} 分</div><h3>${a.activity_title}</h3><p class="muted">${a.description}</p>${lockNote}${a.activity_type==='reflection'?reflectionGuideHtml(a.activity_code,a.activity_title):''}${a.activity_type==='appointment'?appointmentGuideHtml(a.activity_code):''}<button class="primary" onclick="doActivity('${a.activity_code}','${a.activity_type}')"${disabled}>${locked?'尚未解鎖':(a.activity_type==='appointment'?'完成引導並預約':a.button_text)}</button><div class="msg" id="msg_${a.activity_code}"></div></article>`}).join(''):emptyHtml);
+}
+function reflectionGuideHtml(code,title){const sets={default:['我想先守住生活費','我想少一點衝動消費','我想開始存夢想帳戶','我想先整理固定支出'],wantneed:['這比較像需要','這比較像想要','我想先等等再買','我想找替代方案'],spending:['外食或飲料','網購或衝動購物','固定訂閱費','交通或生活雜支'],income:['先守住生活費','先補緊急預備金','先存夢想帳戶','先整理固定支出']};const key=String(title||'').includes('想要')?'wantneed':String(title||'').includes('留不住')?'spending':String(title||'').includes('守住')?'income':'default';const options=sets[key];return '<div class="appointment-guide reflection-guide" id="guide_'+code+'"><div class="guide-preview">不用打字也可以完成。先點一個最接近的答案，想補充時再寫一句。</div><div class="choice-grid">'+options.map(function(v){return '<button type="button" class="choice" data-group="reflection" data-value="'+escapeHtml(v)+'" onclick="selectChoice(this)"><span class="pic">✓</span><span class="txt">'+escapeHtml(v)+'<small>點一下就會帶入答案</small></span></button>';}).join('')+'</div><label style="margin-top:10px">自己補一句（非必填）</label><textarea id="resp_extra_'+code+'" placeholder="也可以寫一句自己的想法" oninput="updateReflectionSubmit(\''+code+'\')"></textarea><input id="resp_'+code+'" type="hidden"></div>';}function appointmentGuideHtml(code){return `<div class="appointment-guide" id="guide_${code}"><div class="guide-preview">不用打字也可以完成。依序點選下面卡片，系統會幫你整理成預約需求。</div><div class="guide-step"><b>1. 你最想先整理哪一塊？</b><div class="choice-grid"><button type="button" class="choice" data-group="topic" data-value="收支與現金流" onclick="selectChoice(this)"><span class="pic">錢</span><span class="txt">收支與現金流<small>想知道錢都流去哪裡</small></span></button><button type="button" class="choice" data-group="topic" data-value="保障缺口" onclick="selectChoice(this)"><span class="pic">傘</span><span class="txt">保障缺口<small>擔心醫療、長照、意外</small></span></button><button type="button" class="choice" data-group="topic" data-value="退休與安全感" onclick="selectChoice(this)"><span class="pic">樹</span><span class="txt">退休與安全感<small>想知道未來夠不夠用</small></span></button><button type="button" class="choice" data-group="topic" data-value="家庭照顧與傳承" onclick="selectChoice(this)"><span class="pic">家</span><span class="txt">家庭照顧與傳承<small>想幫家人安排清楚</small></span></button></div></div><div class="guide-step"><b>2. 你現在比較像哪一種狀態？</b><div class="choice-grid"><button type="button" class="choice" data-group="status" data-value="有點霧霧的，想先看懂自己的數字" onclick="selectChoice(this)"><span class="pic">霧</span><span class="txt">有點霧霧的<small>想先看懂自己的數字</small></span></button><button type="button" class="choice" data-group="status" data-value="想存錢，但常常留不住" onclick="selectChoice(this)"><span class="pic">漏</span><span class="txt">錢留不住<small>想把洞補起來</small></span></button><button type="button" class="choice" data-group="status" data-value="擔心風險，想知道缺口在哪" onclick="selectChoice(this)"><span class="pic">盾</span><span class="txt">擔心風險<small>想知道缺口在哪</small></span></button><button type="button" class="choice" data-group="status" data-value="想開始規劃，但需要有人陪我整理" onclick="selectChoice(this)"><span class="pic">陪</span><span class="txt">想開始規劃<small>需要有人陪我整理</small></span></button></div></div><div class="guide-step"><b>3. 你比較方便的聯繫方式？</b><div class="choice-grid"><button type="button" class="choice" data-group="time" data-value="平日白天" onclick="selectChoice(this)"><span class="pic">早</span><span class="txt">平日白天<small>上午或下午都可</small></span></button><button type="button" class="choice" data-group="time" data-value="平日晚上" onclick="selectChoice(this)"><span class="pic">晚</span><span class="txt">平日晚上<small>下班後比較方便</small></span></button><button type="button" class="choice" data-group="time" data-value="假日" onclick="selectChoice(this)"><span class="pic">休</span><span class="txt">假日<small>週末再約時間</small></span></button><button type="button" class="choice" data-group="time" data-value="先用 LINE 聊" onclick="selectChoice(this)"><span class="pic">聊</span><span class="txt">先用 LINE 聊<small>先文字確認方向</small></span></button></div></div><input id="resp_${code}" type="hidden"></div>`;}
+function selectChoice(btn){const guide=btn.closest('.appointment-guide');guide.querySelectorAll('.choice[data-group="'+btn.dataset.group+'"]').forEach(item=>item.classList.remove('selected'));btn.classList.add('selected');updateAppointmentSummary(guide);}
+function updateReflectionSubmit(code){const hidden=$('resp_'+code);const extra=$('resp_extra_'+code);const btn=document.querySelector('button[onclick="doActivity(\''+code+'\',\'reflection\')"]');const hasAnswer=!!((hidden&&hidden.value.trim())||(extra&&extra.value.trim()));if(btn){btn.disabled=!hasAnswer;btn.setAttribute('aria-disabled',hasAnswer?'false':'true');}}
+function updateAppointmentSummary(guide){const picked={};guide.querySelectorAll('.choice.selected').forEach(btn=>picked[btn.dataset.group]=btn.dataset.value);const hidden=guide.querySelector('input[type="hidden"]');const parts=[];if(picked.topic)parts.push('想整理：'+picked.topic);if(picked.status)parts.push('目前狀態：'+picked.status);if(picked.time)parts.push('方便聯繫：'+picked.time);if(picked.reflection)parts.push(picked.reflection);hidden.value=parts.join('；');if(guide.classList.contains('reflection-guide'))updateReflectionSubmit(hidden.id.replace('resp_',''));const preview=guide.querySelector('.guide-preview');preview.textContent=parts.length?parts.join('｜'):'不用打字也可以完成。依序點選下面卡片，系統會幫你整理成預約需求。';}
+async function checkin(){const p=needName();if(!p)return;const btn=$('checkinBtn');if(btn){btn.disabled=true;btn.textContent='簽到中…';}$('profileMsg').textContent='簽到中，正在寫入紀錄…';try{const d=await post('checkin',p);$('profileMsg').textContent=d.message||d.error||'簽到完成，已記錄分數。';await refreshMe();await loadLeaderboard();}catch(e){$('profileMsg').textContent=e.message||'目前連不上資料庫，請稍後再試。';}finally{if(btn){btn.disabled=false;btn.textContent='今天簽到';}}}
+async function doActivity(code,type){const activity=content&&content.daily_activities&&content.daily_activities.find(a=>a.activity_code===code);const box=$('msg_'+code);if(isLockedActivity(activity)){if(box)box.textContent=unlockMessage(activity);return;}const p=needName();if(!p)return;if(box)box.textContent='送出中…';let payload={...p,activity_code:code};const resp=$('resp_'+code);if(resp)payload.response=resp.value.trim();const extra=$('resp_extra_'+code);if(extra&&extra.value.trim())payload.response=(payload.response?payload.response+'；':'')+extra.value.trim();if(type==='checkin'){const d=await post('checkin',p);box.textContent=d.message||d.error||'完成';}else if(type==='worksheet'){location.href='worksheet.html';return;}else if(type==='appointment'){if(!payload.response){box.textContent='請先選擇上面的卡片，至少選一個想整理的方向。';return;}payload.preferred_time=payload.response;payload.message=payload.response;const d=await post('appointment',payload);box.textContent=d.message||d.error||'完成';}else if(type==='reflection'){if(!payload.response){box.textContent='請先點選一個最接近的答案，也可以自己補一句。';return;}const d=await post('activity',payload);box.textContent=d.message||d.error||'完成';}else{const d=await post('activity',payload);box.textContent=d.message||d.error||'完成';}await refreshMe();await loadLeaderboard();}
+function stageClass(stage){const code=stage&&stage.stage_code||'seedling';return 'stage-'+(stageOrder.includes(code)?code:'seedling');}
+function renderStageBadges(active){$('stageBadges').innerHTML=stageOrder.map(code=>`<span class="badge ${code===active?'active':''}">${stageNames[code]}</span>`).join('');}
+function progressFor(total,stage){if(!stage)return 0;const min=Number(stage.min_points||0);const max=stage.max_points==null?Math.max(min+50,total||min+50):Number(stage.max_points);const span=Math.max(1,max-min);return Math.max(3,Math.min(100,Math.round(((Number(total||0)-min)/span)*100)));}
+function renderGarden(s){const stage=s&&s.stage||{stage_code:'seedling',stage_name:'播種期',next_step_hint:'每天來簽到、完成一個小任務，就能發芽。'};const board=$('gardenStage');board.className='garden-stage '+stageClass(stage);$('gardenMessage').textContent=stage.display_message||'每天完成一點點，財富習慣就會慢慢長出來。';$('progressBar').style.width=progressFor(s&&s.total,stage)+'%';renderStageBadges(stage.stage_code||'seedling');}
+function recordDate(item){return item&&item.date?String(item.date):formatDate(item&&item.ts);}
+function isTodayRecord(item){const d=recordDate(item);const now=new Date();return d===today()||d===`${now.getMonth()+1}/${now.getDate()}`;}
+function hasRecord(s,cat,onlyToday){const items=s&&Array.isArray(s.recent)?s.recent:[];return items.some(item=>item.cat===cat&&(!onlyToday||isTodayRecord(item)));}
+function scrollToTasksForGuide(){const el=$('tasks');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function renderNextGuide(s){const box=$('nextGuide');if(!box)return;const p=profile();if(!p.name||!p.phone3){box.innerHTML='<h4>還可以完成</h4><p>先輸入姓名與手機號碼，再按「今天簽到」，系統就會幫你整理今天還能做什麼。</p>';return;}const counts=s&&s.counts||{};const steps=[];if(!hasRecord(s,'checkin',true))steps.push({title:'今天先簽到',hint:'完成簽到 +5 分，花園會開始記錄今天的進度。',action:'去簽到',onclick:'document.getElementById(\'checkinBtn\').scrollIntoView({behavior:\'smooth\',block:\'center\'})'});const all=Array.isArray(content&&content.daily_activities)?content.daily_activities:[];const visible=all.filter(a=>!isLockedActivity(a)&&(a.activity_date===today()||(!a.activity_date&&selectedDate==='weekly')));const hasType=t=>visible.some(a=>a.activity_type===t);if(hasType('daily_task')&&!hasRecord(s,'daily_task',true))steps.push({title:'完成今日小任務',hint:'選一個最容易做到的小任務，完成後會加到你的總分。',action:'看任務',onclick:'scrollToTasksForGuide()'});if(hasType('reflection')&&!hasRecord(s,'reflection',true))steps.push({title:'完成今日反思',hint:'直接點選答案或補一句想法，有內容後才能送出拿分。',action:'去反思',onclick:'scrollToTasksForGuide()'});if(Number(counts.worksheet||0)<4)steps.push({title:'補齊學習單',hint:'目前已完成 '+Number(counts.worksheet||0)+' 份學習單，可以繼續整理前三堂收穫。',action:'填學習單',href:'worksheet.html'});if(hasType('appointment')&&!Number(counts.appointment||0))steps.push({title:'預約免費財務健檢',hint:'用選項完成預約任務，老師可以更快知道你需要的協助。',action:'看預約',onclick:'scrollToTasksForGuide()'});if(!steps.length){box.innerHTML='<h4>今天很棒，主要任務已完成</h4><div class="next-done">你今天已經完成主要進度。明天再回來澆水，花園會慢慢長大。</div>';return;}box.innerHTML='<h4>還可以完成</h4><p>依照下面順序做，最容易繼續累積分數。</p><div class="next-list">'+steps.slice(0,4).map(x=>'<div class="next-item"><span><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.hint)+'</small></span>'+(x.href?'<a class="next-action" href="'+x.href+'">'+escapeHtml(x.action)+'</a>':'<button class="next-action" type="button" onclick="'+x.onclick+'">'+escapeHtml(x.action)+'</button>')+'</div>').join('')+'</div>';}
+function renderRecords(s){const counts=s&&s.counts||{};const keys=['checkin','daily_task','reflection','worksheet','appointment','attendance'];$('recordCounts').innerHTML=keys.map(k=>`<div class="mini-stat"><strong>${counts[k]||0}</strong>${catLabels[k]}</div>`).join('');renderNextGuide(s);const items=(s&&s.recent||[]).slice(0,12);$('recordList').innerHTML=items.length?items.map(item=>{const date=item.date||formatDate(item.ts);const response=item.response?`<div class="response">${escapeHtml(item.response)}</div>`:'';return `<div class="record"><span class="record-dot"></span><div><b>${catLabels[item.cat]||item.cat||'紀錄'}</b><small>${escapeHtml(item.note||'完成一項互動')}?${date}</small></div><div class="pts">+${Number(item.pts||0)}</div>${response}</div>`}).join(''):'<div class="empty">還沒有完成紀錄。先簽到或完成一個任務，這裡就會開始累積。</div>';}
+function formatDate(ts){if(!ts)return '';const d=new Date(Number(ts));if(Number.isNaN(d.getTime()))return '';return `${d.getMonth()+1}/${d.getDate()}`;}
+function escapeHtml(text){return String(text||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+async function getMyStudent(){const p=profile();if(!p.name)return null;const d=await get('me',{name:p.name,phone3:p.phone3});return d.ok?d.student:null;}
+function downloadText(filename,text,type){const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+async function downloadMyRecord(){const p=profile();if(!p.name){$('profileMsg').textContent='請先輸入姓名再備份。';return;}const s=await getMyStudent();const data={exportedAt:new Date().toISOString(),profile:p,student:s};downloadText('fuqi_garden_my_record.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');$('profileMsg').textContent='已下載本機紀錄備份。';}
+function toggleRestorePanel(force){const panel=$('restorePanel');if(!panel)return;const shouldShow=force===true?true:force===false?false:panel.classList.contains('hide');panel.classList.toggle('hide',!shouldShow);if(shouldShow){$('restoreText').focus();}else{$('restoreText').value='';}}
+function restoreMyProfile(){const raw=($('restoreText')&&$('restoreText').value||'').trim();if(!raw){$('profileMsg').textContent='請先貼上備份內容，或按取消返回。';return;}try{const data=JSON.parse(raw);const p=data.profile||data;rememberProfile({name:p.name||'',phone3:cleanPhone(p.phone3||''),lineNick:p.lineNick||''});loadProfile();toggleRestorePanel(false);$('profileMsg').textContent='已還原本機姓名、手機號碼與暱稱。';refreshMe();}catch(e){$('profileMsg').textContent='還原失敗：請確認貼上的是完整 JSON 備份內容。';}}
+async function copyMyLineText(){const p=profile();if(!p.name){$('profileMsg').textContent='請先輸入姓名。';return;}const s=await getMyStudent();if(!s){$('profileMsg').textContent='目前查不到你的紀錄，請先簽到。';return;}const text=`【財富花園任務回報】\n姓名：${p.name}\n目前總分：${s.total||0} 分\n目前階段：${s.stage&&s.stage.stage_name||'播種期'}\n完成紀錄：${Object.values(s.counts||{}).reduce((a,b)=>a+Number(b||0),0)} 項\n\n我今天已經來花園澆水了：\nhttps://www.allfreedom.info/garden/play.html`;if(navigator.clipboard)await navigator.clipboard.writeText(text);else window.alert(text);$('profileMsg').textContent='LINE 回報文字已複製。';}
+async function refreshMe(){const p=profile();if(!p.name){renderGarden(null);renderRecords(null);return;}try{const d=await get('me',{name:p.name,phone3:p.phone3});if(!d.ok){renderGarden(null);renderRecords(null);return;}const s=d.student;$('total').textContent=s.total||0;$('stageName').textContent=s.stage&&s.stage.stage_name||'播種期';$('recentCount').textContent=Object.values(s.counts||{}).reduce((a,b)=>a+Number(b||0),0);$('stageHint').textContent=s.stage&&s.stage.next_step_hint||'每天完成一點點，財富習慣就會慢慢長出來。';renderGarden(s);renderRecords(s);}catch(e){renderGarden(null);renderRecords(null);}}
+async function loadLeaderboard(){
+  try{
+    const d=await get('leaderboard');
+    const arr=d.students||[];
+    $('leaderboard').innerHTML=arr.length?arr.slice(0,20).map((s,i)=>`<div class="rank"><b>${i+1}</b><span>${s.name}</span><b>${s.total} 分</b><span class="stageName">${s.stage||''}</span></div>`).join(''):'<div class="panel muted">目前還沒有人上榜，先完成簽到吧。</div>';
+  }catch(e){
+    $('leaderboard').innerHTML='<div class="panel muted">排行榜暫時讀取中，請稍後按重新整理。</div>';
+  }
+}
+async function loadAll(){await loadContent();await refreshMe();await loadLeaderboard();}
+loadProfile();loadAll();
+</script>
+<script src="../site-feedback-widget.js" defer></script>
+</body>
+</html>
+
+
+
+

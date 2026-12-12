@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-tile-image]').forEach(function(e){e.style.backgroundImage='url("'+window.__root+'offline/img/'+e.dataset.tileImage+'.webp")';e.style.backgroundSize='100% 100%';e.classList.remove('is-loading');e.classList.add('is-ready')});

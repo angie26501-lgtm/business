@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><script src="offline/shim.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="財顧芸知識日曆：每天留下一點生活與金錢的整理。">
+  <title>知識日曆｜財顧芸</title>
+  <style>
+    :root{--ink:#174a57;--deep:#123a44;--paper:#fffdf8;--mist:#edf5f2;--gold:#a86713;--line:#c9d8d3;--copy:#36555b}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","Microsoft JhengHei",serif;line-height:1.8}
+    a{color:inherit} .skip{position:absolute;left:-999px;top:auto}.skip:focus{left:1rem;top:1rem;z-index:10;background:#fff;padding:.6rem 1rem;border-radius:.5rem}
+    .site-header{border-bottom:1px solid var(--line);background:rgba(255,253,248,.95)}.nav{max-width:1120px;margin:auto;padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-size:1.45rem;font-weight:800;text-decoration:none;letter-spacing:.08em}.nav-links{display:flex;gap:1.25rem;align-items:center;font-family:"Microsoft JhengHei",sans-serif;font-weight:700}.nav-links a{text-decoration:none}.nav-links a:hover,.nav-links a:focus{color:var(--gold)}
+    main{min-height:75vh}.hero{text-align:center;background:linear-gradient(145deg,#f8f1df,var(--mist));padding:3.6rem 1.4rem 3.2rem}.eyebrow{margin:0;color:var(--gold);font-family:"Microsoft JhengHei",sans-serif;font-weight:800;letter-spacing:.12em}.hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.3;margin:.7rem auto 1rem;max-width:880px}.hero p{font-family:"Microsoft JhengHei",sans-serif;color:var(--copy);font-size:1.1rem;max-width:660px;margin:auto}
+    .content{max-width:1120px;margin:0 auto;padding:3rem 1.4rem 5rem}.tools{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;border-bottom:1px solid var(--line);padding-bottom:1.5rem;margin-bottom:1.8rem}.tools h2{font-size:1.6rem;margin:0}.tools p{margin:.2rem 0 0;color:var(--copy);font-family:"Microsoft JhengHei",sans-serif}.search{width:min(100%,320px);padding:.9rem 1rem;border:1px solid #8da9a7;border-radius:.6rem;font:inherit;font-size:1rem;background:#fff;color:var(--deep)}
+    .filters{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.2rem 0 1.8rem}.filter{min-height:44px;border:1px solid #9eb7b5;background:#fff;padding:.65rem 1rem;border-radius:999px;font:inherit;color:var(--ink);cursor:pointer}.filter[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}.filter:focus-visible,.search:focus-visible,.nav a:focus-visible{outline:3px solid #e4b85e;outline-offset:3px}
+    .grid{display:grid;grid-template-columns:1fr;gap:1rem;max-width:900px;margin:0 auto}.card{background:#fff;border:1px solid var(--line);border-radius:1rem;overflow:hidden;box-shadow:0 8px 22px rgba(18,58,68,.06)}.card-body{padding:1.35rem 1.5rem}.meta{color:var(--gold);font-family:"Microsoft JhengHei",sans-serif;font-size:.9rem;font-weight:800}.card h3{font-size:1.45rem;line-height:1.42;margin:.35rem 0 .55rem}.card p{margin:0;color:var(--copy);font-family:"Microsoft JhengHei",sans-serif;font-size:1.03rem;line-height:1.85}.card details{margin-top:1rem;border-top:1px solid var(--line);padding-top:.45rem;font-family:"Microsoft JhengHei",sans-serif}.card summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--ink);font-weight:800;list-style:none}.card summary::-webkit-details-marker{display:none}.card summary::after{content:"＋";margin-left:auto;font-size:1.25rem}.card details[open] summary::after{content:"－"}.detail-panel{padding-top:.7rem}.detail-panel img{display:block;width:min(100%,680px);height:auto;margin:0 auto 1.2rem;object-fit:contain;background:#f7f3ea;padding:.75rem;border:1px solid var(--line);border-radius:.75rem}.card .full-content{white-space:pre-line;margin-top:.7rem}.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}.tag{font-family:"Microsoft JhengHei",sans-serif;font-size:.82rem;background:var(--mist);padding:.18rem .55rem;border-radius:999px}.source-link{display:inline-flex;align-self:flex-start;margin-top:1rem;color:var(--ink);font-family:"Microsoft JhengHei",sans-serif;font-weight:800;text-underline-offset:5px}.empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;border:1px dashed #b9cbc7;border-radius:1rem;color:var(--copy);font-family:"Microsoft JhengHei",sans-serif}.footer{border-top:1px solid var(--line);padding:1.8rem 1.4rem;text-align:center;color:var(--copy);font-family:"Microsoft JhengHei",sans-serif}.footer p{margin:0}.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.2rem;margin-top:.7rem}.footer-links a{font-weight:800;text-underline-offset:4px}
+    @media(max-width:760px){.nav{align-items:flex-start}.nav-links{gap:.8rem;flex-wrap:wrap;justify-content:flex-end;font-size:.9rem}.hero{padding:2.8rem 1.1rem 2.6rem}.hero h1{font-size:clamp(1.9rem,9vw,2.5rem)}.hero p{font-size:1rem}.content{padding:2rem 1rem 4rem}.tools{align-items:stretch;flex-direction:column}.search{width:100%}.grid{gap:.85rem}.card-body{padding:1.15rem}.card h3{font-size:1.3rem}.detail-panel img{padding:.4rem}}
+  </style>
+  <link rel="stylesheet" href="assets/public-site-navigation.css">
+</head>
+<body>
+  <a class="skip" href="#calendar">跳到知識日曆內容</a>
+  <header class="site-header"><nav class="nav" aria-label="主要導覽">
+    <a class="brand" href="index.html">財顧芸</a>
+    <div class="nav-links"><a href="index.html">回首頁</a><a aria-current="page" href="knowledge-calendar.html">知識日曆</a><a href="articles.html">最新文章</a></div>
+  </nav></header>
+  <main id="calendar">
+    <section class="hero">
+      <p class="eyebrow">每天一點生活與金錢的整理</p>
+      <h1>把今天學到的一點，留給明天的自己</h1>
+      <p>不用一次看完。從此刻最想了解的主題開始，慢慢讓生活與金錢更有方向。</p>
+    </section>
+    <section class="content" aria-labelledby="list-title">
+      <div class="tools"><div><h2 id="list-title">今天想讀什麼？</h2><p>每一則都從日常出發，陪你把複雜的事看得更清楚。</p></div><label><span class="skip">搜尋文章</span><input class="search" id="search" type="search" placeholder="搜尋主題或關鍵字"></label></div>
+      <div class="filters" id="filters" aria-label="文章主題篩選"></div>
+      <div class="grid" id="posts" aria-live="polite"><p class="empty">正在整理今天的內容⋯⋯</p></div>
+    </section>
+  </main>
+  <footer class="footer"><p>財顧芸知識日曆｜從一點理解開始，慢慢走成安心的路。</p><nav class="footer-links" aria-label="延伸閱讀"><a href="index.html">回財顧芸品牌首頁</a><a href="academy-courses.html">馥芸財富學苑</a><a href="https://yunplan.tw/">宜蘭長照筆記</a></nav></footer>
+  <script>
+    (() => {
+      const postsEl=document.querySelector('#posts'), filtersEl=document.querySelector('#filters'), search=document.querySelector('#search');
+      let posts=[], active='全部';
+      const esc=(value='')=>String(value);
+      function render(){
+        const q=search.value.trim().toLowerCase();
+        const visible=posts.filter(p=> (active==='全部'||p.category===active) && (!q||[p.title,p.excerpt,p.content,...(p.tags||[])].join(' ').toLowerCase().includes(q)));
+        postsEl.replaceChildren();
+        if(!visible.length){const p=document.createElement('p');p.className='empty';p.textContent='這個主題還在慢慢整理中，換個關鍵字看看。';postsEl.append(p);return;}
+        visible.forEach(p=>{const article=document.createElement('article');article.className='card';
+          const body=document.createElement('div');body.className='card-body';const meta=document.createElement('div');meta.className='meta';const date=new Date(p.publishedAt);const dateText=Number.isNaN(date.getTime())?'':`${date.getFullYear()} 年 ${date.getMonth()+1} 月 ${date.getDate()} 日・`;meta.textContent=dateText+(p.category||'日常整理');const h=document.createElement('h3');h.textContent=esc(p.title);const excerpt=document.createElement('p');excerpt.textContent=esc(p.excerpt);body.append(meta,h,excerpt);
+          const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='閱讀這一則';const panel=document.createElement('div');panel.className='detail-panel';
+          if(p.imageUrl){const img=document.createElement('img');img.loading='lazy';img.dataset.src=p.imageUrl;img.alt=p.title;details.addEventListener('toggle',()=>{if(details.open&&!img.getAttribute('src'))img.src=img.dataset.src});panel.append(img)}
+          if(p.content){const full=document.createElement('p');full.className='full-content';full.textContent=esc(p.content);panel.append(full)}
+          if(Array.isArray(p.tags)&&p.tags.length){const tags=document.createElement('div');tags.className='tags';p.tags.forEach(t=>{const s=document.createElement('span');s.className='tag';s.textContent='#'+t;tags.append(s)});panel.append(tags)}if(p.sourceUrl){const sourceLink=document.createElement('a');sourceLink.className='source-link';sourceLink.href=p.sourceUrl;sourceLink.textContent='閱讀原始貼文';panel.append(sourceLink)}details.append(summary,panel);body.append(details);article.append(body);postsEl.append(article);
+        });
+      }
+      function renderFilters(){const categories=['全部',...new Set(posts.map(p=>p.category).filter(Boolean))];filtersEl.replaceChildren();categories.forEach(name=>{const b=document.createElement('button');b.className='filter';b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(name===active));b.addEventListener('click',()=>{active=name;renderFilters();render()});filtersEl.append(b)});}
+      search.addEventListener('input',render);
+      fetch('/api/knowledge-calendar/posts').then(r=>r.ok?r.json():Promise.reject()).then(data=>{posts=Array.isArray(data.posts)?data.posts:[];renderFilters();render()}).catch(()=>{postsEl.innerHTML='<p class="empty">內容正在整理中，請稍後再回來看看。</p>'});
+    })();
+  </script>
+<script src="assets/article-share.js" defer></script>
+<script src="assets/public-site-navigation.js" defer></script>
+<script src="assets/report.js" defer></script>
+<script src="assets/footer-recruitment-link-v1.js" defer></script>
+</body>
+</html>
