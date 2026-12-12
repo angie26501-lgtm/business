@@ -22,7 +22,7 @@ a{color:var(--hi)}
 section{padding:30px 0;border-top:1px solid #262019}
 h2{font-size:24px;margin:0 0 6px}
 .lead{color:var(--mut);margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .card h3{margin:0;font-size:18px}
 .card .k{font-size:12.5px;color:var(--gold);font-weight:700}
@@ -118,7 +118,7 @@ fetch('yl-events.html?t='+Date.now()).then(function(r){return r.text()}).then(fu
  var EV=(new Function('return '+m[1]))();
  var today=new Date();today.setHours(0,0,0,0);
  var L=EV.map(function(e){var s=new Date(e.start+'T00:00'),en=new Date(e.end+'T23:59'),sh=e.show?new Date(e.show+'T00:00'):s;var st=today>en?'end':(today>=s?'now':(today>=sh||s-today<20*864e5?'soon':'later'));return{e:e,st:st,s:s}})
-  .filter(function(x){return x.st==='now'||x.st==='soon'}).sort(function(a,b){return(a.st===b.st?a.s-b.s:(a.st==='now'?-1:1))}).slice(0,6);
+  .filter(function(x){return x.st==='now'||x.st==='soon'}).sort(function(a,b){return(a.st===b.st?a.s-b.s:(a.st==='now'?-1:1))}).slice(0,9);
  if(!L.length){box.innerHTML='<div class="card"><div class="w">這個月的活動整理中，先看<a href="yl-events.html">全部活動</a>或私訊芸琪。</div></div>';return}
  box.innerHTML=L.map(function(x){var e=x.e,a=(e.acts||[])[0],href=a?(a[2]==='DM'?DM:a[2]):'yl-events.html';
   return '<a class="card" href="'+esc(href)+'"'+(/^https?:/.test(href)?' target="_blank" rel="noopener"':'')+'><span class="ic">'+esc(e.ic||'🌿')+'</span><span class="k">'+esc(e.k||'')+' <span class="tag '+x.st+'">'+(x.st==='now'?'🔥 進行中':'⏳ 即將開始')+'</span></span><h3>'+esc(e.t)+'</h3><span class="w">'+esc(e.when||'')+'</span><span class="go">'+esc(a?a[1]:'看活動內容')+' ›</span></a>'}).join('');
