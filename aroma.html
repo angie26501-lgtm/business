@@ -11,12 +11,13 @@
 .toolbox{padding:52px 0 32px}.toolbox>p{margin:12px 0 22px}.roles{display:grid;gap:12px}.role{border:1px solid var(--line);border-radius:8px;background:#fffdf7}.role[open]{border-color:#758367}.role summary{cursor:pointer;padding:15px 20px;color:var(--olive);font-size:1.1rem;font-weight:700}.role summary:hover{background:#eef0e6}.role summary:focus-visible,.role-links a:focus-visible{outline:3px solid #a87937;outline-offset:2px}.role summary span{display:block;margin-left:1.15em;color:var(--muted);font-size:.94rem;font-weight:400}.role-links{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px}.role-links a{padding:11px 14px;background:#f3f4eb;border:1px solid var(--line);border-radius:5px;color:var(--olive)}.role-links a:hover{background:#e8ecdf}.role-links span{display:block;color:var(--muted);font-size:.9rem}.toolbox .directory{display:inline-block;margin-top:17px;text-decoration:underline;text-underline-offset:3px}.hero{border-top:1px solid var(--line)}@media(max-width:640px){.toolbox{padding-top:32px}.role summary{padding:12px 14px}}
 .farm{padding:30px 0 12px}.farm h2{font-size:clamp(1.9rem,4vw,3.25rem)}.farm p{margin:6px 0 14px}.farm-map{position:relative;overflow:hidden;background:#f7efdb;border:1px solid #d1c9ad;border-radius:12px}.farm-art{display:block;width:100%;height:auto}.farm-spot{position:absolute;display:grid;place-content:center;min-height:44px;padding:5px 12px;transform:translate(-50%,-50%);background:#fff5df;color:#243c2e;border:2px solid #284132;border-radius:6px;box-shadow:2px 3px 0 #284132;font-size:clamp(.82rem,1.65vw,1.12rem);font-weight:750;text-align:center;line-height:1.17;white-space:nowrap}.farm-spot span{font-size:.78em;margin-top:3px}.farm-spot:hover{background:#ffe2ad}.farm-entry{left:18%;top:77%}.farm-herbs{left:50%;top:50%}.farm-market{left:81%;top:73%;background:#f9d9ad}#shopping-role{scroll-margin-top:1rem}@media(max-width:520px){.farm-spot{padding:3px 6px}.farm{padding-top:20px}}
 .gear{padding:32px 0 10px}.gear h2{font-size:clamp(1.9rem,4vw,3.25rem)}.gear>p:not(.gear-sr){margin:7px 0 14px}.gear-board{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;background:#e8cfaa;border:1px solid #b89a74;border-radius:12px;padding:clamp(9px,2vw,22px)}.gear-table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0;align-items:center}.gear-slot{min-width:0;min-height:126px;display:grid;place-items:center;border:1px dashed #987a56;border-radius:8px}.gear-item{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;width:100%;max-width:150px;padding:6px 1px;color:#25372a;background:#f8f1dd;border:1px solid #b29570;border-radius:7px;font:inherit;font-size:clamp(.85rem,1.5vw,1rem);font-weight:700;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}.gear-item img{display:block;width:100%;max-width:112px;height:auto;aspect-ratio:112/92;object-fit:contain;pointer-events:none}.gear-item:focus-visible{outline:3px solid #354e39;outline-offset:3px}@media(hover:hover) and (pointer:fine){.gear-item:hover{transform:translateY(-8px);box-shadow:0 7px 0 #76533155}}.gear-bag{display:grid;grid-template-columns:minmax(42px,85px) minmax(0,1fr);gap:8px;align-items:center;background:#ebe2c7;border:1px solid #ab9366;border-radius:8px;padding:8px}.bag-art{display:block;width:100%;height:auto}.bag-body{min-width:0}.gear-bag h3{font-size:1.1rem;margin-bottom:6px}.gear-stored{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.gear-stored .gear-item{min-height:44px;font-size:.8rem;line-height:1.2}.gear-stored .gear-item img{max-width:50px}.gear-empty{font-size:.88rem}.gear-empty[hidden]{display:none}.gear-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.gear-flight{position:fixed;z-index:9;margin:0;pointer-events:none;max-width:none;transition:none;transform-origin:top left}@media(max-width:670px){.gear-board{grid-template-columns:1fr}.gear-slot{min-height:105px}.gear-bag{grid-template-columns:56px minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.gear-item{transition:none}.gear-item:hover{transform:none}}
+.farm-crop,.farm-scale{font:inherit;cursor:pointer}.farm-crop{position:absolute;z-index:2;left:var(--crop-x);top:var(--crop-y);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:1px;min-width:44px;min-height:44px;padding:3px;color:#fff8e8;border:2px solid #fff4d9;border-radius:50%;background:#8c3f23;font-weight:800;font-size:.8rem;box-shadow:0 2px 3px #18282088}.farm-crop.young{background:#2f533e}.farm-crop:hover,.farm-scale:hover{filter:brightness(1.16)}.farm-crop[aria-disabled=true]{pointer-events:none;opacity:0}.sprig{width:16px;height:20px;display:inline-block;position:relative;border-left:2px solid currentColor;transform:rotate(21deg) translateX(6px)}.sprig:before,.sprig:after{content:"";width:8px;height:6px;position:absolute;border-radius:80% 0 80% 0;background:currentColor;left:0;top:2px}.sprig:after{left:-9px;top:9px;transform:scaleX(-1)}.farm-harvest .farm-spot{z-index:3}.farm-harvest .farm-entry{top:83%}.farm-harvest .farm-herbs{top:52%}.farm-harvest .farm-market{top:80%}.farm-scale.ready{box-shadow:0 0 0 3px #efab4b,2px 3px 0 #284132}.farm-scale.weighed{background:#e4eed4}.harvest-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:12px}.harvest-tally{display:flex;align-items:center;gap:8px;font-weight:750;color:#35442e}.harvest-tally img{object-fit:contain}.harvest-controls .btn{min-height:40px;padding:4px 10px;font-size:.88rem}.farm-market-link{align-self:center;text-decoration:underline}.harvest-flyer{position:fixed;z-index:20;pointer-events:none;transform:none;transition:none}.farm-walker{position:absolute;z-index:1;width:24px;height:32px;pointer-events:none;transform:translate(-50%,-100%);animation:farm-path 15s linear infinite}.walker-body,.walker-leg{position:absolute;display:block;background:#2f4636;border:1px solid #fff1d9}.walker-body{left:3px;top:10px;width:18px;height:15px;border-radius:7px;background:#b7552c}.walker-body:before{content:"";position:absolute;left:3px;top:-9px;width:11px;height:10px;background:#fff0cb;border-radius:50%;box-shadow:0 -3px #83513a}.walker-leg{left:5px;top:23px;width:6px;height:9px;border-radius:3px;transform-origin:top;animation:farm-step .48s ease-in-out alternate infinite}.walker-leg:last-child{left:13px;animation-direction:alternate-reverse}.motion-paused .farm-walker,.motion-paused .walker-leg{animation-play-state:paused}@keyframes farm-step{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}@keyframes farm-path{0%,100%{left:20%;top:65%}17%{left:30%;top:53%}35%{left:58%;top:55%}57%{left:77%;top:64%}73%{left:53%;top:78%}87%{left:30%;top:74%}}@media(prefers-reduced-motion:reduce){.farm-walker,.walker-leg{animation:none}.farm-walker{left:20%;top:65%}}@media(max-width:430px){.farm-harvest .farm-herbs{left:48%;top:49%}.farm-harvest .farm-entry,.farm-harvest .farm-market{top:85%}}
 </style>
 </head>
 <body>
 <header id="home"><div class="wrap nav"><a class="brand" href="#home"><i class="mark" aria-hidden="true"></i>馥芸芳療</a><nav aria-label="網站導覽"><a href="index.html">學苑首頁</a><a href="#toolbox">芳療百寶箱</a><a href="#experience">芳療體驗</a><a href="#diy">DIY 活動</a><a class="btn outline" href="#booking">預約體驗</a><a class="btn goji-link" href="https://ningxia-red-30-day-challenge.merry-stoat-3593.chatgpt.site"><img src="aroma-assets/goji.svg" alt="" width="44" height="44">寧夏紅 30 天</a></nav></div></header>
 <main>
-<section class="wrap farm" aria-labelledby="farm-title"><h2 id="farm-title">香草農場</h2><p>點選地圖上的地點，探索馥芸芳療。</p><div class="farm-map"><img class="farm-art" src="aroma-assets/herb-farm.webp" alt="俯瞰香草農場，左下有木拱門，中央排列著香草苗床，右側橘色棚下有秤重攤。" fetchpriority="high" width="1280" height="832"><a class="farm-spot farm-entry" href="#toolbox">木拱門<span>百寶箱</span></a><a class="farm-spot farm-herbs" href="#experience">香草植物<span>芳療體驗</span></a><a class="farm-spot farm-market" href="#shopping-role">秤重攤<span>選購與代購</span></a></div></section>
+<section class="wrap farm farm-harvest" aria-labelledby="farm-title"><h2 id="farm-title">香草農場</h2><p>在香草農場採集三株成熟香草，帶到秤重站。</p><div class="farm-map"><img class="farm-art" src="aroma-assets/herb-farm.webp" alt="俯瞰香草農場，左下有木拱門，中央排列著香草苗床，右側橘色棚下有秤重攤。" fetchpriority="high" width="1280" height="832"><a class="farm-spot farm-entry" href="#toolbox">木拱門<span>百寶箱</span></a><a class="farm-spot farm-herbs" href="#experience">香草植物<span>芳療體驗</span></a><div class="farm-walker" aria-hidden="true"><i class="walker-body"></i><i class="walker-leg"></i><i class="walker-leg"></i></div><button type="button" class="farm-crop ripe" style="--crop-x:40%;--crop-y:22%" data-ripe="true" data-name="迷迭香" aria-label="成熟迷迭香"><i class="sprig" aria-hidden="true"></i><span>熟</span></button><button type="button" class="farm-crop ripe" style="--crop-x:58%;--crop-y:39%" data-ripe="true" data-name="薰衣草" aria-label="成熟薰衣草"><i class="sprig" aria-hidden="true"></i><span>熟</span></button><button type="button" class="farm-crop ripe" style="--crop-x:52%;--crop-y:69%" data-ripe="true" data-name="洋甘菊" aria-label="成熟洋甘菊"><i class="sprig" aria-hidden="true"></i><span>熟</span></button><button type="button" class="farm-crop young" style="--crop-x:31%;--crop-y:36%" data-ripe="false" data-name="迷迭香嫩苗" aria-label="未成熟迷迭香嫩苗"><i class="sprig" aria-hidden="true"></i><span>青</span></button><button type="button" class="farm-crop young" style="--crop-x:66%;--crop-y:60%" data-ripe="false" data-name="薰衣草嫩苗" aria-label="未成熟薰衣草嫩苗"><i class="sprig" aria-hidden="true"></i><span>青</span></button><button class="farm-spot farm-market farm-scale" type="button">秤重站<span>集滿三株</span></button></div><div class="harvest-controls" aria-label="採集工具"><div class="harvest-tally"><img src="aroma-assets/gear-basket.webp" alt="" width="42" height="42"><span id="harvest-count">採集籃 0 / 3</span></div><div class="actions"><button class="btn outline" id="pause-walker" type="button" aria-pressed="false">暫停走動</button><button class="btn outline" id="reset-harvest" type="button">重新採集</button><a class="farm-market-link" href="#shopping-role">選購與代購</a></div></div><p id="harvest-status" role="status">點帶「熟」標示的成熟香草。集滿三株後，點秤重站。</p></section>
 <section class="wrap gear" id="gear-table" aria-labelledby="gear-title"><h2 id="gear-title">農場裝備桌</h2><p>點選裝備收進袋子，再點袋中的裝備取回桌上。</p><div class="gear-board"><div class="gear-table" role="group" aria-label="桌上裝備"><div class="gear-slot" data-slot="gloves"><button type="button" class="gear-item" data-gear="gloves" data-name="園藝手套" aria-pressed="false"><img src="aroma-assets/gear-gloves.webp" alt="" width="112" height="92" loading="lazy"><span>園藝手套</span></button></div><div class="gear-slot" data-slot="shears"><button type="button" class="gear-item" data-gear="shears" data-name="修枝剪" aria-pressed="false"><img src="aroma-assets/gear-shears.webp" alt="" width="112" height="92" loading="lazy"><span>修枝剪</span></button></div><div class="gear-slot" data-slot="basket"><button type="button" class="gear-item" data-gear="basket" data-name="採集籃" aria-pressed="false"><img src="aroma-assets/gear-basket.webp" alt="" width="112" height="92" loading="lazy"><span>採集籃</span></button></div></div><div class="gear-bag"><img class="bag-art" src="aroma-assets/gear-bag.webp" alt="" width="112" height="92" loading="lazy"><div class="bag-body"><h3>收納袋</h3><div class="gear-stored" role="group" aria-label="袋中裝備"></div><p class="gear-empty">袋子目前是空的</p></div></div></div><p id="gear-status" class="gear-sr" role="status"></p></section>
 <section class="wrap toolbox" id="toolbox" aria-labelledby="toolbox-title"><h2 id="toolbox-title">馥芸芳療百寶箱</h2><p>先選擇符合妳的身分或今天想做的事，再進入需要的網頁。</p><div class="roles">
 <details class="role" name="aroma-role"><summary>我是芳療新朋友<span>先認識精油、體驗聞香，再選一場活動。</span></summary><div class="role-links"><a href="yl-home.html"><strong>芳療好生活首頁</strong><span>共學圈介紹、本月活動與常見問題</span></a><a href="#experience"><strong>芳療體驗</strong><span>認識精油香調與嗅吸方式</span></a><a href="#diy"><strong>DIY 香氣手作</strong><span>探索滾珠瓶與香氛噴霧</span></a><a href="yl-share.html"><strong>精油分享會</strong><span>了解分享會內容</span></a><a href="#booking"><strong>預約體驗</strong><span>選擇項目並產生詢問草稿</span></a></div></details>
@@ -43,7 +44,7 @@ function openShoppingRole() {
   if (location.hash === "#shopping-role") shoppingRole.open = true;
 }
 window.addEventListener("hashchange", openShoppingRole);
-document.querySelector(".farm-market").addEventListener("click", () => { shoppingRole.open = true; });
+document.querySelector(".farm-market-link").addEventListener("click", () => { shoppingRole.open = true; });
 openShoppingRole();
 
 const service = document.querySelector('#service');
@@ -104,6 +105,77 @@ gearBoard.addEventListener('click', event => {
     button.style.removeProperty('opacity');
   }
   animation.finished.then(finish,finish);
+});
+
+const harvest = document.querySelector('.farm-harvest');
+const crops = Array.from(harvest.querySelectorAll('.farm-crop'));
+const scale = harvest.querySelector('.farm-scale');
+const tally = harvest.querySelector('#harvest-count');
+const basket = harvest.querySelector('.harvest-tally img');
+const notice = harvest.querySelector('#harvest-status');
+const pauseWalker = harvest.querySelector('#pause-walker');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const gathered = new Set();
+let weighed = false;
+function updateHarvest() {
+  tally.textContent = weighed ? '秤上香草 3 株' : '採集籃 ' + gathered.size + ' / 3';
+  scale.classList.toggle('ready', gathered.size === 3 && !weighed);
+  scale.classList.toggle('weighed', weighed);
+  scale.querySelector('span').textContent = weighed ? '秤重完成' : gathered.size === 3 ? '放上秤' : '集滿三株';
+}
+function flyHerb(crop, destination) {
+  if (motionPreference.matches || !crop.animate) return;
+  const from = crop.getBoundingClientRect();
+  const to = destination.getBoundingClientRect();
+  const copy = crops[0].querySelector('.sprig').cloneNode();
+  copy.classList.add('harvest-flyer');
+  copy.setAttribute('aria-hidden', 'true');
+  Object.assign(copy.style, {left:from.left + from.width/2 + 'px',top:from.top + from.height/2 + 'px',color:'#a04d22'});
+  document.body.append(copy);
+  const x = to.left + to.width / 2 - from.left - from.width / 2;
+  const y = to.top + to.height / 2 - from.top - from.height / 2;
+  const motion = copy.animate([{transform:'translate(0,0)'},{transform:'translate('+x/2+'px,'+(y/2-34)+'px) rotate(45deg)'},{transform:'translate('+x+'px,'+y+'px) scale(.35)'}],{duration:490,easing:'ease-in-out'});
+  motion.finished.then(() => copy.remove(), () => copy.remove());
+}
+crops.forEach(crop => crop.addEventListener('click', () => {
+  if (gathered.has(crop)) return;
+  const name = crop.dataset.name;
+  if (crop.dataset.ripe !== 'true') {
+    notice.textContent = name + '還沒成熟，讓它留在原地。';
+    return;
+  }
+  gathered.add(crop);
+  flyHerb(crop,basket);
+  crop.setAttribute('aria-disabled','true');
+  crop.tabIndex = -1;
+  const next = crops.find(item => item.dataset.ripe === 'true' && !gathered.has(item));
+  if(document.activeElement === crop) (next || scale).focus({preventScroll:true});
+  updateHarvest();
+  notice.textContent = gathered.size === 3 ? '採滿三株了。點右側秤重站，把香草放上秤。' : '已採集' + name + '。還差 ' + (3 - gathered.size) + ' 株。';
+}));
+scale.addEventListener('click', () => {
+  if (weighed) return;
+  if (gathered.size < 3) {
+    notice.textContent = '還差 ' + (3 - gathered.size) + ' 株成熟香草才能秤重。';
+    return;
+  }
+  flyHerb(basket,scale);
+  weighed = true;
+  updateHarvest();
+  notice.textContent = '三株成熟香草都已放上秤，秤重完成。';
+});
+harvest.querySelector('#reset-harvest').addEventListener('click', () => {
+  gathered.clear();
+  weighed = false;
+  crops.forEach(crop => { crop.removeAttribute('aria-disabled'); crop.removeAttribute('tabindex'); });
+  notice.textContent = '點帶「熟」標示的成熟香草。集滿三株後，點秤重站。';
+  updateHarvest();
+});
+pauseWalker.hidden = motionPreference.matches;
+pauseWalker.addEventListener('click', () => {
+  const paused = harvest.classList.toggle('motion-paused');
+  pauseWalker.setAttribute('aria-pressed',String(paused));
+  pauseWalker.textContent = paused ? '繼續走動' : '暫停走動';
 });
 </script>
 </body>
