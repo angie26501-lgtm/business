@@ -58,6 +58,11 @@ ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin:4px 0}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gold);color:#141210;font-weight:900;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .3s;z-index:20}#toast.on{opacity:1}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:24px}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.hbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.hbar button{background:transparent;color:#e8c77a;border:1px solid #c9a24b;border-radius:999px;padding:7px 14px;font:700 14px inherit;cursor:pointer;min-height:40px}
+.hbar button:disabled{opacity:.6}
+.favbox{max-width:520px;margin:10px auto 0;background:#1f1a14;border:1px solid #c9a24b;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.7}
+.favbox b{color:#e8c77a}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style></head><body>
 <header>
@@ -65,6 +70,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <h1>芳療好生活 芸琪共學圈百寶箱</h1>
 <div class="sub">悠樂芳 YL 美單・台灣訂單查詢｜群組夥伴專區</div>
 <div id="who">讀取中…</div>
+<div class="hbar"><button type="button" id="favBtn">⭐ 加到我的最愛</button><button type="button" id="refBtn">🔄 手動更新</button></div>
+<div id="favBox" class="favbox" hidden></div>
 </header>
 <main>
 
@@ -174,6 +181,21 @@ function show(d){
  $('#cpOrd').onclick=()=>cp(orderText(d),'已複製，貼到私訊給芸琪 💕');
  const cpp=$('#cpPay');if(cpp)cpp.onclick=()=>cp(d.pay,'已複製匯款帳號');
 }
+function myLink(){const c=loadCode();return location.origin+location.pathname+(c?'?r='+encodeURIComponent(c):'');}
+let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
+$('#favBtn').onclick=()=>{const b=$('#favBox');if(!b.hidden){b.hidden=true;return}
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua),and=/Android/i.test(ua),line=/Line\//i.test(ua);
+ let tip=line?'<b>在 LINE 裡打開的：</b>先按右上角「⋯」→「用預設瀏覽器開啟」，再照下面做。<br>':'';
+ tip+=ios?'<b>iPhone：</b>按 Safari 下方「分享」⬆️ →「加入主畫面」或「加入書籤／我的最愛」。':and?'<b>Android：</b>按 Chrome 右上「⋮」→「加到主畫面」或點「☆」加入書籤。':'<b>電腦：</b>按鍵盤 <b>Ctrl＋D</b>（Mac 按 <b>⌘＋D</b>）加入書籤／我的最愛。';
+ b.innerHTML=tip+(deferredInstall?'<br><button type="button" class="btn" id="instBtn" style="margin-top:8px">📲 一鍵加到主畫面</button>':'')+'<div style="margin-top:8px">💡 存妳的<b>專屬連結</b>，換手機或清除資料也打得開：</div><button type="button" class="btn gh" id="cpLink" style="margin-top:6px">📋 複製我的專屬連結</button>';
+ b.hidden=false;
+ $('#cpLink').onclick=async()=>{const t=myLink();try{await navigator.clipboard.writeText(t);toast('已複製專屬連結，可以存到 LINE 記事本 💕')}catch(e){prompt('請長按複製',t)}};
+ const ib=$('#instBtn');if(ib)ib.onclick=async()=>{deferredInstall.prompt();deferredInstall=null;ib.remove();};
+};
+$('#refBtn').onclick=async()=>{const btn=$('#refBtn'),c=loadCode();if(!c){location.reload();return}
+ btn.disabled=true;btn.textContent='⏳ 更新中…';
+ try{const d=await unlock(c);if(d){show(d);toast('已更新到最新資料 ✔')}else renderLogin('這個連結已失效，請私訊芸琪')}catch(e){toast('更新失敗，請稍後再試')}
+ btn.disabled=false;btn.textContent='🔄 手動更新';};
 $('#logout').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}me=null;renderLogin();toast('已登出這台裝置')};
 (async()=>{
  const u=new URL(location.href),qc=u.searchParams.get('r');let code=qc||loadCode();
