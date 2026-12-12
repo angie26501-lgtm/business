@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寧夏紅行前指南｜馥芸芳療</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f1;--ink:#252b20;--olive:#36432c;--red:#753a2d;--line:#d9dbcc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif}.wrap{width:min(720px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid var(--line);padding:19px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:var(--olive);text-underline-offset:3px}.brand{font-family:"Noto Serif TC","PMingLiU",serif;font-size:1.25rem;font-weight:700;text-decoration:none}main{padding:44px 0 55px}h1{font:700 clamp(2rem,6vw,3.35rem)/1.2 "Noto Serif TC","PMingLiU",serif;margin:0 0 12px;color:var(--red)}p{margin:0}.progress{padding:18px 20px;margin:24px 0;background:#ecefe2;border-radius:10px;color:var(--olive)}.progress label{display:flex;justify-content:space-between;gap:12px;font-weight:700}progress{display:block;width:100%;height:14px;margin-top:8px;accent-color:var(--olive)}fieldset{margin:0;padding:0;border:0;min-width:0}legend{font-size:1.2rem;font-weight:700;margin-bottom:11px}ul{display:grid;gap:9px;margin:0;padding:0;list-style:none}li label{display:grid;grid-template-columns:24px 1fr;gap:13px;align-items:start;padding:13px 15px;border:1px solid var(--line);border-radius:8px;background:#fffdf8;cursor:pointer}li label:has(input:checked){background:#eef1e7;border-color:#9ca98d}input{accent-color:var(--olive);width:20px;height:20px;margin:3px 0 0}strong,small{display:block}small{font-size:.9rem;color:#525a4d;margin-top:2px}.actions{margin-top:23px;display:flex;gap:10px;flex-wrap:wrap}.actions a{padding:8px 14px;border:1px solid var(--olive);border-radius:5px;text-decoration:none}.actions a:first-child{background:var(--olive);color:white}a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}#storage-note{margin-top:12px;color:#525a4d;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../aroma.html">馥芸芳療</a><a href="../aroma.html">返回首頁</a></div></header>
+<main class="wrap">
+<h1>寧夏紅行前指南</h1>
+<p>開始 30 天挑戰前，先把這六件事準備好。</p>
+<div class="progress"><label for="progress">準備進度 <span id="count" aria-live="polite">0 / 6 項完成</span></label><progress id="progress" max="6" value="0"></progress></div>
+<fieldset><legend>準備清單</legend><ul>
+<li><label><input type="checkbox" name="start"><span><strong>選好開始日期</strong><small>挑一天作為 Day 1，把日期記到行事曆。</small></span></label></li>
+<li><label><input type="checkbox" name="site"><span><strong>開啟挑戰主站</strong><small>先看看活動說明和每日任務，並將主站加入書籤。</small></span></label></li>
+<li><label><input type="checkbox" name="supplies"><span><strong>備齊活動用品</strong><small>依挑戰主站的說明準備用品，放在容易拿到的地方。</small></span></label></li>
+<li><label><input type="checkbox" name="reminder"><span><strong>設定每日提醒</strong><small>選一個容易維持的時間，提醒自己查看當天任務。</small></span></label></li>
+<li><label><input type="checkbox" name="record"><span><strong>選好記錄方式</strong><small>用手機備忘錄、相簿或進度檢核表記下每天的完成情況。</small></span></label></li>
+<li><label><input type="checkbox" name="share"><span><strong>準備第一天的分享圖卡</strong><small>若想和夥伴分享，先收藏圖卡工具並準備一張照片。</small></span></label></li>
+</ul></fieldset>
+<p id="storage-note" role="status">勾選會保存在目前的瀏覽器。</p>
+<div class="actions"><a href="https://ningxia-red-30-day-challenge.merry-stoat-3593.chatgpt.site">前往 30 天挑戰主站</a><a href="https://ningxia-red-card-maker.merry-stoat-3593.chatgpt.site">開啟圖卡產生器</a></div>
+</main>
+<script>
+const key = 'fuyun-ningxia-guide-v1';
+const items = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+const progress = document.querySelector('#progress');
+const count = document.querySelector('#count');
+const note = document.querySelector('#storage-note');
+function refreshProgress() {
+  const completed = items.filter(item => item.checked).length;
+  progress.value = completed;
+  count.textContent = completed + ' / ' + items.length + ' 項完成';
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || '[]');
+  if (Array.isArray(saved)) {
+    items.forEach(item => { item.checked = saved.includes(item.name); });
+  }
+} catch {}
+refreshProgress();
+items.forEach(item => item.addEventListener('change', () => {
+  refreshProgress();
+  try {
+    localStorage.setItem(key, JSON.stringify(items.filter(item => item.checked).map(item => item.name)));
+  } catch {
+    note.textContent = '這個瀏覽器目前無法保存進度，重新整理後可能需要再勾選。';
+  }
+}));
+</script>
+</body>
+</html>
