@@ -144,7 +144,7 @@ const INS=[
  {id:'fire',g:'prop',e:'🏠',n:'住宅火險・地震險',s:'房子的防護罩',what:'火災、地震等造成房屋建築損失時理賠。',who:'有房子、有房貸的家庭。',note:'房貸附的保險常常只保建築本體；室內裝潢和財物要另外看。'},
  {id:'liab',g:'prop',e:'⚖️',n:'個人責任險',s:'不小心傷到別人時的賠償',what:'因為意外造成他人體傷或財損，依法要賠償時理賠。',who:'有養寵物、家裡會漏水影響鄰居、常騎腳踏車的人。',note:'保費通常不高，但很多人沒想到要買。'}
 ];
-const AF='https://www.allfreedom.info/';
+const AF='https://angie26501-lgtm.github.io/business/allfreedom/';
 const STORY={
  term:{h:'保險金下來了，受益人卻還是個孩子。這筆錢誰能動？要怎麼一路陪孩子長大？',u:AF+'detective-insurance-trust-minor-beneficiary.html'},
  whole:{h:'「趁早把房子過戶給孩子比較省稅」，你也聽過嗎？芸琪的答案是：不一定，搞不好還更貴。',u:AF+'inheritance-house.html'},
@@ -192,7 +192,7 @@ function done(){try{return !!localStorage.getItem('hanji_adv_done')}catch(e){ret
 function showFb(){$('#solve').textContent='✅ 冒險島已破案';
  $('#fb').innerHTML=`<span class="stamp">冒險島破案！</span><div style="margin:10px 0;padding:10px 12px;border:2px solid #2E7D4F;border-radius:12px;background:#f0f8ee">🎁 <b>破案獎勵</b>：ABC 帳戶線上互動版加送 1 個月（可和其他島累加）。<br><a class="btn pri" href="https://angie26501-lgtm.github.io/business/money-detective/abc-online.html" target="_blank" rel="noopener" style="margin-top:6px">開始使用 ABC 帳戶 →</a></div><div style="margin:10px 0;padding:10px 12px;border:2px dashed #c0603f;border-radius:12px;background:#fff6ef">☕ <b>新朋友 3 關</b>：迷霧港、體質島、冒險島都完成，就送你 <b>30 分鐘免費諮詢</b>（每人限用一次）。<br><a class="btn pri" href="index.html" style="margin-top:6px">回群島看我的見面禮 →</a></div><p style="margin:10px 0 0">再挑戰兩個加碼關卡：</p><div class="links">
  <a class="btn pri" href="../carcrash/index.html">🚗 車禍現場應變闖關 →</a>
- <a class="btn ghost" href="https://www.allfreedom.info/mature-assessment-center.html?from=hanji&hanjiSite=adventure&isl=ADV" target="_blank" rel="noopener">🧭 熟齡檢測中心 →</a>
+ <a class="btn ghost" href="https://angie26501-lgtm.github.io/business/allfreedom/mature-assessment-center.html?from=hanji&hanjiSite=adventure&isl=ADV" target="_blank" rel="noopener">🧭 熟齡檢測中心 →</a>
  <a class="btn ghost" href="index.html">⚓ 回財富航海群島</a><button class="btn ghost" type="button" id="advInv">📣 邀朋友一起闖冒險島</button></div>`;
  $('#advInv').onclick=()=>shareSheet(ADV_URL,'⚔️ 我闖過「冒險島」了！選你的人生角色，看看自己最該注意哪 3 種保障 👉')}
 // ===== 轉分享選單 =====
@@ -221,7 +221,7 @@ $('#ckGo').onclick=()=>{const a=CK.map((_,i)=>{const c=ckBox.querySelector(`inpu
  <div class="ck-up"><b style="color:#8a5a12">🔓 想知道保額夠不夠？升級完整版</b><div style="margin-top:4px"><b>風險賓士圖分析表＋風險需求問診・規劃建議</b>｜12,800 元</div><ul style="margin:4px 0;padding-left:20px;font-size:14px"><li>依你家的狀況，算出每一類保障該有多少</li><li>60～90 分鐘深談＋書面建議</li></ul>
  <div class="ckb"><a class="btn pri" href="https://lin.ee/oOvyuwU" target="_blank" rel="noopener">加 LINE 升級完整版 →</a><button class="btn ghost" type="button" id="ckKw">複製關鍵字「升級 冒險島」</button></div><small style="color:var(--mut)">價格為顧問服務費，不含保費。</small></div>`;
  $('#ckKw').onclick=()=>{const t='升級 冒險島';try{navigator.clipboard.writeText(t).then(()=>{$('#ckKw').textContent='已複製 ✓'})}catch(e){}}}
-const ADV_URL='https://www.allfreedom.info/adventure/adventure.html';
+const ADV_URL='https://angie26501-lgtm.github.io/business/allfreedom/adventure/adventure.html';
 $('#advShare').onclick=e=>{e.preventDefault();shareSheet(ADV_URL,'⚔️ 冒險島｜選你的人生角色，3 分鐘看懂壽險和產險各保什麼 👉')};
 $('#solve').onclick=()=>{try{const wasDone=!!localStorage.getItem('hanji_adv_done');localStorage.setItem('hanji_adv_done',Date.now());if(!wasDone)localStorage.setItem('hanji_abc_until',String(Math.max(Date.now(),+localStorage.getItem('hanji_abc_until')||0)+30*864e5))}catch(e){}showFb();$('#fb').scrollIntoView({behavior:'smooth',block:'center'})};
 if(done())showFb();

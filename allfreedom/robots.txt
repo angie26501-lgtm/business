@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://angie26501-lgtm.github.io/business/allfreedom/sitemap.xml

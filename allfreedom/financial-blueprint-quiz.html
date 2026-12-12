@@ -46,7 +46,7 @@
       a.click();
       URL.revokeObjectURL(url);
     });
-    document.getElementById('backPageBtn').addEventListener('click', () => { if (history.length > 1) history.back(); else location.href = 'https://www.allfreedom.info/'; });
+    document.getElementById('backPageBtn').addEventListener('click', () => { if (history.length > 1) history.back(); else location.href = 'https://angie26501-lgtm.github.io/business/allfreedom/'; });
     document.getElementById('sailToggle').addEventListener('click', () => { const panel = document.getElementById('sailingProgress'); const next = !panel.classList.contains('is-collapsed'); panel.classList.toggle('is-collapsed', next); document.getElementById('sailToggle').textContent = next ? txt.expand : txt.collapse; document.getElementById('sailToggle').setAttribute('aria-expanded', String(!next)); });
     renderWaypoints(); renderQuestions(); updateSailingProgress();
   </script>

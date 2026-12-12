@@ -17,13 +17,13 @@
 </head>
 <body>
 <header class="top"><b>女人要有錢 · 財富花園</b><span>課前互動集點｜2026-07-15 可用版</span></header>
-<nav class="quick-nav" aria-label="頁面導覽"><button type="button" onclick="history.length>1?history.back():location.href='../garden-greenhouse.html'">← 上一頁</button><a href="https://www.allfreedom.info/garden/worksheet.html">填學習單</a><a href="../index.html">財顧芸網站</a><a href="../garden.html">財富花園課程連結</a></nav>
+<nav class="quick-nav" aria-label="頁面導覽"><button type="button" onclick="history.length>1?history.back():location.href='../garden-greenhouse.html'">← 上一頁</button><a href="https://angie26501-lgtm.github.io/business/allfreedom/garden/worksheet.html">填學習單</a><a href="../index.html">財顧芸網站</a><a href="../garden.html">財富花園課程連結</a></nav>
 <main class="wrap">
   <section class="hero">
     <div class="panel intro">
       <h1 id="pageTitle">我的財富花園</h1>
       <p class="lead" id="pageSub">每天來澆水，讓你的錢慢慢長大。</p>
-      <div class="navlinks"><a href="https://www.allfreedom.info/garden/worksheet.html">填學習單</a><a href="https://www.allfreedom.info/garden/admin.html">老師後台</a><a href="https://www.allfreedom.info/garden/live.html">課堂計分</a></div>
+      <div class="navlinks"><a href="https://angie26501-lgtm.github.io/business/allfreedom/garden/worksheet.html">填學習單</a><a href="https://angie26501-lgtm.github.io/business/allfreedom/garden/admin.html">老師後台</a><a href="https://angie26501-lgtm.github.io/business/allfreedom/garden/live.html">課堂計分</a></div>
       <div class="notice">只需要姓名、電話與暱稱。公開排行榜會遮住姓名，不顯示電話。</div>
     </div>
     <div class="panel">
@@ -172,7 +172,7 @@ function downloadText(filename,text,type){const b=new Blob([text],{type:type||'t
 async function downloadMyRecord(){const p=profile();if(!p.name){$('profileMsg').textContent='請先輸入姓名再備份。';return;}const s=await getMyStudent();const data={exportedAt:new Date().toISOString(),profile:p,student:s};downloadText('fuqi_garden_my_record.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');$('profileMsg').textContent='已下載本機紀錄備份。';}
 function toggleRestorePanel(force){const panel=$('restorePanel');if(!panel)return;const shouldShow=force===true?true:force===false?false:panel.classList.contains('hide');panel.classList.toggle('hide',!shouldShow);if(shouldShow){$('restoreText').focus();}else{$('restoreText').value='';}}
 function restoreMyProfile(){const raw=($('restoreText')&&$('restoreText').value||'').trim();if(!raw){$('profileMsg').textContent='請先貼上備份內容，或按取消返回。';return;}try{const data=JSON.parse(raw);const p=data.profile||data;rememberProfile({name:p.name||'',phone3:cleanPhone(p.phone3||''),lineNick:p.lineNick||''});loadProfile();toggleRestorePanel(false);$('profileMsg').textContent='已還原本機姓名、手機號碼與暱稱。';refreshMe();}catch(e){$('profileMsg').textContent='還原失敗：請確認貼上的是完整 JSON 備份內容。';}}
-async function copyMyLineText(){const p=profile();if(!p.name){$('profileMsg').textContent='請先輸入姓名。';return;}const s=await getMyStudent();if(!s){$('profileMsg').textContent='目前查不到你的紀錄，請先簽到。';return;}const text=`【財富花園任務回報】\n姓名：${p.name}\n目前總分：${s.total||0} 分\n目前階段：${s.stage&&s.stage.stage_name||'播種期'}\n完成紀錄：${Object.values(s.counts||{}).reduce((a,b)=>a+Number(b||0),0)} 項\n\n我今天已經來花園澆水了：\nhttps://www.allfreedom.info/garden/play.html`;if(navigator.clipboard)await navigator.clipboard.writeText(text);else window.alert(text);$('profileMsg').textContent='LINE 回報文字已複製。';}
+async function copyMyLineText(){const p=profile();if(!p.name){$('profileMsg').textContent='請先輸入姓名。';return;}const s=await getMyStudent();if(!s){$('profileMsg').textContent='目前查不到你的紀錄，請先簽到。';return;}const text=`【財富花園任務回報】\n姓名：${p.name}\n目前總分：${s.total||0} 分\n目前階段：${s.stage&&s.stage.stage_name||'播種期'}\n完成紀錄：${Object.values(s.counts||{}).reduce((a,b)=>a+Number(b||0),0)} 項\n\n我今天已經來花園澆水了：\nhttps://angie26501-lgtm.github.io/business/allfreedom/garden/play.html`;if(navigator.clipboard)await navigator.clipboard.writeText(text);else window.alert(text);$('profileMsg').textContent='LINE 回報文字已複製。';}
 async function refreshMe(){const p=profile();if(!p.name){renderGarden(null);renderRecords(null);return;}try{const d=await get('me',{name:p.name,phone3:p.phone3});if(!d.ok){renderGarden(null);renderRecords(null);return;}const s=d.student;$('total').textContent=s.total||0;$('stageName').textContent=s.stage&&s.stage.stage_name||'播種期';$('recentCount').textContent=Object.values(s.counts||{}).reduce((a,b)=>a+Number(b||0),0);$('stageHint').textContent=s.stage&&s.stage.next_step_hint||'每天完成一點點，財富習慣就會慢慢長出來。';renderGarden(s);renderRecords(s);}catch(e){renderGarden(null);renderRecords(null);}}
 async function loadLeaderboard(){
   try{
