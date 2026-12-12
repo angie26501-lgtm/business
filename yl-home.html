@@ -4,6 +4,7 @@
 <meta name="description" content="芳療好生活 芸琪共學圈：悠樂芳 YL 每月活動、台灣訂單試算、美國美單代購、分享會與美力養成營，一站看完。">
 <link rel="apple-touch-icon" href="yl-bf-icon-180.png">
 <style>
+.topbar{background:#1a1612;border-bottom:1px solid var(--line);padding:10px 0}.tb-brand{color:var(--gold);font-weight:800;font-size:15px;margin-bottom:8px}.tb-btns{display:flex;flex-wrap:wrap;gap:8px}.btn.sm{min-height:40px;padding:6px 12px;font-size:14.5px}.tb-upd{color:var(--mut);font-size:13px;margin-top:6px}.a2m{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;display:flex;align-items:flex-end;justify-content:center}.a2m[hidden]{display:none}.a2p{background:var(--card);border:1px solid var(--gold2);border-radius:18px 18px 0 0;max-width:520px;width:100%;padding:18px}.a2p h3{margin:0 0 8px;color:var(--hi)}.a2p p{margin:6px 0;font-size:15px}.card .st2{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:4px;background:#3a332a;color:var(--mut)}
 :root{--bg:#141210;--card:#1f1b17;--line:#3a332a;--gold:#e8c77d;--gold2:#c9a45c;--txt:#f5ecd9;--mut:#a89c86;--hi:#ffd98a;--ok:#3f9b5a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
@@ -59,12 +60,14 @@ footer a{color:var(--mut)}
 </div></nav>
 <script>(function(){var p=location.pathname.split('/').pop()||'';var k=/club/.test(p)?'club':/console/.test(p)?'console':'home';document.querySelectorAll('.snav a').forEach(function(a){if(a.dataset.k===k)a.classList.add('on')})})();</script>
 <!--/sitenav-->
+<div class="topbar"><div class="wrap"><div class="tb-brand">🌷 芳療好生活 芸琪共學圈｜芸琪 Angie</div><div class="tb-btns"><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 有問題私訊芸琪（LINE）</a><a class="btn gh" href="https://reurl.cc/ny0Lo1" target="_blank" rel="noopener">🌐 認識芸琪</a><button class="btn gh sm" type="button" id="a2hs">📲 加到手機桌面</button><button class="btn gh sm" type="button" id="rfr">🔄 手動更新</button></div><div class="tb-upd" id="upd">頁面更新時間：讀取中…</div></div></div>
+<div id="a2m" class="a2m" hidden><div class="a2p"><h3>📲 加到手機桌面</h3><p><b>從 LINE 點進來的：</b>先點右上角 ⋯ 或 ⋮，選「用預設瀏覽器開啟」，再照下面做。</p><p><b>iPhone（Safari）：</b>點下方分享 ⬆ → 往下滑點「加入主畫面」→ 新增</p><p><b>安卓（Chrome）：</b>點右上 ⋮ →「加到主畫面」或「安裝應用程式」→ 新增</p><p><b>電腦：</b>按 Ctrl＋D 加入書籤</p><button class="btn" type="button" id="a2i" hidden>⚡ 直接安裝到桌面</button> <button class="btn gh" type="button" id="a2c">我知道了</button></div></div>
 
 <header class="hero"><div class="wrap">
  <small>悠樂芳 YOUNG LIVING・宜蘭</small>
  <h1>芳療好生活<br><span>芸琪共學圈</span></h1>
  <p>每月活動、台灣訂單試算、美國美單代購、精油分享會，一個網站全部看完。不知道從哪裡開始？私訊芸琪，陪妳一起挑。</p>
- <div class="btns"><a class="btn" href="#act">📅 看本月活動</a><a class="btn gh" href="#club">🌹 會員專區</a><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪</a></div>
+ <div class="btns"><a class="btn" href="#act">📅 看本月活動</a><a class="btn gh" href="#club">🌹 會員專區</a></div>
 </div></header>
 <main class="wrap">
 <section id="act"><h2>📅 本月活動</h2><p class="lead">進行中、即將開始的活動，依日期自動更新。</p>
@@ -74,8 +77,8 @@ footer a{color:var(--mut)}
 <section id="buy"><h2>🛒 怎麼買</h2><p class="lead">台灣官網、美國美單、課程活動，選適合妳的方式。</p>
  <div class="grid">
   <a class="card" href="yl-tw-calc.html"><span class="ic">🧮</span><span class="k">台灣悠樂芳官網</span><h3>挑選試算</h3><span class="w">選產品看照片、會員價、PV 與滿額贈，可以自己下單，也可以請芸琪幫忙。</span><span class="go">開始挑選 ›</span></a>
-  <a class="card" href="yl-blackfriday.html"><span class="ic">🇺🇸</span><span class="k">美國官網代購</span><h3>美單選購頁</h3><span class="w">台灣沒有的品項、美國特惠。選好會自動排成接龍格式，傳給芸琪核對。</span><span class="go">看美單品項 ›</span></a>
-  <a class="card" href="yl-meili.html"><span class="ic">🌸</span><span class="k">共學活動</span><h3>28 天美力養成營</h3><span class="w">四週主題、每天一個小任務，和夥伴一起完成。</span><span class="go">了解養成營 ›</span></a>
+  <a class="card" href="yl-blackfriday.html"><span class="ic">🇺🇸</span><span class="k">美國官網代購 <span class="st2">黑五 11/28 已結束</span></span><h3>美單選購頁</h3><span class="w">台灣沒有的品項、美國季節限定。黑五折扣已結束，想買美單品項先私訊芸琪，下一次開團會在群組公告。</span><span class="go">看美單品項 ›</span></a>
+  <a class="card" href="yl-meili.html#openbox"><span class="ic">🌸</span><span class="k">共學活動</span><h3>28 天美力養成營</h3><span class="w">四週主題、每天一個小任務，和夥伴一起完成。首發團 12/1 已開營，可以先預約下一梯。</span><span class="go">預約下一梯 ›</span></a>
   <a class="card" href="yl-share.html"><span class="ic">🌿</span><span class="k">香氣體驗</span><h3>精油分享會</h3><span class="w">近期場次與報名；想在家辦一場分享會，也可以找芸琪。</span><span class="go">看場次 ›</span></a>
  </div>
 </section>
@@ -93,7 +96,7 @@ footer a{color:var(--mut)}
  <details class="q"><summary>美單多久會到？</summary><p>美國出貨後先到集運倉，再轉運回台灣，保守估 4～6 週，實際以物流為準，到貨芸琪會通知。</p></details>
  <details class="q"><summary>精油是幾 ml？</summary><p>大部分是 15ml；玫瑰、橙花、茉莉、永久花、夏威夷檀香等是 5ml；滾珠是 10ml。下單前芸琪會再跟妳確認。</p></details>
  <details class="q"><summary>還不是悠樂芳會員可以買嗎？</summary><p>可以，私訊芸琪就好，會說明台灣官網下單和入會方式，妳再決定。</p></details>
- <details class="q"><summary>產品效期怎麼查？</summary><p>美單包裝上只有批號，提供品名和批號，芸琪可以幫妳寫信問原廠。</p></details>
+ <details class="q"><summary>台灣官網和美國美單怎麼選？</summary><p>日常補貨、要拿滿額贈或 LR 忠誠獎勵，用台灣官網最方便，到貨也快；台灣沒有的品項或美國特惠，再考慮美單代購。不確定的話，把想買的清單私訊芸琪，幫妳比較。</p></details><details class="q"><summary>台灣訂單可以請芸琪幫忙下嗎？</summary><p>可以。用「挑選試算」選好後按結單，選「請芸琪幫我訂」，芸琪會私訊跟妳確認。</p></details><details class="q"><summary>產品效期怎麼查？</summary><p>美單包裝上只有批號，提供品名和批號，芸琪可以幫妳寫信問原廠。</p></details>
  <p class="note">產品資訊以悠樂芳官方公告與包裝標示為準；精油為日常生活香氛與保養用途，不能取代醫療。</p>
 </section>
 <section id="about"><h2>👋 認識芸琪</h2><p class="lead">陳芸琪 Angie｜財顧芸・幸福財務領航員。在宜蘭陪夥伴把精油用進日常，也把生活和家庭財務照顧好。</p>
@@ -121,5 +124,7 @@ fetch('yl-events.html?t='+Date.now()).then(function(r){return r.text()}).then(fu
   return '<a class="card" href="'+esc(href)+'"'+(/^https?:/.test(href)?' target="_blank" rel="noopener"':'')+'><span class="ic">'+esc(e.ic||'🌿')+'</span><span class="k">'+esc(e.k||'')+' <span class="tag '+x.st+'">'+(x.st==='now'?'🔥 進行中':'⏳ 即將開始')+'</span></span><h3>'+esc(e.t)+'</h3><span class="w">'+esc(e.when||'')+'</span><span class="go">'+esc(a?a[1]:'看活動內容')+' ›</span></a>'}).join('');
 }).catch(function(){box.innerHTML='<div class="card"><div class="w">活動讀取失敗，請看<a href="yl-events.html">活動專區</a>。</div></div>'});
 })();
+
+(function(){var u=document.getElementById("upd");var d=new Date(document.lastModified);if(!isNaN(d)){var p=function(n){return("0"+n).slice(-2)};u.textContent="頁面更新時間："+(d.getMonth()+1)+"/"+d.getDate()+" "+p(d.getHours())+":"+p(d.getMinutes())}else u.textContent="";document.getElementById("rfr").onclick=function(){this.textContent="⏳ 更新中…";location.replace(location.pathname+"?t="+Date.now()+location.hash)};var m=document.getElementById("a2m"),ev=null,ib=document.getElementById("a2i");addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;ib.hidden=false});ib.onclick=function(){if(ev){ev.prompt();ev=null;ib.hidden=true}};document.getElementById("a2hs").onclick=function(){m.hidden=false};document.getElementById("a2c").onclick=function(){m.hidden=true};m.onclick=function(e){if(e.target===m)m.hidden=true}})();
 </script>
 </body></html>
