@@ -6,10 +6,10 @@
 .snav b{color:#e8c77d;font-size:15px;white-space:nowrap;margin-right:6px}
 .snav a{flex:none;color:#f5ecd9;text-decoration:none;font-size:14.5px;padding:6px 12px;border-radius:999px;border:1px solid #3a332a;white-space:nowrap}
 .snav a.on{background:#e8c77d;color:#141210;border-color:#e8c77d;font-weight:700}
-.snav a.adm{margin-left:auto;font-size:13px;color:#a89c86}
+.snav a.adm{margin-left:auto}.snav a.lgn{background:#06C755;border-color:#06C755;color:#fff;font-weight:700}
 </style>
 <nav class="snav" aria-label="網站選單"><div class="snav-in"><b>🌿 芳療好生活</b>
-<a href="yl-home.html" data-k="home">🏠 公開首頁</a><a href="yl-home.html#act" data-k="act">📅 本月活動</a><a href="yl-home.html#buy" data-k="buy">🛒 怎麼買</a><a href="yl-club.html" data-k="club">🌹 會員專區</a><a class="adm" href="yl-console.html" data-k="console">🔐 管理者</a>
+<a href="yl-home.html" data-k="home">🏠 公開首頁</a><a href="yl-home.html#act" data-k="act">📅 本月活動</a><a href="yl-home.html#buy" data-k="buy">🛒 怎麼買</a><a href="yl-club.html" data-k="club">🌹 會員專區</a><a class="adm lgn" href="yl-club.html" data-k="login">🔑 會員登入</a><a href="yl-console.html" data-k="console" style="font-size:13px;color:#a89c86">🔐 管理者</a>
 </div></nav>
 <script>(function(){var p=location.pathname.split('/').pop()||'';var k=/club/.test(p)?'club':/console/.test(p)?'console':'home';document.querySelectorAll('.snav a').forEach(function(a){if(a.dataset.k===k)a.classList.add('on')})})();</script>
 <!--/sitenav-->
