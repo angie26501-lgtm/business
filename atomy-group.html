@@ -16,6 +16,7 @@ header .sub{color:var(--mut);font-size:15px}
 #tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 14px 0;max-width:720px;margin:0 auto}
 #tools a,#tools button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;font-family:inherit;cursor:pointer}
 #tools a.line{background:var(--green);color:#fff;border-color:var(--green)}
+.qr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;text-align:center}.qr h3{margin:0 0 4px;font-size:17px;color:var(--ink)}.qr p{margin:0 0 8px;font-size:14px;color:var(--mut)}.qr img{width:200px;max-width:70%;height:auto;border-radius:8px}.qr a{display:inline-block;margin-top:8px;background:var(--green);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;text-decoration:none;font-size:15px}
 #stamp{text-align:center;font-size:13px;color:var(--mut);padding:8px 14px 4px}
 #stamp .off{color:var(--pink);font-weight:700}
 #top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 14px 0;border-bottom:1px solid var(--line)}
@@ -106,6 +107,7 @@ mark{background:#ffe27a;color:inherit;border-radius:3px}
 食品不具醫療效果，不可取代正常飲食及醫療行為；保養品為一般清潔保養用途。商品描述僅供辨識與選購參考，不涉及疾病之預防、治療或改善。身體有不適或正在用藥，請先諮詢醫師或藥師。<br>
 本頁僅協助整理商品資訊與產生接龍文字，交易行為由買賣雙方自行負責。
 </div>
+<div class="qr" id="qrBox"><h3>📱 掃碼加入揪團群組</h3><p>用電腦看這頁的話，拿手機 LINE 掃下面的 QR Code 就能加入</p><img src="atomy-img/line-group-qr.png" alt="揪團群組 LINE QR Code" loading="lazy"><br><a id="qrLink" href="https://line.me/ti/g/IlotjNsP0B" target="_blank" rel="noopener">💬 用手機直接點我加入</a></div>
 <div class="foot"><span id="fName">🦌 鹿藥師陪你聊健康找好康</span><br><span id="fBy">頁面由 芸琪 Angie 協助製作</span></div>
 </main>
 <div id="bar"><div class="in">
@@ -219,7 +221,7 @@ function apply(d, live){
   $('#hTitle').textContent = cfg('網頁標題');
   $('#hSub').textContent = cfg('副標');
   $('#tGroup').href = cfg('群組連結');
-  $('#tAbout').href = cfg('認識芸琪連結');
+  $('#tAbout').href = cfg('認識芸琪連結'); $('#qrLink').href = cfg('群組連結');
   $('#fName').textContent = cfg('頁尾署名');
   $('#fBy').textContent = cfg('製作署名');
   if (cfg('免責聲明')) {
