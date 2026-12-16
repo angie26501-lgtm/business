@@ -17,8 +17,8 @@ const TWP=[["忠誠獎勵套裝（限LR）",[["50950","DS 加倍安康組","組"
 /* 欄位：[編號,品名,規格,會員價,PV,備註,原價(LR套裝為原會員價),官網產品id] 圖片：static.youngliving.com/productimages/large/編號.jpg */
 
 /* 限時優惠套組：show～end 期間自動放在試算最上面。欄位同 TWP，第 9 欄為自訂圖片，第 10 欄為內容／贈品說明 */
-/* 已完售（更新：2026-12-08） */
-const TW_SOLDOUT=["26028","53622","53623"];
+/* 已完售（更新：2026-12-16） */
+const TW_SOLDOUT=["26028","53622","53623","53627"];
 const TW_SOLDOUT_AT="12/8";
 const TW_SPECIAL=[
 {
