@@ -17,6 +17,7 @@ header .sub{color:var(--mut);font-size:15px}
 #tools a,#tools button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;font-family:inherit;cursor:pointer}
 #tools a.line{background:var(--green);color:#fff;border-color:var(--green)}
 #stamp{text-align:center;font-size:13px;color:var(--mut);padding:8px 14px 4px}
+#stamp .off{color:var(--pink);font-weight:700}
 #top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 14px 0;border-bottom:1px solid var(--line)}
 #top .in{max-width:720px;margin:0 auto}
 .srch{display:flex;gap:8px}
@@ -41,7 +42,7 @@ main{max-width:720px;margin:0 auto;padding:12px 14px calc(var(--barH) + 30px)}
 #lb{display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.85);align-items:center;justify-content:center;flex-direction:column;padding:16px}#lb.on{display:flex}#lb img{max-width:92vw;max-height:70vh;border-radius:14px;background:#fff}#lb b{color:#fff;margin-top:10px;font-size:18px}#lb small{color:#ccc;margin-top:6px}
 .deal{display:inline-block;background:var(--pink2);color:var(--pink);font-weight:700;border-radius:8px;padding:1px 8px;font-size:14px;margin:2px 0}
 .rule{color:var(--mut);font-size:14px}
-.spec{color:var(--mut);font-size:13px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.spec{color:var(--mut);font-size:13px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);white-space:pre-wrap}
 .when{display:inline-block;background:#eef2f5;color:var(--mut);border-radius:8px;padding:0 8px;font-size:13px;margin-left:4px;font-weight:400}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
 .price{font-size:22px;font-weight:800;color:var(--blue)}
@@ -81,18 +82,18 @@ mark{background:#ffe27a;color:inherit;border-radius:3px}
 </head>
 <body>
 <header>
-<span class="tag">💖 艾揪團</span>
-<h1>艾多美・揪團小幫手</h1>
-<div class="sub">鹿藥師陪你聊健康找好康｜主揪 小鹿藥師雅婷</div>
+<span class="tag" id="hTag">💖 艾揪團</span>
+<h1 id="hTitle">艾多美・揪團小幫手</h1>
+<div class="sub" id="hSub">鹿藥師陪你聊健康找好康｜主揪 小鹿藥師雅婷</div>
 </header>
 
 <div id="tools">
-  <a class="line" href="https://line.me/ti/g/IlotjNsP0B" target="_blank" rel="noopener">💬 加入揪團群組</a>
-  <a href="https://reurl.cc/ny0Lo1" target="_blank" rel="noopener">🎨 網頁設計者：芸琪</a>
+  <a class="line" id="tGroup" href="https://line.me/ti/g/IlotjNsP0B" target="_blank" rel="noopener">💬 加入揪團群組</a>
+  <a id="tAbout" href="https://reurl.cc/ny0Lo1" target="_blank" rel="noopener">🎨 網頁設計者：芸琪</a>
   <button id="addHome">📲 加到手機桌面</button>
   <button id="reload">🔄 手動更新</button>
 </div>
-<div id="stamp">頁面更新時間：2026/12/16</div>
+<div id="stamp">讀取中…</div>
 
 <div id="top"><div class="in">
 <div class="srch"><input id="q" type="search" placeholder="🔎 找商品：諾麗果、貼布、安瓶、B群…"><button id="cartBtn" aria-label="查看清單">🛒<b id="cn">0</b></button></div>
@@ -101,12 +102,11 @@ mark{background:#ffe27a;color:inherit;border-radius:3px}
 <div id="steps"><div data-s="1">1 挑商品</div><div data-s="2">2 填名字</div><div data-s="3">3 複製</div><div data-s="4">4 貼群組</div></div>
 <main><div id="list"></div>
 <div class="note">商品圖片取自群組分享的商品圖，僅供辨識；價格、贈品與成團條件依主揪群組最新公告為準；成團、出貨時間由主揪通知。<br>本頁只產生接龍文字，不會記錄任何個人資料。</div>
-<div class="legal">
-食品不具醫療效果，不可取代正常飲食及醫療行為；保養品為一般清潔保養用途。商品描述僅供辨識與選購參考，不涉及疾病之預防、治療或改善。<br>
-身體有不適或正在用藥，請先諮詢醫師或藥師。<br>
+<div class="legal" id="legal">
+食品不具醫療效果，不可取代正常飲食及醫療行為；保養品為一般清潔保養用途。商品描述僅供辨識與選購參考，不涉及疾病之預防、治療或改善。身體有不適或正在用藥，請先諮詢醫師或藥師。<br>
 本頁僅協助整理商品資訊與產生接龍文字，交易行為由買賣雙方自行負責。
 </div>
-<div class="foot">🦌 鹿藥師陪你聊健康找好康<br>頁面由 芸琪 Angie 協助製作</div>
+<div class="foot"><span id="fName">🦌 鹿藥師陪你聊健康找好康</span><br><span id="fBy">頁面由 芸琪 Angie 協助製作</span></div>
 </main>
 <div id="bar"><div class="in">
 <div id="hint">👇 第1步：在想要的商品按藍色「＋」</div>
@@ -120,91 +120,319 @@ mark{background:#ffe27a;color:inherit;border-radius:3px}
 <div class="lbl">第3步｜確認要貼到群組的文字</div>
 <pre id="pre"></pre>
 <div class="r2"><button class="btn" id="cp">📋 複製接龍文字</button><button class="btn gh" id="clr" style="width:auto">清空</button></div>
-<div id="done"><b>✅ 已複製！第4步：貼到群組</b><ol><li>回到「鹿藥師陪你聊健康找好康」群組</li><li>長按輸入框 →「貼上」→ 送出</li><li>主揪會幫你排進接龍 💕</li></ol></div>
+<div id="done"><b>✅ 已複製！第4步：貼到群組</b><ol><li>回到群組</li><li>長按輸入框 →「貼上」→ 送出</li><li>主揪會幫你排進接龍 💕</li></ol></div>
 </div></div>
 <div class="toast" id="toast"></div>
 <div id="lb"><img id="lbi" alt=""><b id="lbn"></b><small>點一下關閉</small></div>
-<script>
-// 資料來源：鹿藥師陪你聊健康找好康 群組（主揪 小鹿藥師雅婷）貼文，整理於 2026/12/16
-// 商品描述一律採功能性描述，不寫療效、不寫疾病名稱。
-const P=[
- {id:'noni',emo:'🍹',t:'go',c:'保健',n:'諾麗果',p:7400,u:'組',g:'諾麗果7400元/6罐',deal:'年末感恩 6 罐 $7,400',rule:'果汁類飲品・一組 6 罐',spec:'成團條件依群組公告',kw:'諾麗果 果汁 感恩 年末'},
- {id:'coldrink',emo:'🥤',t:'go',c:'保健',n:'膠原飲',p:370,u:'盒',g:'膠原飲一盒370元/8瓶～24盒成團',deal:'一盒 $370（8 瓶）',rule:'瓶裝飲品・每盒 8 瓶・24 盒成團',kw:'膠原 飲 瓶裝'},
- {id:'patch',emo:'🩹',t:'go',c:'生活',n:'精油貼布',p:90,u:'包',g:'精油貼布一包90元/5片',deal:'一包 $90（5 片）',rule:'貼布型商品・每包 5 片',kw:'精油 貼布 貼片'},
- {id:'bb',emo:'💄',t:'go',c:'保養',n:'BB 霜',p:255,u:'條',g:'BB霜255元',deal:'$255',rule:'彩妝類商品',kw:'BB 霜 底妝 彩妝'},
- {id:'bgroup',emo:'🌿',t:'go',c:'保健',n:'綜合 B 群',p:2355,u:'組',g:'綜合B群買三送一2355元/4罐',deal:'買三送一 4 罐 $2,355',rule:'原價 $3,140・植物性膠囊・每罐 90 粒，4 罐共 360 粒',spec:'每粒含 8 種維生素 B 群，另含蔓越莓、覆盆子、木槿花與牛磺酸。維生素 B1、B2、菸鹼酸有助於維持能量正常代謝；維生素 B1 有助於維持神經系統的正常功能；葉酸、維生素 B12 有助於紅血球的形成；生物素有助於維護皮膚與黏膜的健康；維生素 B6 有助於胺基酸正常代謝。<br>每粒含量：B1 40mg｜B2 40mg｜菸鹼酸 50mg NE｜泛酸 50mg｜B6 50mg｜生物素 200μg｜葉酸 680μg DFE｜B12 48μg',kw:'B群 維生素 綜合 膠囊'},
- {id:'lact',img:'atomy-img/lact.jpg',t:'go',c:'保健',n:'牛奶胜肽',p:2460,u:'份',g:'牛奶胜肽兩罐2460元/120顆',deal:'兩罐 $2,460',rule:'1 份＝兩罐（共 120 顆）・錠劑型食品',spec:'含乳蛋白水解物（Lactium）。建議睡前食用，一罐約 1～2 個月份量。',kw:'胜肽 牛奶 Lactium 錠劑'},
- {id:'amp',img:'atomy-img/amp.jpg',t:'go',c:'保養',n:'凝萃煥膚安瓶',p:2530,u:'份',g:'凝萃煥膚安瓶優惠 兩罐2530再送洗面乳',deal:'兩罐 $2,530 再送洗面乳',rule:'原價 $2,730，省 $200・兩組成團',spec:'安瓶型保養品，含高濃縮植萃精華，日常保養使用。',kw:'安瓶 精華 煥膚 保養'},
- {id:'colpow',emo:'🍑',t:'go',c:'保健',n:'膠原蛋白粉（日本）',p:1285,u:'盒',g:'膠原蛋白粉一盒60包1285元（3盒成團）',deal:'一盒 $1,285（60 包）',rule:'3 盒成團・三盒組 $3,850（另有 PV 加碼，詳情洽群組）',spec:'粉狀食品、水蜜桃風味、獨立小包裝。每盒 60 包，每日建議 2 包，一盒約 30 天份。含魚來源膠原蛋白胜肽（每日 3,270mg）、玻尿酸、彈力蛋白及維生素 C。',kw:'膠原蛋白 粉 日本 水蜜桃'},
 
- {id:'laundry',emo:'🧺',t:'ask',c:'生活',n:'植萃洗衣精',p:0,u:'罐',deal:'新上市・四罐成團',rule:'植萃配方・泡沫量較少、好沖洗',when:'11/26 上市',kw:'洗衣精 植萃 清潔'},
- {id:'litter',emo:'🐱',t:'ask',c:'生活',n:'貓砂',p:0,u:'包',deal:'新品特價',rule:'寵物用品・價格請洽主揪',when:'12/08 新品',kw:'貓砂 寵物 貓'},
- {id:'cream',img:'atomy-img/cream.jpg',t:'ask',c:'保養',n:'柔護寶貝保濕乳霜',p:480,u:'條',deal:'原價 $480／條',rule:'保濕乳霜・含神經醯胺（Ceramide）・大人小孩都能用',spec:'建議洗澡後趁肌膚微濕時塗抹。雙 11 特價已結束，目前價格請洽主揪。',when:'雙11 檔期已過',kw:'乳霜 寶寶 嬰兒 保濕 神經醯胺 Ceramide'},
- {id:'mist',img:'atomy-img/mist.jpg',t:'ask',c:'保養',n:'月桂保濕化妝水',p:333,u:'罐',deal:'一罐 $333・3 罐成團',rule:'化妝水・主揪說此品項售完後停產',when:'11/21 分享',kw:'化妝水 月桂 保濕 停產'},
- {id:'spray',emo:'💦',t:'ask',c:'保養',n:'保濕噴霧系列',p:0,u:'瓶',deal:'三款可選・價格洽主揪',rule:'玫瑰保濕噴霧（玫瑰香氣、大容量、專利氣霧式噴瓶）／3 秒月桂水（洗臉後使用）／乳霜噴霧（質地較滋潤）',when:'11/21 分享',kw:'噴霧 保濕 玫瑰 月桂 乳霜'},
- {id:'brush',img:'atomy-img/brush.jpg',t:'ask',c:'生活',n:'電動牙刷 2 件組',p:3650,u:'組',deal:'2 件組 $3,650',rule:'原價 $4,380，省 $730',when:'11/9 雙11 第二波',kw:'牙刷 音波 電動'},
- {id:'acs',emo:'🧻',t:'ask',c:'生活',n:'ACs 酒精擦拭巾',p:90,u:'盒',deal:'團購價 $90／盒',rule:'1 盒 30 片・24 盒成團',when:'10/9 艾揪團',kw:'酒精 擦拭巾 濕紙巾 ACs'}
-];
-const TABS=['全部','🔥 艾揪團進行中','💬 群組分享過','保養','保健','生活'];
-const K='atomyGrp3';let q={},cur='全部',copied=false;
-try{q=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
-const $=s=>document.querySelector(s),fmt=n=>'$'+n.toLocaleString('en-US');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const nmEl=$('#nm');try{nmEl.value=localStorage.getItem(K+'nm')||''}catch(e){}
-function save(){try{localStorage.setItem(K,JSON.stringify(q));localStorage.setItem(K+'nm',nmEl.value)}catch(e){}}
-function hl(s,w){s=esc(s);if(!w)return s;const i=s.toLowerCase().indexOf(w.toLowerCase());return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+w.length)+'</mark>'+s.slice(i+w.length)}
-function priceTxt(r){return r.p>0?fmt(r.p)+'／'+r.u:'價格洽主揪'}
-$('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t}" class="${t==cur?'on':''}">${t}</button>`).join('');
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;[...$('#tabs').children].forEach(x=>x.classList.toggle('on',x==b));draw()};
-function card(r,w){const n=q[r.id]||0;
- const pic=r.img?`<img class="pic" src="${r.img}" alt="${esc(r.n)}" data-lb="${r.id}" loading="lazy">`:`<div class="pic emo">${r.emo||'🛍️'}</div>`;
- const pr=r.p>0?`${r.t=='ask'?'<small>上次 </small>':''}${fmt(r.p)}<small>／${r.u}</small>`:`<small>價格洽主揪</small>`;
- return `<div class="card ${r.t=='ask'?'ask':''}"><div class="cw">${pic}<div class="tx"><h3>${hl(r.n,w)}${r.when?`<span class="when">${esc(r.when)}</span>`:''}</h3><span class="deal">${esc(r.deal)}</span><div class="rule">${hl(r.rule,w)}</div>${r.spec?`<div class="spec">${r.spec}</div>`:''}</div></div>
- <div class="row"><div class="price">${pr}</div><div class="qty"><button class="m" data-m="${r.id}" aria-label="減少">−</button><b>${n}</b><button data-p="${r.id}" aria-label="增加">＋</button></div></div></div>`}
-function draw(){
- const w=$('#q').value.trim();
- let rows=P.filter(r=>!w||(r.n+r.rule+r.deal+(r.kw||'')).toLowerCase().includes(w.toLowerCase()));
- if(cur=='🔥 艾揪團進行中')rows=rows.filter(r=>r.t=='go');else if(cur=='💬 群組分享過')rows=rows.filter(r=>r.t=='ask');else if(cur!='全部')rows=rows.filter(r=>r.c==cur);
- const go=rows.filter(r=>r.t=='go'),ask=rows.filter(r=>r.t=='ask');
- $('#list').innerHTML=(rows.length?'':'<div class="empty">找不到，換個關鍵字試試 🙂</div>')+
-  (go.length?'<div class="sec">🔥 艾揪團進行中<small>群組最新接龍品項，直接＋1</small></div>'+go.map(r=>card(r,w)).join(''):'')+
-  (ask.length?'<div class="sec">💬 群組分享過的優惠<small>檔期可能已結束，＋1 會列成「想詢問」，由主揪確認還有沒有、價格多少</small></div>'+ask.map(r=>card(r,w)).join(''):'');
- sumUp();
+<script>
+/* ===== 資料來源設定 =====
+   API：Apps Script 網頁應用程式的網址（部署後貼進來）。
+   留空時，本頁直接用下方 FALLBACK 的內建資料，功能完全正常。 */
+var API = '';
+
+/* 連不上 API 時的備援資料（整理於 2026/12/16） */
+var FALLBACK = {
+  config: {},
+  updated: '2026/12/16（內建資料）',
+  products: [
+ {id:'noni',status:'開團中',cat:'保健',name:'諾麗果',price:7400,unit:'組',g:'諾麗果7400元/6罐',deal:'年末感恩 6 罐 $7,400',rule:'果汁類飲品・一組 6 罐',spec:'',when:'',img:'',kw:'諾麗果 果汁 感恩 年末'},
+ {id:'coldrink',status:'開團中',cat:'保健',name:'膠原飲',price:370,unit:'盒',g:'膠原飲一盒370元/8瓶～24盒成團',deal:'一盒 $370（8 瓶）',rule:'瓶裝飲品・每盒 8 瓶・24 盒成團',spec:'',when:'',img:'',kw:'膠原 飲 瓶裝'},
+ {id:'patch',status:'開團中',cat:'生活',name:'精油貼布',price:90,unit:'包',g:'精油貼布一包90元/5片',deal:'一包 $90（5 片）',rule:'貼布型商品・每包 5 片',spec:'',when:'',img:'',kw:'精油 貼布 貼片'},
+ {id:'bb',status:'開團中',cat:'保養',name:'BB 霜',price:255,unit:'條',g:'BB霜255元',deal:'$255',rule:'彩妝類商品',spec:'',when:'',img:'',kw:'BB 霜 底妝 彩妝'},
+ {id:'bgroup',status:'開團中',cat:'保健',name:'綜合 B 群',price:2355,unit:'組',g:'綜合B群買三送一2355元/4罐',deal:'買三送一 4 罐 $2,355',rule:'原價 $3,140・植物性膠囊・每罐 90 粒，4 罐共 360 粒',spec:'每粒含 8 種維生素 B 群，另含蔓越莓、覆盆子、木槿花與牛磺酸。維生素 B1、B2、菸鹼酸有助於維持能量正常代謝；維生素 B1 有助於維持神經系統的正常功能；葉酸、維生素 B12 有助於紅血球的形成；生物素有助於維護皮膚與黏膜的健康；維生素 B6 有助於胺基酸正常代謝。\n每粒含量：B1 40mg｜B2 40mg｜菸鹼酸 50mg NE｜泛酸 50mg｜B6 50mg｜生物素 200μg｜葉酸 680μg DFE｜B12 48μg',when:'',img:'',kw:'B群 維生素 綜合 膠囊'},
+ {id:'lact',status:'開團中',cat:'保健',name:'牛奶胜肽',price:2460,unit:'份',g:'牛奶胜肽兩罐2460元/120顆',deal:'兩罐 $2,460',rule:'1 份＝兩罐（共 120 顆）・錠劑型食品',spec:'含乳蛋白水解物（Lactium）。建議睡前食用，一罐約 1～2 個月份量。',when:'',img:'lact.jpg',kw:'胜肽 牛奶 Lactium 錠劑'},
+ {id:'amp',status:'開團中',cat:'保養',name:'凝萃煥膚安瓶',price:2530,unit:'份',g:'凝萃煥膚安瓶優惠 兩罐2530再送洗面乳',deal:'兩罐 $2,530 再送洗面乳',rule:'原價 $2,730，省 $200・兩組成團',spec:'安瓶型保養品，含高濃縮植萃精華，日常保養使用。',when:'',img:'amp.jpg',kw:'安瓶 精華 煥膚 保養'},
+ {id:'colpow',status:'開團中',cat:'保健',name:'膠原蛋白粉（日本）',price:1285,unit:'盒',g:'膠原蛋白粉一盒60包1285元（3盒成團）',deal:'一盒 $1,285（60 包）',rule:'3 盒成團・三盒組 $3,850（另有 PV 加碼，詳情洽群組）',spec:'粉狀食品、水蜜桃風味、獨立小包裝。每盒 60 包，每日建議 2 包，一盒約 30 天份。含魚來源膠原蛋白胜肽（每日 3,270mg）、玻尿酸、彈力蛋白及維生素 C。',when:'',img:'',kw:'膠原蛋白 粉 日本 水蜜桃'},
+ {id:'laundry',status:'分享過',cat:'生活',name:'植萃洗衣精',price:0,unit:'罐',g:'洗衣精四罐成團',deal:'新上市・四罐成團',rule:'植萃配方・泡沫量較少、好沖洗',spec:'',when:'11/26 上市',img:'',kw:'洗衣精 植萃 清潔'},
+ {id:'litter',status:'分享過',cat:'生活',name:'貓砂',price:0,unit:'包',g:'貓砂',deal:'新品特價',rule:'寵物用品・價格請洽主揪',spec:'',when:'12/08 新品',img:'',kw:'貓砂 寵物 貓'},
+ {id:'cream',status:'分享過',cat:'保養',name:'柔護寶貝保濕乳霜',price:480,unit:'條',g:'柔護寶貝保濕乳霜480元/條',deal:'原價 $480／條',rule:'保濕乳霜・含神經醯胺（Ceramide）・大人小孩都能用',spec:'建議洗澡後趁肌膚微濕時塗抹。雙 11 特價已結束，目前價格請洽主揪。',when:'雙11 檔期已過',img:'cream.jpg',kw:'乳霜 寶寶 嬰兒 保濕 神經醯胺'},
+ {id:'mist',status:'分享過',cat:'保養',name:'月桂保濕化妝水',price:333,unit:'罐',g:'月桂保濕化妝水一罐333元（3罐成團）',deal:'一罐 $333・3 罐成團',rule:'化妝水・主揪說此品項售完後停產',spec:'',when:'11/21 分享',img:'mist.jpg',kw:'化妝水 月桂 保濕 停產'},
+ {id:'spray',status:'分享過',cat:'保養',name:'保濕噴霧系列',price:0,unit:'瓶',g:'保濕噴霧',deal:'三款可選・價格洽主揪',rule:'玫瑰保濕噴霧（玫瑰香氣、大容量、專利氣霧式噴瓶）／3 秒月桂水（洗臉後使用）／乳霜噴霧（質地較滋潤）',spec:'',when:'11/21 分享',img:'',kw:'噴霧 保濕 玫瑰 月桂 乳霜'},
+ {id:'brush',status:'分享過',cat:'生活',name:'電動牙刷 2 件組',price:3650,unit:'組',g:'電動牙刷2件組3650元',deal:'2 件組 $3,650',rule:'原價 $4,380，省 $730',spec:'',when:'11/9 雙11 第二波',img:'brush.jpg',kw:'牙刷 音波 電動'},
+ {id:'acs',status:'分享過',cat:'生活',name:'ACs 酒精擦拭巾',price:90,unit:'盒',g:'ACs酒精擦拭巾一盒90元',deal:'團購價 $90／盒',rule:'1 盒 30 片・24 盒成團',spec:'',when:'10/9 艾揪團',img:'',kw:'酒精 擦拭巾 濕紙巾 ACs'}
+  ]
+};
+
+var DEF = {
+  '品牌標籤':'💖 艾揪團',
+  '網頁標題':'艾多美・揪團小幫手',
+  '副標':'鹿藥師陪你聊健康找好康｜主揪 小鹿藥師雅婷',
+  '群組連結':'https://line.me/ti/g/IlotjNsP0B',
+  '認識芸琪連結':'https://reurl.cc/ny0Lo1',
+  '接龍開頭':'艾揪團 ＋1',
+  '接龍符號':'💖',
+  '圖片資料夾':'atomy-img/',
+  '頁尾署名':'🦌 鹿藥師陪你聊健康找好康',
+  '製作署名':'頁面由 芸琪 Angie 協助製作',
+  '免責聲明':''
+};
+
+var EMO = {'保養':'🧴','保健':'💊','生活':'🧺'};
+var CFG = {}, P = [], cur = '全部';
+var K = 'atomyGrp4', q = {}, copied = false;
+try { q = JSON.parse(localStorage.getItem(K) || '{}'); } catch(e){}
+
+var $ = function(s){ return document.querySelector(s); };
+var fmt = function(n){ return '$' + Number(n).toLocaleString('en-US'); };
+var esc = function(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+var cfg = function(k){ return (CFG[k] !== undefined && CFG[k] !== '') ? CFG[k] : DEF[k]; };
+
+var nmEl = $('#nm');
+try { nmEl.value = localStorage.getItem(K + 'nm') || ''; } catch(e){}
+function save(){ try{ localStorage.setItem(K, JSON.stringify(q)); localStorage.setItem(K+'nm', nmEl.value); }catch(e){} }
+
+function hl(s, w){
+  s = esc(s);
+  if (!w) return s;
+  var i = s.toLowerCase().indexOf(w.toLowerCase());
+  return i < 0 ? s : s.slice(0,i) + '<mark>' + s.slice(i, i+w.length) + '</mark>' + s.slice(i+w.length);
 }
-function picked(){return P.filter(r=>q[r.id]>0)}
-function sumUp(){let c=0,t=0;picked().forEach(r=>{c+=q[r.id];if(r.t=='go')t+=q[r.id]*r.p});$('#cnt').textContent=c;$('#cn').textContent=c;$('#tot').textContent=fmt(t)+(picked().some(r=>r.t=='ask')?'＋詢問':'');step()}
-function step(){const c=picked().length,nm=nmEl.value.trim(),open=$('#sheet').classList.contains('on');let s=1,h='👇 第1步：在想要的商品按藍色「＋」';
- if(c&&!open)h='👉 選好了嗎？按「選好了，下一步」';
- if(open&&!nm){s=2;h='✏️ 第2步：填上你在群組的名字'}
- if(open&&nm&&!copied){s=3;h='📋 第3步：按「複製接龍文字」'}
- if(open&&copied){s=4;h='✅ 第4步：回群組長按貼上送出'}
- $('#hint').textContent=h;document.querySelectorAll('#steps div').forEach(d=>d.classList.toggle('on',+d.dataset.s<=s))}
-function bump(id,d){q[id]=Math.max(0,(q[id]||0)+d);if(!q[id])delete q[id];copied=false;$('#done').style.display='none';save();draw();if($('#sheet').classList.contains('on'))sheet()}
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-p],button[data-m]');if(!b)return;b.dataset.p?bump(b.dataset.p,1):bump(b.dataset.m,-1)});
-$('#q').addEventListener('input',draw);
-document.addEventListener('click',e=>{const im=e.target.closest('[data-lb]');if(!im)return;const r=P.find(x=>x.id==im.dataset.lb);$('#lbi').src=r.img;$('#lbn').textContent=r.n;$('#lb').classList.add('on')});
-$('#lb').onclick=()=>$('#lb').classList.remove('on');
-function txt(){const nm=nmEl.value.trim()||'（名字）';const go=picked().filter(r=>r.t=='go'),ask=picked().filter(r=>r.t=='ask');const L=['艾揪團 ＋1'];let t=0;
- go.forEach(r=>{t+=q[r.id]*r.p;L.push('',`💖${r.g}`,`${nm}*${q[r.id]}`)});
- if(ask.length){L.push('',`🙋 ${nm} 想詢問（請主揪確認還有沒有、價格多少）`);ask.forEach(r=>L.push(`・${r.n} ×${q[r.id]}`))}
- if(go.length)L.push('',`合計 ${fmt(t)}`+(ask.length?'（不含詢問品項）':''));
- return L.join('\n')}
-function sheet(){const ks=picked();$('#items').innerHTML=ks.length?ks.map(r=>`<div class="li"><div class="n">${esc(r.n)}<small>${r.t=='ask'?'想詢問・'+(r.p>0?'上次 '+priceTxt(r):'價格洽主揪'):priceTxt(r)+'・小計 '+fmt(r.p*q[r.id])}</small></div><div class="qty"><button class="m" data-m="${r.id}">−</button><b>${q[r.id]}</b><button data-p="${r.id}">＋</button></div></div>`).join(''):'<div class="empty">清單是空的，先回去挑商品喔</div>';$('#pre').textContent=txt();step()}
-let sy=0;
-function openS(){if(!picked().length)return toast('先按「＋」選商品喔');sy=scrollY;$('#sheet').classList.add('on');sheet()}
-function closeS(){$('#sheet').classList.remove('on');scrollTo(0,sy);step()}
-$('#next').onclick=openS;$('#cartBtn').onclick=openS;$('#back').onclick=closeS;
-$('#sheet').onclick=e=>{if(e.target.id=='sheet')closeS()};
-nmEl.addEventListener('input',()=>{copied=false;$('#done').style.display='none';save();$('#pre').textContent=txt();step()});
-function toast(s){const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)}
-$('#cp').onclick=async()=>{if(!picked().length)return toast('清單是空的');if(!nmEl.value.trim()){nmEl.focus();return toast('請先填上你的名字')}
- const s=txt();try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
- copied=true;$('#done').style.display='block';$('#done').scrollIntoView({behavior:'smooth'});toast('已複製！');step()};
-let ct=0;$('#clr').onclick=()=>{if(Date.now()-ct>3000){ct=Date.now();return toast('再按一次「清空」確認')}q={};copied=false;save();draw();sheet();$('#done').style.display='none';toast('已清空')};
-$('#reload').onclick=()=>location.reload(true);
-$('#addHome').onclick=()=>alert('加到手機桌面：\n\niPhone：點瀏覽器下方「分享」→ 加入主畫面\nAndroid：點右上角「⋮」→ 加到主畫面');
-if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--barH',$('#bar').offsetHeight+'px')).observe($('#bar'));
-draw();
+
+/* 把試算表的一列轉成畫面用的物件 */
+function map(r){
+  var st = String(r.status || '').trim();
+  if (st === '隱藏') return null;
+  return {
+    id: r.id || ('p' + Math.random().toString(36).slice(2)),
+    t: (st === '分享過') ? 'ask' : 'go',
+    c: r.cat || '生活',
+    n: r.name || '',
+    p: Number(r.price) || 0,
+    u: r.unit || '件',
+    deal: r.deal || '',
+    rule: r.rule || '',
+    spec: r.spec || '',
+    when: r.when || '',
+    g: r.g || r.name || '',
+    img: r.img ? (cfg('圖片資料夾') + r.img) : '',
+    emo: EMO[r.cat] || '🛍️',
+    kw: r.kw || ''
+  };
+}
+
+function apply(d, live){
+  CFG = d.config || {};
+  P = (d.products || []).map(map).filter(Boolean);
+  $('#hTag').textContent = cfg('品牌標籤');
+  $('#hTitle').textContent = cfg('網頁標題');
+  $('#hSub').textContent = cfg('副標');
+  $('#tGroup').href = cfg('群組連結');
+  $('#tAbout').href = cfg('認識芸琪連結');
+  $('#fName').textContent = cfg('頁尾署名');
+  $('#fBy').textContent = cfg('製作署名');
+  if (cfg('免責聲明')) {
+    $('#legal').innerHTML = esc(cfg('免責聲明')) +
+      '<br>本頁僅協助整理商品資訊與產生接龍文字，交易行為由買賣雙方自行負責。';
+  }
+  $('#stamp').innerHTML = '資料更新時間：' + esc(d.updated || '') +
+    ((!live && API) ? ' <span class="off">（暫時連不上，顯示上次資料）</span>' : '');
+  drawTabs();
+  draw();
+}
+
+/* JSONP 讀取；6 秒沒回應就用備援資料 */
+function boot(){
+  if (!API) { apply(FALLBACK, false); return; }
+  var done = false;
+  window.__jt = function(d){
+    if (done) return;
+    done = true;
+    if (d && d.ok) apply(d, true); else apply(FALLBACK, false);
+  };
+  var s = document.createElement('script');
+  s.src = API + (API.indexOf('?') < 0 ? '?' : '&') + 'callback=__jt&_=' + Date.now();
+  s.onerror = function(){ if (!done) { done = true; apply(FALLBACK, false); } };
+  document.body.appendChild(s);
+  setTimeout(function(){ if (!done) { done = true; apply(FALLBACK, false); } }, 6000);
+}
+
+var TABS = ['全部','🔥 艾揪團進行中','💬 群組分享過','保養','保健','生活'];
+function drawTabs(){
+  $('#tabs').innerHTML = TABS.map(function(t){
+    return '<button data-t="'+t+'" class="'+(t===cur?'on':'')+'">'+t+'</button>';
+  }).join('');
+}
+$('#tabs').onclick = function(e){
+  var b = e.target.closest('button');
+  if (!b) return;
+  cur = b.dataset.t;
+  [].forEach.call($('#tabs').children, function(x){ x.classList.toggle('on', x === b); });
+  draw();
+};
+
+function card(r, w){
+  var n = q[r.id] || 0;
+  var pic = r.img
+    ? '<img class="pic" src="'+esc(r.img)+'" alt="'+esc(r.n)+'" data-lb="'+esc(r.id)+'" loading="lazy">'
+    : '<div class="pic emo">'+r.emo+'</div>';
+  var pr = r.p > 0
+    ? (r.t === 'ask' ? '<small>上次 </small>' : '') + fmt(r.p) + '<small>／'+esc(r.u)+'</small>'
+    : '<small>價格洽主揪</small>';
+  return '<div class="card '+(r.t==='ask'?'ask':'')+'"><div class="cw">'+pic+'<div class="tx">'+
+    '<h3>'+hl(r.n,w)+(r.when?'<span class="when">'+esc(r.when)+'</span>':'')+'</h3>'+
+    (r.deal?'<span class="deal">'+esc(r.deal)+'</span>':'')+
+    '<div class="rule">'+hl(r.rule,w)+'</div>'+
+    (r.spec?'<div class="spec">'+esc(r.spec)+'</div>':'')+
+    '</div></div>'+
+    '<div class="row"><div class="price">'+pr+'</div><div class="qty">'+
+    '<button class="m" data-m="'+esc(r.id)+'" aria-label="減少">−</button><b>'+n+'</b>'+
+    '<button data-p="'+esc(r.id)+'" aria-label="增加">＋</button></div></div></div>';
+}
+
+function draw(){
+  var w = $('#q').value.trim();
+  var rows = P.filter(function(r){
+    return !w || (r.n + r.rule + r.deal + r.spec + r.kw).toLowerCase().indexOf(w.toLowerCase()) >= 0;
+  });
+  if (cur === '🔥 艾揪團進行中') rows = rows.filter(function(r){ return r.t === 'go'; });
+  else if (cur === '💬 群組分享過') rows = rows.filter(function(r){ return r.t === 'ask'; });
+  else if (cur !== '全部') rows = rows.filter(function(r){ return r.c === cur; });
+
+  var go = rows.filter(function(r){ return r.t === 'go'; });
+  var ask = rows.filter(function(r){ return r.t === 'ask'; });
+
+  $('#list').innerHTML =
+    (rows.length ? '' : '<div class="empty">找不到，換個關鍵字試試 🙂</div>') +
+    (go.length ? '<div class="sec">🔥 艾揪團進行中<small>群組最新接龍品項，直接＋1</small></div>' + go.map(function(r){return card(r,w)}).join('') : '') +
+    (ask.length ? '<div class="sec">💬 群組分享過的優惠<small>檔期可能已結束，＋1 會列成「想詢問」，由主揪確認還有沒有、價格多少</small></div>' + ask.map(function(r){return card(r,w)}).join('') : '');
+  sumUp();
+}
+
+function picked(){ return P.filter(function(r){ return q[r.id] > 0; }); }
+function priceTxt(r){ return r.p > 0 ? fmt(r.p) + '／' + r.u : '價格洽主揪'; }
+
+function sumUp(){
+  var c = 0, t = 0;
+  picked().forEach(function(r){ c += q[r.id]; if (r.t === 'go') t += q[r.id] * r.p; });
+  $('#cnt').textContent = c;
+  $('#cn').textContent = c;
+  $('#tot').textContent = fmt(t) + (picked().some(function(r){ return r.t === 'ask'; }) ? '＋詢問' : '');
+  step();
+}
+
+function step(){
+  var c = picked().length, nm = nmEl.value.trim(), open = $('#sheet').classList.contains('on');
+  var s = 1, h = '👇 第1步：在想要的商品按藍色「＋」';
+  if (c && !open) h = '👉 選好了嗎？按「選好了，下一步」';
+  if (open && !nm) { s = 2; h = '✏️ 第2步：填上你在群組的名字'; }
+  if (open && nm && !copied) { s = 3; h = '📋 第3步：按「複製接龍文字」'; }
+  if (open && copied) { s = 4; h = '✅ 第4步：回群組長按貼上送出'; }
+  $('#hint').textContent = h;
+  document.querySelectorAll('#steps div').forEach(function(d){
+    d.classList.toggle('on', +d.dataset.s <= s);
+  });
+}
+
+function bump(id, d){
+  q[id] = Math.max(0, (q[id] || 0) + d);
+  if (!q[id]) delete q[id];
+  copied = false;
+  $('#done').style.display = 'none';
+  save(); draw();
+  if ($('#sheet').classList.contains('on')) sheet();
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-p],button[data-m]');
+  if (!b) return;
+  b.dataset.p ? bump(b.dataset.p, 1) : bump(b.dataset.m, -1);
+});
+$('#q').addEventListener('input', draw);
+document.addEventListener('click', function(e){
+  var im = e.target.closest('[data-lb]');
+  if (!im) return;
+  var r = P.filter(function(x){ return x.id === im.dataset.lb; })[0];
+  if (!r) return;
+  $('#lbi').src = r.img; $('#lbn').textContent = r.n; $('#lb').classList.add('on');
+});
+$('#lb').onclick = function(){ $('#lb').classList.remove('on'); };
+
+function txt(){
+  var nm = nmEl.value.trim() || '（名字）';
+  var go = picked().filter(function(r){ return r.t === 'go'; });
+  var ask = picked().filter(function(r){ return r.t === 'ask'; });
+  var L = [cfg('接龍開頭')], t = 0, sym = cfg('接龍符號');
+  go.forEach(function(r){ t += q[r.id] * r.p; L.push('', sym + r.g, nm + '*' + q[r.id]); });
+  if (ask.length) {
+    L.push('', '🙋 ' + nm + ' 想詢問（請主揪確認還有沒有、價格多少）');
+    ask.forEach(function(r){ L.push('・' + r.n + ' ×' + q[r.id]); });
+  }
+  if (go.length) L.push('', '合計 ' + fmt(t) + (ask.length ? '（不含詢問品項）' : ''));
+  return L.join('\n');
+}
+
+function sheet(){
+  var ks = picked();
+  $('#items').innerHTML = ks.length ? ks.map(function(r){
+    var sub = r.t === 'ask'
+      ? ('想詢問・' + (r.p > 0 ? '上次 ' + priceTxt(r) : '價格洽主揪'))
+      : (priceTxt(r) + '・小計 ' + fmt(r.p * q[r.id]));
+    return '<div class="li"><div class="n">'+esc(r.n)+'<small>'+sub+'</small></div>'+
+      '<div class="qty"><button class="m" data-m="'+esc(r.id)+'">−</button><b>'+q[r.id]+'</b>'+
+      '<button data-p="'+esc(r.id)+'">＋</button></div></div>';
+  }).join('') : '<div class="empty">清單是空的，先回去挑商品喔</div>';
+  $('#pre').textContent = txt();
+  step();
+}
+
+var sy = 0;
+function openS(){ if (!picked().length) return toast('先按「＋」選商品喔'); sy = scrollY; $('#sheet').classList.add('on'); sheet(); }
+function closeS(){ $('#sheet').classList.remove('on'); scrollTo(0, sy); step(); }
+$('#next').onclick = openS;
+$('#cartBtn').onclick = openS;
+$('#back').onclick = closeS;
+$('#sheet').onclick = function(e){ if (e.target.id === 'sheet') closeS(); };
+nmEl.addEventListener('input', function(){
+  copied = false; $('#done').style.display = 'none'; save();
+  $('#pre').textContent = txt(); step();
+});
+
+function toast(s){
+  var t = $('#toast');
+  t.textContent = s; t.style.display = 'block';
+  clearTimeout(toast.h);
+  toast.h = setTimeout(function(){ t.style.display = 'none'; }, 2200);
+}
+
+$('#cp').onclick = function(){
+  if (!picked().length) return toast('清單是空的');
+  if (!nmEl.value.trim()) { nmEl.focus(); return toast('請先填上你的名字'); }
+  var s = txt();
+  var fin = function(){
+    copied = true;
+    $('#done').style.display = 'block';
+    $('#done').scrollIntoView({behavior:'smooth'});
+    toast('已複製！'); step();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(s).then(fin).catch(function(){ legacy(s, fin); });
+  } else { legacy(s, fin); }
+};
+function legacy(s, fin){
+  var a = document.createElement('textarea');
+  a.value = s; a.style.position = 'fixed'; a.style.opacity = '0';
+  document.body.appendChild(a); a.select();
+  try { document.execCommand('copy'); fin(); } catch(e) { toast('複製失敗，請長按選取'); }
+  a.remove();
+}
+
+var ct = 0;
+$('#clr').onclick = function(){
+  if (Date.now() - ct > 3000) { ct = Date.now(); return toast('再按一次「清空」確認'); }
+  q = {}; copied = false; save(); draw(); sheet();
+  $('#done').style.display = 'none'; toast('已清空');
+};
+$('#reload').onclick = function(){ location.reload(true); };
+$('#addHome').onclick = function(){
+  alert('加到手機桌面：\n\niPhone：點瀏覽器下方「分享」→ 加入主畫面\nAndroid：點右上角「⋮」→ 加到主畫面');
+};
+if (window.ResizeObserver) {
+  new ResizeObserver(function(){
+    document.documentElement.style.setProperty('--barH', $('#bar').offsetHeight + 'px');
+  }).observe($('#bar'));
+}
+boot();
 </script>
 </body>
 </html>

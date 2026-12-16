@@ -1,0 +1,161 @@
+/**
+ * 揪團接龍系統｜後台與資料 API
+ * v1.0  2026/12/16
+ *
+ * 安裝：貼在「擴充功能 ▸ Apps Script」，另建一個名為 admin 的 HTML 檔，
+ *       然後「部署 ▸ 新增部署作業 ▸ 網頁應用程式」。
+ */
+
+var SHEET_PRODUCT = '商品';
+var SHEET_CONFIG  = '設定';
+
+// 試算表欄位順序，與「商品」分頁的標題列一致
+var KEYS = ['id','status','cat','name','price','unit','deal','rule','spec','when','g','img','kw','sort'];
+
+function ss_() {
+  return SpreadsheetApp.getActiveSpreadsheet();
+}
+
+function getConfig_() {
+  var sh = ss_().getSheetByName(SHEET_CONFIG);
+  if (!sh) return {};
+  var v = sh.getDataRange().getValues();
+  var o = {};
+  for (var i = 1; i < v.length; i++) {
+    var k = String(v[i][0] || '').trim();
+    if (k) o[k] = String(v[i][1] === undefined ? '' : v[i][1]);
+  }
+  return o;
+}
+
+function getProducts_() {
+  var sh = ss_().getSheetByName(SHEET_PRODUCT);
+  if (!sh) return [];
+  var v = sh.getDataRange().getValues();
+  var rows = [];
+  for (var i = 1; i < v.length; i++) {
+    if (!v[i][0] && !v[i][3]) continue;          // 編號與名稱都空＝略過
+    var o = {};
+    for (var c = 0; c < KEYS.length; c++) {
+      o[KEYS[c]] = v[i][c] === undefined ? '' : v[i][c];
+    }
+    o.price = Number(o.price) || 0;
+    o.sort  = Number(o.sort)  || 0;
+    o._row  = i + 1;                              // 試算表實際列號
+    rows.push(o);
+  }
+  rows.sort(function (a, b) { return a.sort - b.sort; });
+  return rows;
+}
+
+/** 對外入口：?page=admin 進後台，其餘回傳商品資料 */
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+
+  if (p.page === 'admin') {
+    return HtmlService.createHtmlOutputFromFile('admin')
+      .setTitle('揪團商品管理')
+      .addMetaTag('viewport', 'width=device-width,initial-scale=1');
+  }
+
+  var cfg = getConfig_();
+  delete cfg['管理密碼'];                          // 密碼絕不外流
+
+  var data = {
+    ok: true,
+    updated: Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy/MM/dd HH:mm'),
+    config: cfg,
+    products: getProducts_()
+  };
+  var json = JSON.stringify(data);
+
+  // JSONP：讓 GitHub Pages 上的公開頁可以跨網域讀取
+  if (p.callback) {
+    return ContentService
+      .createTextOutput(p.callback + '(' + json + ')')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json)
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ========== 後台呼叫的函式 ========== */
+
+function check_(pw) {
+  var cfg = getConfig_();
+  if (String(pw) !== String(cfg['管理密碼'] || '')) {
+    throw new Error('密碼不正確');
+  }
+  return cfg;
+}
+
+function apiLogin(pw) {
+  var cfg = check_(pw);
+  return {
+    ok: true,
+    title: cfg['網頁標題'] || '揪團商品管理',
+    sub: cfg['副標'] || ''
+  };
+}
+
+function apiLoad(pw) {
+  check_(pw);
+  return { products: getProducts_(), config: getConfig_() };
+}
+
+function apiSave(pw, item) {
+  check_(pw);
+  var sh = ss_().getSheetByName(SHEET_PRODUCT);
+
+  if (!item.id) {
+    item.id = 'p' + new Date().getTime().toString(36);
+  }
+  if (!item.sort) {
+    var all = getProducts_();
+    var max = 0;
+    for (var i = 0; i < all.length; i++) if (all[i].sort > max) max = all[i].sort;
+    item.sort = max + 10;
+  }
+
+  var row = [];
+  for (var c = 0; c < KEYS.length; c++) {
+    row.push(item[KEYS[c]] === undefined ? '' : item[KEYS[c]]);
+  }
+
+  var r = Number(item._row);
+  if (r && r > 1 && r <= sh.getLastRow()) {
+    sh.getRange(r, 1, 1, KEYS.length).setValues([row]);
+  } else {
+    sh.appendRow(row);
+  }
+  return getProducts_();
+}
+
+function apiStatus(pw, rowIndex, status) {
+  check_(pw);
+  var sh = ss_().getSheetByName(SHEET_PRODUCT);
+  sh.getRange(Number(rowIndex), 2).setValue(status);
+  return getProducts_();
+}
+
+function apiDelete(pw, rowIndex) {
+  check_(pw);
+  var sh = ss_().getSheetByName(SHEET_PRODUCT);
+  sh.deleteRow(Number(rowIndex));
+  return getProducts_();
+}
+
+function apiMove(pw, rowIndex, dir) {
+  check_(pw);
+  var all = getProducts_();
+  var i = -1;
+  for (var k = 0; k < all.length; k++) if (all[k]._row === Number(rowIndex)) i = k;
+  var j = i + (dir === 'up' ? -1 : 1);
+  if (i < 0 || j < 0 || j >= all.length) return all;
+
+  var sh = ss_().getSheetByName(SHEET_PRODUCT);
+  var a = all[i], b = all[j];
+  sh.getRange(a._row, KEYS.length).setValue(b.sort);
+  sh.getRange(b._row, KEYS.length).setValue(a.sort);
+  return getProducts_();
+}

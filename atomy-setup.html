@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf4fb">
+<title>揪團系統｜安裝與維護說明</title>
+<style>
+:root{--bg:#f3f8fc;--card:#fff;--ink:#1d3347;--mut:#6b7f90;--blue:#1f7ac2;--blue2:#e3f1fb;--pink:#e2557a;--pink2:#fde8ee;--line:#d8e6f1;--green:#06c755;--warn:#b4463c;--warn2:#fbeeec}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.75}
+header{background:linear-gradient(135deg,#d9eefb,#fbe6ee);padding:20px 16px 14px;text-align:center}
+header .tag{display:inline-block;background:#fff;color:var(--pink);font-weight:700;border-radius:20px;padding:3px 12px;font-size:14px}
+header h1{margin:8px 0 2px;font-size:23px}
+header .sub{color:var(--mut);font-size:14px}
+#tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 14px 0;max-width:760px;margin:0 auto}
+#tools a,#tools button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;font-family:inherit;cursor:pointer}
+#tools a.line{background:var(--green);color:#fff;border-color:var(--green)}
+#stamp{text-align:center;font-size:13px;color:var(--mut);padding:8px 14px 4px}
+.wrap{max-width:760px;margin:0 auto;padding:4px 16px 60px}
+h2{font-size:19px;margin:28px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--blue2)}
+h3{font-size:16px;margin:18px 0 6px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.box.warn{background:var(--warn2);border-color:#f0cfcb}
+.kv{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px;flex-wrap:wrap}
+.kv:last-child{border-bottom:0}
+.kv b{flex:0 0 110px;color:var(--mut);font-weight:700}
+.kv span{flex:1;min-width:200px;word-break:break-all}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps>li{position:relative;padding:12px 0 12px 42px;border-bottom:1px dashed var(--line)}
+ol.steps>li:last-child{border-bottom:0}
+ol.steps>li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+ol.steps>li b{display:block;margin-bottom:2px}
+code{background:var(--blue2);color:var(--blue);border-radius:5px;padding:1px 6px;font-size:14px;word-break:break-all}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;background:var(--blue);color:#fff;cursor:pointer;font-family:inherit}
+.btn.g{background:var(--blue2);color:var(--blue)}
+pre{background:#1d2b36;color:#dbe7f0;border-radius:12px;padding:12px;overflow:auto;max-height:340px;font-size:12.5px;line-height:1.55;margin:10px 0 0}
+.pwbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pwval{font-family:ui-monospace,Menlo,monospace;background:var(--blue2);color:var(--blue);border-radius:8px;padding:6px 12px;font-weight:700;letter-spacing:1px}
+.pwbox button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit;font-weight:700}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--blue);color:#fff;padding:9px 18px;border-radius:20px;font-weight:700;display:none;z-index:40}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:30px}
+.tagl{display:inline-block;background:var(--pink2);color:var(--pink);border-radius:8px;padding:1px 9px;font-size:13px;font-weight:700;margin-left:6px}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">🛠️ 建置文件</span>
+  <h1>揪團接龍系統</h1>
+  <div class="sub">安裝、維護與模版化說明｜芸琪 Angie</div>
+</header>
+
+<div id="tools">
+  <a href="atomy-index.html">📑 總目錄</a>
+  <a href="atomy-group.html">🛒 公開頁</a>
+  <a class="line" href="https://line.me/ti/g/IlotjNsP0B" target="_blank" rel="noopener">💬 揪團群組</a>
+  <a href="https://reurl.cc/ny0Lo1" target="_blank" rel="noopener">🎨 網頁設計者：芸琪</a>
+  <button id="reload">🔄 手動更新</button>
+</div>
+<div id="stamp">頁面更新時間：2026/12/16</div>
+
+<div class="wrap">
+
+<h2>這套系統怎麼運作</h2>
+<div class="box">
+  <p style="margin-top:0"><b>三層，資料和程式分開。</b></p>
+  <div class="kv"><b>資料層</b><span>Google 試算表。商品分頁放品項，設定分頁放品牌名稱、連結、密碼。</span></div>
+  <div class="kv"><b>後台層</b><span>Apps Script 網頁應用程式。主揪用手機開，輸入密碼就能新增、編輯、下架、排序。</span></div>
+  <div class="kv"><b>公開層</b><span>GitHub Pages 的 atomy-group.html。群友看商品、按 ＋1、複製接龍文字。</span></div>
+  <p style="margin-bottom:0">公開頁用 JSONP 讀後台資料，連不上時自動用內建備援資料，不會開天窗。</p>
+</div>
+
+<h2>目前這一戶的資料</h2>
+<div class="box">
+  <div class="kv"><b>主揪</b><span>小鹿藥師雅婷（李雅婷）</span></div>
+  <div class="kv"><b>試算表</b><span><a href="https://docs.google.com/spreadsheets/d/1xeyjE4PTWXAwgE8u1o17AYuwzKkWQ7Ti4tJ3Fa9eKs8/edit" target="_blank" rel="noopener">艾揪團商品資料庫｜鹿藥師</a></span></div>
+  <div class="kv"><b>公開頁</b><span><a href="atomy-group.html">atomy-group.html</a></span></div>
+  <div class="kv"><b>管理密碼</b><span>存在試算表「設定」分頁第 2 列。這一頁是公開網址，所以不放密碼。</span></div>
+  <div class="kv"><b>後台網址</b><span id="adminUrl">部署後填進試算表「設定」分頁的「管理頁網址」</span></div>
+</div>
+
+<h2>第一次部署 <span class="tagl">只做一次，約 5 分鐘</span></h2>
+<div class="box">
+<ol class="steps">
+  <li><b>開啟試算表的程式編輯器</b>
+    打開上面那張試算表 → 上方選單「擴充功能 ▸ Apps Script」。</li>
+  <li><b>貼上主程式</b>
+    把編輯器裡原本的 <code>function myFunction() {}</code> 全部刪掉，貼上下面的「主程式 Code.gs」。</li>
+  <li><b>新增後台頁面檔</b>
+    左側「檔案」旁的 <code>＋</code> → 選「HTML」→ 檔名輸入 <code>admin</code>（系統會自動變成 admin.html）→ 把裡面的內容全部刪掉，貼上下面的「後台頁面 admin.html」。</li>
+  <li><b>存檔並部署</b>
+    按存檔圖示 → 右上角「部署 ▸ 新增部署作業」→ 類型選「網頁應用程式」→
+    <b>執行身分：我</b>、<b>存取權：所有人</b> → 按「部署」→ 第一次會要求授權，按「審查權限」→ 選自己的帳號 →
+    出現「Google 尚未驗證這個應用程式」就按「進階 ▸ 前往…（不安全）」→ 允許。</li>
+  <li><b>複製網址，兩個地方各貼一次</b>
+    部署完成會給一段 <code>https://script.google.com/macros/s/…/exec</code>。<br>
+    ① 貼進 <code>atomy-group.html</code> 第一段程式的 <code>var API = '';</code> 引號中間。<br>
+    ② 在網址後面加上 <code>?page=admin</code>，貼進試算表「設定」分頁的「管理頁網址」，這就是傳給主揪的後台連結。</li>
+  <li><b>測試</b>
+    用手機開後台網址，輸入管理密碼，隨便改一個價格存檔；再開公開頁按「🔄 手動更新」，數字有跟著變就成功了。</li>
+</ol>
+</div>
+
+<div class="box warn">
+<b>⚠️ 改程式之後要重新部署</b><br>
+Apps Script 改完存檔不會自動生效。要按「部署 ▸ 管理部署作業 ▸ 鉛筆圖示 ▸ 版本選『新版本』 ▸ 部署」，網址不會變。
+</div>
+
+<h2>程式碼</h2>
+<div class="box">
+  <h3>主程式 Code.gs</h3>
+  <button class="btn" data-copy="atomy-src/code-gs.txt">📋 複製主程式</button>
+  <button class="btn g" data-show="atomy-src/code-gs.txt">👀 看內容</button>
+  <pre id="p-code" style="display:none"></pre>
+
+  <h3 style="margin-top:22px">後台頁面 admin.html</h3>
+  <button class="btn" data-copy="atomy-src/admin-html.txt">📋 複製後台頁面</button>
+  <button class="btn g" data-show="atomy-src/admin-html.txt">👀 看內容</button>
+  <pre id="p-admin" style="display:none"></pre>
+</div>
+
+<h2>傳給主揪的操作說明</h2>
+<div class="box">
+<p style="margin-top:0">複製下面這段貼給主揪就好，不用另外教。</p>
+<pre id="guide" style="max-height:none;white-space:pre-wrap">給你一個管理網址，以後商品自己改就好 😊
+
+【怎麼進去】
+打開網址 → 輸入密碼 → 勾「記住我 30 天」，下次就不用再輸入。
+建議把網址加到手機桌面，像 App 一樣點開。
+
+【三個分頁】
+🔥 開團中　　群友現在看得到、可以＋1 的
+💬 分享過　　檔期結束但資料留著，之後要開再按「開團」
+🙈 隱藏　　　完全不顯示
+
+【常做的四件事】
+・改價格或內容 → 按「✏️ 編輯」
+・檔期結束 → 按「💬 結束檔期」，不要按刪除，資料留著下次直接開團
+・開新商品 → 最下面「➕ 新增商品」
+・調順序 → 按「↑」「↓」
+
+【寫文案要注意】
+食品和保養品不能寫療效或疾病名稱。
+如果打到不能用的字，畫面會跳紅字提醒你，改成成分、規格或使用方式就好。
+例如「幫助入睡」改成「建議睡前食用」。
+
+改完存檔，公開頁按「🔄 手動更新」就會看到新的。</pre>
+<button class="btn" id="copyGuide" style="margin-top:10px">📋 複製這段說明</button>
+</div>
+
+<h2>要開新的一戶（訂閱制用）</h2>
+<div class="box">
+<ol class="steps">
+  <li><b>複製試算表</b>
+    打開這張試算表 → 「檔案 ▸ 建立副本」→ 改成新客戶的名字。</li>
+  <li><b>清空商品、改設定</b>
+    商品分頁只留標題列；設定分頁改品牌標籤、網頁標題、副標、群組連結、接龍開頭、頁尾署名，密碼換一組新的。</li>
+  <li><b>重跑部署步驟</b>
+    副本的 Apps Script 不會跟著複製，要依上面「第一次部署」再做一次。</li>
+  <li><b>複製公開頁</b>
+    把 <code>atomy-group.html</code> 另存成新檔名，改 <code>var API</code> 和 <code>FALLBACK</code>，放到新的資料夾。</li>
+  <li><b>圖片</b>
+    另開一個圖片資料夾，在設定分頁把「圖片資料夾」改成新路徑。</li>
+</ol>
+<p style="margin-bottom:0">換客戶只要改試算表，程式碼完全不用動——這就是能做訂閱制的原因。</p>
+</div>
+
+<div class="foot">
+揪團接龍系統 v1.0<br>
+芸琪 Angie 製作｜本文件僅供自用，請勿公開分享
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var $ = function(s){ return document.querySelector(s); };
+
+function toast(s){
+  var t = $('#toast');
+  t.textContent = s; t.style.display = 'block';
+  clearTimeout(toast.h);
+  toast.h = setTimeout(function(){ t.style.display = 'none'; }, 2000);
+}
+function copy(text, msg){
+  var fin = function(){ toast(msg || '已複製'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(fin).catch(function(){ legacy(text, fin); });
+  } else { legacy(text, fin); }
+}
+function legacy(text, fin){
+  var a = document.createElement('textarea');
+  a.value = text; a.style.position = 'fixed'; a.style.opacity = '0';
+  document.body.appendChild(a); a.select();
+  try { document.execCommand('copy'); fin(); } catch(e){ toast('複製失敗，請手動選取'); }
+  a.remove();
+}
+
+/* 程式碼：按需載入 */
+var cache = {};
+function load(path, cb){
+  if (cache[path]) return cb(cache[path]);
+  fetch(path).then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }).then(function(t){ cache[path] = t; cb(t); })
+    .catch(function(){ toast('讀不到檔案，請改用 GitHub 開啟'); });
+}
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.onclick = function(){ load(b.dataset.copy, function(t){ copy(t, '程式碼已複製'); }); };
+});
+document.querySelectorAll('[data-show]').forEach(function(b){
+  b.onclick = function(){
+    var id = b.dataset.show.indexOf('code-gs') >= 0 ? '#p-code' : '#p-admin';
+    var el = $(id);
+    if (el.style.display !== 'none') { el.style.display = 'none'; b.textContent = '👀 看內容'; return; }
+    load(b.dataset.show, function(t){
+      el.textContent = t; el.style.display = 'block'; b.textContent = '🙈 收起來';
+    });
+  };
+});
+$('#copyGuide').onclick = function(){ copy($('#guide').textContent, '說明已複製'); };
+$('#reload').onclick = function(){ location.reload(true); };
+</script>
+</body>
+</html>
