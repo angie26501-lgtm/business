@@ -68,7 +68,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .nl{margin:6px 0;padding-left:20px}.nl li{margin:4px 0}.nd summary{cursor:pointer;min-height:32px}.nd[open] summary{margin-bottom:6px}
 .nmt{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}.nmt:last-child{border:0}.nmt input{width:20px;height:20px;margin-top:3px;accent-color:#c9a45c;flex:none}.nmt small{display:block;color:var(--mut)}.nmt a{color:var(--gold)}
 .mx{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.mx b{color:var(--hi)}.mx .k{color:var(--mut);font-size:13px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2 select{width:100%;margin-top:4px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2 label{display:block}.row2 select{width:100%;margin-top:4px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
 .nmout{font-size:20px;color:var(--hi);font-weight:900;margin:10px 0 4px}
 </style></head><body>
 <header>
@@ -149,7 +149,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="chips" id="nmDays"></div><div id="nmDay"></div></div>
 <div class="card"><h3>🌬️ 擴香搭配（依心情選）</h3><div class="chips" id="nmMoods"></div><div id="nmMix"></div><div class="note">數字是滴數，依房間大小和喜好增減。</div></div>
 <div class="card"><h3>🧮 稀釋比例小算盤</h3>
-<div class="row2"><label>植物油 <select id="nmMl"><option>5</option><option selected>10</option><option>15</option><option>30</option></select> ml</label><label>比例 <select id="nmPct"><option value="1">1%（淡・第一次用）</option><option value="2" selected>2%（日常按摩）</option><option value="3">3%</option><option value="5">5%（局部）</option></select></label></div>
+<div class="row2"><label>植物油（ml）<select id="nmMl"><option>5</option><option selected>10</option><option>15</option><option>30</option></select></label><label>比例 <select id="nmPct"><option value="1">1%（淡・第一次用）</option><option value="2" selected>2%（日常按摩）</option><option value="3">3%</option><option value="5">5%（局部）</option></select></label></div>
 <div id="nmOut" class="nmout"></div><div class="note">約 1ml＝20 滴估算；多支精油時，是全部精油加起來的滴數。</div></div>
 <div class="card"><h3>📚 想再多學一點</h3><div class="grid"><a class="btn gh" href="yl-share.html" style="margin:0">🌿 精油分享會</a><a class="btn gh" href="yl-events.html" style="margin:0">📅 活動專區</a></div><a class="btn line" href="https://line.me/R/ti/g/_wPcpU75Jp" target="_blank" rel="noopener">💬 到芳療群組問問題</a></div>
 <div class="note">內容為香氣與生活使用分享，非醫療建議；身體不適請就醫。</div>
@@ -272,7 +272,7 @@ const ANNC=[
 <script>
 (function(){
 const $=q=>document.querySelector(q),E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TODO=[['加入「芳療好生活 芸琪共學圈」群組','活動、分享、問問題都在這','https://line.me/R/ti/g/_wPcpU75Jp'],['私訊芸琪打聲招呼','有問題一對一問，不怕問太基本','https://line.me/ti/p/KbrYxqk7Rq'],['挑 3 支喜歡的味道','從喜歡的開始，最容易養成習慣',''],['看完上面的「精油安全小叮嚀」','先懂安全，用起來更安心',''],['報名一場分享會','實際聞、親手做，認識同好','yl-share.html']];
+const TODO=[['加入「芳療好生活 芸琪共學圈」群組','活動、分享、問問題都在這','https://line.me/R/ti/g/_wPcpU75Jp'],['私訊芸琪打聲招呼','有問題一對一問，不怕問太基本','https://line.me/ti/p/KbrYxqk7Rq'],['挑 3 支喜歡的味道','從喜歡的開始，最容易養成習慣',''],['看完下方的「精油安全小叮嚀」','先懂安全，用起來更安心',''],['報名一場分享會','實際聞、親手做，認識同好','yl-share.html']];
 let st={};try{st=JSON.parse(localStorage.getItem('ylmNewTodo')||'{}')}catch(e){}
 function todo(){$('#nmTodo').innerHTML=TODO.map((t,i)=>`<label class="nmt"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span><b>${i+1}. ${E(t[0])}</b><small>${E(t[1])}${t[2]?` ｜<a href="${t[2]}" target="_blank" rel="noopener">前往 ›</a>`:''}</small></span></label>`).join('');$('#nmCnt').textContent=`已完成 ${TODO.filter((t,i)=>st[i]).length}/5`}
 todo();$('#nmTodo').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;st[i]=e.target.checked;try{localStorage.setItem('ylmNewTodo',JSON.stringify(st))}catch(x){}todo()});
