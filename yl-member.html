@@ -64,6 +64,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .favbox{max-width:520px;margin:10px auto 0;background:#1f1a14;border:1px solid #c9a24b;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.7}
 .favbox b{color:#e8c77a}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}.chips button.on{background:var(--gold2);border-color:var(--gold2);color:#1a140c;font-weight:700}
+.nl{margin:6px 0;padding-left:20px}.nl li{margin:4px 0}.nd summary{cursor:pointer;min-height:32px}.nd[open] summary{margin-bottom:6px}
+.nmt{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}.nmt:last-child{border:0}.nmt input{width:20px;height:20px;margin-top:3px;accent-color:#c9a45c;flex:none}.nmt small{display:block;color:var(--mut)}.nmt a{color:var(--gold)}
+.mx{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.mx b{color:var(--hi)}.mx .k{color:var(--mut);font-size:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2 select{width:100%;margin-top:4px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.nmout{font-size:20px;color:var(--hi);font-weight:900;margin:10px 0 4px}
 </style></head><body>
 <header>
 <span class="tag">🌹 芳療好生活 芸琪共學圈・群組夥伴專區</span>
@@ -81,6 +87,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <button class="tile" data-go="order"><i>📦</i><b>我的美單</b><small>品項、金額、付款、到貨進度</small></button>
 <button class="tile" data-go="shop"><i>🛒</i><b>美單選購</b><small>看價格、選好排接龍格式</small></button>
 <button class="tile" data-go="tw"><i>🧾</i><b>台灣訂單</b><small>查訂單、LR、<span class="mlabel">每月滿額贈</span></small></button>
+<button class="tile" data-go="new" style="grid-column:1/-1;min-height:0"><i>🌱</i><b>新手入門</b><small>安全小叮嚀、30 天跟著用、擴香搭配、稀釋小算盤</small></button>
 <button class="tile" data-go="svc"><i>💁</i><b>夥伴服務</b><small>客服、運送、常見問題</small></button>
 </div>
 <h2>📣 活動公告</h2>
@@ -129,11 +136,33 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </section>
 <div class="foot">芳療好生活 芸琪共學圈・群組夥伴專屬資源，請勿轉貼。<br>本頁非悠樂芳官網，價格與活動以官網為準。</div>
 </main>
+<section class="sec" id="s-new">
+<h2>🌱 新手入門</h2>
+<div class="note" style="margin:-4px 0 10px">剛開始用精油？照這個順序來就不會亂，不用一次全學會 🌿</div>
+<div class="card" id="nmJoin" hidden><h3>🤝 還不是會員？先認識一下</h3>
+<ul class="nl"><li>成為悠樂芳會員後，可以用<b>會員價</b>購買台灣產品</li><li>每月訂單累積 PV，可參加<b>當月滿額贈</b></li><li>設定 LR 忠誠訂單，還能累積點數兌換產品</li></ul>
+<div class="note">入會方式、適合妳的方案，私訊芸琪一對一說明，不用自己研究 😊</div>
+<a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪了解入會</a></div>
+<div class="card"><h3>✅ 新手先做這 5 件事 <small id="nmCnt" style="color:var(--mut);font-weight:400"></small></h3>
+<div id="nmTodo"></div><div class="note">勾選會記在這支手機上。</div></div>
+<details class="card nd"><summary><b>🛡️ 精油安全小叮嚀</b>（點開看）</summary>
+<ol class="nl"><li><b>先看標籤</b>：每款精油用法不同，以產品標籤為準。</li><li><b>避開敏感部位</b>：不要碰到眼睛、耳道和黏膜。</li><li><b>先小面積試用</b>：塗在手臂內側或頸部側邊，觀察一下。</li><li><b>不舒服就停</b>：皮膚有不適感就停用，用 V-6 或植物油擦拭稀釋，不要用清水沖。</li><li><b>從淡比例開始</b>：第一次用、懷孕或哺乳期間，先從 1～3% 淡比例開始；正在服藥或接受治療，使用前先問醫師。</li><li><b>柑橘類晚上用</b>：檸檬、甘橙等塗抹後對陽光比較敏感，塗在皮膚上建議晚上用。</li></ol></details>
+<div class="card"><h3>📅 30 天跟著一起用</h3><div class="note">第一週先用單方，再慢慢進到複方。每天一點點，就會越來越會用。</div>
+<div class="chips" id="nmDays"></div><div id="nmDay"></div></div>
+<div class="card"><h3>🌬️ 擴香搭配（依心情選）</h3><div class="chips" id="nmMoods"></div><div id="nmMix"></div><div class="note">數字是滴數，依房間大小和喜好增減。</div></div>
+<div class="card"><h3>🧮 稀釋比例小算盤</h3>
+<div class="row2"><label>植物油 <select id="nmMl"><option>5</option><option selected>10</option><option>15</option><option>30</option></select> ml</label><label>比例 <select id="nmPct"><option value="1">1%（淡・第一次用）</option><option value="2" selected>2%（日常按摩）</option><option value="3">3%</option><option value="5">5%（局部）</option></select></label></div>
+<div id="nmOut" class="nmout"></div><div class="note">約 1ml＝20 滴估算；多支精油時，是全部精油加起來的滴數。</div></div>
+<div class="card"><h3>📚 想再多學一點</h3><div class="grid"><a class="btn gh" href="yl-share.html" style="margin:0">🌿 精油分享會</a><a class="btn gh" href="yl-events.html" style="margin:0">📅 活動專區</a></div><a class="btn line" href="https://line.me/R/ti/g/_wPcpU75Jp" target="_blank" rel="noopener">💬 到芳療群組問問題</a></div>
+<div class="note">內容為香氣與生活使用分享，非醫療建議；身體不適請就醫。</div>
+</section>
+
 <nav id="tabs">
 <button data-go="home" class="on"><i>🏠</i>首頁</button>
 <button data-go="order"><i>📦</i>我的美單</button>
 <button data-go="shop"><i>🛒</i>美單選購</button>
 <button data-go="tw"><i>🧾</i>台灣訂單</button>
+<button data-go="new"><i>🌱</i>新手入門</button>
 <button data-go="svc"><i>💁</i>夥伴服務</button>
 </nav>
 <div id="toast"></div>
@@ -167,7 +196,7 @@ function orderText(d){const tot=d.items.reduce((s,i)=>s+i[2]*i[3],0);return `${d
 function pvf(v){return (Math.round(v*100)/100).toFixed(2).replace(/\.?0+$/,'')}
 function show(d){
  me=d;const tot=d.items.reduce((s,i)=>s+i[2]*i[3],0),lucky=d.pv>=125;
- $('#who').innerHTML=`👋 <b>${esc(d.call||d.name)}</b>，歡迎回來！${d.ylid?`<div style="margin-top:4px"><span class="pill" style="display:inline-block;border:1px solid #c9a24b;border-radius:999px;padding:2px 12px;color:#e8c77a">🌿 YL 有效會員｜會員編號 <b style="letter-spacing:.5px">${esc(d.ylid)}</b></span></div>`:''}<div class="note">資料更新：${esc(d.updated)}</div>`;
+ $('#who').innerHTML=`👋 <b>${esc(d.call||d.name)}</b>，歡迎回來！${d.ylid?`<div style="margin-top:4px"><span class="pill" style="display:inline-block;border:1px solid #c9a24b;border-radius:999px;padding:2px 12px;color:#e8c77a">🌿 YL 有效會員｜會員編號 <b style="letter-spacing:.5px">${esc(d.ylid)}</b></span></div>`:''}<div class="note">資料更新：${esc(d.updated)}</div>`;setTimeout(()=>window.ylmNewMember&&window.ylmNewMember(!!d.ylid),0);
  const svd=d.items.reduce((s,i)=>s+(i[4]>i[3]?(i[4]-i[3])*i[2]:0),0),org=d.items.reduce((s,i)=>s+(i[4]>i[3]?i[4]:i[3])*i[2],0);
  const rows=d.items.map(i=>`<tr><td><span class="wave">${esc(i[0])}</span>${esc(i[1])} ×${i[2]}${i[5]?`<div style="font-size:13px;color:var(--mut)">PV ${pvf(i[5])}${i[2]>1?` ×${i[2]} ＝ ${pvf(i[5]*i[2])}`:''}</div>`:''}</td><td class="n">${i[4]>i[3]?`<s style="color:var(--mut);font-size:13px">$${fmt(i[2]*i[4])}</s><br>`:''}$${fmt(i[2]*i[3])}${i[4]>i[3]?`<br><span style="display:inline-block;background:#8e1f2b;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700">省 $${fmt(i[2]*(i[4]-i[3]))}</span>`:''}</td></tr>`).join('');
  const st=d.stages.map((s,i)=>`<div class="st${i<d.stage?' done':''}${i===d.stage?' cur':''}">${i+1}. ${esc(s)}</div>`).join('');
@@ -200,7 +229,7 @@ $('#logout').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}me=null;ren
 (async()=>{
  const u=new URL(location.href),qc=u.searchParams.get('r');let code=qc||loadCode();
  if(qc){try{u.searchParams.delete('r');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
- const h=(location.hash||'').slice(1);if(['order','shop','tw','svc','home'].includes(h))go(h);
+ const h=(location.hash||'').slice(1);if(['order','shop','tw','svc','home','new'].includes(h))go(h);
  if(!code){renderLogin();return}
  try{const d=await unlock(code);if(d){saveCode(code.trim().toLowerCase());show(d);if(qc)go('order')}else{renderLogin('這個連結已失效，請私訊芸琪')}}catch(e){renderLogin('讀取失敗，請稍後再試')}
 })();
@@ -239,4 +268,27 @@ const ANNC=[
 })();
 </script>
 <script src="yl-zoom.js" defer></script>
+
+<script>
+(function(){
+const $=q=>document.querySelector(q),E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TODO=[['加入「芳療好生活 芸琪共學圈」群組','活動、分享、問問題都在這','https://line.me/R/ti/g/_wPcpU75Jp'],['私訊芸琪打聲招呼','有問題一對一問，不怕問太基本','https://line.me/ti/p/KbrYxqk7Rq'],['挑 3 支喜歡的味道','從喜歡的開始，最容易養成習慣',''],['看完上面的「精油安全小叮嚀」','先懂安全，用起來更安心',''],['報名一場分享會','實際聞、親手做，認識同好','yl-share.html']];
+let st={};try{st=JSON.parse(localStorage.getItem('ylmNewTodo')||'{}')}catch(e){}
+function todo(){$('#nmTodo').innerHTML=TODO.map((t,i)=>`<label class="nmt"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span><b>${i+1}. ${E(t[0])}</b><small>${E(t[1])}${t[2]?` ｜<a href="${t[2]}" target="_blank" rel="noopener">前往 ›</a>`:''}</small></span></label>`).join('');$('#nmCnt').textContent=`已完成 ${TODO.filter((t,i)=>st[i]).length}/5`}
+todo();$('#nmTodo').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;st[i]=e.target.checked;try{localStorage.setItem('ylmNewTodo',JSON.stringify(st))}catch(x){}todo()});
+const DAYS=[['第 1–3 天','放鬆、提振心情',`<b>擴香</b>（擴香機加水，5–8 滴）：任選一種，一天 2–3 次<div class="mx">🌙 想放鬆：<b>薰衣草</b>｜☀️ 想提振精神：<b>檸檬</b> 或 <b>薄荷</b>｜🧘 想靜下心：<b>乳香</b>｜🍃 想要清新感：<b>樂C</b>｜🏠 空間清新：<b>淨化</b></div><b>足部按摩</b>（V-6 稀釋約 2%）：薰衣草、薄荷或乳香<div class="note">2% 怎麼調：10ml V-6 加 4 滴；5ml 加 2 滴。手法：輕拉腳趾 → 拇指從前腳掌按到足弓、腳跟。</div><div class="note">💡 忙完一天：薰衣草按摩腳＋睡前擴香；早上：擴香檸檬，出門前薄荷按摩腳。</div>`],
+['第 4–7 天','用嗅吸感受香氣',`兩種方式任選一種：<div class="mx"><b>手掌嗅吸</b>：掌心滴 1–2 滴，雙手搓熱後靠近口鼻深呼吸。推薦 <b>薄荷</b>（清涼感）、<b>勇氣</b>（給自己打氣）</div><div class="mx"><b>蒸氣嗅吸</b>：熱水（不是滾水）加 2 滴，感受溫暖香氣。推薦 <b>薰衣草</b>、<b>檸檬</b>、<b>乳香</b></div><div class="note">💡 勇氣顏色較深，等皮膚吸收後再碰衣物床單。</div>`],
+['第 8–14 天','複方擴香＋身體按摩',`<b>複方擴香</b>（每天試一種）<div class="mx">薰衣草 3＋淨化 3｜樂C 3＋淨化 3｜淨化 3＋盜賊 3｜盜賊 4＋檸檬 2｜乳香 3＋薰衣草 3</div><b>身體按摩</b>（V-6 稀釋 3–5%，先混勻再塗）<div class="mx">足部：薰衣草，或 檸檬 2：薄荷 1<br>腹部：悠暢，順時針輕輕按摩<br>運動後：勇氣 2：薄荷 1，塗頸後或肩頸<br>頸後與胸前：樂C，享受清新感</div><div class="note">3–5% 怎麼調：10ml V-6 加 6～10 滴（全部精油加起來）。檸檬塗抹後建議晚上用。</div>`],
+['第 15–21 天','自己做保養小物',`一天試 1–2 種：<div class="mx"><b>臉部按摩油</b>（5ml 滾珠瓶）：薰衣草 1＋乳香 1＋V-6 約 1.5ml</div><div class="mx"><b>保濕面膜</b>：薰衣草 1＋乳香 2＋蜂蜜 10 克，敷 10–15 分鐘後溫水洗淨</div><div class="mx"><b>香氛噴霧</b>：薰衣草 1＋蒸餾水 10ml，距離臉 30 公分噴，用前搖勻</div><div class="mx"><b>唇部磨砂</b>：薰衣草 1＋V-6 10 滴＋細紅糖少許，輕輕按摩後擦掉</div><div class="note">💡 自製品少量做、盡快用完；第一次用先在手臂內側試。</div>`],
+['第 22–31 天','融入每天的生活',`<div class="mx">🌅 早上：擴香檸檬＋薄荷，開啟一天<br>💼 工作時：手掌嗅吸乳香或薄荷，轉換心情<br>🧽 打掃：盜賊稀釋後加入清潔用水，居家清新<br>🛁 晚上：薰衣草擴香＋足部按摩，好好放鬆</div>挑出 3 個最喜歡的用法，變成自己的每日小儀式 ✨<div class="note">用完一輪，想挑下一瓶或設定每月訂單，私訊芸琪幫妳搭配。</div>`]];
+let di=0;function days(){$('#nmDays').innerHTML=DAYS.map((d,i)=>`<button type="button" data-d="${i}" class="${i===di?'on':''}">${d[0]}</button>`).join('');$('#nmDay').innerHTML=`<h3 style="margin:4px 0 6px;color:var(--hi)">${DAYS[di][1]}</h3>${DAYS[di][2]}`}
+days();$('#nmDays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;di=+b.dataset.d;days()});
+const MO={'提神專注':[['清醒開工','薄荷 4＋檸檬 4'],['自信出門','勇氣 3＋乳香 3'],['專心時光','乳香 3＋薄荷 3＋檸檬 3']],'放鬆時光':[['經典人人愛','薰衣草 3＋薄荷 3'],['甜甜入夢','薰衣草 4＋勇氣 4'],['平靜沉澱','乳香 4＋薰衣草 4']],'清新空間':[['飯後廚房','淨化 3＋檸檬 3'],['房間換氣','樂C 3＋淨化 3'],['居家清新','盜賊 4＋檸檬 4'],['清爽空氣','檸檬 3＋淨化 2']]};
+let mk='提神專注';function moods(){$('#nmMoods').innerHTML=Object.keys(MO).map(k=>`<button type="button" data-m="${k}" class="${k===mk?'on':''}">${k}</button>`).join('');$('#nmMix').innerHTML=MO[mk].map(m=>`<div class="mx"><span class="k">${m[0]}</span><br><b>${m[1]}</b></div>`).join('')}
+moods();$('#nmMoods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mk=b.dataset.m;moods()});
+function calc(){const ml=+$('#nmMl').value,p=+$('#nmPct').value,dr=Math.max(1,Math.round(ml*20*p/100));$('#nmOut').textContent=`${ml}ml 植物油 ＋ 精油約 ${dr} 滴`}
+$('#nmMl').onchange=$('#nmPct').onchange=calc;calc();
+window.ylmNewMember=function(isMember){const j=$('#nmJoin');if(j)j.hidden=!!isMember};
+})();
+</script>
 </body></html>
