@@ -118,7 +118,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <!-- 台灣訂單 -->
 <section class="sec" id="s-tw">
 <h2>🧾 台灣訂單</h2>
-<div class="card"><h3>查我的台灣訂單</h3><ol class="steps"><li>按下方按鈕登入悠樂芳官網（有悠樂芳會員帳號的夥伴，用會員編號＋密碼；還不是會員可私訊芸琪幫忙）</li><li>進入「虛擬辦公室」→「訂單記錄」，就看得到每筆訂單狀態與物流</li><li>LR 忠誠訂單在「我的 LR 訂單」修改品項或出貨日</li></ol><a class="btn" href="https://www.youngliving.com/vo/?openExternalBrowser=1#/login" target="_blank" rel="noopener">登入悠樂芳官網 ➜</a><div class="note">忘記密碼或找不到訂單，私訊芸琪幫妳查。</div></div>
+<div class="card nm-only" hidden style="border-color:#c9a45c"><h3>📝 還不是會員？加入時記得填推薦人</h3>推薦人會員編號：<b style="font-size:20px;color:var(--hi);letter-spacing:1px">31388761</b><br>推薦人姓名：<b style="font-size:18px;color:var(--hi)">陳芸琪</b><button class="btn gh" type="button" data-cpref style="margin-top:8px">📋 複製推薦人資料</button><div class="note">填了推薦人，之後訂單、活動、滿額贈芸琪才能幫妳追蹤。不確定怎麼填，私訊芸琪陪妳一起完成。</div></div><div class="card"><h3>查我的台灣訂單</h3><ol class="steps"><li>按下方按鈕登入悠樂芳官網（有悠樂芳會員帳號的夥伴，用會員編號＋密碼；還不是會員可私訊芸琪幫忙）</li><li>進入「虛擬辦公室」→「訂單記錄」，就看得到每筆訂單狀態與物流</li><li>LR 忠誠訂單在「我的 LR 訂單」修改品項或出貨日</li></ol><a class="btn" href="https://www.youngliving.com/vo/?openExternalBrowser=1#/login" target="_blank" rel="noopener">登入悠樂芳官網 ➜</a><div class="note">忘記密碼或找不到訂單，私訊芸琪幫妳查。</div></div>
 <div id="mgiftTw"></div>
 <div class="card"><h3>🛍️ 想下台灣單？</h3>不會操作或想請芸琪幫忙下單、湊滿額贈，直接私訊。<a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪幫我下單</a></div>
 </section>
@@ -139,7 +139,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="note" style="margin:-4px 0 10px">剛開始用精油？照這個順序來就不會亂，不用一次全學會 🌿</div>
 <div class="card" id="nmJoin" hidden><h3>🤝 還不是會員？先認識一下</h3>
 <ul class="nl"><li>成為悠樂芳會員後，可以用<b>會員價</b>購買台灣產品</li><li>每月訂單累積 PV，可參加<b>當月滿額贈</b></li><li>設定 LR 忠誠訂單，還能累積點數兌換產品</li></ul>
-<div class="note">入會方式、適合妳的方案，私訊芸琪一對一說明，不用自己研究 😊</div>
+<div class="mx">📝 加入時推薦人請填：<b>31388761 陳芸琪</b> <button class="btn gh" type="button" data-cpref style="margin:6px 0 0;min-height:36px;padding:6px 12px">📋 複製</button></div><div class="note">入會方式、適合妳的方案，私訊芸琪一對一說明，不用自己研究 😊</div>
 <a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 私訊芸琪了解入會</a></div>
 <div class="card"><h3>✅ 新手先做這 5 件事 <small id="nmCnt" style="color:var(--mut);font-weight:400"></small></h3>
 <div id="nmTodo"></div><div class="note">勾選會記在這支手機上。</div></div>
@@ -288,7 +288,8 @@ let mk='提神專注';function moods(){$('#nmMoods').innerHTML=Object.keys(MO).m
 moods();$('#nmMoods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mk=b.dataset.m;moods()});
 function calc(){const ml=+$('#nmMl').value,p=+$('#nmPct').value,dr=Math.max(1,Math.round(ml*20*p/100));$('#nmOut').textContent=`${ml}ml 植物油 ＋ 精油約 ${dr} 滴`}
 $('#nmMl').onchange=$('#nmPct').onchange=calc;calc();
-window.ylmNewMember=function(isMember){const j=$('#nmJoin');if(j)j.hidden=!!isMember};
+window.ylmNewMember=function(isMember){const j=$('#nmJoin');if(j)j.hidden=!!isMember;document.querySelectorAll('.nm-only').forEach(x=>x.hidden=!!isMember)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpref]');if(!b)return;const t='推薦人會員編號：31388761\n推薦人姓名：陳芸琪';const ok=()=>{const o=b.textContent;b.textContent='✔ 已複製';setTimeout(()=>b.textContent=o,1500)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>prompt('請長按複製',t));else prompt('請長按複製',t)});
 })();
 </script>
 </body></html>
