@@ -26,7 +26,8 @@ ul.pt{margin:6px 0 0;padding-left:20px;font-size:14px;color:#e3d6bd}ul.pt li{mar
 .a1{background:linear-gradient(90deg,#c9a45c,#ffd98a);color:#141210}.a2{background:#06c755;color:#fff}.a3{background:none;border:1px solid var(--gold2)!important;color:var(--gold)}
 .empty{color:var(--mut);text-align:center;padding:30px 0}
 .foot{color:var(--mut);font-size:12px;text-align:center;margin-top:18px;line-height:1.8}
-#fhome{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:var(--gold2);color:#141210;font-weight:900;border-radius:999px;padding:10px 14px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.endnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px}.endnav a,.endnav button{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid var(--gold2);background:transparent;color:var(--gold2);font:inherit;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;text-align:center;padding:4px}@media(max-width:520px){.endnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#fhome{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;background:var(--gold2);color:#141210;font-weight:900;border-radius:999px;padding:10px 14px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 </style></head><body>
 <header>
@@ -39,9 +40,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:
 <script>(function(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};document.getElementById('rft').textContent='畫面更新於 '+(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());document.getElementById('rfb').onclick=function(){this.textContent='更新中…';var u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString())}})();</script>
 <div class="tabs" role="tablist"><button type="button" data-f="now" class="on">🔥 進行中</button><button type="button" data-f="soon">⏳ 即將開始</button><button type="button" data-f="all">📋 全部</button></div>
 <div id="list"></div>
+<div class="endnav"><button type="button" onclick="if(history.length>1&&document.referrer)history.back();else location.href='yl-member.html'">⬅ 回上頁</button><a href="yl-member.html">🌹 共學圈百寶箱</a><a href="yl-blackfriday.html">🏠 回主頁</a><button type="button" onclick="scrollTo({top:0,behavior:'smooth'})">⬆ 回頂端</button></div>
 <div class="foot">活動內容以悠樂芳官網或主辦單位公告為準。<br>想參加、想備品、不知道怎麼報名，都可以私訊芸琪 🌹</div>
 </main>
-<a id="fhome" href="yl-blackfriday.html">🏠 主頁</a>
+<a id="fhome" href="#" onclick="event.preventDefault();if(history.length>1&&document.referrer)history.back();else location.href='yl-blackfriday.html'">⬅ 回上頁</a>
 <script src="yl-tw-monthly.js"></script>
 <script>
 /* 活動資料：每個活動一筆，start～end 自動判斷進行中／即將開始／已結束 */
