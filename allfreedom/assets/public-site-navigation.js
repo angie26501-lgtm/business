@@ -85,7 +85,7 @@
 
   const sectionItems = {
     '宜蘭長照': [
-      ['申請第一步', '/ilan-care-how-to-apply.html'], ['服務怎麼選', '/ilan-care-which-service.html'], ['長照家庭準備檢測', '/care-readiness-check.html'], ['費用與分工', '/ilan-care-cost-gap.html'], ['陪媽媽走過的日子', '/care-story-library.html']
+      ['申請第一步', '/ilan-care-how-to-apply.html'], ['服務怎麼選', '/ilan-care-which-service.html'], ['長照家庭準備檢測', '/care-readiness-check.html'], ['費用與分工', '/ilan-care-cost-gap.html']
     ],
     '退休規劃': [
       ['50＋退休準備', '/lifecycle-retirement.html'], ['退休資產與現金流', '/retirement-asset-structure.html'], ['退休缺口試算', '/retirement-calculator-fuyun.html'], ['退休後的生活', '/lifecycle-retirement-life.html']
