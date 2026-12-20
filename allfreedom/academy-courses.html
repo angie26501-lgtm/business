@@ -1253,7 +1253,7 @@ function metaRowLink(val, url, iconColor){
 }
 
 
-function absoluteCourseUrl(url){try{return new URL(url || location.pathname, location.origin).href}catch(e){return location.href}}
+function absoluteCourseUrl(url){try{return new URL(url || location.pathname, location.href).href}catch(e){return location.href}}
 function shareLinks(url){var u=encodeURIComponent(absoluteCourseUrl(url));return {line:'https://social-plugins.line.me/lineit/share?url='+u,fb:'https://www.facebook.com/sharer/sharer.php?u='+u};}
 function courseShareHtml(title,url,extraClass){var links=shareLinks(url);var safeUrl=escAttr(absoluteCourseUrl(url));return '<div class="share-menu '+(extraClass||'')+'"><span class="share-label">分享活動</span><a class="share-btn share-line" href="'+links.line+'">LINE</a><a class="share-btn share-fb" href="'+links.fb+'">FB</a><button class="share-btn share-copy" type="button" data-share-copy="'+safeUrl+'">複製連結</button></div>';}
 async function copyShareLink(url,btn){try{await navigator.clipboard.writeText(url);if(btn){var old=btn.textContent;btn.textContent='已複製';setTimeout(function(){btn.textContent=old;},1600);}}catch(e){prompt('請複製活動連結',url)}}
