@@ -91,7 +91,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <h1>芳療好生活 芸琪共學圈百寶箱</h1>
 <div class="sub">悠樂芳 YL 美單・台灣訂單查詢｜群組夥伴專區</div>
 <div id="who">讀取中…</div>
-<div class="hbar"><button type="button" id="favBtn">⭐ 加到我的最愛</button><button type="button" id="refBtn">🔄 手動更新</button><button type="button" id="outBtn" onclick="var b=document.getElementById('logout');if(b)b.click();window.scrollTo(0,0)">🚪 登出／換人</button></div>
+<div class="hbar"><button type="button" onclick="window.open('https://line.me/ti/p/KbrYxqk7Rq','_blank')" style="background:#06c755;color:#fff;border-color:#06c755">💬 有問題私訊芸琪</button><button type="button" onclick="window.open('https://reurl.cc/ny0Lo1','_blank')">🌐 認識芸琪</button><button type="button" id="favBtn">⭐ 加到我的最愛</button><button type="button" id="refBtn">🔄 手動更新</button><button type="button" id="outBtn" onclick="var b=document.getElementById('logout');if(b)b.click();window.scrollTo(0,0)">🚪 登出／換人</button></div>
 <div id="favBox" class="favbox" hidden></div>
 </header>
 <main>
@@ -188,8 +188,13 @@ const KEY='ylm_code',DAYS=30;let me=null;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
-function saveCode(c){try{localStorage.setItem(KEY,JSON.stringify({c,exp:Date.now()+DAYS*864e5}))}catch(e){}}
-function loadCode(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.exp>Date.now())return o.c}catch(e){}return null}
+function saveCode(c,rem,mode){mode=mode||'member';try{if(rem!==false){localStorage.setItem(KEY,JSON.stringify({c,exp:Date.now()+DAYS*864e5,mode}));sessionStorage.removeItem(KEY)}else{localStorage.removeItem(KEY);sessionStorage.setItem(KEY,JSON.stringify({c,mode}))}}catch(e){}swBtn()}
+function codeInfo(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.exp>Date.now())return o;const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s)return s}catch(e){}return null}
+function loadCode(){const o=codeInfo();return o?o.c:null}
+function clearCode(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}swBtn()}
+function swBtn(){let b=document.getElementById('swCode');const o=codeInfo();if(!o){if(b)b.remove();return}if(!b){b=document.createElement('button');b.id='swCode';b.type='button';b.style.cssText='position:fixed;top:8px;right:8px;z-index:60;background:#141210ee;color:#e8c77a;border:1px solid #c9a24b;border-radius:12px;padding:6px 10px;font:700 13px inherit;cursor:pointer;line-height:1.35;text-align:right;max-width:58vw';b.onclick=()=>{clearCode();me=null;renderLogin();go('order');window.scrollTo(0,0);toast('已清除通行碼，可換人或換碼')};document.body.appendChild(b)}const m=o.mode==='admin'?'管理者':'夥伴通行碼',e=o.exp?new Date(o.exp):null;b.innerHTML=`🔄 切換通行碼<br><small style="font-weight:400;color:#cbbd9f">${m}｜${e?'記住至 '+(e.getMonth()+1)+'/'+e.getDate():'僅本次開啟'}</small>`}
+async function adminUnlock(pw){const a=await fetch('yl-admin-data.json?t='+Date.now()).then(r=>r.json());const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(a.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},key,b64(a.ct));return JSON.parse(new TextDecoder().decode(pt))}
+function adminPick(a){me=null;$('#who').innerHTML='🛠 <b>管理者模式</b>｜選一位夥伴，預覽她看到的頁面<div class="note" style="margin-top:4px">資料更新：'+esc(a.updated)+'</div>';$('#ord').innerHTML=`<div class="card"><h3>🛠 選擇要預覽的夥伴</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${a.people.map((p,i)=>`<button type="button" class="btn gh" data-adm="${i}" style="width:auto;margin:0;padding:8px 14px;min-height:40px">${esc(p.name)}</button>`).join('')}</div><div class="note" style="margin-top:8px">按頁面右上「🔄 切換通行碼」可登出管理者。</div></div>`;$('#ord').onclick=e=>{const b=e.target.closest('[data-adm]');if(!b)return;const p=a.people[+b.dataset.adm],g=(a.group||{})[p.name]||{};$('#ord').onclick=null;show(Object.assign({},p,{ylid:(g&&g.id)||'',pay:a.pay,stages:a.stages,orders:a.orders,updated:a.updated}));$('#who').insertAdjacentHTML('afterbegin','<div style="color:#e8c77a;font-size:13px;margin-bottom:4px">🛠 管理者預覽中</div>');window.scrollTo(0,0)};go('order')}
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function sha(s){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))}
 const hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -202,9 +207,10 @@ async function unlock(code){
  return JSON.parse(new TextDecoder().decode(pt));
 }
 function renderLogin(msg){
- $('#who').innerHTML='👋 歡迎回來！請用芸琪私訊給妳的<b style="font-size:16px">專屬連結</b>打開，就會看到妳的訂單<a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener" style="margin-top:8px">💬 沒收到連結？點我私訊芸琪</a>';
- $('#ord').innerHTML=`<div class="card"><h3>🔒 輸入專屬代碼</h3>${msg?`<div style="color:#ff9b9b">${esc(msg)}</div>`:''}<div class="note">點芸琪私訊給妳的連結最方便；或輸入連結最後面 8 碼代碼。</div><div style="display:flex;gap:6px"><input id="codeIn" type="password" maxlength="12" autocomplete="off" placeholder="例如 ab12cd34" style="flex:1"><button type="button" class="btn gh" style="width:auto;flex:none" onclick="var i=document.getElementById(\'codeIn\'),s=i.type===\'password\';i.type=s?\'text\':\'password\';this.textContent=s?\'🙈 隱藏\':\'👁 顯示\'">👁 顯示</button></div><button class="btn" id="codeGo" type="button">查詢我的訂單</button><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 沒收到連結？私訊芸琪</a></div>`;
- $('#codeGo').onclick=async()=>{const c=$('#codeIn').value;try{const d=await unlock(c);if(d){saveCode(c.trim().toLowerCase());show(d)}else renderLogin('找不到這組代碼，請再確認一次')}catch(e){renderLogin('讀取失敗，請稍後再試')}};
+ $('#who').innerHTML='👋 歡迎回來！請輸入芸琪私訊給妳的<b style="font-size:16px">通行碼</b>，或點專屬連結開啟<button type="button" class="btn" style="margin-top:8px" onclick="var t=document.querySelector(\'#tabs [data-go=order]\');if(t)t.click();setTimeout(()=>{const i=document.getElementById(\'codeIn\');if(i)i.focus()},50)">🔒 輸入通行碼</button><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener" style="margin-top:8px">💬 沒收到通行碼？點我私訊芸琪</a>';
+ $('#ord').innerHTML=`<div class="card"><h3>🔒 輸入通行碼</h3>${msg?`<div style="color:#ff9b9b">${esc(msg)}</div>`:''}<div class="note">請輸入芸琪私訊給妳的通行碼（點專屬連結會自動開啟）。管理者請輸入管理者通行碼。</div><div style="display:flex;gap:6px;margin-top:6px"><input id="codeIn" type="password" maxlength="20" autocomplete="off" placeholder="輸入通行碼" style="flex:1"><button type="button" class="btn gh" style="width:auto;flex:none;margin-top:0" onclick="var i=document.getElementById('codeIn'),s=i.type==='password';i.type=s?'text':'password';this.textContent=s?'🙈 隱藏':'👁 顯示'">👁 顯示</button></div><label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;cursor:pointer"><input type="checkbox" id="remIn" style="width:20px;height:20px;margin:0"> 記住 30 天 <small style="color:var(--mut)">（共用電腦請勿勾選）</small></label><button class="btn" id="codeGo" type="button">開啟我的頁面</button><div class="note" style="margin-top:8px">開啟後可用頁面下方選單切換：首頁／我的美單／美單選購／台灣訂單／新手入門／夥伴服務。</div><a class="btn line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 沒收到通行碼？私訊芸琪</a></div>`;
+ setTimeout(()=>{const i=$('#codeIn');if(i)i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#codeGo').click()})},0);
+ $('#codeGo').onclick=async()=>{const raw=$('#codeIn').value.trim(),rem=$('#remIn').checked;if(!raw){renderLogin('請輸入通行碼');return}try{const c=raw.toLowerCase();const d=await unlock(c);if(d){saveCode(c,rem,'member');show(d);return}let a=null;try{a=await adminUnlock(raw)}catch(_){}if(a){saveCode(raw,rem,'admin');adminPick(a)}else renderLogin('找不到這組通行碼，請再確認一次')}catch(e){renderLogin('讀取失敗，請稍後再試')}};
 }
 function orderText(d){const tot=d.items.reduce((s,i)=>s+i[2]*i[3],0);return `${d.name}的美單訂單核對\n`+d.items.map(i=>`・${i[1]} X${i[2]}　$${fmt(i[2]*i[3])}`).join('\n')+`\n合計 $${fmt(tot)}\n（${d.paid?'已付款':'尚未付款'}）`}
 function pvf(v){return (Math.round(v*100)/100).toFixed(2).replace(/\.?0+$/,'')}
@@ -239,13 +245,14 @@ $('#refBtn').onclick=async()=>{const btn=$('#refBtn'),c=loadCode();if(!c){locati
  btn.disabled=true;btn.textContent='⏳ 更新中…';
  try{const d=await unlock(c);if(d){show(d);toast('已更新到最新資料 ✔')}else renderLogin('這個連結已失效，請私訊芸琪')}catch(e){toast('更新失敗，請稍後再試')}
  btn.disabled=false;btn.textContent='🔄 手動更新';};
-$('#logout').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}me=null;renderLogin();toast('已登出這台裝置')};
+$('#logout').onclick=()=>{clearCode();me=null;renderLogin();go('order');toast('已登出這台裝置')};
 (async()=>{
  const u=new URL(location.href),qc=u.searchParams.get('r');let code=qc||loadCode();
  if(qc){try{u.searchParams.delete('r');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
  const h=(location.hash||'').slice(1);if(['order','shop','tw','svc','home','new'].includes(h))go(h);
  if(!code){renderLogin();return}
- try{const d=await unlock(code);if(d){saveCode(code.trim().toLowerCase());show(d);if(qc)go('order')}else{renderLogin('這個連結已失效，請私訊芸琪')}}catch(e){renderLogin('讀取失敗，請稍後再試')}
+ if(!qc){const ci=codeInfo();if(ci&&ci.mode==='admin'){try{const ad=await adminUnlock(ci.c);swBtn();adminPick(ad);return}catch(e){clearCode();renderLogin('管理者通行碼已更新，請重新輸入');return}}}
+ try{const d=await unlock(code);if(d){if(qc)saveCode(code.trim().toLowerCase(),true,'member');else swBtn();show(d);if(qc)go('order')}else{clearCode();renderLogin('這個通行碼或連結已失效，請私訊芸琪')}}catch(e){renderLogin('讀取失敗，請稍後再試')}
 })();
 })();
 
