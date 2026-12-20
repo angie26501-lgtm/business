@@ -100,7 +100,7 @@
       ['財務議題導航', '/financial-needs-check.html'], ['人生財務藍圖', '/financial-blueprint-quiz.html'], ['資產健診', '/asset-checkup.html'], ['漏財體質快篩', '/asset-checkup-lite.html']
     ],
     '認識財顧芸': [
-      ['完整經歷與故事', '/about-angie-profile.html'], ['收費財顧的價值', '/fee-based-financial-advisor-value.html'], ['報告書範例', '/financial-plan-report-sample.html'], ['預約聊聊', '/consultation.html#booking']
+      ['完整經歷與故事', '/about-angie-profile.html'], ['收費財顧的價值', '/fee-based-financial-advisor-value.html'], ['預約聊聊', '/consultation.html#booking']
     ]
   };
   const header = document.createElement('header');
