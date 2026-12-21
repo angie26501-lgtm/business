@@ -215,7 +215,7 @@ footer{text-align:center;color:#a99c80;font-size:12px;padding:24px 0 36px;letter
       <ul><li>清晨熱氣球體驗（自費選配）</li><li>帝王谷</li><li>哈布神殿</li><li>卡納克神殿・盧克索神廟</li><li>遊輪上過夜</li></ul></details>
 
     <details class="day c-desert"><summary><div class="dn">Day 10<small>12/05 六</small></div><div class="dt"><h4>盧克索 → 開羅 → 沙漠</h4><span>搭機返開羅・專車進沙漠</span></div><div class="arrow">▶</div></summary>
-      <ul><li>搭國內班機返回開羅</li><li>專車前往黑白沙漠</li><li>住宿：沙漠特色酒店</li></ul></details>
+      <ul><li>搭國內班機返回開羅</li><li>專車前往黑白沙漠，看黑沙漠日落</li><li>住宿：沙漠特色酒店</li></ul></details>
 
     <details class="day c-desert"><summary><div class="dn">Day 11<small>12/06 日</small></div><div class="dt"><h4>黑白沙漠</h4><span>Jeep 探險・沙漠露營觀星</span></div><div class="arrow">▶</div></summary>
       <ul><li>沙漠酒店看日出、吃早餐</li><li>搭乘 Jeep 穿梭黑沙漠、白沙漠</li><li>風蝕白色岩石、天然水晶岩</li><li>夜宿撒哈拉：露營、烤肉、滿天星斗</li></ul></details>
@@ -235,7 +235,7 @@ footer{text-align:center;color:#a99c80;font-size:12px;padding:24px 0 36px;letter
     <div class="sec-title"><p>PHOTO WALL</p><h2>旅行相片牆</h2></div>
     <div class="wchips" id="wchips"></div>
     <div id="wbox"></div>
-    <p class="note">※ 照片依旅程日期排列，其他天的照片整理中。點照片可放大。</p>
+    <p class="note">※ 照片依旅程日期排列，點照片可放大。</p>
   </div>
 </section>
 
@@ -260,8 +260,16 @@ footer{text-align:center;color:#a99c80;font-size:12px;padding:24px 0 36px;letter
 })();
 /* 相片牆：第幾天:[[圖檔,說明,寬,高],…]；某一天加了照片，相片牆、篩選鈕和行程裡的按鈕會自動出現 */
 var WALL={
+ 2:[["photos/d02-01.jpg", "文明博物館的傳統服飾", 1200, 675], ["photos/d02-02.jpg", "穆罕默德阿里清真寺", 1200, 675], ["photos/d02-03.jpg", "城堡旁的小貓", 1200, 675], ["photos/d02-04.jpg", "走進蘇丹哈山清真寺", 675, 1200], ["photos/d02-05.jpg", "蘇丹哈山清真寺中庭", 675, 1200], ["photos/d02-06.jpg", "垂掛的吊燈與拱頂", 1200, 675], ["photos/d02-07.jpg", "高大的拱門", 675, 1200], ["photos/d02-08.jpg", "精緻的穹頂", 1200, 675]],
  3:[["../yawi/img/g01.jpg", "吉薩金字塔與人面獅身", 1200, 900], ["../yawi/img/g02.jpg", "古夫金字塔", 1200, 900], ["../yawi/img/g03.jpg", "金字塔前的駱駝群", 900, 1200], ["../yawi/img/g04.jpg", "騎駱駝走進沙漠", 1200, 900], ["../yawi/img/g05.jpg", "走進金字塔內部", 900, 1200], ["../yawi/img/g06.jpg", "大埃及博物館", 900, 1200], ["../yawi/img/g07.jpg", "拉美西斯二世巨像", 900, 1200], ["../yawi/img/g08.jpg", "圖坦卡門黃金面具", 900, 1200], ["../yawi/img/g09.jpg", "古夫太陽船", 1200, 900], ["../yawi/img/g10.jpg", "哈利利市集的燈", 900, 1200], ["../yawi/img/g11.jpg", "市集裡的老店", 900, 1200], ["../yawi/img/g13.jpg", "穆伊茲老街夜景", 1200, 900], ["../yawi/img/g14.jpg", "傳統咖啡館的茶盤", 1200, 900]],
- 4:[["../yawi/img/g17.jpg", "奎貝堡的拱窗與地中海", 675, 1200], ["../yawi/img/g18.jpg", "亞歷山大的古遺址", 900, 1200], ["../yawi/img/g19.jpg", "石板路上的街貓", 900, 1200]]
+ 4:[["../yawi/img/g17.jpg", "奎貝堡的拱窗與地中海", 675, 1200], ["../yawi/img/g18.jpg", "亞歷山大的古遺址", 900, 1200], ["../yawi/img/g19.jpg", "石板路上的街貓", 900, 1200], ["photos/d04-01.jpg", "奎貝堡的石造通道", 675, 1200], ["photos/d04-02.jpg", "城堡裡的光影", 675, 1200], ["photos/d04-03.jpg", "從窄窗望向地中海", 675, 1200]],
+ 5:[["photos/d05-01.jpg", "碼頭邊的紀念品攤", 1200, 664], ["photos/d05-02.jpg", "亞斯文飯店的夜晚", 1200, 675]],
+ 6:[["photos/d06-01.jpg", "亞斯文的日出", 1200, 675], ["photos/d06-02.jpg", "往阿布辛貝的沙漠", 1200, 675], ["photos/d06-03.jpg", "公路旁的海市蜃樓", 900, 1200], ["photos/d06-04.jpg", "在地烤魚午餐", 900, 1200], ["photos/d06-05.jpg", "阿布辛貝大神殿", 1200, 675], ["photos/d06-06.jpg", "神殿內的巨柱", 1200, 675], ["photos/d06-07.jpg", "從殿內望向門口", 1200, 675], ["photos/d06-08.jpg", "生命之鑰門把", 900, 1200], ["photos/d06-09.jpg", "暮色中的大神殿", 1200, 675], ["photos/d06-10.jpg", "夜晚點燈的神殿", 1200, 675], ["photos/d06-11.jpg", "王后神殿的夜景", 1200, 675]],
+ 7:[["photos/d07-01.jpg", "尼羅河上的小船", 1200, 675], ["photos/d07-02.jpg", "河畔的彩色村落", 1200, 675]],
+ 8:[["photos/d08-01.jpg", "康翁波神廟的石柱", 900, 1200], ["photos/d08-02.jpg", "一道又一道的門", 900, 1200], ["photos/d08-03.jpg", "展翅的太陽浮雕", 900, 1200], ["photos/d08-04.jpg", "古井裡的愛心影子", 900, 1200], ["photos/d08-05.jpg", "艾德夫神廟大門", 1200, 675], ["photos/d08-06.jpg", "艾德夫神廟的石柱建築", 1200, 813], ["photos/d08-07.jpg", "遊輪房間的毛巾鱷魚", 1200, 900], ["photos/d08-08.jpg", "尼羅河帆船夕陽", 675, 1200]],
+ 9:[["photos/d09-01.jpg", "清晨的熱氣球起飛場", 1200, 675], ["photos/d09-02.jpg", "日出與熱氣球", 900, 1200], ["photos/d09-03.jpg", "盧克索上空的熱氣球", 1200, 900], ["photos/d09-04.jpg", "俯瞰尼羅河畔農田", 900, 1200], ["photos/d09-05.jpg", "降落在田裡", 675, 1200], ["photos/d09-06.jpg", "帝王谷步道", 900, 1200], ["photos/d09-07.jpg", "墓室的彩繪天花板", 900, 1200], ["photos/d09-08.jpg", "阿努比斯壁畫", 900, 1200], ["photos/d09-09.jpg", "哈布神殿的彩色柱廊", 900, 1200], ["photos/d09-10.jpg", "天花板的藍色彩繪", 900, 1200], ["photos/d09-11.jpg", "卡納克神殿巨柱", 675, 1200], ["photos/d09-12.jpg", "河面上的晨光", 900, 1200]],
+ 10:[["photos/d10-01.jpg", "回到開羅街頭", 900, 1200], ["photos/d10-02.jpg", "夕陽下的黑沙漠", 1200, 675], ["photos/d10-03.jpg", "黑色與金色的沙漠", 1200, 675], ["photos/d10-04.jpg", "山頂的剪影", 675, 1200], ["photos/d10-05.jpg", "沙漠日落", 1200, 675]],
+ 11:[["photos/d11-01.jpg", "沙漠酒店的日出", 1200, 675], ["photos/d11-02.jpg", "沙漠裡的早餐", 1200, 675], ["photos/d11-03.jpg", "樹上的椰棗", 1200, 675], ["photos/d11-04.jpg", "黑沙漠", 1200, 675], ["photos/d11-05.jpg", "金色沙丘", 900, 1200], ["photos/d11-06.jpg", "白沙漠的蘑菇岩", 900, 1200], ["photos/d11-07.jpg", "我們的長影子", 676, 1200], ["photos/d11-08.jpg", "吉普車隊", 675, 1200], ["photos/d11-09.jpg", "營地的火光", 1200, 675], ["photos/d11-10.jpg", "沙漠裡的帳篷", 1200, 675], ["photos/d11-11.jpg", "星空下的營帳", 675, 1200], ["photos/d11-12.jpg", "撒哈拉的星空", 900, 1200]]
 };
 (function(){
   var days=document.querySelectorAll('details.day'),box=document.getElementById('wbox'),chips=document.getElementById('wchips'),flat=[],cur=0;
