@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>埃及健身日記</title>
+<title>芸琪健身日記｜2027 年 1 月開始</title>
 <style>
 :root{--night:#0e1630;--gold:#d4a24c;--gold2:#f1cf7f;--paper:#fbf4e4;--ink:#2b2216;--muted:#7a6a52;--line:#e8dcc2;--ok:#3f8a5a;--nile:#2f6f8f;--warn:#b5562f}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -53,10 +53,10 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 40px}
 </head>
 <body>
 <header><div class="wrap">
-  <h1>埃及健身日記</h1>
-  <p>10/19 開始 → 11/27 出發｜目標：健康瘦 5 公斤，走得動金字塔與神廟</p>
+  <h1>芸琪健身日記</h1>
+  <p>從埃及回來，好好照顧自己｜2027/1/1 開始 → 3/25，共 12 週</p>
   <div class="kpi">
-    <div><b id="kDays">—</b><small>距離出發（天）</small></div>
+    <div><b id="kDays">—</b><small id="kDaysL">距離開始（天）</small></div>
     <div><b id="kLost">—</b><small>已減（公斤）</small></div>
     <div><b id="kLeft">—</b><small>還差（公斤）</small></div>
     <div><b id="kStreak">—</b><small>連續打卡（天）</small></div>
@@ -86,7 +86,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 40px}
 <div class="card">
   <h2>今日打卡 <span class="hint" id="today"></span></h2>
   <div class="saved" id="saved"></div>
-  <label class="f">日期</label><input type="date" id="dt" min="2026-10-19" max="2026-11-27">
+  <label class="f">日期</label><input type="date" id="dt" min="2027-01-01" max="2027-03-25">
   <div class="g2">
     <div><label class="f">早上體重（公斤）</label><input type="number" id="w" step="0.1" inputmode="decimal"></div>
     <div><label class="f">腰圍（公分，每週量一次）</label><input type="number" id="wa" step="0.5" inputmode="decimal"></div>
@@ -110,19 +110,19 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 40px}
 <div class="card">
   <h2>打卡月曆</h2>
   <div class="wk" id="cal"></div>
-  <div class="hint" style="margin-top:6px">綠色＝已打卡；外框＝今天；深藍＝出發日 11/27</div>
+  <div class="hint" style="margin-top:6px">綠色＝已打卡；外框＝今天；深藍＝12 週完成日 3/25</div>
 </div>
 
 <div class="card">
-  <h2>為埃及行程練腳力</h2>
-  <p class="hint">埃及行程每天走路、爬坡、上下階梯很多，還有清晨熱氣球和沙漠。先把「走得久、不喊累」練起來，體重也會跟著下降。</p>
+  <h2>12 週慢慢來計畫</h2>
+  <p class="hint"><b>開始之前：</b>身體有受傷或還在復原，先請醫師或復健師確認可以做哪些運動、什麼時候開始。還沒確認前，先做「量體重、喝水、睡飽」的打卡就好。</p>
   <ul class="plan" style="padding-left:20px;margin-top:6px">
-    <li><b>第 1–2 週（10/19–11/1）</b>：每天快走 30 分鐘；每週 2 次，每次 10 分鐘簡單肌力（椅子深蹲、靠牆伏地挺身）。</li>
-    <li><b>第 3–4 週（11/2–11/15）</b>：快走增加到 40–45 分鐘，加入爬樓梯或爬坡；肌力訓練每週 3 次。</li>
-    <li><b>第 5 週（11/16–11/22）</b>：試一次「模擬行程日」，走 1.5–2 小時並穿著要帶去的鞋，把鞋子磨合好。</li>
-    <li><b>最後幾天（11/23–11/26）</b>：降低運動量、睡飽，把體力留給旅行。</li>
+    <li><b>第 1–2 週（1/1–1/14）</b>：恢復作息。平地散步，從 10 分鐘開始，不痛、不喘才慢慢加。</li>
+    <li><b>第 3–4 週（1/15–1/28）</b>：平地散步 20–30 分鐘，加上溫和伸展。</li>
+    <li><b>第 5–8 週（1/29–2/25）</b>：快走 30 分鐘；醫師同意後，加入每週 2 次、每次 10 分鐘的簡單肌力。</li>
+    <li><b>第 9–12 週（2/26–3/25）</b>：快走 40 分鐘，依身體狀況加入緩坡或樓梯，養成固定運動日。</li>
   </ul>
-  <p class="hint" style="margin-top:8px">飲食大原則：每餐先吃青菜和蛋白質（蛋、豆腐、魚、雞肉），澱粉減量但不要完全不吃，含糖飲料改成水或無糖茶，晚上 8 點後少吃。</p>
+  <p class="hint" style="margin-top:8px">飲食大原則：每餐有青菜和蛋白質（蛋、豆腐、魚、雞肉），澱粉適量，含糖飲料改成水或無糖茶。</p>
 </div>
 
 <div class="card">
@@ -137,15 +137,16 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:24px 0 40px}
 </div>
 
 <p class="note">
-・39 天減 5 公斤，大約是<b>每週 0.9 公斤</b>，落在一般建議的健康速度（每週 0.5–1 公斤）的上限，屬於有挑戰性的目標。到出發時就算只減 3–4 公斤，也已經是很棒的成果，也不要為了追數字過度節食。<br>
-・如果有慢性病、正在服藥，或運動時出現胸悶、頭暈、關節疼痛，請先停下來，並諮詢醫師或專業教練。<br>
+・12 週減 5 公斤，平均<b>每週約 0.4 公斤</b>，是溫和的速度。復原期間體重不是重點，目標可以自己調低，先把身體養好。<br>
+・如果有慢性病、正在服藥，或運動時出現胸悶、頭暈、關節或受傷處疼痛，請先停下來，並諮詢醫師或專業教練。<br>
+・出發前（10/19–11/27）的打卡紀錄沒有刪除，在<a href="fitness-2026.html">出發前的健身日記</a>。<br>
 ・紀錄只存在這台裝置的瀏覽器裡，建議每週按一次「💾 備份下載」。
 </p>
 </main>
-<footer>埃及健身日記・一起健康出發</footer>
+<footer>芸琪健身日記・慢慢來，比較快</footer>
 
 <script>
-var KEY="eg_fit_v1",START=new Date(2026,9,19),GO=new Date(2026,10,27),TOTAL=39;
+var KEY="eg_fit_2027",START=new Date(2027,0,1),GO=new Date(2027,2,25),TOTAL=84;
 var EX=["🚶 快走","🪜 爬樓梯","🏋️ 肌力","🧘 伸展／瑜伽","🚴 騎車","🏊 游泳","💃 跳舞","🛌 休息日"];
 function get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
 var D=get();D.log=D.log||{};D.start=D.start||{};
@@ -154,7 +155,7 @@ function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"
 function parse(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2])}
 function dayIdx(s){return Math.round((parse(s)-START)/86400000)}
 var todayS=ymd(new Date());
-var dt=document.getElementById("dt");dt.value=(todayS<"2026-10-19")?"2026-10-19":(todayS>"2026-11-27"?"2026-11-27":todayS);
+var dt=document.getElementById("dt");dt.value=(todayS<"2027-01-01")?"2027-01-01":(todayS>"2027-03-25"?"2027-03-25":todayS);
 var sel=[];
 
 function chips(){var b=document.getElementById("ex");b.innerHTML="";EX.forEach(function(e){var x=document.createElement("button");x.textContent=e;
@@ -169,8 +170,8 @@ function streak(){var n=0,d=new Date();d.setHours(0,0,0,0);if(!D.log[ymd(d)])d.s
   while(D.log[ymd(d)]&&d>=START){n++;d.setDate(d.getDate()-1)}return n}
 
 function summary(){
-  var t=new Date();t.setHours(0,0,0,0);var left=Math.ceil((GO-t)/86400000);
-  document.getElementById("kDays").textContent=left>0?left:"出發！";
+  var t=new Date();t.setHours(0,0,0,0);var left=Math.round((START-t)/86400000),dn=Math.round((t-START)/86400000)+1;
+  document.getElementById("kDays").textContent=left>0?left:(dn>TOTAL?"完成 🎉":dn);document.getElementById("kDaysL").textContent=left>0?"距離開始（天）":"第幾天（共 "+TOTAL+" 天）";
   document.getElementById("kStreak").textContent=streak();
   var s=+D.start.w,g=+D.start.g||5,l=latestW();
   document.getElementById("setup").style.display=s?"none":"";
@@ -192,7 +193,7 @@ function chart(){var box=document.getElementById("chart"),s=+D.start.w,g=+D.star
   var W=640,H=240,L=40,R=12,T=12,B=28;function X(i){return L+(W-L-R)*i/(TOTAL-1)}function Y(v){return T+(H-T-B)*(hi-v)/(hi-lo)}
   var h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="體重趨勢">';
   for(var v=lo;v<=hi;v++){h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eee3cc"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#7a6a52">'+v+'</text>'}
-  [["10/19",0],["11/1",13],["11/15",27],["11/27",38]].forEach(function(m){h+='<text x="'+X(m[1])+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" fill="#7a6a52">'+m[0]+'</text>'});
+  [["1/1",0],["1/29",28],["2/26",56],["3/25",83]].forEach(function(m){h+='<text x="'+X(m[1])+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" fill="#7a6a52">'+m[0]+'</text>'});
   h+='<line x1="'+X(0)+'" y1="'+Y(s)+'" x2="'+X(TOTAL-1)+'" y2="'+Y(s-g)+'" stroke="#d4a24c" stroke-width="2" stroke-dasharray="6 5"/>';
   h+='<text x="'+(X(TOTAL-1)-4)+'" y="'+(Y(s-g)-6)+'" font-size="11" text-anchor="end" fill="#a8742a">目標 '+(Math.round((s-g)*10)/10)+'</text>';
   if(pts.length>1)h+='<polyline fill="none" stroke="#3f8a5a" stroke-width="2" points="'+pts.map(function(p){return X(p[0])+","+Y(p[1])}).join(" ")+'"/>';
@@ -215,7 +216,7 @@ document.getElementById("log").addEventListener("click",function(e){var k=e.targ
 
 document.getElementById("sSave").onclick=function(){var w=parseFloat(document.getElementById("sW").value);if(!(w>0)){alert("請填起始體重");return}
   D.start={w:w,g:parseFloat(document.getElementById("sG").value)||5,wa:parseFloat(document.getElementById("sWa").value)||null,d:todayS};
-  if(!D.log["2026-10-19"]&&todayS<="2026-10-19")D.log["2026-10-19"]={w:w,wa:D.start.wa};
+  if(!D.log["2027-01-01"]&&todayS<="2027-01-01")D.log["2027-01-01"]={w:w,wa:D.start.wa};
   put();all();};
 document.getElementById("save").onclick=function(){var r={};["w","wa","min","steps","water","sleep"].forEach(function(k){var v=document.getElementById(k).value;if(v!=="")r[k]=parseFloat(v)});
   r.feel=document.getElementById("feel").value;r.food=document.getElementById("food").value;r.ex=sel.slice();

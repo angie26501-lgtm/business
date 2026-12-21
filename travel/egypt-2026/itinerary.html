@@ -101,6 +101,22 @@ footer{text-align:center;color:#a99c80;font-size:12px;padding:24px 0 36px;letter
 .gal figure{background:#ffffff0d;border-radius:12px;overflow:hidden;border:1px solid #d4a24c44}
 .gal img{display:block;width:100%;height:auto}
 .gal figcaption{padding:8px 12px;font-size:14px;color:var(--gold2);text-align:center}
+/* 相片牆 */
+.wchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
+.wchips .btn.on{background:var(--night);color:var(--gold2)}
+.wday{margin-bottom:28px}
+.wday h3{font-size:18px;margin-bottom:10px;padding-left:12px;border-left:4px solid var(--gold)}
+.wday h3 small{font-weight:400;font-size:13px;color:var(--muted);margin-left:8px}
+.wall{columns:3 220px;column-gap:12px}
+.wall button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:#fff;border-radius:10px;overflow:hidden;cursor:zoom-in;break-inside:avoid;box-shadow:0 2px 10px #0000001a;font:inherit;color:var(--ink);text-align:left}
+.wall img{display:block;width:100%;height:auto}
+.wall span{display:block;padding:7px 11px;font-size:14px}
+@media(max-width:560px){.wall{columns:2;column-gap:10px}.wall button{margin-bottom:10px}.wall span{font-size:13px;padding:6px 9px}}
+.dphoto{display:inline-block;margin:0 18px 16px 24px;font-size:14px;color:#8a5a12;text-decoration:none;border:1px solid var(--gold);border-radius:99px;padding:6px 14px}
+.lb{position:fixed;inset:0;z-index:200;background:#0b1024f2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;color:var(--sand)}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:calc(100vh - 150px);border-radius:8px}
+.lb p{margin:10px 0;font-size:15px;text-align:center}.lb div{display:flex;gap:10px}
+.lb button{font:inherit;font-size:15px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer}
 @media print{.tools,.cta a.go{display:none}details{page-break-inside:avoid}}
 </style>
 </head>
@@ -137,7 +153,7 @@ footer{text-align:center;color:#a99c80;font-size:12px;padding:24px 0 36px;letter
   <div class="wrap">
     <div class="sec-title"><p>THE LAST WONDER</p><h2>站在 4,500 年的奇蹟前</h2></div>
     <div class="concert">
-      <h3>△ Day 3・11/28（六）大埃及博物館・吉薩金字塔</h3>
+      <h3>△ Day 3・11/28（六）吉薩金字塔・大埃及博物館</h3>
       <div>古夫、卡夫拉、孟卡拉三座大金字塔，加上守護在前的人面獅身像：古代七大奇蹟中唯一留存至今的一座，就在眼前。</div>
       <div class="row"><span class="pill">吉薩金字塔</span><span class="pill">人面獅身像</span><span class="pill">古代七大奇蹟</span></div>
       <div class="verified">※ 原訂 11/28 的夏奇拉金字塔演唱會已延期至 2027 年 4 月，本團當天晚上的安排以旅行社公告為準。</div>
@@ -172,16 +188,16 @@ footer{text-align:center;color:#a99c80;font-size:12px;padding:24px 0 36px;letter
     <div class="tools"><button class="btn" id="toggleAll">全部展開</button></div>
 
     <details class="day"><summary><div class="dn">Day 1<small>11/26 四</small></div><div class="dt"><h4>台北 → 杜拜轉機</h4><span>出發・機上過夜</span></div><div class="arrow">▶</div></summary>
-      <ul><li>晚上到機場集合（時間以凡寧群組公告為準）</li><li>23:30 起飛，經杜拜轉機</li><li>機上過夜</li></ul></details>
+      <ul><li>晚上到機場集合（時間以凡寧群組公告為準）</li><li>23:00 起飛，經杜拜轉機</li><li>機上過夜</li></ul></details>
 
-    <details class="day"><summary><div class="dn">Day 2<small>11/27 五</small></div><div class="dt"><h4>開羅</h4><span>抵達接機・清真寺・哈利利市集</span></div><div class="arrow">▶</div></summary>
-      <ul><li>抵達開羅，機場接機</li><li>各大經典清真寺</li><li>哈利利市集</li><li>住宿：百年法式公寓</li></ul></details>
+    <details class="day"><summary><div class="dn">Day 2<small>11/27 五</small></div><div class="dt"><h4>開羅</h4><span>埃及文明博物館・薩拉丁城堡・清真寺</span></div><div class="arrow">▶</div></summary>
+      <ul><li>抵達開羅，機場接機</li><li>埃及文明博物館</li><li>薩拉丁城堡・穆罕默德阿里清真寺</li><li>蘇丹哈山清真寺</li><li>尼羅河夜景晚餐</li><li>住宿：百年法式公寓</li></ul></details>
 
-    <details class="day c-show"><summary><div class="dn">Day 3<small>11/28 六</small></div><div class="dt"><h4>開羅・吉薩</h4><span>大埃及博物館・吉薩金字塔</span></div><div class="arrow">▶</div></summary>
-      <ul><li>大埃及博物館</li><li>吉薩金字塔區・人面獅身像</li><li>哈利利市集、尼羅河畔散步</li><li>市區特色餐廳用餐</li><li>住宿：百年法式公寓</li></ul></details>
+    <details class="day c-show"><summary><div class="dn">Day 3<small>11/28 六</small></div><div class="dt"><h4>開羅・吉薩</h4><span>吉薩金字塔・大埃及博物館・哈利利市集</span></div><div class="arrow">▶</div></summary>
+      <ul><li>吉薩金字塔區・騎駱駝</li><li>人面獅身像</li><li>大埃及博物館</li><li>晚上：哈利利市集、穆伊茲老街</li><li>住宿：百年法式公寓</li></ul></details>
 
     <details class="day c-sea"><summary><div class="dn">Day 4<small>11/29 日</small></div><div class="dt"><h4>亞歷山大</h4><span>地中海古城一日遊</span></div><div class="arrow">▶</div></summary>
-      <ul><li>奎貝堡</li><li>亞歷山大圖書館</li><li>科姆舒卡地下墓穴</li><li>專車回開羅・住宿：百年法式公寓</li></ul></details>
+      <ul><li>科姆舒卡地下墓穴</li><li>龐貝柱</li><li>羅馬劇場遺址</li><li>亞歷山大圖書館</li><li>奎貝堡・地中海海岸</li><li>專車回開羅・住宿：百年法式公寓</li></ul></details>
 
     <details class="day c-nile"><summary><div class="dn">Day 5<small>11/30 一</small></div><div class="dt"><h4>亞斯文</h4><span>飛亞斯文・菲萊神廟</span></div><div class="arrow">▶</div></summary>
       <ul><li>搭國內班機前往亞斯文</li><li>參觀菲萊神廟</li><li>入住網美特色酒店（4–5 星）</li></ul></details>
@@ -189,28 +205,37 @@ footer{text-align:center;color:#a99c80;font-size:12px;padding:24px 0 36px;letter
     <details class="day"><summary><div class="dn">Day 6<small>12/01 二</small></div><div class="dt"><h4>阿布辛貝</h4><span>神殿・夜間燈光秀</span></div><div class="arrow">▶</div></summary>
       <ul><li>專車前往阿布辛貝神殿</li><li>欣賞夜間燈光秀</li><li>住宿：阿布辛貝 4–5 星特色酒店</li></ul></details>
 
-    <details class="day c-nile"><summary><div class="dn">Day 7<small>12/02 三</small></div><div class="dt"><h4>亞斯文・尼羅河遊輪</h4><span>努比亞村・登上遊輪</span></div><div class="arrow">▶</div></summary>
-      <ul><li>回到亞斯文，參觀努比亞村</li><li>登上尼羅河遊輪，展開 4 天 3 夜航程</li><li>體驗船邊「拋物交易」的水上市集</li></ul></details>
+    <details class="day c-nile"><summary><div class="dn">Day 7<small>12/02 三</small></div><div class="dt"><h4>亞斯文・尼羅河遊輪</h4><span>登上遊輪・努比亞村</span></div><div class="arrow">▶</div></summary>
+      <ul><li>從阿布辛貝回到亞斯文</li><li>登上尼羅河遊輪，展開 4 天 3 夜航程</li><li>搭小船到努比亞村，看尼羅河夕陽</li><li>體驗船邊「拋物交易」的水上市集</li></ul></details>
 
-    <details class="day c-nile"><summary><div class="dn">Day 8<small>12/03 四</small></div><div class="dt"><h4>尼羅河遊輪</h4><span>沿岸神殿</span></div><div class="arrow">▶</div></summary>
-      <ul><li>遊輪航行</li><li>沿岸神殿參觀</li></ul></details>
+    <details class="day c-nile"><summary><div class="dn">Day 8<small>12/03 四</small></div><div class="dt"><h4>尼羅河遊輪</h4><span>康翁波神廟・艾德夫神廟</span></div><div class="arrow">▶</div></summary>
+      <ul><li>遊輪航行</li><li>康翁波神廟</li><li>艾德夫神廟</li><li>甲板看尼羅河帆船夕陽</li></ul></details>
 
-    <details class="day c-nile"><summary><div class="dn">Day 9<small>12/04 五</small></div><div class="dt"><h4>盧克索</h4><span>沿岸神殿</span></div><div class="arrow">▶</div></summary>
-      <ul><li>遊輪抵達盧克索</li><li>沿岸神殿參觀</li></ul></details>
+    <details class="day c-nile"><summary><div class="dn">Day 9<small>12/04 五</small></div><div class="dt"><h4>盧克索</h4><span>熱氣球・帝王谷・卡納克神殿</span></div><div class="arrow">▶</div></summary>
+      <ul><li>清晨熱氣球體驗（自費選配）</li><li>帝王谷</li><li>哈布神殿</li><li>卡納克神殿・盧克索神廟</li><li>遊輪上過夜</li></ul></details>
 
-    <details class="day"><summary><div class="dn">Day 10<small>12/05 六</small></div><div class="dt"><h4>盧克索</h4><span>帝王谷・卡納克神殿</span></div><div class="arrow">▶</div></summary>
-      <ul><li>帝王谷</li><li>卡納克神殿</li><li>盧克索神廟</li><li>住宿：報價單寫「綠洲飯店」</li></ul></details>
+    <details class="day c-desert"><summary><div class="dn">Day 10<small>12/05 六</small></div><div class="dt"><h4>盧克索 → 開羅 → 沙漠</h4><span>搭機返開羅・專車進沙漠</span></div><div class="arrow">▶</div></summary>
+      <ul><li>搭國內班機返回開羅</li><li>專車前往黑白沙漠</li><li>住宿：沙漠特色酒店</li></ul></details>
 
-    <details class="day c-desert"><summary><div class="dn">Day 11<small>12/06 日</small></div><div class="dt"><h4>盧克索 → 開羅 → 黑白沙漠</h4><span>清晨熱氣球（自費選配）</span></div><div class="arrow">▶</div></summary>
-      <ul><li>清晨熱氣球體驗（自費選配）</li><li>返回開羅</li><li>專車前往黑白沙漠，欣賞沙漠的日與夜</li><li>住宿：黑白沙漠特色酒店</li></ul></details>
+    <details class="day c-desert"><summary><div class="dn">Day 11<small>12/06 日</small></div><div class="dt"><h4>黑白沙漠</h4><span>Jeep 探險・沙漠露營觀星</span></div><div class="arrow">▶</div></summary>
+      <ul><li>沙漠酒店看日出、吃早餐</li><li>搭乘 Jeep 穿梭黑沙漠、白沙漠</li><li>風蝕白色岩石、天然水晶岩</li><li>夜宿撒哈拉：露營、烤肉、滿天星斗</li></ul></details>
 
-    <details class="day c-desert"><summary><div class="dn">Day 12<small>12/07 一</small></div><div class="dt"><h4>黑白沙漠</h4><span>Jeep 探險・搭機回程</span></div><div class="arrow">▶</div></summary>
-      <ul><li>搭乘 Jeep 穿梭黑白沙漠</li><li>風蝕白色岩石、天然水晶岩</li><li>搭機回程・機上過夜</li></ul></details>
+    <details class="day"><summary><div class="dn">Day 12<small>12/07 一</small></div><div class="dt"><h4>沙漠 → 開羅</h4><span>返回開羅・搭機回程</span></div><div class="arrow">▶</div></summary>
+      <ul><li>清晨出發，專車返回開羅</li><li>搭機回程・機上過夜</li></ul></details>
 
     <details class="day"><summary><div class="dn">Day 13<small>12/08 二</small></div><div class="dt"><h4>回到台灣</h4><span>溫暖的家</span></div><div class="arrow">▶</div></summary>
       <ul><li>抵達台灣</li><li>結束精彩的埃及之旅</li></ul></details>
 
-    <p class="note">※ 本頁依亞薇夢創 11/16 報價單整理。熱氣球、駱駝為自費選配；班機與飯店以正式行程表為準。</p>
+    <p class="note">※ 行程順序已依 2026/11/26–12/08 實際走訪的照片與紀錄核對。熱氣球、駱駝為自費選配；日後出團的班機、飯店與順序以正式行程表為準。</p>
+  </div>
+</section>
+
+<section class="paper" id="wall" style="border-top:1px solid #d4a24c55">
+  <div class="wrap">
+    <div class="sec-title"><p>PHOTO WALL</p><h2>旅行相片牆</h2></div>
+    <div class="wchips" id="wchips"></div>
+    <div id="wbox"></div>
+    <p class="note">※ 照片依旅程日期排列，其他天的照片整理中。點照片可放大。</p>
   </div>
 </section>
 
@@ -232,6 +257,34 @@ footer{text-align:center;color:#a99c80;font-size:12px;padding:24px 0 36px;letter
     btn.textContent=open?'全部收合':'全部展開';
   });
   var d2=document.querySelectorAll('details.day')[1]; if(d2) d2.open=true;
+})();
+/* 相片牆：第幾天:[[圖檔,說明,寬,高],…]；某一天加了照片，相片牆、篩選鈕和行程裡的按鈕會自動出現 */
+var WALL={
+ 3:[["../yawi/img/g01.jpg", "吉薩金字塔與人面獅身", 1200, 900], ["../yawi/img/g02.jpg", "古夫金字塔", 1200, 900], ["../yawi/img/g03.jpg", "金字塔前的駱駝群", 900, 1200], ["../yawi/img/g04.jpg", "騎駱駝走進沙漠", 1200, 900], ["../yawi/img/g05.jpg", "走進金字塔內部", 900, 1200], ["../yawi/img/g06.jpg", "大埃及博物館", 900, 1200], ["../yawi/img/g07.jpg", "拉美西斯二世巨像", 900, 1200], ["../yawi/img/g08.jpg", "圖坦卡門黃金面具", 900, 1200], ["../yawi/img/g09.jpg", "古夫太陽船", 1200, 900], ["../yawi/img/g10.jpg", "哈利利市集的燈", 900, 1200], ["../yawi/img/g11.jpg", "市集裡的老店", 900, 1200], ["../yawi/img/g13.jpg", "穆伊茲老街夜景", 1200, 900], ["../yawi/img/g14.jpg", "傳統咖啡館的茶盤", 1200, 900]],
+ 4:[["../yawi/img/g17.jpg", "奎貝堡的拱窗與地中海", 675, 1200], ["../yawi/img/g18.jpg", "亞歷山大的古遺址", 900, 1200], ["../yawi/img/g19.jpg", "石板路上的街貓", 900, 1200]]
+};
+(function(){
+  var days=document.querySelectorAll('details.day'),box=document.getElementById('wbox'),chips=document.getElementById('wchips'),flat=[],cur=0;
+  function info(n){var d=days[n-1];return{t:d.querySelector('h4').textContent,s:d.querySelector('.dn small').textContent}}
+  function chip(n,t){var b=document.createElement('button');b.className='btn';b.dataset.n=n;b.textContent=t;b.onclick=function(){pick(n)};chips.appendChild(b)}
+  function pick(n){[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.dataset.n===String(n))});
+    [].forEach.call(box.children,function(w){w.hidden=n&&w.dataset.n!==String(n)})}
+  var total=0;Object.keys(WALL).forEach(function(n){total+=WALL[n].length});chip(0,'全部（'+total+'）');
+  Object.keys(WALL).forEach(function(n){var a=WALL[n];if(!a.length)return;var f=info(n);chip(+n,'Day '+n+' '+f.t);
+    var w=document.createElement('div');w.className='wday';w.dataset.n=n;w.innerHTML='<h3>Day '+n+'・'+f.t+'<small>'+f.s+'・'+a.length+' 張</small></h3><div class="wall"></div>';
+    a.forEach(function(p){var i=flat.push(p)-1,b=document.createElement('button');b.type='button';
+      b.innerHTML='<img src="'+p[0]+'" alt="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" loading="lazy"><span>'+p[1]+'</span>';b.onclick=function(){show(i)};w.lastChild.appendChild(b)});
+    box.appendChild(w);
+    var k=document.createElement('a');k.className='dphoto';k.href='#wall';k.textContent='📷 看這天的照片（'+a.length+' 張）';k.onclick=function(){pick(+n)};days[n-1].appendChild(k)});
+  pick(0);
+  var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','放大照片');
+  lb.innerHTML='<img alt=""><p></p><div><button>‹ 上一張</button><button>✕ 關閉</button><button>下一張 ›</button></div>';document.body.appendChild(lb);
+  var bs=lb.querySelectorAll('button');
+  function show(i){cur=(i+flat.length)%flat.length;var m=lb.querySelector('img');m.src=flat[cur][0];m.alt=flat[cur][1];lb.querySelector('p').textContent=flat[cur][1]+'（'+(cur+1)+'／'+flat.length+'）';lb.classList.add('on')}
+  function close(){lb.classList.remove('on')}
+  bs[0].onclick=function(){show(cur-1)};bs[1].onclick=close;bs[2].onclick=function(){show(cur+1)};
+  lb.onclick=function(e){if(e.target===lb)close()};
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 })();
 </script>
 <a href="index.html" style="position:fixed;right:14px;bottom:14px;z-index:99;background:#0e1630;color:#f1cf7f;border:1px solid #d4a24c;border-radius:99px;padding:8px 14px;font-size:14px;text-decoration:none;box-shadow:0 4px 14px #0005">🏠 總目錄</a>
