@@ -37,6 +37,10 @@ header p{color:#e6d3ac;font-size:15px}
 .hui .look{background:var(--paper2);border-left:4px solid var(--gold);padding:8px 12px;font-size:14.5px;margin-top:10px;border-radius:2px}
 .hui .ctl2{float:right;display:flex;gap:6px;margin:-4px 0 0 8px}.hui .ctl2 .btn{font-size:13px;padding:4px 12px}.hui .stp{display:none}.hui.reading .stp{display:inline-block}
 .toc{scrollbar-width:thin;scrollbar-color:#b8862e #1a1208}.toc::-webkit-scrollbar{height:6px}.toc::-webkit-scrollbar-track{background:#1a1208}.toc::-webkit-scrollbar-thumb{background:#b8862e;border-radius:3px}
+.hui .fb{margin-top:14px;border-top:1px dashed #b8862e88;padding-top:10px}.hui .fbt{font-size:14px;color:var(--red);margin-bottom:6px}
+.hui .fb a{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 12px;margin-bottom:6px;border:1px solid #b8862e88;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.5}
+.hui .fb a.main{background:#2a1c0c;color:var(--gold2);border-color:var(--gold)}.hui .fb a:hover{border-color:var(--red)}
+.hui .fb span{flex:none;min-width:42px;font-size:13px}.hui .fb b{flex:1;font-weight:600}.hui .fb a:not(.main) b{font-weight:400}.hui .fb i{flex:none;font-style:normal;font-size:13px}
 .hui.reading{outline:3px solid var(--gold2)}
 .end{text-align:center;color:#e6d3ac;padding:10px 0 30px}
 .end b{color:var(--gold2);font-size:20px;letter-spacing:.2em}
@@ -142,11 +146,27 @@ var H=[
   "可是說書人要說，最珍貴的不是這些。是你站在金字塔下的那一刻，是你在船上看著夕陽發呆的那一刻，是你在沙漠裡抬頭，發現星星多到數不完的那一刻。",
   "希羅多德說，埃及是尼羅河的贈禮。說書人要再補一句：這一趟旅程，是你送給自己的贈禮。"],
   poem:"十三回書今說盡，一河星月伴君歸",look:"回家後：把照片和心得整理進「旅遊日記」，印成一本書。"}];
+// 每一回對應的 FB 文章：[日期, 標題, 連結]，第一篇為主要文章，其餘是延伸閱讀；限好友的貼文排最後
+var FB=[
+ [["11/26", "有，好多奇妙的東西", "https://www.facebook.com/ifa.loveu/posts/pfbid023LYfbVC1tQaLAwRvmfDbR6dHAt17gd12KmquJrThvs8LR6ifAkiexKbtvXmQ9Zd5l"]],
+ [["11/27", "原來夢裡的那條河，真的在這裡流了幾千年", "https://www.facebook.com/ifa.loveu/posts/pfbid0E8DFiZKv7HRkzGgRezeH8gHTD7VvkYGatkook5kFm2p4Vu89gsMgXjF3xzdcVHmfl"]],
+ [["11/28", "最浪漫的，是有人一直在身邊，替你擦上香油", "https://www.facebook.com/ifa.loveu/posts/pfbid02P8tdnYEDhCFfpvJYRvsKjGqoqLDvSB8ncJhCbaMeUJ1KX9JR2gEUittf6i8d8hDil"], ["11/28", "穿越三千五百年的女王身影", "https://www.facebook.com/ifa.loveu/posts/pfbid02NdjP9C5HyenToTbjrCTGViTheNqUDkqqskF9CSGnHndSEhbRjXdFnYW4RMpG4aQPl"], ["12/4", "金字塔照片", "https://www.facebook.com/ifa.loveu/posts/pfbid07b2xcttQokQrJFiBg6HpJbLppAyspNPEEoEqBPXCgFyAVtsVF8bnK1AHA94a9ebLl"]],
+ [["11/29", "每個女孩心裡，都住著一位女王", "https://www.facebook.com/ifa.loveu/posts/pfbid04TxsvsY5aBHjgnVmo3k7SmLPnXwqaTuTyR4J15PtnghirijHQR9rC1MuNZctQnijl"], ["11/29", "把時間，留給喜歡的風景", "https://www.facebook.com/ifa.loveu/posts/pfbid0iWmohR74yXRXsiWqNjBv3jToVZRirYnkXp94xKVa3Qfvj7ssRZnw42GPebc8UsUvl"]],
+ [["11/30", "長大以後，我們也一塊一塊，把自己拼回原來的樣子", "https://www.facebook.com/ifa.loveu/posts/pfbid02sgVTcnX6kQGrGFwRcmHZAifMQABVWiF7rb8jKz8Lah4xC596s9E8DVd7VLA4hFfl"]],
+ [["12/1", "長大後，我把自己帶進了風景裡", "https://www.facebook.com/ifa.loveu/posts/pfbid02nW5XaD6TzS8Zk1WEBuLy44FAqP6PKRUUfKmm6nDFgU3xmPNr6hAmfkqrY9DYV5Bul"], ["12/1", "在埃及，往南走，叫做「上去」", "https://www.facebook.com/ifa.loveu/posts/pfbid02bUesFb82PLNUZQmwP2hfZtxc2kcjBq3tze7mv9C25e1iWFhEFWf8otqq2GkDKmxWl"], ["12/1", "旅行原來有好幾種境界", "https://www.facebook.com/ifa.loveu/posts/pfbid0zWd41HLJQKAxiWLDCHDtws2Cj4HBa5U82CryzJAFjsuPPebUNwrr4yWysvXeBCHgl"], ["12/1", "親愛的小芸琪，妳沒有看錯（限 FB 好友）", "https://www.facebook.com/ifa.loveu/posts/pfbid0hx7roaoMZ6m5E6bBFZ3VZS7DNNk5BZLPBxJzEWTAuwismMoPe2WLQ5JPy98bAgthl"]],
+ [["影片", "在尼羅河水上市集買東西，是用「飛」的", "https://www.facebook.com/reel/1420208103316579/"], ["12/2", "凱羅爾看過的，大概就是這樣的天空（限 FB 好友）", "https://www.facebook.com/ifa.loveu/posts/pfbid02Nq68xGZrXXPV5qJW8RaCieuzxtoFbQdu7YgjouLcLJ2WbtJT4UpxSdYEmwnQVEEgl"]],
+ [["12/3", "大人的世界裡，我們都想守護一些人", "https://www.facebook.com/ifa.loveu/posts/pfbid02i3uWd6uFKjBYfCLV7sk9VSfUie2KUTcA9XTZDXiHSExzmu66wVz9Zw9AHeBJW47ml"]],
+ [["12/4", "我們學著在兩岸之間，好好過日子", "https://www.facebook.com/ifa.loveu/posts/pfbid023Cnuyrxv8evXfhY4VX1HNq1EpeBv4LSbYZ2AnYkSSVUxLCEN4wmiU18N6MfGm7Nfl"]],
+ [["12/5", "今天，我看見她了", "https://www.facebook.com/ifa.loveu/posts/pfbid0DD2WHrmfzaXr7VjAeki4Gzmuiz19EKKQna7VqDZgH6QqPkQpxxLbX9MqXA9HqUUEl"], ["12/4", "不想長大的小芸琪，終於走到了埃及", "https://www.facebook.com/ifa.loveu/posts/pfbid029CJJ4kXnCrJdMrAXDw5MjvVXkAEtD6hbDwbcoAG17DNzRbrcnM8Y64M85wjcJPT6l"]],
+ [["12/6", "太陽從東岸升起，照亮西岸的王國", "https://www.facebook.com/ifa.loveu/posts/pfbid0rbin2SJDZDUB4KGBwiBYbZZsq9vVksFLTVkjS5HjV21gPak1tW7cdMZKBRTZ6GNfl"], ["12/7", "夜宿撒哈拉沙漠，滿天星斗", "https://www.facebook.com/ifa.loveu/posts/pfbid0E59vS7qKxEMnC1xemAxtGq6gVtQhhcJNLQjEcMRs8J3jC3C67i6fbMLv9to31Rjdl"], ["12/17", "凌晨 4 點的值得，只有親身去過才懂", "https://www.facebook.com/ifa.loveu/posts/pfbid0hnHnMLsdzwjHLP2tMVMAAq3mKmRLpK4cuNJDGeZKoghgDSTd9C1q3HKEEnhzQv3sl"]],
+ [["12/7", "那個小女孩，昨晚，我帶她看到了", "https://www.facebook.com/ifa.loveu/posts/pfbid0JrmRXJNRsHqFWp6Wef3vmSTzv54jSsQPh7dtee3khiUDdre62Rpoz5oQT8CdyBrQl"]],
+ [["12/8", "謝謝妳，當年那麼勇敢地做夢", "https://www.facebook.com/ifa.loveu/posts/pfbid0DWHJmt24g54p96BiREsmkhQjTm1KL4n4oDem5ZQ8T8CdhbqmEUM64UikGagf14BHl"], ["12/9", "夢想不會過期，只是在等我們準備好", "https://www.facebook.com/ifa.loveu/posts/pfbid0GCEXRHnEPKyTbQeauXeLwX36erXm9D32i9tjPuBfhMDForMmeTauAnG1sCfnJ4Uul"]]];
 var cn="一二三四五六七八九十";
 function num(i){i++;return i<=10?cn[i-1]:"十"+cn[i-11]}
+function fbBox(i){var f=FB[i]||[];if(!f.length)return"";return'<div class="fb"><div class="fbt">📘 芸琪的 FB 埃及日誌</div>'+f.map(function(x,k){return'<a class="'+(k?"":"main")+'" href="'+x[2]+'" target="_blank" rel="noopener"><span>'+x[0]+'</span><b>'+x[1]+'</b><i>看原文 ›</i></a>'}).join("")+'</div>'}
 var book=document.getElementById("book"),toc=document.getElementById("toc");
 H.forEach(function(h,i){var s=document.createElement("section");s.className="hui";s.id="h"+(i+1);
-  s.innerHTML='<div class="ctl2"><button class="btn say" data-i="'+i+'">🔊 聽這回</button><button class="btn stp">⏹ 停止</button></div><div class="no">第'+num(i)+'回</div><h2>'+h.t+'</h2><div class="meta">'+h.d+'</div>'+h.p.map(function(x){return"<p>"+x+"</p>"}).join("")+'<div class="poem">「'+h.poem+'」</div><div class="look">'+h.look+'</div>';
+  s.innerHTML='<div class="ctl2"><button class="btn say" data-i="'+i+'">🔊 聽這回</button><button class="btn stp">⏹ 停止</button></div><div class="no">第'+num(i)+'回</div><h2>'+h.t+'</h2><div class="meta">'+h.d+'</div>'+h.p.map(function(x){return"<p>"+x+"</p>"}).join("")+'<div class="poem">「'+h.poem+'」</div><div class="look">'+h.look+'</div>'+fbBox(i);
   book.appendChild(s);var a=document.createElement("a");a.href="#h"+(i+1);a.textContent="第"+num(i)+"回";toc.appendChild(a)});
 var rate=1,cur=-1,n=0,playing=false,parts=[],token=0,rates=[1,0.85,0.7,1.15];
 var au=new Audio(),hasA={},EXT=["mp3","m4a"];au.preload="auto";
