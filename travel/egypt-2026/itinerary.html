@@ -282,6 +282,8 @@ var WALL={
     box.appendChild(w);
     var k=document.createElement('a');k.className='dphoto';k.href='#wall';k.textContent='📷 看這天的照片（'+a.length+' 張）';k.onclick=function(){pick(+n)};days[n-1].appendChild(k)});
   pick(0);
+  function fromHash(){var m=location.hash.match(/^#day(\d+)$/);if(m&&WALL[m[1]]){pick(+m[1]);setTimeout(function(){document.getElementById('wall').scrollIntoView()},60)}}
+  fromHash();window.addEventListener('hashchange',fromHash);
   var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','放大照片');
   lb.innerHTML='<img alt=""><p></p><div><button>‹ 上一張</button><button>✕ 關閉</button><button>下一張 ›</button></div>';document.body.appendChild(lb);
   var bs=lb.querySelectorAll('button');
