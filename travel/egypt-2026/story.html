@@ -51,6 +51,13 @@ footer{text-align:center;color:#a8946e;font-size:12px;padding:10px 0 130px}
 .player button.big{width:56px;height:56px;font-size:24px;background:var(--gold);color:var(--night)}
 .player button.sp{width:auto;border-radius:99px;font-size:13px;padding:0 12px}
 .pw{margin-top:16px;padding:12px;border:1px solid #d4a24c66;border-radius:12px;background:#fffaf0}.pwi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.pwi a{text-decoration:none;color:inherit;font-size:12px;line-height:1.4}.pwi img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}.pwi span{display:block;margin-top:3px;opacity:.8}.pwgo{display:block;margin-top:6px;padding:8px 12px;border-radius:99px;border:1px solid #d4a24c;color:#8a5a12;text-decoration:none;text-align:center;font-size:14px}
+.hui.locked>*:not(.lockc){display:none!important}.lockc{display:none}.hui.locked .lockc{display:block;text-align:center;padding:26px 10px;color:#7a6a52}.hui.locked{background:repeating-linear-gradient(135deg,#f6ecd6 0 12px,#f1e4c8 12px 24px)}
+.lk1{font-size:34px}.lk2{font-size:17px;font-weight:700;color:#5a4320;margin:4px 0}.lk3{font-size:14px}
+.unl{margin-top:16px;text-align:center}.ubtn,.ureset{font:inherit;font-size:16px;min-height:46px;padding:10px 22px;border-radius:99px;border:0;background:linear-gradient(180deg,#f1cf7f,#d4a24c);color:#2b2216;font-weight:700;cursor:pointer;box-shadow:0 4px 14px #d4a24c55}
+.ureset{font-size:14px;min-height:40px;margin-top:10px;background:#fff;border:1px solid #d4a24c;box-shadow:none;font-weight:400}
+.ugo{color:#8a5a12;font-size:14px}.udone{font-size:16px;line-height:1.8;color:#5a4320}
+#toc a.lkd{opacity:.55}#ulp{text-align:center;font-size:13px;margin:6px 0;color:#d4a24c}
+.hui.fresh{animation:fr 2.4s ease}@keyframes fr{0%{box-shadow:0 0 0 4px #f1cf7f}100%{box-shadow:0 0 0 0 #f1cf7f00}}
 </style>
 </head>
 <body>
@@ -171,11 +178,29 @@ var book=document.getElementById("book"),toc=document.getElementById("toc");
 H.forEach(function(h,i){var s=document.createElement("section");s.className="hui";s.id="h"+(i+1);
   s.innerHTML='<div class="ctl2"><button class="btn say" data-i="'+i+'">🔊 聽這回</button><button class="btn stp">⏹ 停止</button></div><div class="no">第'+num(i)+'回</div><h2>'+h.t+'</h2><div class="meta">'+h.d+'</div>'+h.p.map(function(x){return"<p>"+x+"</p>"}).join("")+'<div class="poem">「'+h.poem+'」</div><div class="look">'+h.look+'</div>'+pwBox(i)+fbBox(i);
   book.appendChild(s);var a=document.createElement("a");a.href="#h"+(i+1);a.textContent="第"+num(i)+"回";toc.appendChild(a)});
+
+/* 解鎖：讀完一回，按鈕解開下一回（進度存在這台裝置） */
+var UK="eg_story_unlock",U=0;try{U=Math.max(0,Math.min(H.length-1,parseInt(localStorage.getItem(UK)||"0",10)||0))}catch(e){}
+function ok(i){return i<=U}
+function lockPaint(){Array.prototype.forEach.call(document.querySelectorAll(".hui"),function(s,k){
+  s.classList.toggle("locked",k>U);
+  var lc=s.querySelector(".lockc");if(!lc){lc=document.createElement("div");lc.className="lockc";s.appendChild(lc)}
+  lc.innerHTML='<div class="lk1">🔒</div><div class="lk2">第'+num(k)+'回・'+H[k].d+'</div><div class="lk3">'+(k===U+1?'讀完第'+num(k-1)+'回，按回末的「解開下一回」就能打開':'還沒解鎖，要一回一回往下讀喔')+'</div>';
+  var ub=s.querySelector(".unl");if(!ub){ub=document.createElement("div");ub.className="unl";s.appendChild(ub)}
+  ub.innerHTML=k<H.length-1?(k===U?'<button class="ubtn" data-k="'+k+'">🔓 讀完了，解開第'+num(k+1)+'回</button>':(k<U?'<a class="ugo" href="#h'+(k+2)+'">往下看第'+num(k+1)+'回 ›</a>':'')):(k<=U?'<div class="udone">🎉 十三回全部解開了！謝謝你陪芸琪走完這趟埃及<br><button class="ureset">從第一回重新解鎖</button></div>':'')});
+  Array.prototype.forEach.call(toc.children,function(a,k){a.textContent=(k>U?"🔒 ":"")+"第"+num(k)+"回";a.classList.toggle("lkd",k>U)});
+  var pg=document.getElementById("ulp");if(pg)pg.textContent="已解鎖 "+(U+1)+"／"+H.length+" 回";}
+document.addEventListener("click",function(e){var b=e.target.closest(".ubtn");
+  if(b){var k=+b.dataset.k;if(k===U&&U<H.length-1){U++;try{localStorage.setItem(UK,U)}catch(x){}lockPaint();var t=document.getElementById("h"+(U+1));t.classList.add("fresh");setTimeout(function(){t.classList.remove("fresh")},2600);t.scrollIntoView({behavior:"smooth"})}return}
+  if(e.target.closest(".ureset")){U=0;try{localStorage.setItem(UK,0)}catch(x){}lockPaint();document.getElementById("h1").scrollIntoView({behavior:"smooth"});return}
+  var a=e.target.closest("#toc a");if(a&&a.classList.contains("lkd")){e.preventDefault();document.getElementById("h"+(U+1)).scrollIntoView({behavior:"smooth"})}},true);
+var pgd=document.createElement("div");pgd.id="ulp";toc.parentNode.insertBefore(pgd,toc.nextSibling);
+lockPaint();
 var rate=1,cur=-1,n=0,playing=false,parts=[],token=0,rates=[1,0.85,0.7,1.15];
 var au=new Audio(),hasA={},EXT=["mp3","m4a"];au.preload="auto";
 H.forEach(function(h,i){(function tryExt(k){if(k>=EXT.length||location.protocol==="file:")return;var u="voice/h"+(i+1)+"."+EXT[k];
   fetch(u,{method:"HEAD"}).then(function(r){if(r.ok){hasA[i]=u;ui()}else tryExt(k+1)}).catch(function(){})})(0)});
-au.onended=function(){if(!playing)return;if(cur+1<H.length){load(cur+1,true);run()}else{playing=false;cur=-1;mark(-1);ui()}};
+au.onended=function(){if(!playing)return;if(cur+1<H.length&&ok(cur+1)){load(cur+1,true);run()}else{playing=false;cur=-1;mark(-1);ui()}};
 function voice(){var vs=speechSynthesis.getVoices();return vs.filter(function(x){return/zh[-_]TW/i.test(x.lang)})[0]||vs.filter(function(x){return/^zh/i.test(x.lang)})[0]}
 function split(i){var h=H[i],t="第"+num(i)+"回，"+h.t+"。"+h.p.join("")+h.poem+"。";return t.match(/[^。！？]+[。！？」]*/g)||[t]}
 function ui(){document.getElementById("pp").textContent=playing?"⏸":"▶";
@@ -187,7 +212,7 @@ function run(){var my=++token;if("speechSynthesis" in window)speechSynthesis.can
   if(hasA[cur]){if(au.dataset.i!==String(cur)){au.src=hasA[cur];au.dataset.i=cur}au.playbackRate=rate;au.play().catch(function(){playing=false;ui()});ui();return}
   au.pause();
   (function go(){if(my!==token||!playing)return;
-    if(n>=parts.length){if(cur+1<H.length){load(cur+1,true);run()}else{playing=false;cur=-1;mark(-1);ui()}return}
+    if(n>=parts.length){if(cur+1<H.length&&ok(cur+1)){load(cur+1,true);run()}else{playing=false;cur=-1;mark(-1);ui()}return}
     var u=new SpeechSynthesisUtterance(parts[n]);u.lang="zh-TW";var v=voice();if(v)u.voice=v;u.rate=rate;
     u.onend=function(){if(my!==token)return;n++;go()};u.onerror=function(ev){if(my!==token)return;if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;n++;go()};
     speechSynthesis.speak(u)})();ui()}
@@ -199,7 +224,7 @@ book.addEventListener("click",function(e){if(e.target.closest(".stp")){document.
 document.getElementById("playAll").onclick=function(){play(0)};
 document.getElementById("pp").onclick=function(){playing?pause():resume()};
 document.getElementById("prev").onclick=function(){var i=Math.max(0,(cur<0?0:cur)-1);playing?play(i):(load(i,true),ui())};
-document.getElementById("next").onclick=function(){var i=Math.min(H.length-1,cur+1);playing?play(i):(load(i,true),ui())};
+document.getElementById("next").onclick=function(){var i=Math.min(U,H.length-1,cur+1);playing?play(i):(load(i,true),ui())};
 document.getElementById("stop").onclick=function(){playing=false;token++;au.pause();au.dataset.i="";if("speechSynthesis" in window)speechSynthesis.cancel();cur=-1;mark(-1);ui()};
 document.getElementById("slow").onclick=function(){rates.push(rates.shift());rate=rates[0];this.textContent="語速 "+rate.toFixed(2).replace(/0$/,"");if(playing){if(hasA[cur])au.playbackRate=rate;else run()}};
 if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}
