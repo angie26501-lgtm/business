@@ -33,13 +33,21 @@ ul{margin:6px 0 0;padding-left:1.2em}
 li{margin-bottom:4px}
 .foot{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 24px}
 .brand{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px}.brand .in{max-width:860px;margin:0 auto}.brand b{font-size:.95rem}.bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bt a,.bt button{font:inherit;font-size:.85rem;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}.bt .ln{background:#06c755;border-color:#06c755;color:#fff}.up{font-size:.78rem;color:var(--muted);margin-top:5px}
+.fld{margin:8px 0}.fld label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 4px}.opt input{position:absolute;opacity:0}.opt label{display:block;border:2px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;cursor:pointer;font-size:.85rem;line-height:1.4;background:#fff}.opt label b{display:block;font-size:1rem}.opt input:checked+label{border-color:var(--blue);background:#e6effa}
+.rad label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:.95rem;cursor:pointer}.rad input{width:auto;margin-top:5px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px;cursor:pointer;background:var(--blue);color:#fff;text-align:center;text-decoration:none}.btn.ln{background:#06c755}
+#out{min-height:260px;font-size:.88rem;line-height:1.6}#msg{text-align:center;color:var(--greenb);font-weight:700;min-height:1.5em;margin-top:6px}
+.pay{display:grid;gap:10px}.pay div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.pay b{display:block;color:var(--blue)}
 @media (max-width:560px){.kv{grid-template-columns:6em 1fr}th,td{padding:7px 3px;font-size:.82rem}}
 </style>
 </head>
 <body>
 <div class="brand"><div class="in"><b>🛡️ 旅平險規劃｜財顧芸 Angie</b>
 <div class="bt"><a class="ln" href="https://lin.ee/56YIX1v" target="_blank" rel="noopener">💬 有問題私訊芸琪（LINE）</a><a href="https://reurl.cc/ny0Lo1" target="_blank" rel="noopener">🌐 認識芸琪</a><button type="button" onclick="alert('加到手機桌面：\niPhone（Safari）：分享 →「加入主畫面」\nAndroid（Chrome）：右上角 ⋮ →「加到主畫面」')">📲 加到手機桌面</button><button type="button" onclick="location.reload()">🔄 手動更新</button></div>
-<div class="up">頁面更新時間：12/22 15:22</div></div></div>
+<div class="up">頁面更新時間：12/22 18:30</div></div></div>
 <header>
   <h1>菲律賓｜旅平險報價單</h1>
   <p>盧○方　一位｜2027/01/03 – 02/15</p>
@@ -122,6 +130,52 @@ li{margin-bottom:4px}
   </div>
 
   <div class="card">
+    <h2>付款方式</h2>
+    <div class="pay">
+      <div><b>① 三合一繳款單</b>芸琪報備後傳繳款單給您，可到<b style="display:inline;color:inherit">超商、郵局或 ATM</b> 繳費，繳完請拍收據傳給芸琪。</div>
+      <div><b>② 信用卡</b>持卡人原則上是要保人本人；用家人的卡要另外提供關係證明。</div>
+    </div>
+    <ul>
+      <li>要保書正本需要<b>被保險人親筆簽名</b>，不能代簽。簽好後連同繳費收據交回，由芸琪寄到台北安達。</li>
+      <li>安達規定要提早完成投保與繳費。這趟 1/3（日）出發，依規定推算：<b>最晚 12/31（四）完成投保繳費</b>，要保書正本 <b>1/2（五）前寄到台北安達</b>（1/1 元旦不上班）。越早完成越安心。</li>
+      <li>保單需經安達核保後生效，出單後會用簡訊寄到您的手機。</li>
+    </ul>
+  </div>
+
+  <div class="card" id="buy">
+    <h2>選購方案・填資料回傳給芸琪</h2>
+    <p style="margin:0 0 6px;font-size:.92rem;color:var(--muted)">選好方案、填好資料，按「複製文字」再貼到 LINE 傳給芸琪。資料只留在您自己的手機，不會自動上傳。</p>
+    <div class="opt">
+      <input type="radio" name="plan" id="plA" value="A"><label for="plA"><b>A 基本</b>500萬／50萬／50萬<br>3,424 元</label>
+      <input type="radio" name="plan" id="plB" value="B"><label for="plB"><b>B 進階</b>800萬／80萬／80萬<br>4,695 元</label>
+      <input type="radio" name="plan" id="plC" value="C" checked><label for="plC"><b>C 推薦 ⭐</b>1,000萬／100萬／100萬<br>5,508 元</label>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="f-name">姓名</label><input id="f-name" autocomplete="name"></div>
+      <div class="fld"><label for="f-id">身分證字號</label><input id="f-id" autocomplete="off"></div>
+      <div class="fld"><label for="f-bd">出生年月日</label><input id="f-bd" placeholder="例：1995/05/12"></div>
+      <div class="fld"><label for="f-job">職業</label><input id="f-job"></div>
+      <div class="fld"><label for="f-tel">手機</label><input id="f-tel" type="tel" autocomplete="tel"></div>
+      <div class="fld"><label for="f-mail">Email</label><input id="f-mail" type="email" autocomplete="email"></div>
+    </div>
+    <div class="fld"><label for="f-addr">通訊地址（含郵遞區號）</label><input id="f-addr" autocomplete="street-address"></div>
+    <div class="two">
+      <div class="fld"><label for="f-go">去程：出門前往機場的時間</label><input id="f-go" placeholder="例：1/3 05:00"></div>
+      <div class="fld"><label for="f-back">回程：抵達台灣的時間</label><input id="f-back" placeholder="例：2/15 22:30"></div>
+      <div class="fld"><label for="f-why">旅遊目的</label><select id="f-why"><option>觀光</option><option>遊學</option><option>工作</option><option>探親</option><option>其他（寫在備註）</option></select></div>
+      <div class="fld"><label for="f-dive">會不會潛水或浮潛？</label><select id="f-dive"><option>不會</option><option>浮潛</option><option>體驗潛水</option><option>有潛水證照</option><option>還不確定</option></select></div>
+      <div class="fld"><label for="f-card">刷機票的信用卡有附不便險嗎？</label><select id="f-card"><option>不確定，請芸琪協助確認</option><option>沒有</option><option>有</option></select></div>
+      <div class="fld"><label for="f-other">有沒有投保其他家旅平險？</label><select id="f-other"><option>沒有</option><option>有</option></select></div>
+      <div class="fld"><label for="f-ben">身故受益人</label><input id="f-ben" placeholder="未填則為法定繼承人"></div>
+      <div class="fld"><label for="f-pay">付款方式</label><select id="f-pay"><option>三合一繳款單（超商／郵局／ATM）</option><option>信用卡（本人）</option><option>信用卡（家人，另附關係證明）</option></select></div>
+    </div>
+    <div class="fld"><label for="f-memo">想問芸琪的問題（選填）</label><input id="f-memo"></div>
+    <div class="fld"><label for="out">回傳內容預覽（自動更新）</label><textarea id="out" readonly></textarea></div>
+    <div class="btns"><button type="button" class="btn" id="cp">📋 複製文字</button><a class="btn ln" href="https://lin.ee/56YIX1v" target="_blank" rel="noopener">💬 打開 LINE 貼給芸琪</a></div>
+    <div id="msg" role="status"></div>
+  </div>
+
+  <div class="card">
     <h2>旅平險常見問題 Q&amp;A</h2>
     <p style="margin:0 0 4px;font-size:.9rem;color:var(--muted)">點一下問題展開答案。</p>
     <details style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">Q1　海外旅遊最長可以保幾天？</summary><p style="margin:6px 0 2px;font-size:.95rem">海外旅遊最長 180 天。這次 44 天在範圍內。</p></details><details style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">Q2　人已經在國外，還可以買嗎？</summary><p style="margin:6px 0 2px;font-size:.95rem">不行。旅平險只適用從台灣（台、澎、金、馬）出發的行程，保險生效時已經出國就不受理，所以一定要出發前辦好。</p></details><details style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">Q3　信用卡不是已經附旅平險了嗎？</summary><p style="margin:6px 0 2px;font-size:.95rem">信用卡附加的保障有條件（例如全額刷機票），通常只保搭機期間（起降前後約 5 小時）的意外，並附少量不便險；各卡條件不同，建議向發卡銀行確認。不便險每趟最多 2 張，刷卡附贈的也算在內。</p></details><details style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">Q4　保險天數怎麼算？</summary><p style="margin:6px 0 2px;font-size:.95rem">以 24 小時計，超過就多算一天。建議從家裡出發往機場的時間開始保，回程也抓抵台後回到家的時間，才能涵蓋往返機場的路程。</p></details><details style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">Q5　觀光、遊學、出差都能保嗎？有什麼限制？</summary><p style="margin:6px 0 2px;font-size:.95rem">國內外旅遊、商務出差、探親或短期遊學都適用。<b>不保</b>的高風險活動包括：攀登 3,000 公尺以上高山、戶外攀岩、專業潛水／跳傘／滑雪、滑翔翼、表演或競賽等。出國主要目的是醫療或生產的，請勿投保。</p></details><details style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">Q6　理賠要自付自負額嗎？</summary><p style="margin:6px 0 2px;font-size:.95rem">不用。依商品內容及條款，被保險人不需負擔自負額。</p></details><details style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">Q7　可以延長或縮短保險期間嗎？</summary><p style="margin:6px 0 2px;font-size:.95rem">可以。延長會產生保費，要完成繳款才生效；原保期已經結束就無法延長，請提早告訴芸琪。海外最長 180 天。</p></details><details style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">Q8　出發前臨時取消行程怎麼辦？</summary><p style="margin:6px 0 2px;font-size:.95rem">請在保單生效前告訴芸琪，由芸琪協助向安達辦理契約取消。</p></details><details style="border-bottom:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;font-weight:600">Q9　已經有壽險的醫療險加上健保，還需要旅平險的醫療嗎？</summary><p style="margin:6px 0 2px;font-size:.95rem">建議需要。國外就醫費用可能很高，健保有給付上限，壽險醫療也未必完全涵蓋，旅平險可以補強在國外的醫療缺口。</p></details>
@@ -147,5 +201,20 @@ li{margin-bottom:4px}
 
   <div class="foot">財顧芸｜陳芸琪<br>本報價依安達產物報價系統試算，實際以保單條款與核保結果為準</div>
 </div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},F=['name','id','bd','job','tel','mail','addr','go','back','why','dive','card','other','ben','pay','memo'],K='ph0103_buy';
+var P={A:['A 基本','身故 500萬／傷害醫療 50萬／突發疾病 50萬','3,424'],B:['B 進階','身故 800萬／傷害醫療 80萬／突發疾病 80萬','4,695'],C:['C 推薦','身故 1,000萬／傷害醫療 100萬／突發疾病 100萬','5,508']};
+var v=function(k){return ($('f-'+k).value||'').trim()},n=function(k){return v(k)||'（未填）'};
+try{var s=JSON.parse(localStorage.getItem(K)||'{}');F.forEach(function(k){if(s[k]!=null&&k!=='id')$('f-'+k).value=s[k]});if(s.plan&&$('pl'+s.plan))$('pl'+s.plan).checked=true}catch(e){}
+function up(){var k=document.querySelector('input[name=plan]:checked').value,p=P[k];
+ $('out').value='【菲律賓旅平險｜方案確認】\n保險期間：2027/01/03 00:00 – 02/16 00:00（44 天）\n方案：'+p[0]+'（'+p[1]+'）\n保費：'+p[2]+' 元（安達海外加值型＋尊榮型不便險）\n\n■ 被保險人資料\n姓名：'+n('name')+'\n身分證字號：'+n('id')+'\n出生年月日：'+n('bd')+'\n職業：'+n('job')+'\n手機：'+n('tel')+'\nEmail：'+n('mail')+'\n地址：'+n('addr')+'\n身故受益人：'+(v('ben')||'法定繼承人')+'\n\n■ 旅遊資訊\n去程出門：'+n('go')+'\n回程抵台：'+n('back')+'\n旅遊目的：'+v('why')+'\n潛水或浮潛：'+v('dive')+'\n信用卡附不便險：'+v('card')+'\n其他旅平險：'+v('other')+'\n\n■ 付款方式\n'+v('pay')+(v('memo')?'\n\n■ 想問芸琪\n'+v('memo'):'')+'\n\n以上資料確認無誤，麻煩芸琪協助投保，謝謝！';
+ try{var o={plan:k};F.forEach(function(f){if(f!=='id')o[f]=$('f-'+f).value});localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+$('buy').addEventListener('input',up);$('buy').addEventListener('change',up);up();
+function fl(t){$('msg').textContent=t;setTimeout(function(){$('msg').textContent=''},2600)}
+$('cp').onclick=function(){var t=$('out').value,fb=function(){var a=$('out');a.removeAttribute('readonly');a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy');fl('✅ 已複製，打開 LINE 貼給芸琪')}catch(e){fl('請長按文字框手動複製')}a.setAttribute('readonly','')};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){fl('✅ 已複製，打開 LINE 貼給芸琪')},fb);else fb()};
+})();
+</script>
 </body>
 </html>
