@@ -47,7 +47,7 @@ li{margin-bottom:4px}
 <body>
 <div class="brand"><div class="in"><b>🛡️ 旅平險規劃｜財顧芸 Angie</b>
 <div class="bt"><a class="ln" href="https://lin.ee/56YIX1v" target="_blank" rel="noopener">💬 有問題私訊芸琪（LINE）</a><a href="https://reurl.cc/ny0Lo1" target="_blank" rel="noopener">🌐 認識芸琪</a><button type="button" onclick="alert('加到手機桌面：\niPhone（Safari）：分享 →「加入主畫面」\nAndroid（Chrome）：右上角 ⋮ →「加到主畫面」')">📲 加到手機桌面</button><button type="button" onclick="location.reload()">🔄 手動更新</button></div>
-<div class="up">頁面更新時間：12/22 18:30</div></div></div>
+<div class="up">頁面更新時間：12/22 23:00</div></div></div>
 <header>
   <h1>菲律賓｜旅平險報價單</h1>
   <p>盧○方　一位｜2027/01/03 – 02/15</p>
@@ -151,8 +151,7 @@ li{margin-bottom:4px}
       <input type="radio" name="plan" id="plC" value="C" checked><label for="plC"><b>C 推薦 ⭐</b>1,000萬／100萬／100萬<br>5,508 元</label>
     </div>
     <div class="two">
-      <div class="fld"><label for="f-name">姓名</label><input id="f-name" autocomplete="name"></div>
-      <div class="fld"><label for="f-id">身分證字號</label><input id="f-id" autocomplete="off"></div>
+      <div class="fld"><label for="f-name">姓名</label><input id="f-name" autocomplete="name" value="盧○方"></div>
       <div class="fld"><label for="f-bd">出生年月日</label><input id="f-bd" placeholder="例：1995/05/12"></div>
       <div class="fld"><label for="f-job">職業</label><input id="f-job"></div>
       <div class="fld"><label for="f-tel">手機</label><input id="f-tel" type="tel" autocomplete="tel"></div>
@@ -203,13 +202,13 @@ li{margin-bottom:4px}
 </div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},F=['name','id','bd','job','tel','mail','addr','go','back','why','dive','card','other','ben','pay','memo'],K='ph0103_buy';
+var $=function(i){return document.getElementById(i)},F=['name','bd','job','tel','mail','addr','go','back','why','dive','card','other','ben','pay','memo'],K='ph0103_buy';
 var P={A:['A 基本','身故 500萬／傷害醫療 50萬／突發疾病 50萬','3,424'],B:['B 進階','身故 800萬／傷害醫療 80萬／突發疾病 80萬','4,695'],C:['C 推薦','身故 1,000萬／傷害醫療 100萬／突發疾病 100萬','5,508']};
 var v=function(k){return ($('f-'+k).value||'').trim()},n=function(k){return v(k)||'（未填）'};
-try{var s=JSON.parse(localStorage.getItem(K)||'{}');F.forEach(function(k){if(s[k]!=null&&k!=='id')$('f-'+k).value=s[k]});if(s.plan&&$('pl'+s.plan))$('pl'+s.plan).checked=true}catch(e){}
+try{var s=JSON.parse(localStorage.getItem(K)||'{}');F.forEach(function(k){if(s[k])$('f-'+k).value=s[k]});if(s.plan&&$('pl'+s.plan))$('pl'+s.plan).checked=true}catch(e){}
 function up(){var k=document.querySelector('input[name=plan]:checked').value,p=P[k];
- $('out').value='【菲律賓旅平險｜方案確認】\n保險期間：2027/01/03 00:00 – 02/16 00:00（44 天）\n方案：'+p[0]+'（'+p[1]+'）\n保費：'+p[2]+' 元（安達海外加值型＋尊榮型不便險）\n\n■ 被保險人資料\n姓名：'+n('name')+'\n身分證字號：'+n('id')+'\n出生年月日：'+n('bd')+'\n職業：'+n('job')+'\n手機：'+n('tel')+'\nEmail：'+n('mail')+'\n地址：'+n('addr')+'\n身故受益人：'+(v('ben')||'法定繼承人')+'\n\n■ 旅遊資訊\n去程出門：'+n('go')+'\n回程抵台：'+n('back')+'\n旅遊目的：'+v('why')+'\n潛水或浮潛：'+v('dive')+'\n信用卡附不便險：'+v('card')+'\n其他旅平險：'+v('other')+'\n\n■ 付款方式\n'+v('pay')+(v('memo')?'\n\n■ 想問芸琪\n'+v('memo'):'')+'\n\n以上資料確認無誤，麻煩芸琪協助投保，謝謝！';
- try{var o={plan:k};F.forEach(function(f){if(f!=='id')o[f]=$('f-'+f).value});localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+ $('out').value='【菲律賓旅平險｜方案確認】\n保險期間：2027/01/03 00:00 – 02/16 00:00（44 天）\n方案：'+p[0]+'（'+p[1]+'）\n保費：'+p[2]+' 元（安達海外加值型＋尊榮型不便險）\n\n■ 被保險人資料\n姓名：'+n('name')+'\n身分證字號：芸琪已有資料'+'\n出生年月日：'+n('bd')+'\n職業：'+n('job')+'\n手機：'+n('tel')+'\nEmail：'+n('mail')+'\n地址：'+n('addr')+'\n身故受益人：'+(v('ben')||'法定繼承人')+'\n\n■ 旅遊資訊\n去程出門：'+n('go')+'\n回程抵台：'+n('back')+'\n旅遊目的：'+v('why')+'\n潛水或浮潛：'+v('dive')+'\n信用卡附不便險：'+v('card')+'\n其他旅平險：'+v('other')+'\n\n■ 付款方式\n'+v('pay')+(v('memo')?'\n\n■ 想問芸琪\n'+v('memo'):'')+'\n\n以上資料確認無誤，麻煩芸琪協助投保，謝謝！';
+ try{var o={plan:k};F.forEach(function(f){o[f]=$('f-'+f).value});localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 $('buy').addEventListener('input',up);$('buy').addEventListener('change',up);up();
 function fl(t){$('msg').textContent=t;setTimeout(function(){$('msg').textContent=''},2600)}
 $('cp').onclick=function(){var t=$('out').value,fb=function(){var a=$('out');a.removeAttribute('readonly');a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy');fl('✅ 已複製，打開 LINE 貼給芸琪')}catch(e){fl('請長按文字框手動複製')}a.setAttribute('readonly','')};
