@@ -47,7 +47,7 @@ li{margin-bottom:4px}
 <body>
 <div class="brand"><div class="in"><b>🛡️ 旅平險規劃｜財顧芸 Angie</b>
 <div class="bt"><a class="ln" href="https://lin.ee/56YIX1v" target="_blank" rel="noopener">💬 有問題私訊芸琪（LINE）</a><a href="https://reurl.cc/ny0Lo1" target="_blank" rel="noopener">🌐 認識芸琪</a><button type="button" onclick="alert('加到手機桌面：\niPhone（Safari）：分享 →「加入主畫面」\nAndroid（Chrome）：右上角 ⋮ →「加到主畫面」')">📲 加到手機桌面</button><button type="button" onclick="location.reload()">🔄 手動更新</button></div>
-<div class="up">頁面更新時間：12/22 23:00</div></div></div>
+<div class="up">頁面更新時間：12/22 23:05</div></div></div>
 <header>
   <h1>菲律賓｜旅平險報價單</h1>
   <p>盧○方　一位｜2027/01/03 – 02/15</p>
@@ -144,31 +144,26 @@ li{margin-bottom:4px}
 
   <div class="card" id="buy">
     <h2>選購方案・填資料回傳給芸琪</h2>
-    <p style="margin:0 0 6px;font-size:.92rem;color:var(--muted)">選好方案、填好資料，按「複製文字」再貼到 LINE 傳給芸琪。資料只留在您自己的手機，不會自動上傳。</p>
+    <p style="margin:0 0 6px;font-size:.92rem;color:var(--muted)">選好方案、填職業和手機，其他用下拉選單選，按「複製文字」再貼到 LINE 傳給芸琪。資料只留在您自己的手機，不會自動上傳。</p>
     <div class="opt">
       <input type="radio" name="plan" id="plA" value="A"><label for="plA"><b>A 基本</b>500萬／50萬／50萬<br>3,424 元</label>
       <input type="radio" name="plan" id="plB" value="B"><label for="plB"><b>B 進階</b>800萬／80萬／80萬<br>4,695 元</label>
       <input type="radio" name="plan" id="plC" value="C" checked><label for="plC"><b>C 推薦 ⭐</b>1,000萬／100萬／100萬<br>5,508 元</label>
     </div>
+    <p style="margin:6px 0;padding:8px 12px;background:var(--green);border-radius:10px;font-size:.92rem">✅ 姓名、身分證、生日、地址、Email 等個資<b>芸琪已有資料</b>，不用再填。</p>
     <div class="two">
-      <div class="fld"><label for="f-name">姓名</label><input id="f-name" autocomplete="name" value="盧○方"></div>
-      <div class="fld"><label for="f-bd">出生年月日</label><input id="f-bd" placeholder="例：1995/05/12"></div>
-      <div class="fld"><label for="f-job">職業</label><input id="f-job"></div>
+      <div class="fld"><label for="f-job">職業</label><input id="f-job" autocomplete="organization-title"></div>
       <div class="fld"><label for="f-tel">手機</label><input id="f-tel" type="tel" autocomplete="tel"></div>
-      <div class="fld"><label for="f-mail">Email</label><input id="f-mail" type="email" autocomplete="email"></div>
-    </div>
-    <div class="fld"><label for="f-addr">通訊地址（含郵遞區號）</label><input id="f-addr" autocomplete="street-address"></div>
-    <div class="two">
-      <div class="fld"><label for="f-go">去程：出門前往機場的時間</label><input id="f-go" placeholder="例：1/3 05:00"></div>
-      <div class="fld"><label for="f-back">回程：抵達台灣的時間</label><input id="f-back" placeholder="例：2/15 22:30"></div>
-      <div class="fld"><label for="f-why">旅遊目的</label><select id="f-why"><option>觀光</option><option>遊學</option><option>工作</option><option>探親</option><option>其他（寫在備註）</option></select></div>
+      <div class="fld"><label for="f-go">去程（1/3）出門時間</label><select id="f-go"><option>凌晨（00:00–06:00）</option><option>早上（06:00–12:00）</option><option>下午（12:00–18:00）</option><option>晚上（18:00–24:00）</option><option>出發日有變動（請芸琪聯絡我）</option></select></div>
+      <div class="fld"><label for="f-back">回程抵達台灣時間</label><select id="f-back"><option>2/15 早上（24:00 前抵台）</option><option>2/15 下午（24:00 前抵台）</option><option>2/15 晚上（24:00 前抵台）</option><option>2/16 凌晨以後才抵台（保期需延長）</option><option>回程日期有變動（請芸琪聯絡我）</option></select></div>
+      <div class="fld"><label for="f-why">旅遊目的</label><select id="f-why"><option>觀光</option><option>遊學</option><option>工作</option><option>探親</option><option>其他（請芸琪聯絡我）</option></select></div>
       <div class="fld"><label for="f-dive">會不會潛水或浮潛？</label><select id="f-dive"><option>不會</option><option>浮潛</option><option>體驗潛水</option><option>有潛水證照</option><option>還不確定</option></select></div>
       <div class="fld"><label for="f-card">刷機票的信用卡有附不便險嗎？</label><select id="f-card"><option>不確定，請芸琪協助確認</option><option>沒有</option><option>有</option></select></div>
       <div class="fld"><label for="f-other">有沒有投保其他家旅平險？</label><select id="f-other"><option>沒有</option><option>有</option></select></div>
-      <div class="fld"><label for="f-ben">身故受益人</label><input id="f-ben" placeholder="未填則為法定繼承人"></div>
+      <div class="fld"><label for="f-ben">身故受益人</label><select id="f-ben"><option>法定繼承人</option><option>指定受益人（請芸琪聯絡我）</option><option>同上次投保</option></select></div>
       <div class="fld"><label for="f-pay">付款方式</label><select id="f-pay"><option>三合一繳款單（超商／郵局／ATM）</option><option>信用卡（本人）</option><option>信用卡（家人，另附關係證明）</option></select></div>
     </div>
-    <div class="fld"><label for="f-memo">想問芸琪的問題（選填）</label><input id="f-memo"></div>
+    <div class="fld"><label for="f-memo">還有其他需要嗎？</label><select id="f-memo"><option>沒有，資料確認無誤</option><option>請芸琪打電話給我</option><option>請芸琪 LINE 聯絡我</option></select></div>
     <div class="fld"><label for="out">回傳內容預覽（自動更新）</label><textarea id="out" readonly></textarea></div>
     <div class="btns"><button type="button" class="btn" id="cp">📋 複製文字</button><a class="btn ln" href="https://lin.ee/56YIX1v" target="_blank" rel="noopener">💬 打開 LINE 貼給芸琪</a></div>
     <div id="msg" role="status"></div>
@@ -202,12 +197,12 @@ li{margin-bottom:4px}
 </div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},F=['name','bd','job','tel','mail','addr','go','back','why','dive','card','other','ben','pay','memo'],K='ph0103_buy';
+var $=function(i){return document.getElementById(i)},F=['job','tel','go','back','why','dive','card','other','ben','pay','memo'],K='ph0103_buy2';
 var P={A:['A 基本','身故 500萬／傷害醫療 50萬／突發疾病 50萬','3,424'],B:['B 進階','身故 800萬／傷害醫療 80萬／突發疾病 80萬','4,695'],C:['C 推薦','身故 1,000萬／傷害醫療 100萬／突發疾病 100萬','5,508']};
 var v=function(k){return ($('f-'+k).value||'').trim()},n=function(k){return v(k)||'（未填）'};
 try{var s=JSON.parse(localStorage.getItem(K)||'{}');F.forEach(function(k){if(s[k])$('f-'+k).value=s[k]});if(s.plan&&$('pl'+s.plan))$('pl'+s.plan).checked=true}catch(e){}
 function up(){var k=document.querySelector('input[name=plan]:checked').value,p=P[k];
- $('out').value='【菲律賓旅平險｜方案確認】\n保險期間：2027/01/03 00:00 – 02/16 00:00（44 天）\n方案：'+p[0]+'（'+p[1]+'）\n保費：'+p[2]+' 元（安達海外加值型＋尊榮型不便險）\n\n■ 被保險人資料\n姓名：'+n('name')+'\n身分證字號：芸琪已有資料'+'\n出生年月日：'+n('bd')+'\n職業：'+n('job')+'\n手機：'+n('tel')+'\nEmail：'+n('mail')+'\n地址：'+n('addr')+'\n身故受益人：'+(v('ben')||'法定繼承人')+'\n\n■ 旅遊資訊\n去程出門：'+n('go')+'\n回程抵台：'+n('back')+'\n旅遊目的：'+v('why')+'\n潛水或浮潛：'+v('dive')+'\n信用卡附不便險：'+v('card')+'\n其他旅平險：'+v('other')+'\n\n■ 付款方式\n'+v('pay')+(v('memo')?'\n\n■ 想問芸琪\n'+v('memo'):'')+'\n\n以上資料確認無誤，麻煩芸琪協助投保，謝謝！';
+ $('out').value='【菲律賓旅平險｜方案確認】\n保險期間：2027/01/03 00:00 – 02/16 00:00（44 天）\n方案：'+p[0]+'（'+p[1]+'）\n保費：'+p[2]+' 元（安達海外加值型＋尊榮型不便險）\n\n■ 被保險人：盧○方\n個資：芸琪已有資料\n職業：'+n('job')+'\n手機：'+n('tel')+'\n身故受益人：'+v('ben')+'\n\n■ 旅遊資訊\n去程出門：'+v('go')+'\n回程抵台：'+v('back')+'\n旅遊目的：'+v('why')+'\n潛水或浮潛：'+v('dive')+'\n信用卡附不便險：'+v('card')+'\n其他旅平險：'+v('other')+'\n\n■ 付款方式\n'+v('pay')+'\n\n■ 其他\n'+v('memo')+'\n\n麻煩芸琪協助投保，謝謝！';
  try{var o={plan:k};F.forEach(function(f){o[f]=$('f-'+f).value});localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 $('buy').addEventListener('input',up);$('buy').addEventListener('change',up);up();
 function fl(t){$('msg').textContent=t;setTimeout(function(){$('msg').textContent=''},2600)}
