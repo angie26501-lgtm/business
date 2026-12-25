@@ -1093,9 +1093,8 @@ LOCAL_COURSES = LOCAL_COURSES.concat([
     title: '人生金錢偵探｜破解學校沒教的 10 個金錢秘密',
     aliases: ['金錢偵探-破解學校的十個金錢秘密','金錢偵探－破解學校的十個金錢秘密'],
     slogan: '把理財課，變成一場金錢尋寶。',
-    date: '2026/12/7、12/14、12/21；2027/1/4、1/11（週一）',
-    time: '14:00 - 16:00',
-    location: '台北・西門雷神基地（捷運西門站）',
+    date: '日期另行公告',
+    location: '上課地點依開班通知',
     points_label: '五堂課程路線',
     points: '金錢偵探入門|時間的秘密|金錢流向調查|工具寶庫|結案報告',
     audience: '零基礎也能參加|想看懂資產與負債的人|想完成現金流行動計畫的人',
@@ -1105,9 +1104,9 @@ LOCAL_COURSES = LOCAL_COURSES.concat([
     speaker: '財顧芸（陳芸琪）',
     intro_link: 'academy-course-life-money-detective.html',
     intro_text: '查看站內課程介紹 →',
-    link: 'academy-registration.html?course=life-money-detective-20261207',
-    link_text: '我要報名',
-    status: '開放報名｜滿 6 人開班',
+    link: 'academy-registration.html?course=life-money-detective',
+    link_text: '預先登記',
+    status: '預先登記｜滿 6 人開班',
     posters: ['public-assets/img/courses/life-money-detective-202612-poster.png']
   }
 ]);
@@ -1540,7 +1539,9 @@ function normalizeCourseRow(row){
     row.date = '日期另行公告';
     row.time = '';
     row.status = '預計開辦';
-    row.link_text = row.link_text || '預先登記';
+    row.link = 'academy-registration.html?course=life-money-detective';
+    row.link_text = '預先登記';
+    row.location = '上課地點依開班通知';
   }
   if(row.zone === 'past' || /報名結束/.test(row.status || '') || /打造你的財務安全系統/.test(row.title || '') || /創富.*守富.*傳富/.test(row.title || '') || isCourseDatePast(row)){
     markCourseEnded(row);
