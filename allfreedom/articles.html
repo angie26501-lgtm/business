@@ -22,20 +22,28 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://angie26501-lgtm.github.io/business/allfreedom/public-assets/img/og/caiguyun-family-life-advisor.png">
   <link rel="stylesheet" href="assets/public-site-navigation.css">
+  <style>
+    .hero{padding:44px 0 34px;scroll-margin-top:10px}.hero h1{max-width:none;margin:6px 0 20px;font-size:clamp(30px,4vw,46px)}
+    .hero .article-search{max-width:900px;margin:0}.hero .article-search input{min-height:62px;border:2px solid var(--ink);font-size:20px}.hero p.search-status{max-width:none;margin:8px 0 0;font-size:16px}
+    .search-go{min-width:104px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:900 18px var(--sans);cursor:pointer}
+    .hot{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:10px}.hot span{color:var(--muted);font-size:15px;font-weight:800}.hot button{min-height:44px;padding:7px 15px;border:1px solid var(--gold);border-radius:999px;background:#fff;color:var(--ink);font:800 15px var(--sans);cursor:pointer}.hot button[aria-pressed="true"]{background:#f3e6cb}
+    #articles{padding-top:44px;scroll-margin-top:10px}.topics{padding-top:0}
+    @media(max-width:580px){.hero{padding:26px 0 24px}.hero h1{font-size:28px;margin-bottom:14px}.hero .article-search input{min-height:56px;font-size:17px;padding:10px 12px}.search-go{min-width:70px;font-size:16px}.search-clear{min-width:58px}}
+  </style>
   <style>@media(min-width:861px){.shelves{grid-template-columns:repeat(5,1fr)}}</style>
 </head>
 <body>
   <header class="topbar"><div class="wrap nav"><a class="brand" href="index.html">財顧芸</a><button class="article-menu-toggle" type="button" aria-expanded="false" aria-controls="article-main-nav">選單</button><nav class="nav-links" id="article-main-nav" aria-label="主要導覽"><a href="ilan-care.html">宜蘭長照</a><a href="index.html#services">家族生活整理</a><a href="#articles">文章與觀察</a><a href="about-angie.html">認識財顧芸</a><a href="consultation.html#booking">預約聊聊</a></nav></div></header>
   <main>
-    <section class="hero"><div class="wrap"><p class="eyebrow">文章與生活整理</p><h1>從家裡正在面對的問題，找到下一步</h1><p>有時候需要的是一個申請方法，有時候是一次家庭對話。從宜蘭長照、45＋退休財務到傳承安排，慢慢找到現在最需要的答案。</p></div></section>
+    <section class="hero" id="search"><div class="wrap"><p class="eyebrow">文章與生活整理</p><h1>從家裡正在面對的問題，找到下一步</h1><form class="article-search" id="article-search-form" role="search"><label for="article-search-input">想找什麼？輸入關鍵字就會出現文章</label><div class="search-row"><input id="article-search-input" type="search" inputmode="search" autocomplete="off" placeholder="例如：緊急預備金、長照、退休" aria-describedby="article-search-status"><button class="search-go" type="submit">搜尋</button><button class="search-clear" id="article-search-clear" type="button" hidden>清除</button></div><p class="search-status" id="article-search-status" aria-live="polite"></p><div class="hot" role="group" aria-label="大家常找"><span>大家常找</span><button type="button" data-hot="緊急預備金">緊急預備金</button><button type="button" data-hot="長照">長照</button><button type="button" data-hot="退休金">退休金</button><button type="button" data-hot="保單">保單</button><button type="button" data-hot="旅平險">旅平險</button><button type="button" data-hot="教育金">教育金</button><button type="button" data-hot="遺囑">遺囑</button></div></form></div></section>
 
-    <section class="section white"><div class="wrap"><div class="topic-grid">
+    <section class="section" id="articles"><div class="wrap"><div class="section-head"><p class="eyebrow">依照關心的事閱讀</p><h2 id="article-heading">文章與觀察</h2><p>每篇只處理一個生活問題，相關內容會接續帶你往下閱讀。</p></div><div class="filter" role="group" aria-label="文章分類"><button type="button" aria-pressed="true" data-filter="全部">全部</button><button type="button" aria-pressed="false" data-filter="宜蘭長照與家庭照顧">宜蘭長照</button><button type="button" aria-pressed="false" data-filter="50＋退休與家庭財務">退休與家庭財務</button><button type="button" aria-pressed="false" data-filter="傳承安排與家庭共識">傳承與家庭共識</button><button type="button" aria-pressed="false" data-filter="胖胖幣財商漫畫">財商漫畫</button><button type="button" aria-pressed="false" data-filter="文章與觀察">生活觀察</button></div><div class="article-grid" id="article-grid" aria-live="polite"><div class="empty">正在為你找文章……</div></div><div class="more"><button id="show-more" type="button" hidden>顯示更多文章</button></div></div></section>
+
+    <section class="section topics"><div class="wrap"><div class="topic-grid">
       <article class="topic"><span>01</span><h2>宜蘭長照與家庭照顧</h2><p>在地資源、生活重建、照顧費用與家庭分工。</p><a href="ilan-care.html">前往宜蘭長照 →</a></article>
       <article class="topic"><span>02</span><h2>50＋退休與家庭財務</h2><p>現金流、保障、退休選擇與照顧準備。</p><a href="#articles" data-topic-link="50＋退休與家庭財務">閱讀相關文章 →</a></article>
       <article class="topic"><span>03</span><h2>傳承安排與家庭共識</h2><p>生前照顧、遺囑、信託、稅務與家人溝通。</p><a href="#articles" data-topic-link="傳承安排與家庭共識">閱讀相關文章 →</a></article>
     </div></div></section>
-
-    <section class="section" id="articles"><div class="wrap"><div class="section-head"><p class="eyebrow">依照關心的事閱讀</p><h2>文章與觀察</h2><p>每篇只處理一個生活問題，相關內容會接續帶你往下閱讀。</p></div><form class="article-search" id="article-search-form" role="search"><label for="article-search-input">搜尋文章關鍵字</label><div class="search-row"><input id="article-search-input" type="search" inputmode="search" autocomplete="off" placeholder="例如：退休、長照、信託" aria-describedby="article-search-status"><button class="search-clear" id="article-search-clear" type="button" hidden>清除</button></div><p class="search-status" id="article-search-status" aria-live="polite"></p></form><div class="filter" role="group" aria-label="文章分類"><button type="button" aria-pressed="true" data-filter="全部">全部</button><button type="button" aria-pressed="false" data-filter="宜蘭長照與家庭照顧">宜蘭長照</button><button type="button" aria-pressed="false" data-filter="50＋退休與家庭財務">退休與家庭財務</button><button type="button" aria-pressed="false" data-filter="傳承安排與家庭共識">傳承與家庭共識</button><button type="button" aria-pressed="false" data-filter="胖胖幣財商漫畫">財商漫畫</button><button type="button" aria-pressed="false" data-filter="文章與觀察">生活觀察</button></div><div class="article-grid" id="article-grid" aria-live="polite"><div class="empty">正在為你找文章……</div></div><div class="more"><button id="show-more" type="button" hidden>顯示更多文章</button></div></div></section>
 
     <section class="section white"><div class="wrap"><div class="section-head"><p class="eyebrow">不同的閱讀方式</p><h2>依照喜歡的方式慢慢讀</h2></div><div class="shelves"><a class="shelf" href="detective.html"><strong>人生金錢偵探社</strong><span>從案例看懂問題背後的線索</span></a><a class="shelf" href="koguti.html"><strong>人生考古題</strong><span>從別人的選擇思考自己的人生</span></a><a class="shelf" href="comic.html"><strong>胖胖幣財商漫畫</strong><span>用輕鬆圖像理解金錢與選擇</span></a><a class="shelf" href="observatory.html"><strong>財顧芸觀察室</strong><span>聊錢、聊家庭，也聊人生</span></a></div></div></section>
   </main>
@@ -49,6 +57,8 @@
       const searchInput = document.getElementById('article-search-input');
       const searchClear = document.getElementById('article-search-clear');
       const searchStatus = document.getElementById('article-search-status');
+      const hotButtons = [...document.querySelectorAll('[data-hot]')];
+      const showResults = () => document.getElementById('articles').scrollIntoView({ block: 'start' });
       let allItems = [];
       let active = '全部';
       let keyword = new URLSearchParams(location.search).get('q') || '';
@@ -59,14 +69,59 @@
       const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
       const normalize = (value) => String(value ?? '').normalize('NFKC').toLocaleLowerCase('zh-Hant-TW').replace(/\s+/g, ' ').trim();
       const searchableText = (item) => normalize([item.title, item.summary, item.group, ...(Array.isArray(item.tags) ? item.tags : []), item.channel, item.shelf, item.series].join(' '));
+      // 同義詞：讀者的說法不一定和文章標題相同
+      const synonyms = [
+        ['緊急預備金', '預備金', '備用金', '急用錢', '急用', '周轉金', '救急'],
+        ['長照', '長期照顧', '長期照護', '照顧爸媽', '照護'],
+        ['退休金', '退休', '養老'],
+        ['教育金', '教育基金', '學費'],
+        ['保單', '保險', '保費'],
+        ['旅平險', '旅遊險', '出國保險', '旅行保險'],
+        ['傳承', '遺產', '繼承'],
+        ['遺囑', '預立遺囑'],
+        ['詐騙', '防詐', '詐保'],
+        ['房貸', '貸款']
+      ].map((group) => group.map(normalize));
+      const variants = (word) => {
+        const group = synonyms.find((words) => words.includes(word));
+        return group ? group : [word];
+      };
+      const toWords = (value) => normalize(value).split(/[\s,，、。;；\/／+＋]+/).map((word) => word.replace(/(的)?(相關)?文章$/, '')).filter(Boolean);
+      const score = (item, words) => {
+        const title = normalize(item.title);
+        const text = searchableText(item);
+        let total = 0;
+        for (const word of words) {
+          const options = variants(word);
+          if (title.includes(word)) total += 10;
+          else if (options.some((option) => title.includes(option))) total += 6;
+          else if (text.includes(word)) total += 4;
+          else if (options.some((option) => text.includes(option))) total += 1;
+          else return 0;
+        }
+        return total;
+      };
+      const nearScore = (item, words) => {
+        const text = searchableText(item);
+        const pairs = words.flatMap((word) => [...word].slice(0, -1).map((_, index) => [...word].slice(index, index + 2).join('')));
+        const hits = pairs.filter((pair) => text.includes(pair)).length;
+        return pairs.length && hits / pairs.length >= 0.5 ? hits : 0;
+      };
+      const rank = (items, scorer) => items.map((item) => [scorer(item), item]).filter(([value]) => value > 0).sort((a, b) => b[0] - a[0]).map(([, item]) => item);
       const render = () => {
+        const words = toWords(keyword);
         const normalizedKeyword = normalize(keyword);
-        const filtered = allItems.filter((item) => item.status === 'published' && (active === '全部' || item.group === active) && (!normalizedKeyword || searchableText(item).includes(normalizedKeyword)));
+        const pool = allItems.filter((item) => item.status === 'published' && (active === '全部' || item.group === active));
+        let filtered = words.length ? rank(pool, (item) => score(item, words)) : pool;
+        const near = words.length > 0 && !filtered.length;
+        if (near) filtered = rank(pool, (item) => nearScore(item, words));
+        hotButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.hot === keyword.trim())));
         const visible = filtered.slice(0, limit);
         grid.innerHTML = visible.length ? visible.map((item) => `<article class="article"><small>${escapeHtml(item.group)}</small><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.summary || '從這篇文章開始，整理一個和家庭生活有關的重要問題。')}</p><a href="${encodeURI(item.public_url)}">繼續閱讀 →</a></article>`).join('') : `<div class="empty">${normalizedKeyword ? `找不到含有「${escapeHtml(keyword.trim())}」的文章，請換一個關鍵字或查看其他分類。` : '這裡還沒有相關文章，先看看其他主題吧。'}</div>`;
         more.hidden = filtered.length <= limit;
+        document.getElementById('article-heading').textContent = normalizedKeyword ? `「${keyword.trim()}」${near ? '相近' : '相關'}文章 ${filtered.length} 篇` : '文章與觀察';
         searchClear.hidden = !normalizedKeyword;
-        searchStatus.textContent = normalizedKeyword ? `找到 ${filtered.length} 篇相關文章` : `目前共有 ${filtered.length} 篇文章`;
+        searchStatus.textContent = normalizedKeyword ? (near && filtered.length ? `沒有完全符合的，先列出 ${filtered.length} 篇比較接近的文章` : `找到 ${filtered.length} 篇相關文章`) : `目前共有 ${filtered.length} 篇文章`;
       };
       const choose = (value) => {
         active = value; limit = 9;
@@ -75,12 +130,14 @@
       };
       buttons.forEach((button) => button.addEventListener('click', () => choose(button.dataset.filter)));
       document.querySelectorAll('[data-topic-link]').forEach((link) => link.addEventListener('click', () => choose(link.dataset.topicLink)));
-      searchForm.addEventListener('submit', (event) => event.preventDefault());
+      searchForm.addEventListener('submit', (event) => { event.preventDefault(); searchInput.blur(); showResults(); });
+      const searchAll = (value) => { searchInput.value = value; keyword = value; choose('全部'); };
+      hotButtons.forEach((button) => button.addEventListener('click', () => { searchAll(button.dataset.hot); showResults(); }));
       searchInput.addEventListener('input', () => { keyword = searchInput.value; limit = 9; render(); });
       searchInput.addEventListener('keydown', (event) => { if (event.key === 'Escape' && searchInput.value) { searchInput.value = ''; keyword = ''; limit = 9; render(); } });
       searchClear.addEventListener('click', () => { searchInput.value = ''; keyword = ''; limit = 9; render(); searchInput.focus(); });
       more.addEventListener('click', () => { limit += 9; render(); });
-      fetch('/data/public-content-catalog.json').then((response) => { if (!response.ok) throw new Error('load failed'); return response.json(); }).then((data) => { allItems = Array.isArray(data.items) ? data.items : []; render(); }).catch(() => { grid.innerHTML = '<div class="empty">文章暫時沒能顯示，請先從上方三個主題開始閱讀。</div>'; });
+      fetch('/data/public-content-catalog.json').then((response) => { if (!response.ok) throw new Error('load failed'); return response.json(); }).then((data) => { allItems = Array.isArray(data.items) ? data.items : []; render(); if (keyword) showResults(); else if (location.hash === '#search' && matchMedia('(min-width:861px)').matches) searchInput.focus({ preventScroll: true }); }).catch(() => { grid.innerHTML = '<div class="empty">文章暫時沒能顯示，請先從下方三個主題開始閱讀。</div>'; });
     })();
   </script>
   <script>

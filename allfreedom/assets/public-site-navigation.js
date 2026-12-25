@@ -107,6 +107,7 @@
   header.className = 'af-unified-header';
   header.innerHTML = '<div class="af-unified-header__inner">' +
     '<a class="af-unified-header__brand" href="/" aria-label="回到財顧芸首頁">財顧芸</a>' +
+    '<a class="af-unified-header__search" href="/articles.html#search">🔍 找文章</a>' +
     '<button class="af-unified-header__toggle" type="button" aria-expanded="false" aria-controls="afUnifiedNav">選單</button>' +
     '<nav class="af-unified-header__nav" id="afUnifiedNav" aria-label="主要導覽">' +
     items.map(function (item) {
@@ -142,6 +143,16 @@
       return '<a href="' + item[1] + '"' + active + '>' + item[0] + '</a>';
     }).join('');
     path.insertAdjacentElement('afterend', sectionNav);
+  }
+  if (file === 'articles.html') {
+    const search = header.querySelector('.af-unified-header__search');
+    search.addEventListener('click', function (event) {
+      const input = document.getElementById('article-search-input');
+      if (!input) return;
+      event.preventDefault();
+      input.scrollIntoView({ block: 'center' });
+      input.focus({ preventScroll: true });
+    });
   }
   const toggle = header.querySelector('.af-unified-header__toggle');
   const nav = header.querySelector('.af-unified-header__nav');

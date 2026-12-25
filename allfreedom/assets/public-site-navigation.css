@@ -214,3 +214,25 @@ body > main { overflow-x: clip; }
     gap: 6px;
   }
 }
+
+.af-unified-header__search {
+  order: 2;
+  flex: 0 0 auto;
+  border: 2px solid var(--af-nav-gold);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--af-nav-ink);
+  padding: 9px 16px;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.af-unified-header__nav { order: 1; }
+@media (max-width: 1050px) {
+  .af-unified-header__inner { gap: 10px; }
+  .af-unified-header__search { order: 0; margin-left: auto; padding: 8px 13px; }
+  .af-unified-header__toggle { order: 1; margin-left: 0; }
+  .af-unified-header__nav { order: 3; }
+}
