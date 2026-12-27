@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12/27 年末小聚｜管理者版（主持＋抽獎）｜芳療好生活 芸琪共學圈</title>
+<link rel="apple-touch-icon" href="yl-bf-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#f6f1e8;--card:#fff;--ink:#2d2620;--mut:#8a7d6b;--line:#e8dfd0;--gold:#b8893a;--gold-s:#f7ecd6;--green:#06c755;--now:#fff4dc;--done:#eef6ef;--red:#c0503f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 70px}
+.top{background:#2d2620;color:#fff;border-radius:16px;padding:12px 14px}
+.brand{font-weight:700;font-size:16px}
+.tbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tbtn a,.tbtn button{font:600 14px inherit;border-radius:999px;padding:7px 13px;min-height:38px;border:1px solid #5a4c3e;background:#3b3229;color:#fff;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.tbtn .line{background:var(--green);border-color:var(--green)}
+.upd{font-size:12px;color:#cdbfa8;margin-top:8px}
+h1{font-size:22px;margin:18px 0 2px}
+.sub{color:var(--mut);font-size:14px}
+.clock{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.clock>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.clock b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ctl button{font:600 14px inherit;border-radius:10px;padding:8px 12px;border:1px solid var(--line);background:#fff;cursor:pointer;min-height:40px}
+.ctl .pri{background:var(--gold);border-color:var(--gold);color:#fff}
+.seg{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.seg.now{border:2px solid var(--gold);background:var(--now)}
+.seg.done{background:var(--done);opacity:.8}
+.sh{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer}
+.sh .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;min-width:96px}
+.sh .n{flex:1;font-weight:700}
+.sh .w{font-size:12px;color:var(--mut)}
+.tag{font-size:12px;border-radius:99px;padding:2px 8px;background:var(--gold-s);color:#7a5a1f;white-space:nowrap}
+.seg.now .tag{background:var(--gold);color:#fff}
+.seg.done .tag{background:#cfe6d3;color:#2f6b3d}
+.sb{padding:0 12px 12px;display:none}
+.seg.open .sb{display:block}
+.script{background:#faf6ee;border:1px dashed #d9c9a8;border-radius:10px;padding:10px 12px;white-space:pre-wrap;font-size:15px;margin:8px 0}
+.lab{font-size:13px;font-weight:700;color:var(--gold);margin-top:8px}
+ul{margin:4px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+td,th{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+th{background:var(--gold-s)}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none}
+.chk.ok span{text-decoration:line-through;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+h2{font-size:18px;margin:0 0 6px}
+.join{display:block;text-align:center;background:var(--green);color:#fff;font-weight:700;font-size:18px;border-radius:14px;padding:14px;margin:14px 0 4px;text-decoration:none}
+.gowheel{display:block;text-align:center;background:var(--gold);color:#fff;font-weight:700;border-radius:12px;padding:10px;margin-top:8px;text-decoration:none}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.dtabs button{font:600 14px inherit;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.dtabs button.on{background:#2d2620;color:#fff;border-color:#2d2620}
+.wbox{position:relative;max-width:420px;margin:0 auto}
+.wbox canvas{width:100%;height:auto;display:block}
+.ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #c0503f;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.spin{display:block;width:100%;max-width:420px;margin:12px auto;font:700 20px inherit;background:var(--red);color:#fff;border:none;border-radius:14px;padding:14px;cursor:pointer}
+.spin:disabled{opacity:.5}
+.prize{text-align:center;font-weight:700;margin:4px 0}
+.win{text-align:center;font-size:24px;font-weight:800;color:var(--red);min-height:36px;margin:6px 0}
+.wl{background:#faf6ee;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}
+.nl textarea{width:100%;min-height:110px;font:15px inherit;border:1px solid var(--line);border-radius:10px;padding:8px;-webkit-user-select:text;user-select:text}
+.small{font:600 13px inherit;border-radius:8px;padding:6px 10px;border:1px solid var(--line);background:#fff;cursor:pointer;margin:4px 4px 0 0}
+.fs .wrap>*:not(#wheel){display:none}
+.fs #wheel{border:none;background:transparent}
+.pnav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}.pnav a{font:600 13px inherit;border-radius:999px;padding:6px 12px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none}.pnav a.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:20px}
+.who{display:inline-block;white-space:nowrap;font-size:12px;color:#fff;background:#7a5c3e;border-radius:6px;padding:1px 6px;margin-left:4px}
+@media(max-width:480px){.sh .t{min-width:78px;font-size:13px}.clock b{font-size:22px}}
+</style>
+</head>
+<body oncopy="return false" oncut="return false" oncontextmenu="return false">
+<div id="gate" style="position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px">
+ <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;max-width:360px;width:100%">
+  <div style="font-weight:700;font-size:18px">🔐 管理者版登入</div>
+  <div class="sub">12/27 年末小聚・佳雯／芸琪使用（主持稿＋抽獎轉盤）</div>
+  <div style="display:flex;gap:6px;margin:12px 0 6px"><input id="pw" type="password" placeholder="請輸入密碼" style="flex:1;font:16px inherit;padding:10px;border:1px solid var(--line);border-radius:10px;-webkit-user-select:text;user-select:text"><button type="button" id="pwe" style="border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 10px;cursor:pointer">👁</button></div>
+  <button type="button" id="pwb" style="width:100%;font:700 16px inherit;background:var(--gold);color:#fff;border:none;border-radius:10px;padding:11px;cursor:pointer">登入（記住 30 天）</button>
+  <div id="pwm" style="color:var(--red);font-size:14px;min-height:20px;margin-top:6px"></div>
+  <div class="lab">📂 切換頁面</div>
+  <div class="pnav" style="margin-top:4px"><a href="yl-1227-party.html">🌿 群組公開版</a><a href="yl-1227-index.html">📚 總目錄</a></div>
+ </div></div>
+<div class="wrap">
+<div class="top">
+ <div class="brand">🌷 芳療好生活 芸琪共學圈｜芸琪 Angie</div>
+ <div class="tbtn">
+  <a class="line" href="https://line.me/ti/p/KbrYxqk7Rq" target="_blank" rel="noopener">💬 有問題私訊芸琪（LINE）</a>
+  <a href="https://www.allfreedom.info/" target="_blank" rel="noopener">🌐 認識芸琪</a>
+  <button type="button" id="addhome">📲 加到手機桌面</button>
+  <button type="button" onclick="location.reload()">🔄 手動更新</button>
+ </div>
+ <div class="upd">頁面更新時間：2026/12/27 14:55</div>
+</div>
+
+<div class="pnav"><a href="yl-1227-party.html" class="">🌿 群組公開版</a><a href="yl-1227-party-admin.html" class="on">🔐 管理者版（佳雯／芸琪）</a><a href="yl-1227-index.html">📚 總目錄</a></div>
+<h1>🔐 12/27 年末小聚｜管理者版（主持＋抽獎）</h1>
+<div class="sub">2026/12/27（日）22:00～22:40・LINE 群組視訊・主持：佳雯</div>
+
+<a class="join" href="https://line.me/R/meeting/5b4a9d2773b541a88bbe6e97c5e85eea" target="_blank" rel="noopener">📞 點我加入今晚 LINE 視訊（22:00）</a>
+<div class="sub" style="text-align:center">建議 21:55 先進來，測試麥克風和鏡頭 🎧</div>
+<div class="clock">
+ <div><span>現在時間（台灣）</span><b id="now">--:--:--</b></div>
+ <div><span id="cdl">距離開始</span><b id="cd">--:--</b></div>
+</div>
+<div class="sub" id="curtxt">目前段落：—</div>
+<div class="bar"><i id="prog"></i></div>
+
+<div class="ctl">
+ <button type="button" class="pri" id="mode">⏱ 照時間自動跑</button>
+ <button type="button" id="prev">◀ 上一段</button>
+ <button type="button" id="next">下一段 ▶</button>
+ <button type="button" id="openall">展開全部主持稿</button>
+</div>
+
+<div id="segs"></div>
+
+<div class="card" id="wheel">
+ <h2>🎡 抽獎轉盤（芸琪團隊限定）</h2>
+ <div class="sub">得獎者不限定在線上。已抽中的夥伴會自動從同一個抽獎的轉盤移除，不會重複抽到。</div>
+ <div class="dtabs" id="dtabs"></div>
+ <div class="prize" id="prize"></div>
+ <div class="wbox"><div class="ptr"></div><canvas id="cv" width="840" height="840"></canvas></div>
+ <div class="win" id="win"></div>
+ <button type="button" class="spin" id="spin">🎉 開始抽獎</button>
+ <div class="wl" id="wl"></div>
+ <div style="text-align:center">
+  <button type="button" class="small" id="fsb">🖥 只顯示轉盤（分享螢幕用）</button>
+  <button type="button" class="small" id="cpy">📋 複製得獎名單公告</button>
+  <button type="button" class="small" id="rst">↺ 清除這個抽獎的結果</button>
+ </div>
+ <details class="nl" style="margin-top:10px"><summary><b>✏️ 編輯這個抽獎的名單</b>（一行一位；在這裡改的名單只存在這台裝置）</summary>
+  <textarea id="names"></textarea>
+  <button type="button" class="small" id="save">💾 儲存名單</button>
+  <button type="button" class="small" id="def">還原預設名單</button>
+  <div class="sub">正式名單已寫在網頁裡，佳雯打開就有。臨時要加人，可以在這裡加，按儲存後只會存在這台裝置。</div>
+ </details>
+</div>
+
+<div class="card">
+ <h2>✅ 開始前準備清單</h2>
+ <div id="prep"></div>
+</div>
+
+<div class="card">
+ <h2>📞 LINE 視訊小提醒</h2>
+ <ul>
+  <li><b>播影片兩種方式</b>：① 電腦版 LINE「分享螢幕」選影片視窗（聲音有時傳不出去）② 影片先上傳 YouTube，視訊中用「一起看」（聲音較穩，不公開影片可能搜尋不到）。</li>
+  <li>活動前先找人開一場 LINE 視訊，兩種方式都試一次，哪一種有聲音就用哪一種。</li>
+  <li>抽獎由佳雯分享螢幕、點轉盤抽出，大家都看得到過程；按「只顯示轉盤」畫面更清楚。</li>
+  <li>合照：請大家開鏡頭，芸琪用手機或電腦截圖。</li>
+ </ul>
+</div>
+
+<div class="foot">芳療好生活 芸琪共學圈・三個抽獎皆為芸琪團隊限定<br>如有誤植，請私訊芸琪更新，謝謝 🙏</div>
+</div>
+
+<script>
+(function(){const H='7dbc1c3880fcfa785d5de993063c84c783e86bdd3827025b8dd69177c34ddc6b';
+const K='p1227_auth',ok=()=>{try{return +localStorage.getItem(K)>Date.now()}catch(e){return false}};
+async function h(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const g=document.getElementById('gate');if(ok()){g.remove();return}
+document.getElementById('pwe').onclick=()=>{const i=document.getElementById('pw');i.type=i.type==='password'?'text':'password'};
+const go=async()=>{if(await h(document.getElementById('pw').value.trim())===H){try{localStorage.setItem(K,Date.now()+30*864e5)}catch(e){}g.remove()}else document.getElementById('pwm').textContent='密碼不對，請再試一次'};
+document.getElementById('pwb').onclick=go;document.getElementById('pw').onkeydown=e=>{if(e.key==='Enter')go()};})();
+const DAY='2026-12-27';
+const SEG=[
+{s:'22:00',e:'22:03',n:'開場、說明今晚流程',who:'佳雯',
+ sc:`大家晚安～歡迎來到「芳療好生活 芸琪共學圈」的年末小聚 🌿
+我是今晚的主持人佳雯！
+
+今晚有三個重頭戲：
+1️⃣ 大家自我介紹、聊聊彼此
+2️⃣ 芸琪的埃及台語卡拉OK短影音＋埃及分享 🐪
+3️⃣ 最後是三重抽獎 🎁（芸琪團隊限定），得獎者不限定在線上，沒上線也算數喔！
+
+請大家把麥克風先關起來，輪到自己時再打開，避免回音喔～
+我們準備開始囉～`},
+{s:'22:03',e:'22:15',n:'夥伴自我介紹＋分享',who:'佳雯點名',
+ sc:`先請大家輪流自我介紹，每人大約 30 秒～1 分鐘：
+👉 名字（或暱稱）
+👉 住在哪裡
+👉 分享一件今年讓自己開心的小事
+
+我點到名的夥伴請開麥克風，沒準備好也沒關係，可以先說「下一位」😊`,
+ tip:['人數多可以請大家在群組打字排隊','12 分鐘到了，還沒輪到的夥伴改在群組打字分享']},
+{s:'22:15',e:'22:16',n:'介紹埃及分享',who:'佳雯',
+ sc:`接下來是大家期待的時間！
+芸琪剛從埃及回來，還把旅程做成了「埃人卡拉OK」台語短影音 🎤🐪
+等一下播影片，如果聽不到聲音，請在群組打「沒聲音」，我們馬上調整～
+我們先一起看影片，看完再請芸琪跟大家聊聊埃及～ 👏`},
+{s:'22:16',e:'22:22',n:'播放埃及台語卡拉OK短影音',who:'芸琪',
+ tip:['挑 2～3 支，總長控制在 6 分鐘內，先照順序排好','用「分享螢幕」或「一起看」播放','台語歌詞朗讀是莊蕙瑜老師，播完可以順便謝謝老師']},
+{s:'22:22',e:'22:27',n:'芸琪聊埃及＋夥伴提問',who:'芸琪',
+ tip:['影片裡是哪些地方：金字塔、尼羅河遊輪、沙漠日出日落','最難忘的一刻','為什麼想用台語卡拉OK來記錄這趟旅行'],
+ sc:`（佳雯帶互動）
+看完影片，大家最喜歡哪一段？
+有想問芸琪埃及的事，可以開麥克風，也可以在群組打字喔～`},
+{s:'22:27',e:'22:37',n:'三重抽獎（芸琪團隊限定）',who:'佳雯主持＋點轉盤抽',
+ sc:`最期待的抽獎時間到了 🎉
+今晚三個抽獎都是「芸琪團隊限定」，由我現場點轉盤抽出！
+我現在分享螢幕，大家一起看轉盤喔～ 🎡
+
+（每抽出一位）
+恭喜 ○○○！🎉 芸琪會私訊妳領獎方式～
+（沒在線上的夥伴也算數，芸琪會再私訊通知）`,
+ lucky:1},
+{s:'22:37',e:'22:40',n:'合照、結尾',who:'佳雯',
+ sc:`謝謝大家今晚來參加 💕
+最後我們來張線上合照！請大家打開鏡頭，3、2、1～ 📸
+
+得獎名單芸琪會再公告在群組
+祝大家新年快樂，我們下次見 🌿`}
+];
+const PREP=['整理抽獎一、二的記事本登記名單，核對都是芸琪團隊夥伴','黑五抽獎 6 位資格名單準備好','佳雯用電腦打開這頁的抽獎轉盤，先試一次分享螢幕','埃及台語卡拉OK影片挑 2～3 支，照順序排好','找人開 LINE 視訊測試：分享螢幕有沒有聲音、或用「一起看」','把流程進度表連結和 LINE 視訊連結傳給佳雯、公告到群組','準備好紀念品、獎品，確認領獎方式'];
+const LUCKY=`<table><tr><th>順序</th><th>抽獎</th><th>資格</th><th>獎品</th><th>名額</th></tr>
+<tr><td>1</td><td>抽獎一・黑五美單</td><td>黑五累計滿 125 PV 的 6 位夥伴</td><td>檀香乳香緊緻霜</td><td>1 名</td></tr>
+<tr><td>2</td><td>抽獎二・12 月套組</td><td>12 月套組滿 125 PV，並在記事本登記</td><td>豐碩紀念版 5ml</td><td>1 名</td></tr>
+<tr><td>3</td><td>抽獎三・埃及紀念品</td><td>群組留言＋記事本截圖登記</td><td>埃及紀念品</td><td>3 名</td></tr></table>
+<a href="#wheel" class="gowheel">🎡 打開抽獎轉盤</a>`;
+const st=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('p1227_'+k));localStorage.setItem('p1227_'+k,JSON.stringify(v))}catch(e){return null}};
+let auto=st('auto');if(auto===null)auto=true;let man=st('man')||0;
+const T=h=>new Date(DAY+'T'+h+':00+08:00').getTime();
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+$('segs').innerHTML=SEG.map((g,i)=>{const m=(T(g.e)-T(g.s))/60000;return `<div class="seg" id="g${i}"><div class="sh" data-i="${i}"><span class="t">${g.s}–${g.e}</span><span class="n">${g.n}<span class="who">${g.who}</span><div class="w">${m} 分鐘</div></span><span class="tag" id="tg${i}">未開始</span></div><div class="sb">${g.sc?`<div class="lab">🎤 主持稿</div><div class="script">${esc(g.sc)}</div>`:''}${g.tip?`<div class="lab">📌 重點</div><ul>${g.tip.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${g.lucky?`<div class="lab">🎁 抽獎順序</div>${LUCKY}`:''}</div></div>`}).join('');
+document.querySelectorAll('.sh').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+const ck=st('ck')||{};
+$('prep').innerHTML=PREP.map((p,i)=>`<label class="chk${ck[i]?' ok':''}"><input type="checkbox" data-i="${i}"${ck[i]?' checked':''}><span>${p}</span></label>`).join('');
+document.querySelectorAll('#prep input').forEach(c=>c.onchange=()=>{ck[c.dataset.i]=c.checked;st('ck',ck);c.parentElement.classList.toggle('ok',c.checked)});
+const pad=n=>String(n).padStart(2,'0');
+const fmt=ms=>{ms=Math.max(0,Math.round(ms/1000));const h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60;return (h?h+':'+pad(m):m)+':'+pad(s)};
+let last=-2;
+function tick(){
+ const now=Date.now(),tw=new Date(now+8*3600e3);
+ $('now').textContent=pad(tw.getUTCHours())+':'+pad(tw.getUTCMinutes())+':'+pad(tw.getUTCSeconds());
+ const S=T(SEG[0].s),E=T(SEG[SEG.length-1].e);let cur;
+ if(auto){cur=now<S?-1:now>=E?SEG.length:SEG.findIndex(g=>now>=T(g.s)&&now<T(g.e))}else cur=man;
+ SEG.forEach((g,i)=>{const el=$('g'+i);el.classList.toggle('now',i===cur);el.classList.toggle('done',i<cur);$('tg'+i).textContent=i===cur?'進行中':i<cur?'✓ 完成':'未開始'});
+ if(cur!==last&&cur>=0&&cur<SEG.length){document.querySelectorAll('.seg').forEach(x=>x.classList.remove('open'));$('g'+cur).classList.add('open');if(last!==-2)$('g'+cur).scrollIntoView({behavior:'smooth',block:'center'})}
+ last=cur;
+ if(cur<0){$('cdl').textContent='距離開始';$('cd').textContent=fmt(S-now);$('curtxt').textContent='目前段落：尚未開始（22:00 開場）'}
+ else if(cur>=SEG.length){$('cdl').textContent='活動狀態';$('cd').textContent='已結束';$('curtxt').textContent='目前段落：活動結束，謝謝大家 💕'}
+ else{const g=SEG[cur];$('cdl').textContent='本段剩下';$('cd').textContent=auto?fmt(T(g.e)-now):'手動';$('curtxt').textContent='目前段落：'+g.n+'（'+g.who+'）'}
+ const p=auto?Math.min(1,Math.max(0,(now-S)/(E-S))):Math.min(1,man/SEG.length);$('prog').style.width=(p*100)+'%';
+ $('mode').textContent=auto?'⏱ 照時間自動跑（開）':'✋ 手動切換中（按這裡改回自動）';
+}
+$('mode').onclick=()=>{auto=!auto;st('auto',auto);if(!auto){const now=Date.now();let c=SEG.findIndex(g=>now>=T(g.s)&&now<T(g.e));man=c<0?0:c;st('man',man)}tick()};
+$('next').onclick=()=>{auto=false;st('auto',false);man=Math.min(SEG.length,(last<0?-1:last)+1);st('man',man);tick()};
+$('prev').onclick=()=>{auto=false;st('auto',false);man=Math.max(0,(last>SEG.length-1?SEG.length:last)-1);st('man',man);tick()};
+let oa=false;$('openall').onclick=()=>{oa=!oa;document.querySelectorAll('.seg').forEach(x=>x.classList.toggle('open',oa));$('openall').textContent=oa?'收合全部主持稿':'展開全部主持稿'};
+$('addhome').onclick=()=>alert('iPhone：用 Safari 打開，按下方「分享」→「加入主畫面」\nAndroid：用 Chrome 打開，按右上「⋮」→「加到主畫面」');
+
+/* ===== 抽獎轉盤 ===== */
+const DRAWS=[
+ {k:'bf',n:'抽獎一・黑五美單',p:'檀香乳香緊緻霜',q:1,def:['秀卿','旻珊','虹儒','家蓁','惠君','秀娟']},
+ {k:'set',n:'抽獎二・12 月套組',p:'豐碩紀念版 5ml',q:1,def:[]},
+ {k:'eg',n:'抽獎三・埃及紀念品',p:'埃及紀念品',q:3,def:[]}];
+const COL=['#e9b44c','#c0503f','#3f7d5a','#7a5c3e','#d98b5f','#5b8fa8','#a6658c','#8aa55a'];
+let di=0,ang=0,spinning=false;
+const W=()=>st('w_'+DRAWS[di].k)||[];
+const N=()=>{const v=st('n_'+DRAWS[di].k);return v||DRAWS[di].def.slice()};
+const pool=()=>{const w=W();return N().filter(x=>!w.includes(x))};
+const cv=$('cv'),cx=cv.getContext('2d');
+function draw(){
+ const L=pool(),R=410,C=420;cx.clearRect(0,0,840,840);
+ if(!L.length){cx.fillStyle='#efe7d8';cx.beginPath();cx.arc(C,C,R,0,7);cx.fill();cx.fillStyle='#8a7d6b';cx.font='bold 40px sans-serif';cx.textAlign='center';cx.fillText(N().length?'名單都抽完了':'請先在下方貼上名單',C,C+14);return}
+ const a=2*Math.PI/L.length;
+ L.forEach((t,i)=>{const s0=ang+i*a-Math.PI/2;cx.beginPath();cx.moveTo(C,C);cx.arc(C,C,R,s0,s0+a);cx.closePath();cx.fillStyle=COL[i%COL.length];if(L.length%COL.length===1&&i===L.length-1&&i>0)cx.fillStyle=COL[3];cx.fill();cx.strokeStyle='#fff';cx.lineWidth=4;cx.stroke();
+  cx.save();cx.translate(C,C);cx.rotate(s0+a/2);cx.fillStyle='#fff';cx.textAlign='right';const fs=Math.max(22,Math.min(46,520/L.length+18));cx.font='bold '+fs+'px "Noto Sans TC",sans-serif';cx.fillText(t.length>6?t.slice(0,6)+'…':t,R-24,fs/3);cx.restore()});
+ cx.beginPath();cx.arc(C,C,58,0,7);cx.fillStyle='#2d2620';cx.fill();cx.fillStyle='#ffd98a';cx.font='bold 34px sans-serif';cx.textAlign='center';cx.fillText('抽獎',C,C+12);
+}
+function ui(){
+ const d=DRAWS[di],w=W();
+ $('dtabs').innerHTML=DRAWS.map((x,i)=>`<button type="button" class="${i===di?'on':''}" data-i="${i}">${x.n}（${(st('w_'+x.k)||[]).length}/${x.q}）</button>`).join('');
+ document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>{if(spinning)return;di=+b.dataset.i;ang=0;$('win').textContent='';ui()});
+ $('prize').textContent='🎁 '+d.p+'・抽 '+d.q+' 名｜名單 '+N().length+' 位';
+ $('wl').innerHTML=w.length?'🏆 得獎：'+w.map((x,i)=>`${i+1}. <b>${esc(x)}</b>`).join('　'):'還沒有抽出得獎者';
+ const full=w.length>=d.q;$('spin').disabled=full||!pool().length;$('spin').textContent=full?'✅ 這個抽獎已抽完':'🎉 開始抽獎（第 '+(w.length+1)+' 位）';
+ $('names').value=N().join('\n');draw();
+}
+$('spin').onclick=()=>{
+ const L=pool();if(spinning||!L.length)return;spinning=true;$('spin').disabled=true;$('win').textContent='轉轉轉…';
+ const r=new Uint32Array(1);crypto.getRandomValues(r);const k=r[0]%L.length,a=2*Math.PI/L.length;
+ const off=(r[0]/4294967296)*0.7+0.15;let target=-(k+off)*a;const base=ang;target=base+((target-base)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)+2*Math.PI*6;
+ const t0=performance.now(),D=5200;
+ (function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);ang=base+(target-base)*e;draw();if(p<1)requestAnimationFrame(f);else{
+  const w=W();w.push(L[k]);st('w_'+DRAWS[di].k,w);spinning=false;$('win').textContent='🎉 恭喜 '+L[k]+'！';ang=0;ui()}})(t0);
+};
+$('save').onclick=()=>{const v=[...new Set($('names').value.split(/\n|,|、/).map(x=>x.trim()).filter(Boolean))];st('n_'+DRAWS[di].k,v);ui()};
+$('def').onclick=()=>{try{localStorage.removeItem('p1227_n_'+DRAWS[di].k)}catch(e){}ui()};
+$('rst').onclick=()=>{if(confirm('確定清除「'+DRAWS[di].n+'」已抽出的得獎者？')){st('w_'+DRAWS[di].k,[]);$('win').textContent='';ui()}};
+$('fsb').onclick=()=>{document.body.classList.toggle('fs');$('fsb').textContent=document.body.classList.contains('fs')?'↩ 回到完整頁面':'🖥 只顯示轉盤（分享螢幕用）';$('wheel').scrollIntoView()};
+$('cpy').onclick=()=>{const t='🎉【今晚三重抽獎｜得獎名單】\n\n'+DRAWS.map(d=>{const w=st('w_'+d.k)||[];return `${d.n}\n🎁 ${d.p}：${w.length?w.join('、'):'（尚未抽出）'}`}).join('\n\n')+'\n\n恭喜得獎的夥伴 💕 芸琪會私訊通知領獎方式\n（得獎者不限定在線上，沒上線也算數喔！）\n\n🔒 芸琪團隊限定・謝謝大家的參與 🌿';
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('已複製得獎名單公告，可以直接貼到群組')).catch(()=>prompt('請長按全選複製：',t))};
+ui();
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
