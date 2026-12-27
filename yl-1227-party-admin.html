@@ -219,7 +219,7 @@ const SEG=[
 ];
 const PREP=['整理抽獎一、二的記事本登記名單，核對都是芸琪團隊夥伴','黑五抽獎 7 位資格名單準備好','芸琪用電腦打開這頁的抽獎轉盤，先試一次分享螢幕','埃及台語卡拉OK影片挑 2～3 支，照順序排好','找人開 LINE 視訊測試：分享螢幕有沒有聲音、或用「一起看」','把流程進度表連結和 LINE 視訊連結傳給佳雯、公告到群組','準備好紀念品、獎品，確認領獎方式'];
 const LUCKY=`<table><tr><th>順序</th><th>抽獎</th><th>資格</th><th>獎品</th><th>名額</th></tr>
-<tr><td>1</td><td>抽獎三・埃及紀念品</td><td>群組留言＋記事本截圖登記</td><td>埃及紀念品</td><td>3 名</td></tr><tr><td>2</td><td>抽獎二・12 月套組</td><td>12 月套組滿 125 PV，並在記事本登記</td><td>豐碩紀念版 5ml</td><td>1 名</td></tr>
+<tr><td>1</td><td>抽獎三・現場夥伴</td><td>今晚在 LINE 視訊上線的夥伴（現場輸入名單）</td><td>埃及紀念品</td><td>3 名</td></tr><tr><td>2</td><td>抽獎二・12 月套組</td><td>12 月套組滿 125 PV，並在記事本登記</td><td>豐碩紀念版 5ml</td><td>1 名</td></tr>
 <tr><td>3</td><td>抽獎一・黑五美單</td><td>黑五累計滿 125 PV 的 7 位夥伴</td><td>檀香乳香緊緻霜</td><td>1 名</td></tr>
 </table>
 <a href="#wheel" class="gowheel">🎡 打開抽獎轉盤</a>`;
@@ -258,7 +258,7 @@ $('addhome').onclick=()=>alert('iPhone：用 Safari 打開，按下方「分享�
 
 /* ===== 抽獎轉盤 ===== */
 const DRAWS=[
- {k:'eg',n:'抽獎三・埃及紀念品',p:'埃及紀念品',q:3,def:['旻珊','虹儒','惠君']},
+ {k:'eg',n:'抽獎三・現場夥伴',p:'埃及紀念品',q:3,def:[]},
  {k:'set',n:'抽獎二・12 月套組',p:'豐碩紀念版 5ml',q:1,def:['旻珊','虹儒','惠君']},
  {k:'bf',n:'抽獎一・黑五美單',p:'檀香乳香緊緻霜',q:1,def:['秀卿','旻珊','虹儒','家蓁','惠君','秀娟','青青']}];
 const COL=['#e9b44c','#c0503f','#3f7d5a','#7a5c3e','#d98b5f','#5b8fa8','#a6658c','#8aa55a'];
@@ -269,7 +269,7 @@ const pool=()=>{const w=W();return N().filter(x=>!w.includes(x))};
 const cv=$('cv'),cx=cv.getContext('2d');
 function draw(){
  const L=pool(),R=410,C=420;cx.clearRect(0,0,840,840);
- if(!L.length){cx.fillStyle='#efe7d8';cx.beginPath();cx.arc(C,C,R,0,7);cx.fill();cx.fillStyle='#8a7d6b';cx.font='bold 40px sans-serif';cx.textAlign='center';cx.fillText(N().length?'名單都抽完了':'請先在下方貼上名單',C,C+14);return}
+ if(!L.length){cx.fillStyle='#efe7d8';cx.beginPath();cx.arc(C,C,R,0,7);cx.fill();cx.fillStyle='#8a7d6b';cx.font='bold 40px sans-serif';cx.textAlign='center';cx.fillText(N().length?'名單都抽完了':'請在下方輸入現場夥伴名單',C,C+14);return}
  const a=2*Math.PI/L.length;
  L.forEach((t,i)=>{const s0=ang+i*a-Math.PI/2;cx.beginPath();cx.moveTo(C,C);cx.arc(C,C,R,s0,s0+a);cx.closePath();cx.fillStyle=COL[i%COL.length];if(L.length%COL.length===1&&i===L.length-1&&i>0)cx.fillStyle=COL[3];cx.fill();cx.strokeStyle='#fff';cx.lineWidth=4;cx.stroke();
   cx.save();cx.translate(C,C);cx.rotate(s0+a/2);cx.fillStyle='#fff';cx.textAlign='right';const fs=Math.max(22,Math.min(46,520/L.length+18));cx.font='bold '+fs+'px "Noto Sans TC",sans-serif';cx.fillText(t.length>6?t.slice(0,6)+'…':t,R-24,fs/3);cx.restore()});
@@ -282,7 +282,7 @@ function ui(){
  $('prize').textContent='🎁 '+d.p+'・抽 '+d.q+' 名｜名單 '+N().length+' 位';
  $('wl').innerHTML=w.length?'🏆 得獎：'+w.map((x,i)=>`${i+1}. <b>${esc(x)}</b>`).join('　'):'還沒有抽出得獎者';
  const full=w.length>=d.q;$('spin').disabled=full||!pool().length;$('spin').textContent=full?'✅ 這個抽獎已抽完':'🎉 開始抽獎（第 '+(w.length+1)+' 位）';
- $('names').value=N().join('\n');draw();
+ $('names').value=N().join('\n');document.querySelector('details.nl').open=!N().length;draw();
 }
 $('spin').onclick=()=>{
  const L=pool();if(spinning||!L.length)return;spinning=true;$('spin').disabled=true;$('win').textContent='轉轉轉…';
