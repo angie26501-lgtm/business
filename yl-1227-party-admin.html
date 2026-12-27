@@ -263,8 +263,8 @@ const DRAWS=[
  {k:'eg',n:'抽獎三・埃及紀念品',p:'埃及紀念品',q:3,def:['旻珊']}];
 const COL=['#e9b44c','#c0503f','#3f7d5a','#7a5c3e','#d98b5f','#5b8fa8','#a6658c','#8aa55a'];
 let di=0,ang=0,spinning=false;
-const W=()=>st('w_'+DRAWS[di].k)||[];
-const N=()=>{const v=st('n_'+DRAWS[di].k);return v||DRAWS[di].def.slice()};
+const W=()=>st('w2_'+DRAWS[di].k)||[];
+const N=()=>{const v=st('n2_'+DRAWS[di].k)||[];return [...new Set([...DRAWS[di].def,...v])]};
 const pool=()=>{const w=W();return N().filter(x=>!w.includes(x))};
 const cv=$('cv'),cx=cv.getContext('2d');
 function draw(){
@@ -277,7 +277,7 @@ function draw(){
 }
 function ui(){
  const d=DRAWS[di],w=W();
- $('dtabs').innerHTML=DRAWS.map((x,i)=>`<button type="button" class="${i===di?'on':''}" data-i="${i}">${x.n}（${(st('w_'+x.k)||[]).length}/${x.q}）</button>`).join('');
+ $('dtabs').innerHTML=DRAWS.map((x,i)=>`<button type="button" class="${i===di?'on':''}" data-i="${i}">${x.n}（${(st('w2_'+x.k)||[]).length}/${x.q}）</button>`).join('');
  document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>{if(spinning)return;di=+b.dataset.i;ang=0;$('win').textContent='';ui()});
  $('prize').textContent='🎁 '+d.p+'・抽 '+d.q+' 名｜名單 '+N().length+' 位';
  $('wl').innerHTML=w.length?'🏆 得獎：'+w.map((x,i)=>`${i+1}. <b>${esc(x)}</b>`).join('　'):'還沒有抽出得獎者';
@@ -290,13 +290,13 @@ $('spin').onclick=()=>{
  const off=(r[0]/4294967296)*0.7+0.15;let target=-(k+off)*a;const base=ang;target=base+((target-base)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)+2*Math.PI*6;
  const t0=performance.now(),D=5200;
  (function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);ang=base+(target-base)*e;draw();if(p<1)requestAnimationFrame(f);else{
-  const w=W();w.push(L[k]);st('w_'+DRAWS[di].k,w);spinning=false;$('win').textContent='🎉 恭喜 '+L[k]+'！';ang=0;ui()}})(t0);
+  const w=W();w.push(L[k]);st('w2_'+DRAWS[di].k,w);spinning=false;$('win').textContent='🎉 恭喜 '+L[k]+'！';ang=0;ui()}})(t0);
 };
-$('save').onclick=()=>{const v=[...new Set($('names').value.split(/\n|,|、/).map(x=>x.trim()).filter(Boolean))];st('n_'+DRAWS[di].k,v);ui()};
-$('def').onclick=()=>{try{localStorage.removeItem('p1227_n_'+DRAWS[di].k)}catch(e){}ui()};
-$('rst').onclick=()=>{if(confirm('確定清除「'+DRAWS[di].n+'」已抽出的得獎者？')){st('w_'+DRAWS[di].k,[]);$('win').textContent='';ui()}};
+$('save').onclick=()=>{const v=[...new Set($('names').value.split(/\n|,|、/).map(x=>x.trim()).filter(Boolean))];st('n2_'+DRAWS[di].k,v);ui()};
+$('def').onclick=()=>{try{localStorage.removeItem('p1227_n2_'+DRAWS[di].k)}catch(e){}ui()};
+$('rst').onclick=()=>{if(confirm('確定清除「'+DRAWS[di].n+'」已抽出的得獎者？')){st('w2_'+DRAWS[di].k,[]);$('win').textContent='';ui()}};
 $('fsb').onclick=()=>{document.body.classList.toggle('fs');$('fsb').textContent=document.body.classList.contains('fs')?'↩ 回到完整頁面':'🖥 只顯示轉盤（分享螢幕用）';$('wheel').scrollIntoView()};
-$('cpy').onclick=()=>{const t='🎉【今晚三重抽獎｜得獎名單】\n\n'+DRAWS.map(d=>{const w=st('w_'+d.k)||[];return `${d.n}\n🎁 ${d.p}：${w.length?w.join('、'):'（尚未抽出）'}`}).join('\n\n')+'\n\n恭喜得獎的夥伴 💕 芸琪會私訊通知領獎方式\n（得獎者不限定在線上，沒上線也算數喔！）\n\n🔒 芸琪團隊限定・謝謝大家的參與 🌿';
+$('cpy').onclick=()=>{const t='🎉【今晚三重抽獎｜得獎名單】\n\n'+DRAWS.map(d=>{const w=st('w2_'+d.k)||[];return `${d.n}\n🎁 ${d.p}：${w.length?w.join('、'):'（尚未抽出）'}`}).join('\n\n')+'\n\n恭喜得獎的夥伴 💕 芸琪會私訊通知領獎方式\n（得獎者不限定在線上，沒上線也算數喔！）\n\n🔒 芸琪團隊限定・謝謝大家的參與 🌿';
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('已複製得獎名單公告，可以直接貼到群組')).catch(()=>prompt('請長按全選複製：',t))};
 ui();
 tick();setInterval(tick,1000);
