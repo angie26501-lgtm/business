@@ -95,7 +95,7 @@ h2{font-size:18px;margin:0 0 6px}
   <button type="button" id="addhome">📲 加到手機桌面</button>
   <button type="button" onclick="location.reload()">🔄 手動更新</button>
  </div>
- <div class="upd">頁面更新時間：2026/12/27 14:58</div>
+ <div class="upd">頁面更新時間：2026/12/27 23:05</div>
 </div>
 
 <div class="pnav"><a href="yl-1227-party.html" class="">🌿 群組公開版</a><a href="yl-1227-party-admin.html" class="on">🔐 管理者版（佳雯／芸琪）</a><a href="yl-1227-index.html">📚 總目錄</a></div>
@@ -130,6 +130,8 @@ h2{font-size:18px;margin:0 0 6px}
  <button type="button" class="spin" id="spin">🎉 開始抽獎</button>
  <div class="wl" id="wl"></div>
  <div style="text-align:center">
+  <button type="button" class="small" id="snd" aria-pressed="true">🔊 音效：開</button>
+  <button type="button" class="small" id="sndt">🎵 試聽音效</button>
   <button type="button" class="small" id="fsb">🖥 只顯示轉盤（分享螢幕用）</button>
   <button type="button" class="small" id="cpy">📋 複製得獎名單公告</button>
   <button type="button" class="small" id="rst">↺ 清除這個抽獎的結果</button>
@@ -153,6 +155,7 @@ h2{font-size:18px;margin:0 0 6px}
   <li><b>播影片兩種方式</b>：① 電腦版 LINE「分享螢幕」選影片視窗（聲音有時傳不出去）② 影片先上傳 YouTube，視訊中用「一起看」（聲音較穩，不公開影片可能搜尋不到）。</li>
   <li>活動前先找人開一場 LINE 視訊，兩種方式都試一次，哪一種有聲音就用哪一種。</li>
   <li>抽獎由芸琪分享螢幕、點轉盤抽出，大家都看得到過程；按「只顯示轉盤」畫面更清楚。</li>
+  <li>轉盤有音效：先按「🎵 試聽音效」確認喇叭有聲音；分享螢幕時要一起勾選「分享聲音／音訊」，夥伴才聽得到。</li>
   <li>合照：請大家開鏡頭，芸琪用手機或電腦截圖。</li>
  </ul>
 </div>
@@ -263,6 +266,16 @@ const DRAWS=[
  {k:'bf',n:'抽獎一・黑五美單',p:'檀香乳香緊緻霜',q:1,def:['秀卿','旻珊','虹儒','家蓁','惠君','秀娟','青青']}];
 const COL=['#e9b44c','#c0503f','#3f7d5a','#7a5c3e','#d98b5f','#5b8fa8','#a6658c','#8aa55a'];
 let di=0,ang=0,spinning=false;
+/* 轉盤音效：全部由網頁即時產生，不用下載音檔 */
+let AC=null,OUT=null,son=st('snd')!==false;
+function ready(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();OUT=bus(AC)}if(AC.state!=='running')AC.resume()}catch(e){AC=null}}
+function bus(c){const k=c.createDynamicsCompressor(),g=c.createGain();g.gain.value=.9;k.connect(g);g.connect(c.destination);return k}
+function tone(c,o,f,t,d,v,ty){const a=c.createOscillator(),g=c.createGain();a.type=ty||'triangle';a.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+d);a.connect(g);g.connect(o);a.start(t);a.stop(t+d+.03);return a}
+function clack(c,o,t,p){const a=tone(c,o,1500-500*p,t,.06,.75+.2*p,'triangle');a.frequency.exponentialRampToValueAtTime(420,t+.045);tone(c,o,2900,t,.02,.3,'square')}
+function whoosh(c,o,t){const a=tone(c,o,180,t,.55,.22,'sine');a.frequency.exponentialRampToValueAtTime(760,t+.5)}
+function fanfare(c,o,t){[[523.25,0,.2],[659.25,.13,.2],[783.99,.26,.2],[1046.5,.39,.9]].forEach(([f,s,d])=>{tone(c,o,f,t+s,d,.34);tone(c,o,f*2,t+s,d*.7,.09,'sine')});
+ [523.25,659.25,783.99].forEach(f=>tone(c,o,f,t+.62,1.5,.17));for(let i=0;i<9;i++)tone(c,o,[1568,2093,2637,3136][i%4],t+.7+i*.085,.28,.07,'sine')}
+const play=(fn,p)=>{if(son&&AC&&AC.state!=='closed')fn(AC,OUT,AC.currentTime+.01,p)};
 const W=()=>st('w2_'+DRAWS[di].k)||[];
 const N=()=>{const v=st('n2_'+DRAWS[di].k)||[];return [...new Set([...DRAWS[di].def,...v])]};
 const pool=()=>{const w=W();return N().filter(x=>!w.includes(x))};
@@ -285,16 +298,19 @@ function ui(){
  $('names').value=N().join('\n');document.querySelector('details.nl').open=!N().length;draw();
 }
 $('spin').onclick=()=>{
- const L=pool();if(spinning||!L.length)return;spinning=true;$('spin').disabled=true;$('win').textContent='轉轉轉…';
+ const L=pool();if(spinning||!L.length)return;spinning=true;$('spin').disabled=true;$('win').textContent='轉轉轉…';if(son){ready();play(whoosh)}
  const r=new Uint32Array(1);crypto.getRandomValues(r);const k=r[0]%L.length,a=2*Math.PI/L.length;
  const off=(r[0]/4294967296)*0.7+0.15;let target=-(k+off)*a;const base=ang;target=base+((target-base)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)+2*Math.PI*6;
- const t0=performance.now(),D=5200;
- (function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);ang=base+(target-base)*e;draw();if(p<1)requestAnimationFrame(f);else{
-  const w=W();w.push(L[k]);st('w2_'+DRAWS[di].k,w);spinning=false;$('win').textContent='🎉 恭喜 '+L[k]+'！';ang=0;ui()}})(t0);
+ const t0=performance.now(),D=5200,PEG=Math.PI/12;let peg=Math.floor(base/PEG),lt=0;
+ (function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);ang=base+(target-base)*e;draw();const q=Math.floor(ang/PEG);if(q!==peg&&t-lt>55){peg=q;lt=t;play(clack,p)}if(p<1)requestAnimationFrame(f);else{
+  const w=W();w.push(L[k]);st('w2_'+DRAWS[di].k,w);spinning=false;$('win').textContent='🎉 恭喜 '+L[k]+'！';play(fanfare);ang=0;ui()}})(t0);
 };
 $('save').onclick=()=>{const v=[...new Set($('names').value.split(/\n|,|、/).map(x=>x.trim()).filter(Boolean))];st('n2_'+DRAWS[di].k,v);ui()};
 $('def').onclick=()=>{try{localStorage.removeItem('p1227_n2_'+DRAWS[di].k)}catch(e){}ui()};
 $('rst').onclick=()=>{if(confirm('確定清除「'+DRAWS[di].n+'」已抽出的得獎者？')){st('w2_'+DRAWS[di].k,[]);$('win').textContent='';ui()}};
+const sl=()=>{$('snd').textContent=son?'🔊 音效：開':'🔇 音效：關';$('snd').setAttribute('aria-pressed',son)};sl();
+$('snd').onclick=()=>{son=!son;st('snd',son);sl();if(son){ready();play(clack,1)}};
+$('sndt').onclick=()=>{if(!son){son=true;st('snd',true);sl()}ready();if(!AC)return;for(let i=0;i<9;i++)clack(AC,OUT,AC.currentTime+.05+i*i*.013,i/9);fanfare(AC,OUT,AC.currentTime+1.25)};
 $('fsb').onclick=()=>{document.body.classList.toggle('fs');$('fsb').textContent=document.body.classList.contains('fs')?'↩ 回到完整頁面':'🖥 只顯示轉盤（分享螢幕用）';$('wheel').scrollIntoView()};
 $('cpy').onclick=()=>{const t='🎉【今晚三重抽獎｜得獎名單】\n\n'+DRAWS.map(d=>{const w=st('w2_'+d.k)||[];return `${d.n}\n🎁 ${d.p}：${w.length?w.join('、'):'（尚未抽出）'}`}).join('\n\n')+'\n\n恭喜得獎的夥伴 💕 芸琪會私訊通知領獎方式\n（得獎者不限定在線上，沒上線也算數喔！）\n\n🔒 芸琪團隊限定・謝謝大家的參與 🌿';
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('已複製得獎名單公告，可以直接貼到群組')).catch(()=>prompt('請長按全選複製：',t))};
