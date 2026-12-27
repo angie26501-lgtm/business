@@ -53,6 +53,22 @@ th{background:var(--gold-s)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
 h2{font-size:18px;margin:0 0 6px}
 .join{display:block;text-align:center;background:var(--green);color:#fff;font-weight:700;font-size:18px;border-radius:14px;padding:14px;margin:14px 0 4px;text-decoration:none}
+.gowheel{display:block;text-align:center;background:var(--gold);color:#fff;font-weight:700;border-radius:12px;padding:10px;margin-top:8px;text-decoration:none}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.dtabs button{font:600 14px inherit;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.dtabs button.on{background:#2d2620;color:#fff;border-color:#2d2620}
+.wbox{position:relative;max-width:420px;margin:0 auto}
+.wbox canvas{width:100%;height:auto;display:block}
+.ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #c0503f;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.spin{display:block;width:100%;max-width:420px;margin:12px auto;font:700 20px inherit;background:var(--red);color:#fff;border:none;border-radius:14px;padding:14px;cursor:pointer}
+.spin:disabled{opacity:.5}
+.prize{text-align:center;font-weight:700;margin:4px 0}
+.win{text-align:center;font-size:24px;font-weight:800;color:var(--red);min-height:36px;margin:6px 0}
+.wl{background:#faf6ee;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}
+.nl textarea{width:100%;min-height:110px;font:15px inherit;border:1px solid var(--line);border-radius:10px;padding:8px;-webkit-user-select:text;user-select:text}
+.small{font:600 13px inherit;border-radius:8px;padding:6px 10px;border:1px solid var(--line);background:#fff;cursor:pointer;margin:4px 4px 0 0}
+.fs .wrap>*:not(#wheel){display:none}
+.fs #wheel{border:none;background:transparent}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:20px}
 .who{display:inline-block;white-space:nowrap;font-size:12px;color:#fff;background:#7a5c3e;border-radius:6px;padding:1px 6px;margin-left:4px}
 @media(max-width:480px){.sh .t{min-width:78px;font-size:13px}.clock b{font-size:22px}}
@@ -92,6 +108,28 @@ h2{font-size:18px;margin:0 0 6px}
 
 <div id="segs"></div>
 
+<div class="card" id="wheel">
+ <h2>🎡 抽獎轉盤（芸琪團隊限定）</h2>
+ <div class="sub">得獎者不限定在線上。已抽中的夥伴會自動從同一個抽獎的轉盤移除，不會重複抽到。</div>
+ <div class="dtabs" id="dtabs"></div>
+ <div class="prize" id="prize"></div>
+ <div class="wbox"><div class="ptr"></div><canvas id="cv" width="840" height="840"></canvas></div>
+ <div class="win" id="win"></div>
+ <button type="button" class="spin" id="spin">🎉 開始抽獎</button>
+ <div class="wl" id="wl"></div>
+ <div style="text-align:center">
+  <button type="button" class="small" id="fsb">🖥 只顯示轉盤（分享螢幕用）</button>
+  <button type="button" class="small" id="cpy">📋 複製得獎名單公告</button>
+  <button type="button" class="small" id="rst">↺ 清除這個抽獎的結果</button>
+ </div>
+ <details class="nl" style="margin-top:10px"><summary><b>✏️ 編輯這個抽獎的名單</b>（一行一位；在這裡改的名單只存在這台裝置）</summary>
+  <textarea id="names"></textarea>
+  <button type="button" class="small" id="save">💾 儲存名單</button>
+  <button type="button" class="small" id="def">還原預設名單</button>
+  <div class="sub">正式名單已寫在網頁裡，佳雯打開就有。臨時要加人，可以在這裡加，按儲存後只會存在這台裝置。</div>
+ </details>
+</div>
+
 <div class="card">
  <h2>✅ 開始前準備清單</h2>
  <div id="prep"></div>
@@ -102,7 +140,7 @@ h2{font-size:18px;margin:0 0 6px}
  <ul>
   <li><b>播影片兩種方式</b>：① 電腦版 LINE「分享螢幕」選影片視窗（聲音有時傳不出去）② 影片先上傳 YouTube，視訊中用「一起看」（聲音較穩，不公開影片可能搜尋不到）。</li>
   <li>活動前先找人開一場 LINE 視訊，兩種方式都試一次，哪一種有聲音就用哪一種。</li>
-  <li>抽獎時芸琪分享螢幕開轉盤，大家都看得到過程。</li>
+  <li>抽獎由佳雯分享螢幕、點轉盤抽出，大家都看得到過程；按「只顯示轉盤」畫面更清楚。</li>
   <li>合照：請大家開鏡頭，芸琪用手機或電腦截圖。</li>
  </ul>
 </div>
@@ -144,9 +182,10 @@ const SEG=[
  sc:`（佳雯帶互動）
 看完影片，大家最喜歡哪一段？
 有想問芸琪埃及的事，可以開麥克風，也可以在群組打字喔～`},
-{s:'22:27',e:'22:37',n:'三重抽獎（芸琪團隊限定）',who:'佳雯主持・芸琪抽',
+{s:'22:27',e:'22:37',n:'三重抽獎（芸琪團隊限定）',who:'佳雯主持＋點轉盤抽',
  sc:`最期待的抽獎時間到了 🎉
-今晚三個抽獎都是「芸琪團隊限定」，由芸琪現場抽出！
+今晚三個抽獎都是「芸琪團隊限定」，由我現場點轉盤抽出！
+我現在分享螢幕，大家一起看轉盤喔～ 🎡
 
 （每抽出一位）
 恭喜 ○○○！🎉 芸琪會私訊妳領獎方式～
@@ -159,12 +198,12 @@ const SEG=[
 得獎名單芸琪會再公告在群組
 祝大家新年快樂，我們下次見 🌿`}
 ];
-const PREP=['整理抽獎一、二的記事本登記名單，核對都是芸琪團隊夥伴','黑五抽獎 6 位資格名單準備好','抽獎轉盤網頁準備好，測試分享螢幕','埃及台語卡拉OK影片挑 2～3 支，照順序排好','找人開 LINE 視訊測試：分享螢幕有沒有聲音、或用「一起看」','把流程進度表連結和 LINE 視訊連結傳給佳雯、公告到群組','準備好紀念品、獎品，確認領獎方式'];
+const PREP=['整理抽獎一、二的記事本登記名單，核對都是芸琪團隊夥伴','黑五抽獎 6 位資格名單準備好','佳雯用電腦打開這頁的抽獎轉盤，先試一次分享螢幕','埃及台語卡拉OK影片挑 2～3 支，照順序排好','找人開 LINE 視訊測試：分享螢幕有沒有聲音、或用「一起看」','把流程進度表連結和 LINE 視訊連結傳給佳雯、公告到群組','準備好紀念品、獎品，確認領獎方式'];
 const LUCKY=`<table><tr><th>順序</th><th>抽獎</th><th>資格</th><th>獎品</th><th>名額</th></tr>
-<tr><td>1</td><td>抽獎三・黑五美單</td><td>黑五累計滿 125 PV 的 6 位夥伴</td><td>檀香乳香緊緻霜</td><td>1 名</td></tr>
-<tr><td>2</td><td>抽獎一・12 月套組</td><td>12 月套組滿 125 PV，並在記事本登記</td><td>豐碩紀念版 5ml</td><td>1 名</td></tr>
-<tr><td>3</td><td>抽獎二・埃及紀念品</td><td>群組留言＋記事本截圖登記</td><td>埃及紀念品</td><td>3 名</td></tr></table>
-<div class="sub">先抽名單確定的黑五，參加人數最多的埃及紀念品放最後。</div>`;
+<tr><td>1</td><td>抽獎一・黑五美單</td><td>黑五累計滿 125 PV 的 6 位夥伴</td><td>檀香乳香緊緻霜</td><td>1 名</td></tr>
+<tr><td>2</td><td>抽獎二・12 月套組</td><td>12 月套組滿 125 PV，並在記事本登記</td><td>豐碩紀念版 5ml</td><td>1 名</td></tr>
+<tr><td>3</td><td>抽獎三・埃及紀念品</td><td>群組留言＋記事本截圖登記</td><td>埃及紀念品</td><td>3 名</td></tr></table>
+<a href="#wheel" class="gowheel">🎡 打開抽獎轉盤</a>`;
 const st=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('p1227_'+k));localStorage.setItem('p1227_'+k,JSON.stringify(v))}catch(e){return null}};
 let auto=st('auto');if(auto===null)auto=true;let man=st('man')||0;
 const T=h=>new Date(DAY+'T'+h+':00+08:00').getTime();
@@ -197,6 +236,50 @@ $('next').onclick=()=>{auto=false;st('auto',false);man=Math.min(SEG.length,(last
 $('prev').onclick=()=>{auto=false;st('auto',false);man=Math.max(0,(last>SEG.length-1?SEG.length:last)-1);st('man',man);tick()};
 let oa=false;$('openall').onclick=()=>{oa=!oa;document.querySelectorAll('.seg').forEach(x=>x.classList.toggle('open',oa));$('openall').textContent=oa?'收合全部主持稿':'展開全部主持稿'};
 $('addhome').onclick=()=>alert('iPhone：用 Safari 打開，按下方「分享」→「加入主畫面」\nAndroid：用 Chrome 打開，按右上「⋮」→「加到主畫面」');
+
+/* ===== 抽獎轉盤 ===== */
+const DRAWS=[
+ {k:'bf',n:'抽獎一・黑五美單',p:'檀香乳香緊緻霜',q:1,def:['秀卿','旻珊','虹儒','家蓁','惠君','秀娟']},
+ {k:'set',n:'抽獎二・12 月套組',p:'豐碩紀念版 5ml',q:1,def:[]},
+ {k:'eg',n:'抽獎三・埃及紀念品',p:'埃及紀念品',q:3,def:[]}];
+const COL=['#e9b44c','#c0503f','#3f7d5a','#7a5c3e','#d98b5f','#5b8fa8','#a6658c','#8aa55a'];
+let di=0,ang=0,spinning=false;
+const W=()=>st('w_'+DRAWS[di].k)||[];
+const N=()=>{const v=st('n_'+DRAWS[di].k);return v||DRAWS[di].def.slice()};
+const pool=()=>{const w=W();return N().filter(x=>!w.includes(x))};
+const cv=$('cv'),cx=cv.getContext('2d');
+function draw(){
+ const L=pool(),R=410,C=420;cx.clearRect(0,0,840,840);
+ if(!L.length){cx.fillStyle='#efe7d8';cx.beginPath();cx.arc(C,C,R,0,7);cx.fill();cx.fillStyle='#8a7d6b';cx.font='bold 40px sans-serif';cx.textAlign='center';cx.fillText(N().length?'名單都抽完了':'請先在下方貼上名單',C,C+14);return}
+ const a=2*Math.PI/L.length;
+ L.forEach((t,i)=>{const s0=ang+i*a-Math.PI/2;cx.beginPath();cx.moveTo(C,C);cx.arc(C,C,R,s0,s0+a);cx.closePath();cx.fillStyle=COL[i%COL.length];if(L.length%COL.length===1&&i===L.length-1&&i>0)cx.fillStyle=COL[3];cx.fill();cx.strokeStyle='#fff';cx.lineWidth=4;cx.stroke();
+  cx.save();cx.translate(C,C);cx.rotate(s0+a/2);cx.fillStyle='#fff';cx.textAlign='right';const fs=Math.max(22,Math.min(46,520/L.length+18));cx.font='bold '+fs+'px "Noto Sans TC",sans-serif';cx.fillText(t.length>6?t.slice(0,6)+'…':t,R-24,fs/3);cx.restore()});
+ cx.beginPath();cx.arc(C,C,58,0,7);cx.fillStyle='#2d2620';cx.fill();cx.fillStyle='#ffd98a';cx.font='bold 34px sans-serif';cx.textAlign='center';cx.fillText('抽獎',C,C+12);
+}
+function ui(){
+ const d=DRAWS[di],w=W();
+ $('dtabs').innerHTML=DRAWS.map((x,i)=>`<button type="button" class="${i===di?'on':''}" data-i="${i}">${x.n}（${(st('w_'+x.k)||[]).length}/${x.q}）</button>`).join('');
+ document.querySelectorAll('#dtabs button').forEach(b=>b.onclick=()=>{if(spinning)return;di=+b.dataset.i;ang=0;$('win').textContent='';ui()});
+ $('prize').textContent='🎁 '+d.p+'・抽 '+d.q+' 名｜名單 '+N().length+' 位';
+ $('wl').innerHTML=w.length?'🏆 得獎：'+w.map((x,i)=>`${i+1}. <b>${esc(x)}</b>`).join('　'):'還沒有抽出得獎者';
+ const full=w.length>=d.q;$('spin').disabled=full||!pool().length;$('spin').textContent=full?'✅ 這個抽獎已抽完':'🎉 開始抽獎（第 '+(w.length+1)+' 位）';
+ $('names').value=N().join('\n');draw();
+}
+$('spin').onclick=()=>{
+ const L=pool();if(spinning||!L.length)return;spinning=true;$('spin').disabled=true;$('win').textContent='轉轉轉…';
+ const r=new Uint32Array(1);crypto.getRandomValues(r);const k=r[0]%L.length,a=2*Math.PI/L.length;
+ const off=(r[0]/4294967296)*0.7+0.15;let target=-(k+off)*a;const base=ang;target=base+((target-base)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)+2*Math.PI*6;
+ const t0=performance.now(),D=5200;
+ (function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);ang=base+(target-base)*e;draw();if(p<1)requestAnimationFrame(f);else{
+  const w=W();w.push(L[k]);st('w_'+DRAWS[di].k,w);spinning=false;$('win').textContent='🎉 恭喜 '+L[k]+'！';ang=0;ui()}})(t0);
+};
+$('save').onclick=()=>{const v=[...new Set($('names').value.split(/\n|,|、/).map(x=>x.trim()).filter(Boolean))];st('n_'+DRAWS[di].k,v);ui()};
+$('def').onclick=()=>{try{localStorage.removeItem('p1227_n_'+DRAWS[di].k)}catch(e){}ui()};
+$('rst').onclick=()=>{if(confirm('確定清除「'+DRAWS[di].n+'」已抽出的得獎者？')){st('w_'+DRAWS[di].k,[]);$('win').textContent='';ui()}};
+$('fsb').onclick=()=>{document.body.classList.toggle('fs');$('fsb').textContent=document.body.classList.contains('fs')?'↩ 回到完整頁面':'🖥 只顯示轉盤（分享螢幕用）';$('wheel').scrollIntoView()};
+$('cpy').onclick=()=>{const t='🎉【今晚三重抽獎｜得獎名單】\n\n'+DRAWS.map(d=>{const w=st('w_'+d.k)||[];return `${d.n}\n🎁 ${d.p}：${w.length?w.join('、'):'（尚未抽出）'}`}).join('\n\n')+'\n\n恭喜得獎的夥伴 💕 芸琪會私訊通知領獎方式\n（得獎者不限定在線上，沒上線也算數喔！）\n\n🔒 芸琪團隊限定・謝謝大家的參與 🌿';
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('已複製得獎名單公告，可以直接貼到群組')).catch(()=>prompt('請長按全選複製：',t))};
+ui();
 tick();setInterval(tick,1000);
 </script>
 </body>
