@@ -161,7 +161,7 @@ h2{font-size:18px;margin:0 0 6px}
 </div>
 
 <script>
-(function(){const H='7dbc1c3880fcfa785d5de993063c84c783e86bdd3827025b8dd69177c34ddc6b';
+(function(){const H='bb4a67a22ec9cb0a35cd44baafd932b8a572456d0bdf1a48a94d02b523178384';
 const K='p1227_auth',ok=()=>{try{return +localStorage.getItem(K)>Date.now()}catch(e){return false}};
 async function h(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const g=document.getElementById('gate');if(ok()){g.remove();return}
