@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- =====================================================================
+  風險賓士圖 · 互動問診單 — 前端基底(交接給 Codex)
+  品牌:馥芸財富學苑 / 財顧芸
+
+  這支檔案是「客戶端問診流程」的完整前端,目前可單機運作(純前端、無後端)。
+  要上線成「可加購、可收費」的產品,請 Codex 補上:
+    1. 後端 API:提交問診結果 POST /api/diagnosis → 存資料庫(可用 window.collectData() 取整份資料)。
+    2. 加購購物車 + 結帳:讀 CONFIG.PRODUCTS 顯示商品,結帳 POST /api/checkout → 串金流
+       (綠界 ECPay / 藍新 NewebPay / LINE Pay,先 sandbox);付款成功 callback 驗章後建立訂單。
+    3. 顧問後台(需登入):檢視問診結果、不列入項目與備註、訂單與付款狀態,可匯出 PDF。
+    4. 個資:同意紀錄(含時間戳)入庫;全站 HTTPS;所有密鑰走環境變數。
+  部署:Zeabur(連 GitHub repo → 加 PostgreSQL → 設環境變數 → 綁自訂網域)。
+
+  ★ 可調整的東西都集中在 <script> 最上方的 CONFIG:
+     · CONFIG.BRAND     名稱、顧問、logo 圖片網址
+     · CONFIG.DEFAULTS  各欄位預設金額(載入時自動套用)
+     · CONFIG.PRODUCTS  加購服務商品清單與價格(購物車用)
+     · 品牌色在 <style> 的 :root(--gold / --resp / --med / --crit …)
+  ★ 資料蒐集點:window.collectData() 回傳整份問診結果(含基本資料、各項應備輸入、
+     不列入考慮與備註、已備、預算),供 Codex 直接 POST 給後端。
+===================================================================== -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>風險需求問診 ‧ 真人助理版(財顧芸)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600&display=swap" rel="stylesheet">
+<style>
+  :root{ /* ★ 品牌色 — 換色改這裡(--gold 主金、--resp/--med/--crit 三大架構色) */
+    --paper:#f6f1e8;--paper-2:#efe7d8;--card:rgba(255,255,255,.78);
+    --ink:#2a2520;--ink-soft:#6c6358;--line:#e0d6c4;--gold:#bd9851;
+    --resp:#cb6736;--resp-soft:#ecc1a3;--resp-deep:#a44e1e;
+    --med:#7c9a3e;--med-soft:#d6deae;--med-deep:#5f7a2c;
+    --crit:#3f6fa3;--crit-soft:#b3c8de;--crit-deep:#2c5681;
+    --shadow:0 18px 48px -22px rgba(60,45,25,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(120% 90% at 12% 0%,#fbf7ef 0%,var(--paper) 42%,var(--paper-2) 100%);min-height:100vh}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:clamp(18px,4vw,40px) clamp(14px,4vw,30px) 48px}
+
+  .top{margin-bottom:1.2rem}
+  .eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.04em;font-size:1rem}
+  h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.6rem,4.6vw,2.4rem);letter-spacing:.05em;line-height:1.2;margin:.1rem 0 .2rem}
+  h1 .d{color:var(--resp)}
+  .prog{height:7px;background:rgba(0,0,0,.06);border-radius:99px;overflow:hidden;margin-top:.9rem}
+  .progbar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--resp));border-radius:99px;transition:width .4s ease}
+  .pmeta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-soft);margin-top:.4rem;letter-spacing:.03em}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,4vw,38px);backdrop-filter:blur(5px)}
+  .wstep{display:none;animation:fade .45s ease both}
+  .wstep.on{display:block}
+  .kicker{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.04em;font-size:.95rem}
+  .stitle{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.4rem,3.6vw,2rem);letter-spacing:.04em;line-height:1.2;margin:.1rem 0}
+  .sbar{width:46px;height:4px;border-radius:4px;background:var(--gold);margin:.6rem 0 1.3rem}
+  .say{font-size:1.05rem;color:var(--ink);margin-bottom:1rem}
+  .lead{color:var(--ink-soft);font-size:1rem;margin-bottom:1.3rem}
+
+  /* question cards */
+  .q{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.55);padding:1rem 1.1rem;margin-bottom:.8rem}
+  .q .ask{font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.05rem;line-height:1.6;display:flex;gap:.6rem}
+  .q .ask .mk{color:var(--gold);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;flex:0 0 auto}
+  .q .resp{font-size:.9rem;color:var(--ink-soft);margin-top:.5rem;padding-left:1.7rem}
+  .q .resp b{color:var(--crit-deep);font-weight:700}
+
+  /* input rows */
+  .field{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.55);padding:1.1rem 1.15rem;margin-bottom:.85rem;transition:.2s}
+  .field:focus-within{background:rgba(255,255,255,.9);box-shadow:0 8px 24px -18px rgba(60,45,25,.6)}
+  .field .ask{font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.02rem;line-height:1.6;margin-bottom:.7rem;display:flex;gap:.55rem}
+  .field .ask .mk{color:var(--gold);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;flex:0 0 auto}
+  .inrow{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;font-size:.95rem;color:var(--ink-soft)}
+  .inrow input{font-size:1.05rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:104px;text-align:right}
+  .inrow input.sm{width:74px}
+  .inrow .eq{margin-left:auto;font-family:"Noto Serif TC",serif;font-weight:700;color:var(--resp-deep);white-space:nowrap}
+  .inrow .eq b{font-family:"Cormorant Garamond",serif;font-size:1.2rem;color:var(--gold)}
+  .ref{margin-top:.6rem;font-size:.82rem;color:var(--ink-soft)}
+  .ref select{margin-left:.4rem;padding:.3rem .45rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:.82rem;max-width:210px}
+  .exrow{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:.7rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+  .exrow label{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+  .exrow input[type=checkbox]{width:16px;height:16px;accent-color:var(--resp);cursor:pointer}
+  .exrow input[type=text]{flex:1;min-width:150px;font-size:.85rem;padding:.4rem .55rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  .field.excluded{opacity:.5}
+  .field.excluded .inrow input:not([type=checkbox]):not([type=text]){text-decoration:line-through;color:var(--ink-soft)}
+  .field.excluded .exrow{opacity:1}
+  .choices{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+  .choice{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:.55rem 1.2rem;font-size:1rem;font-family:"Noto Sans TC";font-weight:700;transition:.2s}
+  .choice:hover{border-color:var(--gold);transform:translateY(-1px)}
+  .choice.sel{background:var(--resp);color:#fff;border-color:var(--resp);box-shadow:0 8px 20px -10px var(--resp)}
+  .choice-resp{display:none}
+  .choice-resp.on{display:block;animation:fade .35s ease both}
+  .sub{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem;padding:.7rem .95rem;border-radius:12px;background:rgba(189,152,81,.12)}
+  .sub span{font-family:"Noto Serif TC",serif;font-weight:700}
+  .sub b{font-family:"Noto Serif TC",serif;font-size:1.2rem}
+
+  /* wheel */
+  .wheelbox{display:flex;flex-direction:column;align-items:center}
+  svg.wheel{width:100%;max-width:340px;height:auto;display:block;filter:drop-shadow(var(--shadow))}
+  .seg{cursor:pointer;transition:opacity .3s,filter .2s}
+  .seg:hover{filter:brightness(.97)}
+  .seg.dim{opacity:.3}
+  .seg text{pointer-events:none;font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.06em}
+  .story{margin-top:1rem;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.7);padding:1.1rem 1.2rem;min-height:96px}
+  .story .t{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.15rem;margin-bottom:.4rem}
+  .story p{font-size:.98rem;color:#403a32}
+
+  /* result */
+  .rcat{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem;background:rgba(255,255,255,.55)}
+  .rcat .h{font-family:"Noto Serif TC",serif;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+  .rcat .h b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold)}
+  .rcat .d{font-size:.85rem;color:var(--ink-soft);margin-top:.2rem}
+  .total{background:linear-gradient(180deg,rgba(189,152,81,.16),rgba(255,255,255,.5));border:1px solid var(--gold);border-radius:18px;padding:1.2rem;text-align:center;margin-top:.5rem}
+  .total .big{font-family:"Cormorant Garamond",serif;font-size:2.4rem;color:var(--resp-deep);line-height:1.1}
+  .total .lbl{font-size:.9rem;color:var(--ink-soft)}
+
+  .ntab{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+  .ntab th,.ntab td{padding:.5rem .4rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  .ntab th{font-family:"Noto Serif TC";font-weight:700;color:var(--ink-soft);font-size:.78rem;border-bottom:2px solid var(--line)}
+  .ntab td.lbl,.ntab th.lbl{text-align:left;font-family:"Noto Serif TC";font-weight:700}
+  .ntab input{width:96px;padding:.32rem .4rem;border:1px solid var(--line);border-radius:8px;text-align:right;background:#fff;color:var(--ink);font-size:.86rem}
+  .scroll{overflow-x:auto}
+
+  .note{margin-top:1rem;font-size:.88rem;color:var(--ink-soft);border-left:3px solid var(--gold);padding-left:.8rem}
+
+  /* nav */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.1rem}
+  @media(max-width:520px){.grid2{grid-template-columns:1fr}}
+  .fld{display:flex;flex-direction:column;gap:.3rem}
+  .fld.span2{grid-column:1/-1}
+  .fld label{font-size:.82rem;color:var(--ink-soft)}
+  .fld input,.fld select{font-size:1rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .consent{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.6);padding:1.1rem 1.2rem}
+  .consent-t{font-family:"Noto Serif TC";font-weight:900;font-size:1.05rem;margin-bottom:.6rem}
+  .consent-b{max-height:190px;overflow-y:auto;font-size:.86rem;color:#403a32;border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;background:#fff;margin-bottom:.8rem}
+  .consent-b p{margin-bottom:.6rem}
+  .agree{display:flex;align-items:flex-start;gap:.5rem;font-size:.92rem;cursor:pointer}
+  .agree input{width:18px;height:18px;margin-top:.2rem;accent-color:var(--resp);cursor:pointer}
+  .ranklist{list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem}
+  .ranklist li{display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.7);padding:.65rem .85rem}
+  .ranklist .rk{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.05rem;display:grid;place-items:center}
+  .ranklist .rn{flex:1;font-family:"Noto Serif TC";font-weight:700}
+  .ranklist .rb{display:flex;gap:.3rem}
+  .ranklist .rb button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:30px;font-size:.78rem;color:var(--ink-soft);transition:.15s}
+  .ranklist .rb button:hover{border-color:var(--gold);color:var(--ink)}
+  .pbadge{display:none;margin-left:.45rem;font-family:"Noto Sans TC";font-weight:700;font-size:.66rem;color:#fff;background:var(--resp);border-radius:99px;padding:.12rem .55rem;vertical-align:middle;white-space:nowrap}
+  .pbadge.on{display:inline-block}
+  .ntab tr.prio{background:rgba(203,103,54,.08)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.4rem;gap:1rem}
+  .btn{font-family:"Noto Sans TC";font-weight:700;letter-spacing:.05em;border:none;cursor:pointer;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;transition:.2s}
+  .btn.prev{background:transparent;border:1px solid var(--line);color:var(--ink-soft)}
+  .btn.prev:hover{border-color:var(--gold);color:var(--ink)}
+  .btn.next{background:var(--ink);color:var(--paper);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+  .btn.next:hover{transform:translateY(-2px)}
+  .btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ===== 真人助理 Avatar 層（另存版新增，不動原流程） ===== */
+  .avstage{position:relative;border-radius:22px;overflow:hidden;margin-bottom:1.1rem;padding:1.3rem 1.1rem 1.1rem;
+    background:radial-gradient(130% 120% at 50% 0%,#2a3550 0%,#1a2236 46%,#141a2a 100%);color:#eef2fb;text-align:center;
+    box-shadow:0 22px 60px -26px rgba(20,26,42,.85)}
+  .avaura{position:absolute;top:-28%;left:50%;width:380px;height:380px;transform:translateX(-50%);pointer-events:none;
+    background:radial-gradient(circle,rgba(189,152,81,.42),rgba(189,152,81,0) 62%);filter:blur(6px);opacity:.6;z-index:1}
+  .avstage.speaking .avaura{animation:avpulse 1.6s ease-in-out infinite}
+  @keyframes avpulse{0%,100%{opacity:.5;transform:translateX(-50%) scale(1)}50%{opacity:.95;transform:translateX(-50%) scale(1.08)}}
+  .avmodes{position:relative;z-index:2;display:inline-flex;gap:.3rem;margin-bottom:.7rem;background:rgba(255,255,255,.08);border-radius:999px;padding:.2rem}
+  .avmodes button{border:none;background:transparent;color:#c6cfe4;border-radius:999px;padding:.32rem .9rem;font-size:.78rem;cursor:pointer;font-family:"Noto Sans TC";font-weight:700}
+  .avmodes button.on{background:var(--gold);color:#1a2236}
+  .avphoto{position:relative;z-index:2;width:128px;height:128px;border-radius:50%;margin:0 auto .35rem;
+    background:#33406a center/cover no-repeat;border:3px solid var(--gold);
+    box-shadow:0 0 0 6px rgba(189,152,81,.18),0 14px 30px -12px rgba(0,0,0,.6);display:grid;place-items:center;animation:avfloat 5s ease-in-out infinite}
+  @keyframes avfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .avphoto .avph{font-family:"Noto Serif TC";font-weight:900;font-size:2.4rem;color:#cdbb8e}
+  .avstage.speaking .avphoto{box-shadow:0 0 0 6px rgba(189,152,81,.4),0 0 42px rgba(189,152,81,.5),0 14px 30px -12px rgba(0,0,0,.6)}
+  .avwave{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:20px;margin:.1rem 0 .4rem;opacity:0;transition:opacity .3s;position:relative;z-index:2}
+  .avstage.speaking .avwave{opacity:1}
+  .avwave i{width:4px;height:6px;border-radius:2px;background:var(--gold);animation:avbar .9s ease-in-out infinite}
+  .avwave i:nth-child(2){animation-delay:.1s}.avwave i:nth-child(3){animation-delay:.2s}.avwave i:nth-child(4){animation-delay:.3s}.avwave i:nth-child(5){animation-delay:.15s}.avwave i:nth-child(6){animation-delay:.25s}
+  @keyframes avbar{0%,100%{height:5px}50%{height:18px}}
+  .avname{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.05em;font-size:.95rem;position:relative;z-index:2}
+  .avbubble{position:relative;z-index:2;max-width:470px;margin:.45rem auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:.85rem 1rem;backdrop-filter:blur(4px)}
+  .avtext{font-family:"Noto Serif TC";font-weight:700;font-size:1.02rem;line-height:1.7}
+  .avplay{margin-top:.6rem;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#eef2fb;border-radius:999px;padding:.42rem 1.05rem;font-size:.85rem;cursor:pointer;font-family:"Noto Sans TC";font-weight:700}
+  .avplay:hover{background:rgba(255,255,255,.16)}
+  .avtools{position:relative;z-index:2;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed rgba(255,255,255,.2);display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center}
+  .avtools.hide{display:none}
+  .avbtn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#eef2fb;border-radius:999px;padding:.42rem .8rem;font-size:.8rem;cursor:pointer;font-family:"Noto Sans TC";font-weight:700;transition:.15s;display:inline-flex;align-items:center;gap:.25rem}
+  .avbtn:hover{background:rgba(255,255,255,.16)}
+  .avbtn.rec{border-color:var(--resp);color:#ffd9c6}
+  .avbtn.rec.on{background:var(--resp);color:#fff;animation:avrecp 1s infinite}
+  @keyframes avrecp{0%,100%{opacity:1}50%{opacity:.55}}
+  .avstat{font-size:.76rem;color:#b9c2d8;width:100%;margin-top:.35rem;line-height:1.6}
+  @media print{.avstage{display:none}}
+
+  /* ===== 教學指引導覽（可移動/放大縮小/關閉） ===== */
+  .tgbtn{position:fixed;right:16px;bottom:16px;z-index:9998;background:var(--ink);color:var(--paper);border:none;border-radius:999px;padding:.7rem 1.1rem;font-family:"Noto Sans TC";font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+  .tgbtn:hover{transform:translateY(-1px)}
+  .tgpanel{position:fixed;right:16px;bottom:74px;z-index:9999;width:320px;max-width:92vw;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(40,30,15,.55);display:none;flex-direction:column;overflow:hidden;font-size:var(--tgfs,1rem)}
+  .tgpanel.on{display:flex}
+  .tghead{display:flex;align-items:center;gap:.4rem;padding:.55rem .7rem;background:linear-gradient(90deg,var(--gold),#d8b878);color:#3a2d15;cursor:move;user-select:none;touch-action:none}
+  .tghead .tgt{font-family:"Noto Serif TC";font-weight:900;font-size:.95em;flex:1}
+  .tghead button{border:none;background:rgba(255,255,255,.4);color:#3a2d15;width:26px;height:26px;border-radius:7px;cursor:pointer;font-size:.9em;font-weight:700;line-height:1}
+  .tghead button:hover{background:rgba(255,255,255,.7)}
+  .tgbody{padding:.9rem 1rem;overflow:auto;max-height:46vh}
+  .tgstep .n{font-family:"Cormorant Garamond",serif;color:var(--gold);font-weight:700;font-size:.9em}
+  .tgstep h4{font-family:"Noto Serif TC";font-weight:900;font-size:1.12em;margin:.1rem 0 .4rem}
+  .tgstep p{color:var(--ink-soft);line-height:1.75;font-size:1em}
+  .tgfoot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .8rem;border-top:1px solid var(--line)}
+  .tgfoot .dots{display:flex;gap:.3rem}
+  .tgfoot .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+  .tgfoot .dots i.on{background:var(--gold)}
+  .tgnav{display:flex;gap:.4rem}
+  .tgnav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-weight:700;font-size:.85em;font-family:"Noto Sans TC"}
+  .tgnav button.p{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .tgnav button:disabled{opacity:.35;cursor:not-allowed}
+  .tg-hi{outline:3px solid var(--gold)!important;outline-offset:3px;border-radius:12px}
+  @media print{.tgbtn,.tgpanel{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div id="brandbar" style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem"></div><!-- ★ LOGO/品牌列:由 CONFIG.BRAND 帶入 -->
+    <div class="eyebrow">For You ‧ 一起把「剛好」找出來</div>
+    <h1>風險賓士圖 ‧ 需求問診<span class="d">.</span></h1>
+    <div class="prog"><div class="progbar" id="progbar"></div></div>
+    <div class="pmeta"><span id="pname">開場</span><span id="pcount">第 1 / 8 步</span></div>
+  </div>
+
+  <div class="card">
+
+    <!-- ===== 真人助理舞台（另存版新增） ===== -->
+    <div class="avstage" id="avstage">
+      <div class="avaura"></div>
+      <div class="avmodes" id="avmodes">
+        <button data-m="advisor" class="on">顧問模式</button>
+        <button data-m="client">客戶預覽</button>
+      </div>
+      <div class="avphoto" id="avphoto"><span class="avph">芸</span></div>
+      <div class="avwave"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="avname">財顧芸 ‧ AI 助理</div>
+      <div class="avbubble">
+        <div class="avtext" id="avtext">哈囉,我是財顧芸。接下來這段時間,我會陪你一題一題看清楚,把屬於你的「剛好」找出來。</div>
+        <button class="avplay" id="avplay">▶ 播放芸的提問</button>
+      </div>
+      <div class="avtools" id="avtools">
+        <label class="avbtn">📷 換我的人像<input type="file" id="avimg" accept="image/*" hidden></label>
+        <button class="avbtn rec" id="avrec">🎙️ 錄這一題</button>
+        <button class="avbtn" id="avprev">▶ 試聽</button>
+        <button class="avbtn" id="avdel">🗑 清除本題</button>
+        <label class="avbtn"><input type="checkbox" id="avauto" style="vertical-align:middle;margin-right:.2rem"> 自動播放</label>
+        <button class="avbtn" id="avexp">⬇ 匯出語音包</button>
+        <label class="avbtn">⬆ 匯入語音包<input type="file" id="avimp" accept="application/json" hidden></label>
+        <button class="avbtn" id="avbake">✨ 產生客戶版</button>
+        <div class="avstat" id="avstat">顧問模式:每到一題,按「🎙️ 錄這一題」念出問句,客戶端就會聽見你的聲音。</div>
+      </div>
+    </div>
+    <!-- 0 基本資料 + 個資聲明 -->
+    <section class="wstep on" data-name="基本資料">
+      <div class="kicker">Step 1 ‧ 開始之前</div>
+      <div class="stitle">先留個基本資料</div>
+      <div class="sbar"></div>
+      <div class="lead">這些資料只用於本次風險需求規劃與後續服務聯繫,請放心填寫。</div>
+      <div class="grid2">
+        <div class="fld"><label>姓名</label><input id="cust_name" type="text" placeholder="您的大名"></div>
+        <div class="fld"><label>性別</label><select id="cust_sex"><option value="">—</option><option>男</option><option>女</option></select></div>
+        <div class="fld"><label>生日</label><input id="cust_bd" type="date"></div>
+        <div class="fld"><label>婚姻狀況</label><select id="cust_marry"><option value="">—</option><option>未婚</option><option>已婚</option></select></div>
+        <div class="fld"><label>子女人數</label><input id="cust_kids" type="number" value="0"></div>
+        <div class="fld"><label>聯絡電話</label><input id="cust_tel" type="tel" placeholder="09xx-xxx-xxx"></div>
+        <div class="fld"><label>Email</label><input id="cust_email" type="email" placeholder="you@example.com"></div>
+        <div class="fld"><label>LINE ID</label><input id="cust_line" type="text"></div>
+        <div class="fld span2"><label>問診日期</label><input id="cust_date" type="date"></div>
+      </div>
+      <div class="consent">
+        <div class="consent-t">個人資料蒐集、處理及利用同意聲明</div>
+        <div class="consent-b">
+          <p>為提供您風險需求規劃分析與後續財務顧問服務,本顧問及所屬公司將於上述特定目的範圍內,蒐集、處理及利用您所提供之個人資料(包含姓名、聯絡方式,以及家庭、健康與財務狀況等)。</p>
+          <p>您的資料僅用於本次規劃分析、建議製作與聯繫之用,不會用於其他目的,亦不會在未經您同意下提供予第三方;法令另有規定者除外。</p>
+          <p>依《個人資料保護法》,您得隨時向本顧問查詢、閱覽、複製、補充、更正您的個人資料,或要求停止蒐集、處理、利用及刪除。是否提供資料由您自由決定,惟若不提供,可能無法進行完整的需求分析。</p>
+        </div>
+        <label class="agree"><input type="checkbox" id="cust_agree"> 我已閱讀並<b>同意</b>上述個人資料蒐集、處理與利用聲明。</label>
+      </div>
+      <div class="note" id="agree_hint" style="color:var(--resp-deep)">請先勾選同意,才能開始問診。</div>
+    </section>
+
+    <!-- 1 開場 -->
+    <section class="wstep" data-name="開場">
+      <div class="kicker">Step 2 ‧ 先聊幾句</div>
+      <div class="stitle">在開始之前</div>
+      <div class="sbar"></div>
+      <div class="say">我們每天努力工作,都是為了把自己和最愛的人照顧好。但有件事值得我們一起想一想——</div>
+      <div class="q"><div class="ask"><span class="mk">Q</span>你覺得「風險管理」重要嗎?為什麼?</div>
+        <div class="choices">
+          <button type="button" class="choice" data-r="沒錯,大多數人都是「怕萬一」——這份心意,正是規劃的起點。">重要</button>
+          <button type="button" class="choice" data-r="其實每個家庭都有「怕萬一」的時候——今天就一起把它看清楚。">還好</button>
+          <button type="button" class="choice" data-r="沒關係,看完這張賓士圖,你會更有感覺——我們一起看看。">不重要</button>
+        </div>
+        <div class="resp choice-resp"></div></div>
+      <div class="q"><div class="ask"><span class="mk">Q</span>萬一風險真的發生了,可能會出現什麼狀況?那時候怎麼辦?</div>
+        <div class="choices">
+          <button type="button" class="choice" data-r="對——會造成財務上的負擔。當初買保險,就是為了解決這個問題,對吧?">要花一筆錢</button>
+          <button type="button" class="choice" data-r="動用積蓄,會讓你努力存下的水位往下掉——所以才需要先準備好。">動用積蓄</button>
+          <button type="button" class="choice" data-r="很好!當初買保險,就是為了解決這個財務負擔,對吧?">我有買保險</button>
+        </div>
+        <div class="resp choice-resp"></div></div>
+      <div class="q"><div class="ask"><span class="mk">Q</span>那,保險什麼時候會用得到?等狀況發生了,再來評估買得夠不夠,來得及嗎?</div>
+        <div class="choices">
+          <button type="button" class="choice" data-r="其實往往來不及了……所以更要「事先評估」。">來得及</button>
+          <button type="button" class="choice" data-r="對——用到的時候往往來不及了,所以「事先評估」很重要。">來不及</button>
+        </div>
+        <div class="resp choice-resp"></div></div>
+      <div class="q" id="q_fit"><div class="ask"><span class="mk">Q</span>我們幫人看保單時常發現:有人買太多、有人買太少、有人剛好。如果是你,希望是哪一種?</div>
+        <div class="choices">
+          <button type="button" class="choice" data-r="買太多會排擠到其他人生目標的預算——我們會幫你修到「剛好」。">買太多</button>
+          <button type="button" class="choice" data-r="買太少,真的發生時保障可能不夠、家人受影響——我們會幫你補到「剛好」。">買太少</button>
+          <button type="button" class="choice" data-r="沒錯,當然是剛好!那「剛好」是多少?——這就是今天要一起找出來的。">買剛好</button>
+        </div>
+        <div class="resp choice-resp" id="fit_resp"></div></div>
+      <div class="note">接下來用一張「賓士圖」,帶你看清楚萬一收入中斷時的三種狀況,再一塊一塊把你想準備的金額填進去。準備好就往下走。</div>
+    </section>
+
+    <!-- 1 三種狀況 -->
+    <section class="wstep" data-name="三種狀況">
+      <div class="kicker">Step 3 ‧ 內圈賓士圖</div>
+      <div class="stitle">萬一收入中斷,會碰到三件事</div>
+      <div class="sbar"></div>
+      <div class="lead">這三塊,都是因為「工作收入進不來」而產生的。點點看每一塊,先了解它在說什麼。</div>
+      <div class="wheelbox">
+        <svg class="wheel" id="wheel" viewBox="0 0 600 600"></svg>
+        <div class="story" id="story"><div class="t">點上面的三塊看看</div><p>責任、醫療、重病/失能——我們一塊一塊聊。</p></div>
+      </div>
+    </section>
+
+    <!-- 2 責任 -->
+    <section class="wstep" data-name="責任">
+      <div class="kicker">Step 4 ‧ 責任</div>
+      <div class="stitle">萬一你不在,家還要過下去</div>
+      <div class="sbar" style="background:var(--resp)"></div>
+      <div class="lead">房貸、孩子、爸媽、生活開銷……這些責任不會因為你不在就停止。一項一項,告訴我你想為家人準備多少。</div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一你不在,家裡每個月的生活開銷要繼續吧?大概多少?希望幫家人準備幾年安心度過?</div>
+        <div class="inrow">每月 <input id="liv_m" type="number" inputmode="numeric" value="30000"> 元 × 12 × <input id="liv_y" class="sm" type="number" value="10"> 年 <span class="eq">應備 <b id="liv_r">—</b></span></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>房貸或房租,萬一你不在還是得付吧?每月多少?還要付幾年?</div>
+        <div class="inrow">每月 <input id="loan_m" type="number" value="25000"> 元 × 12 × <input id="loan_y" class="sm" type="number" value="15"> 年 <span class="eq">應備 <b id="loan_r">—</b></span></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>孩子還要幾年才大學畢業、能獨立?這段期間每月教育費大約多少?</div>
+        <div class="inrow">每月 <input id="edu_m" type="number" value="20000"> 元 × 12 × <input id="edu_y" class="sm" type="number" value="10"> 年 <span class="eq">應備 <b id="edu_r">—</b></span></div>
+        <div class="ref">參考級距:<select id="ref_edu"><option value="">選一個帶入…</option><option value="12000">全程公立(節省) ≈ 月 12,000</option><option value="14000">公立+補習 ≈ 月 14,000</option><option value="25000">私立為主 ≈ 月 25,000</option><option value="40000">雙語/國際 ≈ 月 40,000</option></select></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>你希望每個月給父母多少孝養金?想照顧他們幾年?</div>
+        <div class="inrow">每月 <input id="par_m" type="number" value="10000"> 元 × 12 × <input id="par_y" class="sm" type="number" value="20"> 年 <span class="eq">應備 <b id="par_r">—</b></span></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>想為自己預留一筆身後費用(喪葬等)嗎?</div>
+        <div class="inrow">每人 <input id="fin_w" class="sm" type="number" value="30"> 萬 × <input id="fin_n" class="sm" type="number" value="1"> 人 <span class="eq">應備 <b id="fin_r">—</b></span></div></div>
+
+      <div class="sub"><span style="color:var(--resp-deep)">你的「責任」需求</span><b id="resp_total">—</b></div>
+    </section>
+
+    <!-- 3 醫療 -->
+    <section class="wstep" data-name="醫療">
+      <div class="kicker">Step 5 ‧ 醫療</div>
+      <div class="stitle">萬一住院,收入停、開銷來</div>
+      <div class="sbar" style="background:var(--med)"></div>
+      <div class="lead">住院期間薪水會停,還要付病房、看護和雜費。這些「每天」的開銷,你希望準備多少?</div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一住院,你會想住哪種病房?每天的差額大約多少?</div>
+        <div class="inrow">病房費 <input id="ward_d" type="number" value="2000"> 元 / 天</div>
+        <div class="ref">參考級距:<select id="ref_ward"><option value="">選一個帶入…</option><option value="0">健保房 0</option><option value="2500">雙人房 差額 ≈ 2,500</option><option value="4000">單人房 差額 ≈ 4,000</option><option value="6000">單人房(醫學中心) ≈ 6,000</option><option value="8000">特等房 ≈ 8,000</option></select></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>住院若需要請看護,每天大約多少?(家裡若沒有 24 小時免費的人手就會用到)</div>
+        <div class="inrow">看護費 <input id="care_d" type="number" value="2000"> 元 / 天</div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>住院期間薪水會停掉,希望每天補多少,把收入缺口補上?</div>
+        <div class="inrow">薪資補償 <input id="sal_d" type="number" value="2000"> 元 / 天</div></div>
+
+      <div class="sub"><span style="color:var(--med-deep)">每天的醫療需求(病房+看護+薪資)</span><b id="med_day">—</b></div>
+
+      <div class="field" style="margin-top:.85rem"><div class="ask"><span class="mk">Q</span>其他自費的醫療雜費(藥材、特殊治療…),想預留多少?</div>
+        <div class="inrow">一次預留 <input id="misc_w" class="sm" type="number" value="20"> 萬 <span class="eq">應備 <b id="misc_r">—</b></span></div></div>
+    </section>
+
+    <!-- 4 重病/失能 -->
+    <section class="wstep" data-name="重病/失能">
+      <div class="kicker">Step 6 ‧ 重病 / 失能</div>
+      <div class="stitle">最沉重的一塊:長期照顧</div>
+      <div class="sbar" style="background:var(--crit)"></div>
+      <div class="lead">萬一重病或意外,出院後還要人長期照顧一輩子——收入進不來,開銷反而更大。我們把它先準備好。</div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一需要長期被照顧,每個月的照顧費(看護+生活)大約要多少?要準備幾年?</div>
+        <div class="inrow">每月 <input id="dis_m" type="number" value="50000"> 元 × 12 × <input id="dis_y" class="sm" type="number" value="10"> 年 <span class="eq">應備 <b id="dis_r">—</b></span></div>
+        <div class="ref">長照參考:<select id="ref_ltc"><option value="">選一個帶入…</option><option value="20000">居家照顧服務 ≈ 20,000</option><option value="26000">外籍看護(含相關費) ≈ 26,000</option><option value="38000">養護機構 ≈ 38,000</option><option value="48000">護理之家 ≈ 48,000</option><option value="70000">本國 24h 看護 ≈ 70,000</option></select></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一罹患重病/癌症,要先停下工作專心治療。想用年收入的幾倍當「救命錢」?另外為標靶等自費治療預留多少?</div>
+        <div class="inrow">年收入 <input id="income" type="number" value="600000"> 元 ×
+          <select id="mult" style="padding:.45rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)"><option value="2">2 倍</option><option value="3" selected>3 倍</option><option value="4">4 倍</option><option value="5">5 倍</option></select>
+          + 一次金 <input id="cancer_w" class="sm" type="number" value="100"> 萬 <span class="eq">應備 <b id="crit_r">—</b></span></div></div>
+
+      <div class="field"><div class="ask"><span class="mk">Q</span>萬一因意外造成傷殘,希望準備多少保障?(基本常見 300 萬)</div>
+        <div class="inrow">保額 <input id="acc_v" type="number" value="3000000"> 元 <span class="eq">應備 <b id="acc_r">—</b></span></div></div>
+
+      <div class="sub"><span style="color:var(--crit-deep)">你的「重病/失能」需求</span><b id="crit_total">—</b></div>
+    </section>
+
+    <!-- 5 你的需求 -->
+    <section class="wstep" data-name="你的需求">
+      <div class="kicker">Step 7 ‧ 你的需求</div>
+      <div class="stitle">這是你為家人準備的安心金額</div>
+      <div class="sbar"></div>
+      <div class="rcat"><div class="h"><span style="color:var(--resp-deep)">責任(本金)</span><b id="s_resp">—</b></div><div class="d">生活費 + 房貸 + 教育 + 孝養 + 最後費用</div></div>
+      <div class="rcat"><div class="h"><span style="color:var(--med-deep)">醫療 ‧ 每天</span><b id="s_day">—</b></div><div class="d">病房 + 看護 + 薪資補償(住院期間,以「日額」準備)</div></div>
+      <div class="rcat"><div class="h"><span style="color:var(--med-deep)">醫療雜費(一次性)</span><b id="s_misc">—</b></div></div>
+      <div class="rcat"><div class="h"><span style="color:var(--crit-deep)">重病/失能(本金)</span><b id="s_crit">—</b></div><div class="d">重大疾病 + 意外傷殘 + 長期照顧</div></div>
+      <div class="total"><div class="big" id="s_prin">—</div><div class="lbl">本金需求合計(這是你的「需求標準線」)</div></div>
+      <div class="note">先別擔心數字大小——接下來看看你「已經準備好的」有多少,我們只補不足的那一段。</div>
+    </section>
+
+    <!-- 6 已備與缺口 -->
+    <section class="wstep" data-name="已備與缺口">
+      <div class="kicker">Step 8 ‧ 已備與缺口</div>
+      <div class="stitle">現在已經準備了多少?</div>
+      <div class="sbar"></div>
+      <div class="lead">把現在已經有的保單,各類大約有多少保障填進來(沒有就填 0)。我們算出還差多少。</div>
+
+      <div class="svc">
+        <div class="svc-h">
+          <div class="svc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div><div class="svc-t">不想自己一筆筆填?交給顧問幫你整理</div><div class="svc-s">上傳保單截圖,我們幫你整理成各類「已備」金額,並一起找出缺口。</div></div>
+        </div>
+        <ul class="svc-list">
+          <li>上傳你的保單截圖(手機畫面、保單明細都可以)</li>
+          <li>顧問協助整理成責任 / 醫療 / 重病失能各類已備</li>
+          <li><b>含 1 小時一對一諮詢</b>,一起看缺口與規劃方向</li>
+        </ul>
+        <div class="svc-up">
+          <label class="svc-pick">＋ 選擇保單截圖<input type="file" id="polshots" accept="image/*" multiple hidden></label>
+          <div class="svc-thumbs" id="thumbs"></div>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-price">費用 <b id="svc_price">NT$ ___</b> ‧ 含 1 小時諮詢</div>
+          <button class="btn next svc-cta" id="bookbtn">我要預約整理服務</button>
+        </div>
+        <div class="svc-msg" id="svc_msg"></div>
+      </div>
+
+      <div class="orline"><span>或 — 自己填以下表格</span></div>
+
+      <div class="scroll">
+      <table class="ntab">
+        <thead><tr><th class="lbl">項目</th><th>需要(應備)</th><th>已備</th><th>還差</th><th>完成率</th></tr></thead>
+        <tbody>
+          <tr id="row_resp"><td class="lbl">責任<span class="pbadge" id="pb_resp"></span></td><td class="num" id="t_resp_ab">—</td><td><input id="resp_have" type="number" value="1000000"></td><td id="t_resp_gap">—</td><td id="t_resp_pct">—</td></tr>
+          <tr id="row_med"><td class="lbl">醫療 / 日<span class="pbadge" id="pb_med"></span></td><td class="num" id="t_med_ab">—</td><td><input id="medday_have" type="number" value="4500"></td><td id="t_med_gap">—</td><td id="t_med_pct">—</td></tr>
+          <tr id="row_misc"><td class="lbl">醫療雜費<span class="pbadge" id="pb_misc"></span></td><td class="num" id="t_misc_ab">—</td><td><input id="misc_have" type="number" value="0"></td><td id="t_misc_gap">—</td><td id="t_misc_pct">—</td></tr>
+          <tr id="row_crit"><td class="lbl">重大疾病<span class="pbadge" id="pb_crit"></span></td><td class="num" id="t_crit_ab">—</td><td><input id="crit_have" type="number" value="0"></td><td id="t_crit_gap">—</td><td id="t_crit_pct">—</td></tr>
+          <tr id="row_acc"><td class="lbl">意外/傷殘<span class="pbadge" id="pb_acc"></span></td><td class="num" id="t_acc_ab">—</td><td><input id="acc_have" type="number" value="1000000"></td><td id="t_acc_gap">—</td><td id="t_acc_pct">—</td></tr>
+          <tr id="row_dis"><td class="lbl">長期照顧<span class="pbadge" id="pb_dis"></span></td><td class="num" id="t_dis_ab">—</td><td><input id="dis_have" type="number" value="0"></td><td id="t_dis_gap">—</td><td id="t_dis_pct">—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="sub" style="margin-top:1rem"><span>整體(本金類)完成率</span><b id="t_pct">—</b></div>
+      <div class="note">紅字表示還有缺口;標示「建議優先補強」的,是依你在下一步排的保障優先順序、目前還有缺口的前兩項。別急,我們會在你的預算裡優先把它們補起來。</div>
+    </section>
+
+    <!-- 7 預算與共識 -->
+    <section class="wstep" data-name="預算與共識">
+      <div class="kicker">Step 9 ‧ 預算與共識</div>
+      <div class="stitle">在你的預算裡,做到最安心</div>
+      <div class="sbar"></div>
+      <div class="q"><div class="ask"><span class="mk">Q</span>看完這些,你會想把家人照顧好,對吧?這些準備,是你真心想做的嗎?</div></div>
+      <div class="field"><div class="ask"><span class="mk">Q</span>每個月可以撥多少預算來準備?</div>
+        <div class="inrow">每月預算 <input id="budget_m" type="number" value="6000"> 元</div></div>
+      <div class="sub"><span>建議的保費安全值(年收入 10–15%)</span><b id="safe_range">—</b></div>
+      <div class="note" id="safe_note" style="margin-top:.7rem"></div>
+
+      <div class="field" style="margin-top:1rem"><div class="ask"><span class="mk">Q</span>如果在你的預算範圍內就能做到,整個保費還有沒有往上一點的空間?一個月多多少還可以接受?</div>
+        <div style="font-size:.9rem;color:var(--ink-soft);margin:.2rem 0 .8rem">有些人買太多、有些買太少、有些剛好。在<b style="color:var(--crit-deep)">不增加太多預算</b>的前提下,我們把「符合需求」放第一,<b style="color:var(--crit-deep)">以不造成損失為原則</b>;真的要取捨,也把影響降到最低。</div>
+        <div class="inrow">一個月可多 <input id="raise_m" type="number" value="0"> 元</div>
+        <div class="ref">如果不行也沒關係——我們就<b style="color:var(--ink)">以不增加保費為原則</b>,在現有預算內,把最重要的責任先補起來。</div></div>
+
+      <div class="q"><div class="ask"><span class="mk">Q</span>預算有限時,你最想優先補強哪些保障?請排出順序。</div>
+        <div style="font-size:.9rem;color:var(--ink-soft);margin:.3rem 0 .2rem">用 ▲▼ 調整順序,<b style="color:var(--resp-deep)">1 代表最優先</b>。我們會依這個順序,在你的預算內優先補起來。</div>
+        <ul class="ranklist" id="ranklist">
+          <li data-k="resp"><span class="rk">1</span><span class="rn">責任 ‧ 留愛不留債</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+          <li data-k="med"><span class="rk">2</span><span class="rn">醫療 ‧ 住院開銷</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+          <li data-k="crit"><span class="rk">3</span><span class="rn">重大疾病 / 癌症</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+          <li data-k="dis"><span class="rk">4</span><span class="rn">長期照顧 / 失能</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+          <li data-k="acc"><span class="rk">5</span><span class="rn">意外傷殘</span><span class="rb"><button type="button" class="up">▲</button><button type="button" class="down">▼</button></span></li>
+        </ul></div>
+
+      <div class="total" style="margin-top:1rem"><div class="big" id="b_total">—</div><div class="lbl">每月可投入合計(預算 + 可多的空間)</div></div>
+      <div class="note">這份結果,會交給你的財務顧問,一起把「剛好」的規劃做出來。謝謝你願意為家人想這麼多。</div>
+    </section>
+
+    <div class="nav">
+      <button class="btn prev" id="prev">‹ 上一步</button>
+      <button class="btn next" id="next">下一步 ›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIG ─ 給 Codex / 顧問調整的唯一入口 ===================== */
+const CONFIG={
+  // ── 品牌(換名/換 logo 改這裡;換色改 <style> 的 :root)──
+  BRAND:{ name:'馥芸財富學苑', advisor:'財顧芸', logoUrl:'' /* 放 logo 圖片網址;留空則顯示品牌文字 */ },
+
+  // ── 各欄位預設金額(載入時自動套用到對應輸入框)──
+  DEFAULTS:{ liv_m:30000, liv_y:10, loan_m:25000, loan_y:15, edu_m:20000, edu_y:10,
+    par_m:10000, par_y:20, fin_w:30, fin_n:1, ward_d:2000, care_d:2000, sal_d:2000,
+    misc_w:20, dis_m:50000, dis_y:10, income:600000, cancer_w:100, acc_v:3000000,
+    resp_have:1000000, medday_have:4500, misc_have:0, crit_have:0, acc_have:1000000,
+    dis_have:0, budget_m:6000, raise_m:0 },
+
+  // ── 加購服務商品(購物車用;價格先留 0,由後台/Codex 設定;結帳串金流)──
+  PRODUCTS:[
+    {id:'policy_sort', name:'保單整理服務', desc:'上傳保單截圖,顧問整理成已備明細', price:0, note:'含 1 小時一對一諮詢', unit:'次'},
+    {id:'proposal',    name:'第二次面談建議書', desc:'量身訂做的全方位風險規劃報告書', price:0, unit:'份'},
+    {id:'will',        name:'遺囑規劃服務', desc:'協助預立遺囑與傳承安排', price:0, unit:'件'},
+    {id:'trust',       name:'信託諮詢', desc:'信託架構與資產移轉諮詢', price:0, unit:'次'},
+    {id:'pnc',         name:'產險評估', desc:'房屋、車輛、責任險評估', price:0, unit:'次'},
+    {id:'checkup',     name:'深度財務健檢', desc:'收支、投資、風險全面健檢', price:0, unit:'次'}
+  ]
+};
+/* TODO(Codex):用 CONFIG.PRODUCTS 做加購購物車(可勾選、算總額),結帳 POST /api/checkout → 金流。 */
+
+/* 整份問診結果(供 Codex POST 給後端:fetch('/api/diagnosis',{method:'POST',body:JSON.stringify(window.collectData())})) */
+function collectData(){
+  const v=id=>{const e=document.getElementById(id);return e?e.value:'';};
+  const ck=id=>{const e=document.getElementById(id);return !!(e&&e.checked);};
+  const it=k=>({excluded:ck(k+'_x'),note:v(k+'_note')});
+  return {
+    brand:CONFIG.BRAND,
+    customer:{name:v('cust_name'),sex:v('cust_sex'),birthday:v('cust_bd'),marriage:v('cust_marry'),kids:+v('cust_kids'),tel:v('cust_tel'),email:v('cust_email'),line:v('cust_line'),date:v('cust_date'),consent:ck('cust_agree')},
+    responsibility:{liv:{m:+v('liv_m'),y:+v('liv_y'),...it('liv')},loan:{m:+v('loan_m'),y:+v('loan_y'),...it('loan')},edu:{m:+v('edu_m'),y:+v('edu_y'),...it('edu')},par:{m:+v('par_m'),y:+v('par_y'),...it('par')},fin:{wan:+v('fin_w'),n:+v('fin_n'),...it('fin')}},
+    medical:{ward:{d:+v('ward_d'),...it('ward')},care:{d:+v('care_d'),...it('care')},sal:{d:+v('sal_d'),...it('sal')},misc:{wan:+v('misc_w'),...it('misc')}},
+    critical:{dis:{m:+v('dis_m'),y:+v('dis_y'),...it('dis')},crit:{income:+v('income'),mult:+v('mult'),cancer_wan:+v('cancer_w'),...it('crit')},acc:{amount:+v('acc_v'),...it('acc')}},
+    have:{resp:+v('resp_have'),medday:+v('medday_have'),misc:+v('misc_have'),crit:+v('crit_have'),acc:+v('acc_have'),dis:+v('dis_have')},
+    budget:{monthly:+v('budget_m'),raise:+v('raise_m')},
+    priority:[...document.querySelectorAll('#ranklist li')].map(li=>li.dataset.k)
+  };
+}
+window.collectData=collectData;
+/* ================================================================= */
+
+const fmt=n=>(Math.round(n)||0).toLocaleString();
+const g=id=>{const e=document.getElementById(id);return e?(+e.value||0):0;};
+const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=fmt(v);};
+const pct=(id,v)=>{const e=document.getElementById(id);if(!e)return;e.textContent=(isFinite(v)?Math.round(v):0)+'%';e.style.color=v>=100?'var(--med-deep)':'var(--resp-deep)';};
+const gap=(id,v)=>{const e=document.getElementById(id);if(!e)return;e.textContent=fmt(v);e.style.color=v<0?'var(--resp-deep)':'var(--ink)';};
+
+function recompute(){
+  const ex=id=>{const e=document.getElementById(id);return !!(e&&e.checked);};
+  const si=(id,v,x)=>{const e=document.getElementById(id);if(e)e.textContent=x?'不列入':fmt(v);};
+  const liv=ex('liv_x')?0:g('liv_m')*12*g('liv_y');
+  const loan=ex('loan_x')?0:g('loan_m')*12*g('loan_y');
+  const edu=ex('edu_x')?0:g('edu_m')*12*g('edu_y');
+  const par=ex('par_x')?0:g('par_m')*12*g('par_y');
+  const fin=ex('fin_x')?0:g('fin_w')*10000*g('fin_n');
+  const resp=liv+loan+edu+par+fin;
+  const ward=ex('ward_x')?0:g('ward_d'),care=ex('care_x')?0:g('care_d'),sal=ex('sal_x')?0:g('sal_d'),medDay=ward+care+sal;
+  const misc=ex('misc_x')?0:g('misc_w')*10000;
+  const crit=ex('crit_x')?0:(g('income')*g('mult')+g('cancer_w')*10000),acc=ex('acc_x')?0:g('acc_v'),dis=ex('dis_x')?0:g('dis_m')*12*g('dis_y'),critT=crit+acc+dis;
+  si('liv_r',liv,ex('liv_x'));si('loan_r',loan,ex('loan_x'));si('edu_r',edu,ex('edu_x'));si('par_r',par,ex('par_x'));si('fin_r',fin,ex('fin_x'));set('resp_total',resp);
+  set('med_day',medDay);si('misc_r',misc,ex('misc_x'));
+  si('crit_r',crit,ex('crit_x'));si('acc_r',acc,ex('acc_x'));si('dis_r',dis,ex('dis_x'));set('crit_total',critT);
+  // result page
+  set('s_resp',resp);set('s_day',medDay);set('s_misc',misc);set('s_crit',critT);
+  const prin=resp+misc+critT;set('s_prin',prin);
+  // needs table
+  const rows={resp:resp,med:medDay,misc:misc,crit:crit,acc:acc,dis:dis};
+  let pAb=0,pHave=0;
+  Object.entries(rows).forEach(([k,a])=>{
+    const have=g(k+'_have');
+    set('t_'+k+'_ab',a);gap('t_'+k+'_gap',have-a);pct('t_'+k+'_pct',a?have/a*100:0);
+    if(k!=='med'){pAb+=a;pHave+=have;}
+  });
+  pct('t_pct',pAb?pHave/pAb*100:0);
+  // 依客戶優先排序,標出仍有缺口的前兩項為「建議優先補強」
+  const short={resp:g('resp_have')<resp,med:g('medday_have')<medDay,misc:g('misc_have')<misc,crit:g('crit_have')<crit,acc:g('acc_have')<acc,dis:g('dis_have')<dis};
+  const order=[...document.querySelectorAll('#ranklist li')].map(li=>li.dataset.k);
+  const top=order.filter(k=>short[k]).slice(0,2);
+  ['resp','med','misc','crit','acc','dis'].forEach(k=>{
+    const pb=document.getElementById('pb_'+k),row=document.getElementById('row_'+k),on=top.includes(k);
+    if(pb){pb.textContent=on?'建議優先補強':'';pb.classList.toggle('on',on);}
+    if(row)row.classList.toggle('prio',on);
+  });
+  // budget
+  const inc=g('income'),lo=Math.round(inc*.1),hi=Math.round(inc*.15);
+  set('safe_range',0);document.getElementById('safe_range').textContent=fmt(lo)+' ~ '+fmt(hi)+' 元 / 年';
+  const bm=g('budget_m');
+  const sn=document.getElementById('safe_note');
+  const moLo=Math.round(lo/12),moHi=Math.round(hi/12);
+  sn.textContent=`換算每月約 ${fmt(moLo)} ~ ${fmt(moHi)} 元。你目前的每月預算是 ${fmt(bm)} 元——`+(bm>=moLo?'在安全值範圍內,很穩健。':'略低於建議值,我們先把最重要的責任補起來。');
+  set('b_total',bm+g('raise_m'));
+}
+
+/* wheel (3 segments) */
+const SVGNS='http://www.w3.org/2000/svg',CX=300,CY=300,R_HUB=60,R_OUT=270,G=2;
+const pt=(r,d)=>{const a=d*Math.PI/180;return[CX+r*Math.cos(a),CY-r*Math.sin(a)];};
+function sector(rIn,rOut,a0,a1){const[xa,ya]=pt(rOut,a0),[xb,yb]=pt(rOut,a1),[xc,yc]=pt(rIn,a1),[xd,yd]=pt(rIn,a0);const f=n=>n.toFixed(2);return `M${f(xa)} ${f(ya)} A${rOut} ${rOut} 0 0 0 ${f(xb)} ${f(yb)} L${f(xc)} ${f(yc)} A${rIn} ${rIn} 0 0 1 ${f(xd)} ${f(yd)} Z`;}
+const STORY={
+  resp:{t:'責任',c:'var(--resp-deep)',p:'萬一有一天你不在了,家還是要過下去——房貸要繳、孩子要養、爸媽要照顧、生活開銷不能停。這些「責任」,需要先準備好。'},
+  med:{t:'醫療',c:'var(--med-deep)',p:'萬一住院,薪水會停,卻要付病房費、看護費和一堆雜費。這段期間的開銷,要怎麼接得住?'},
+  crit:{t:'重病 / 失能',c:'var(--crit-deep)',p:'萬一重病或意外,出院後還需要人長期照顧一輩子——收入進不來,開銷反而更大。這是最沉重、最該先準備的一塊。'}
+};
+function buildWheel(){
+  const svg=document.getElementById('wheel');if(!svg||svg.dataset.done)return;svg.dataset.done='1';
+  const defs=document.createElementNS(SVGNS,'defs');defs.innerHTML='<radialGradient id="y" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#f8f3c2"/><stop offset="100%" stop-color="#ebe28c"/></radialGradient>';svg.appendChild(defs);
+  const segs=[['resp',-30,90,'責任','#cb6736'],['med',90,210,'醫療','#7c9a3e'],['crit',210,330,'重病/失能','#3f6fa3']];
+  segs.forEach(([id,a0,a1,label,col])=>{
+    const grp=document.createElementNS(SVGNS,'g');grp.setAttribute('class','seg');grp.dataset.id=id;
+    const p=document.createElementNS(SVGNS,'path');p.setAttribute('d',sector(R_HUB,R_OUT,a0+G,a1-G));p.setAttribute('fill','url(#y)');p.setAttribute('stroke','#fff');p.setAttribute('stroke-width','3');grp.appendChild(p);
+    const mid=(a0+a1)/2,[x,y]=pt((R_HUB+R_OUT)/2,mid);
+    const t=document.createElementNS(SVGNS,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','middle');t.setAttribute('font-size',id==='crit'?24:30);t.setAttribute('fill',col);t.textContent=label;grp.appendChild(t);
+    grp.addEventListener('click',()=>{segs.forEach(s=>{});[...svg.querySelectorAll('.seg')].forEach(s=>s.classList.toggle('dim',s.dataset.id!==id));const s=STORY[id];document.getElementById('story').innerHTML=`<div class="t" style="color:${s.c}">${s.t}</div><p>${s.p}</p>`;});
+    svg.appendChild(grp);
+  });
+  const hc=document.createElementNS(SVGNS,'circle');hc.setAttribute('cx',CX);hc.setAttribute('cy',CY);hc.setAttribute('r',R_HUB-4);hc.setAttribute('fill','#fff');hc.setAttribute('stroke','var(--line)');hc.setAttribute('stroke-width','1.5');svg.appendChild(hc);
+  const ht=document.createElementNS(SVGNS,'text');ht.setAttribute('x',CX);ht.setAttribute('y',CY);ht.setAttribute('text-anchor','middle');ht.setAttribute('dominant-baseline','middle');ht.setAttribute('font-size','15');ht.setAttribute('fill','var(--ink-soft)');ht.setAttribute('font-family','Noto Serif TC');ht.textContent='收入中斷';svg.appendChild(ht);
+}
+
+/* wizard */
+const steps=[...document.querySelectorAll('.wstep')];
+let cur=0;
+function show(){
+  steps.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  document.getElementById('progbar').style.width=((cur+1)/steps.length*100)+'%';
+  document.getElementById('pname').textContent=steps[cur].dataset.name;
+  document.getElementById('pcount').textContent=`第 ${cur+1} / ${steps.length} 步`;
+  document.getElementById('prev').disabled=cur===0;
+  const nx=document.getElementById('next');nx.textContent=cur===steps.length-1?'完成 ✓':'下一步 ›';
+  const isBasic=steps[cur].dataset.name==='基本資料';
+  const agreed=!!(document.getElementById('cust_agree')&&document.getElementById('cust_agree').checked);
+  nx.disabled=isBasic&&!agreed;
+  const hint=document.getElementById('agree_hint');if(hint)hint.style.display=(isBasic&&!agreed)?'block':'none';
+  if(steps[cur].dataset.name==='三種狀況')buildWheel();
+  recompute();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('prev').addEventListener('click',()=>{if(cur>0){cur--;show();}});
+document.getElementById('next').addEventListener('click',()=>{if(cur<steps.length-1){cur++;show();}});
+
+/* 不列入考慮 + 選填備註 — inject into each needs field */
+[['liv','liv_m'],['loan','loan_m'],['edu','edu_m'],['par','par_m'],['fin','fin_w'],['ward','ward_d'],['care','care_d'],['sal','sal_d'],['misc','misc_w'],['dis','dis_m'],['crit','income'],['acc','acc_v']].forEach(([k,anchor])=>{
+  const a=document.getElementById(anchor);if(!a)return;const f=a.closest('.field');if(!f)return;
+  const row=document.createElement('div');row.className='exrow';
+  row.innerHTML=`<label><input type="checkbox" id="${k}_x"> 不列入考慮</label><input type="text" id="${k}_note" placeholder="備註(選填):原因…">`;
+  f.appendChild(row);
+  document.getElementById(k+'_x').addEventListener('change',e=>{f.classList.toggle('excluded',e.target.checked);recompute();});
+});
+
+/* reference selects + live recompute */
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',recompute));
+const linkRef=(s,t)=>{const el=document.getElementById(s);if(el)el.addEventListener('change',()=>{if(el.value!==''){document.getElementById(t).value=el.value;recompute();}});};
+linkRef('ref_ward','ward_d');linkRef('ref_ltc','dis_m');linkRef('ref_edu','edu_m');
+
+/* 開場互動選填:所有選項題通用 */
+document.querySelectorAll('.choices').forEach(group=>{
+  const resp=group.parentElement.querySelector('.choice-resp');
+  group.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+    group.querySelectorAll('.choice').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    if(resp){resp.innerHTML=b.dataset.r||'';resp.classList.add('on');}
+  }));
+});
+
+/* 保障優先排序:▲▼ 重排並重新編號 */
+(function(){
+  const list=document.getElementById('ranklist');if(!list)return;
+  const renum=()=>[...list.children].forEach((li,i)=>li.querySelector('.rk').textContent=i+1);
+  list.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const li=b.closest('li');
+    if(b.classList.contains('up')&&li.previousElementSibling)list.insertBefore(li,li.previousElementSibling);
+    else if(b.classList.contains('down')&&li.nextElementSibling)list.insertBefore(li.nextElementSibling,li);
+    renum();recompute();
+  });
+  renum();
+})();
+
+/* 基本資料:同意才能往下 + 問診日期帶今天 */
+const ag=document.getElementById('cust_agree');
+if(ag)ag.addEventListener('change',()=>{
+  if(steps[cur].dataset.name==='基本資料'){
+    document.getElementById('next').disabled=!ag.checked;
+    document.getElementById('agree_hint').style.display=ag.checked?'none':'block';
+  }
+});
+const cd=document.getElementById('cust_date');if(cd&&!cd.value)cd.value=new Date().toISOString().slice(0,10);
+
+/* 套用品牌與預設值(Codex:改 CONFIG 即可,不必動 HTML) */
+(function(){
+  const bb=document.getElementById('brandbar');
+  if(bb)bb.innerHTML=CONFIG.BRAND.logoUrl
+    ?`<img src="${CONFIG.BRAND.logoUrl}" alt="${CONFIG.BRAND.name}" style="height:40px">`
+    :`<span style="font-family:'Noto Serif TC';font-weight:900;font-size:1.05rem;color:var(--gold)">${CONFIG.BRAND.name}</span>`;
+  Object.entries(CONFIG.DEFAULTS).forEach(([id,val])=>{const e=document.getElementById(id);if(e)e.value=val;});
+})();
+
+show();
+</script>
+<script>
+/* ===== 真人助理 Avatar + 語音層（另存版新增，不動原問診流程） ===== */
+(function(){
+  var LS='avatar_binshi_v1';
+  var store={img:'',audio:{}};
+  try{var raw=localStorage.getItem(LS);if(raw)store=JSON.parse(raw)||store;}catch(e){}
+  if(!store.audio)store.audio={};
+  if(window.__BAKED){store.img=window.__BAKED.img||store.img;store.audio=Object.assign({},store.audio,window.__BAKED.audio||{});}
+  var client=!!window.__BAKED;
+  function save(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
+
+  var stage=document.getElementById('avstage');
+  var photo=document.getElementById('avphoto');
+  var txt=document.getElementById('avtext');
+  var tools=document.getElementById('avtools');
+  var stat=document.getElementById('avstat');
+  var recBtn=document.getElementById('avrec');
+  var autoCb=document.getElementById('avauto');
+  if(!stage)return;
+
+  function applyImg(){ if(store.img){photo.style.backgroundImage='url('+store.img+')';var ph=photo.querySelector('.avph');if(ph)ph.style.display='none';} }
+  applyImg();
+
+  var audio=new Audio();
+  audio.onplay=function(){stage.classList.add('speaking');};
+  audio.onended=function(){stage.classList.remove('speaking');};
+  audio.onpause=function(){stage.classList.remove('speaking');};
+
+  function curName(){var on=document.querySelector('.wstep.on');return on?on.dataset.name:'';}
+  function captionFor(sec){
+    var t=sec.querySelector('.stitle');var l=sec.querySelector('.say,.lead');
+    var a=t?t.textContent.trim():'';var b=l?l.textContent.trim():'';
+    return (a+(b?'　'+b:'')).trim()||'我們一起看下去。';
+  }
+  var _voices=[];
+  function loadVoices(){try{_voices=window.speechSynthesis.getVoices()||[];}catch(e){_voices=[];}}
+  if('speechSynthesis' in window){loadVoices();try{window.speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}}
+  function pickVoice(){
+    var zh=_voices.filter(function(v){return /zh|cmn|chinese|taiwan|mandarin|hant|hans/i.test((v.lang||'')+' '+(v.name||''));});
+    if(!zh.length)return null;
+    var tw=zh.filter(function(v){return /tw|taiwan|hant/i.test((v.lang||'')+' '+(v.name||''));});
+    return tw[0]||zh[0];
+  }
+  function speak(t){
+    if(!('speechSynthesis' in window)||!t)return false;
+    try{
+      window.speechSynthesis.cancel();
+      var go=function(){
+        var u=new SpeechSynthesisUtterance(t);
+        var v=pickVoice();
+        if(v){u.voice=v;u.lang=v.lang||'zh-TW';}else{u.lang='zh-TW';}
+        u.rate=.98;u.pitch=1;
+        u.onstart=function(){stage.classList.add('speaking');};
+        u.onend=function(){stage.classList.remove('speaking');};
+        window.speechSynthesis.speak(u);
+        setTimeout(function(){try{window.speechSynthesis.resume();}catch(e){}},150);
+      };
+      if(!_voices.length){loadVoices();setTimeout(go,220);}else{go();}
+      return true;
+    }catch(e){return false;}
+  }
+  function playCur(){
+    var d=store.audio[curName()];
+    if(d){try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}audio.src=d;audio.play().catch(function(){});return;}
+    var on=document.querySelector('.wstep.on');speak(on?captionFor(on):'');
+  }
+
+  function refreshRec(){
+    if(!stat)return;
+    var has=!!store.audio[curName()];
+    stat.textContent=(rec?'錄音中…再按一次「⏹ 停止」結束。':(has?'本題已錄 ✓ 可按「▶ 試聽」或重錄。':'本題尚未錄音,助理會先用系統語音朗讀。按「🎙️ 錄這一題」可換成你的聲音。'));
+    recBtn.classList.toggle('on',!!rec);
+    recBtn.textContent=rec?'⏹ 停止':'🎙️ 錄這一題';
+  }
+  function updateStage(){
+    var on=document.querySelector('.wstep.on');if(!on)return;
+    txt.textContent=captionFor(on);
+    refreshRec();
+    if(client||(autoCb&&autoCb.checked))playCur();
+  }
+
+  var last='';
+  var obs=new MutationObserver(function(){var n=curName();if(n!==last){last=n;updateStage();}});
+  document.querySelectorAll('.wstep').forEach(function(sec){obs.observe(sec,{attributes:true,attributeFilter:['class']});});
+
+  document.getElementById('avplay').addEventListener('click',playCur);
+
+  if(client){tools.classList.add('hide');var mm=document.getElementById('avmodes');if(mm)mm.style.display='none';}
+
+  var imgIn=document.getElementById('avimg');
+  if(imgIn)imgIn.addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){store.img=r.result;save();applyImg();};r.readAsDataURL(f);});
+
+  var rec=null,chunks=[],recName='';
+  recBtn.addEventListener('click',function(){
+    if(rec){rec.stop();return;}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert('這個瀏覽器不支援錄音,或頁面不是 https。請在網站(https)或 localhost 開啟後再錄。');return;}
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      recName=curName();chunks=[];rec=new MediaRecorder(stream);
+      rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+      rec.onstop=function(){var blob=new Blob(chunks,{type:(rec&&rec.mimeType)||'audio/webm'});var r=new FileReader();r.onload=function(){store.audio[recName]=r.result;save();rec=null;refreshRec();};r.readAsDataURL(blob);stream.getTracks().forEach(function(t){t.stop();});};
+      rec.start();refreshRec();
+    }).catch(function(){alert('無法啟用麥克風,請在瀏覽器允許麥克風權限後再試。');});
+  });
+  document.getElementById('avprev').addEventListener('click',playCur);
+  document.getElementById('avdel').addEventListener('click',function(){delete store.audio[curName()];save();refreshRec();});
+
+  function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1500);}
+  document.getElementById('avexp').addEventListener('click',function(){dl(new Blob([JSON.stringify(store)],{type:'application/json'}),'真人助理-語音包.json');});
+  var impIn=document.getElementById('avimp');
+  if(impIn)impIn.addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);store.img=o.img||store.img;store.audio=Object.assign(store.audio,o.audio||{});save();applyImg();refreshRec();alert('語音包已匯入。');}catch(x){alert('語音包格式不正確。');}};r.readAsText(f);});
+
+  document.getElementById('avbake').addEventListener('click',function(){
+    fetch(location.href).then(function(r){return r.text();}).then(function(html){
+      var baked='<script>window.__BAKED='+JSON.stringify({img:store.img,audio:store.audio}).replace(/</g,'\\u003c')+'<\/script>\n';
+      html=html.replace('<script>',baked+'<script>');
+      dl(new Blob([html],{type:'text/html'}),'需求問診-真人助理-客戶版.html');
+    }).catch(function(){
+      dl(new Blob([JSON.stringify(store)],{type:'application/json'}),'真人助理-語音包.json');
+      alert('目前是用「檔案」方式開啟,無法一鍵內嵌。已改匯出「語音包」。\n把這份網頁上傳到網站(https)後,再按「✨ 產生客戶版」就能一鍵內嵌你的聲音與人像。');
+    });
+  });
+
+  document.querySelectorAll('#avmodes button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#avmodes button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var m=b.dataset.m;
+      tools.classList.toggle('hide',m==='client');
+      if(m==='client'){if(autoCb)autoCb.checked=true;playCur();}
+    });
+  });
+
+  updateStage();
+})();
+</script>
+<script>
+/* ===== 教學指引導覽：可拖曳、可放大縮小、可關閉（內建輕量版） ===== */
+(function(){
+  var STEPS={
+    advisor:[
+      {sel:'#avmodes',t:'兩種模式',d:'「顧問模式」給你備課與錄音;「客戶預覽」就是客戶實際作答時看到的樣子。'},
+      {sel:'#avphoto',t:'換上你的人像',d:'按「📷 換我的人像」上傳一張照片,助理就變成你,臨場感立刻出來。'},
+      {sel:'#avrec',t:'錄下你的提問',d:'停在任一題,按「🎙️ 錄這一題」念出問句,再按「⏹ 停止」。之後助理就用你的聲音開口。(錄音需在 https 網站或 localhost)'},
+      {sel:'#avplay',t:'試聽與播放',d:'按「▶ 播放芸的提問」聽效果。還沒錄音時,助理會先用系統語音朗讀,錄了就換成你的聲音。'},
+      {sel:'#avbake',t:'產生客戶版',d:'把這頁放到網站後按它,會匯出一支「已內嵌你聲音與人像」的客戶版,可單獨傳客戶或上傳。'},
+      {sel:'.nav',t:'開始問診',d:'用「下一步」帶客戶一題一題作答,右邊會即時算出每項「應備」。準備好就開始吧!'}
+    ],
+    client:[
+      {sel:'#avstage',t:'歡迎你來',d:'這是財顧芸為你準備的「風險需求小問診」。跟著芸的提問,一題一題回答,就能看清楚你和家人真正需要的保障。'},
+      {sel:'#avplay',t:'聽芸說',d:'每一題,芸都會親口問你。沒聽清楚,按「▶ 播放芸的提問」再聽一次就好。'},
+      {sel:'.card',t:'怎麼回答',d:'在題目下方直接填數字或點選即可。沒有標準答案,憑你的想法與感受回答就好。'},
+      {sel:'.nav',t:'一題一題來',d:'按「下一步」繼續,中途隨時可以回上一步修改。全程大約幾分鐘,很輕鬆。'},
+      {sel:'#avstage',t:'放心填寫',d:'資料只用於這次的規劃與後續聯繫,不會外流。填完會整理成你的專屬需求,再和芸一起討論。'}
+    ]
+  };
+  function tgMode(){
+    if(window.__BAKED)return 'client';
+    var b=document.querySelector('#avmodes button[data-m=client]');
+    if(b&&b.classList.contains('on'))return 'client';
+    var tl=document.getElementById('avtools');
+    if(tl&&tl.classList.contains('hide'))return 'client';
+    return 'advisor';
+  }
+  var steps=STEPS.advisor;
+  var btn=document.createElement('button');btn.className='tgbtn';
+  var panel=document.createElement('div');panel.className='tgpanel';
+  panel.innerHTML='<div class="tghead"><span class="tgt">📖 教學指引</span>'
+    +'<button data-a="minus" title="縮小">－</button><button data-a="plus" title="放大">＋</button><button data-a="close" title="關閉">✕</button></div>'
+    +'<div class="tgbody" id="tgbody"></div>'
+    +'<div class="tgfoot"><div class="dots" id="tgdots"></div><div class="tgnav"><button data-a="prev">上一步</button><button data-a="next" class="p">下一步</button></div></div>';
+  document.body.appendChild(btn);document.body.appendChild(panel);
+  function tgLabel(){btn.textContent=(tgMode()==='client'?'📖 使用說明':'📖 教學指引');}
+  tgLabel();
+  var _mm=document.getElementById('avmodes');if(_mm)_mm.addEventListener('click',function(){setTimeout(tgLabel,0);});
+
+  var i=0,size=1;
+  var body=panel.querySelector('#tgbody'),dots=panel.querySelector('#tgdots');
+  function clearHi(){var h=document.querySelectorAll('.tg-hi');for(var k=0;k<h.length;k++)h[k].classList.remove('tg-hi');}
+  function render(){
+    var s=steps[i];
+    body.innerHTML='<div class="tgstep"><div class="n">'+(i+1)+' / '+steps.length+'</div><h4>'+s.t+'</h4><p>'+s.d+'</p></div>';
+    var d='';for(var k=0;k<steps.length;k++)d+='<i class="'+(k===i?'on':'')+'"></i>';dots.innerHTML=d;
+    clearHi();
+    if(s.sel){var el=document.querySelector(s.sel);if(el){el.classList.add('tg-hi');try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}}
+    panel.querySelector('[data-a=prev]').disabled=(i===0);
+    panel.querySelector('[data-a=next]').textContent=(i===steps.length-1?'完成 ✓':'下一步');
+  }
+  function openP(){steps=STEPS[tgMode()];i=0;panel.querySelector('.tgt').textContent=(tgMode()==='client'?'📖 使用說明':'📖 教學指引');panel.classList.add('on');render();}
+  function closeP(){panel.classList.remove('on');clearHi();}
+  function applySize(){panel.style.setProperty('--tgfs',size+'rem');panel.style.width=Math.round(320*size)+'px';}
+  btn.addEventListener('click',openP);
+  panel.addEventListener('click',function(e){
+    var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;
+    if(a==='close')closeP();
+    else if(a==='next'){if(i<steps.length-1){i++;render();}else closeP();}
+    else if(a==='prev'){if(i>0){i--;render();}}
+    else if(a==='plus'){size=Math.min(size+.15,1.8);applySize();}
+    else if(a==='minus'){size=Math.max(size-.15,.75);applySize();}
+  });
+
+  /* 拖曳移動 */
+  var hd=panel.querySelector('.tghead'),drag=false,ox=0,oy=0,sx=0,sy=0;
+  function dstart(x,y){var r=panel.getBoundingClientRect();drag=true;ox=x;oy=y;sx=r.left;sy=r.top;panel.style.right='auto';panel.style.bottom='auto';panel.style.left=r.left+'px';panel.style.top=r.top+'px';}
+  function dmove(x,y){if(!drag)return;panel.style.left=(sx+x-ox)+'px';panel.style.top=(sy+y-oy)+'px';}
+  function dend(){drag=false;}
+  hd.addEventListener('mousedown',function(e){if(e.target.tagName==='BUTTON')return;dstart(e.clientX,e.clientY);e.preventDefault();});
+  window.addEventListener('mousemove',function(e){dmove(e.clientX,e.clientY);});
+  window.addEventListener('mouseup',dend);
+  hd.addEventListener('touchstart',function(e){if(e.target.tagName==='BUTTON')return;var t=e.touches[0];dstart(t.clientX,t.clientY);},{passive:true});
+  window.addEventListener('touchmove',function(e){if(!drag)return;var t=e.touches[0];dmove(t.clientX,t.clientY);},{passive:false});
+  window.addEventListener('touchend',dend);
+
+  /* 第一次自動打開一次 */
+  try{if(!localStorage.getItem('tg_seen_binshi')){setTimeout(openP,700);localStorage.setItem('tg_seen_binshi','1');}}catch(e){}
+})();
+</script>
+</body>
+</html>
