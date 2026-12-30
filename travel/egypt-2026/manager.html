@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive"><title>埃及之旅・管理者頁</title>
+<style>
+body{margin:0;background:#fbf8f1;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2b2f26;line-height:1.7}
+.box{max-width:460px;margin:40px auto;background:#fff;border:1px solid #e6e1d3;border-radius:18px;padding:22px}
+h1{font-size:21px;color:#2f7d4f;margin:4px 0 2px}.k{color:#6b6f63;font-size:14px;margin:0 0 12px}
+select,input[type=password],input[type=text]{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1.5px solid #d9d2bf;border-radius:10px;margin:6px 0}
+.pw{display:flex;gap:6px;align-items:center}.pw input{flex:1}.pw button{border:1.5px solid #d9d2bf;background:#fff;border-radius:10px;padding:9px 10px;cursor:pointer}
+label{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:8px 0;cursor:pointer}
+.terms{font-size:13px;color:#6b6f63;background:#f7f5ef;border-radius:10px;padding:10px 12px;margin:10px 0}
+.go{width:100%;background:#2f7d4f;color:#fff;border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px}
+.go:disabled{opacity:.45}.err{color:#c0392b;font-size:14px;min-height:20px}.tip{font-size:12.5px;color:#8a8f80;margin-top:10px}
+
+[hidden]{display:none!important}
+.c{display:block;border:1.5px solid #e6e1d3;border-radius:12px;padding:12px 14px;margin:10px 0;color:inherit;text-decoration:none}
+.c b{display:block;color:#2f7d4f;font-size:17px}.c span{font-size:14px;color:#6b6f63}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}.row a{color:#2f7d4f}
+.row button{border:1.5px solid #d9d2bf;background:#fff;border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+</style></head><body>
+<div class="box" id="login">
+<div class="k">🏺 埃及之旅 2026</div>
+<h1>管理者頁</h1>
+<p class="k">請輸入管理者通行碼（和「群組重點」同一組）</p>
+<div class="pw"><input id="pw" type="password" placeholder="通行碼" aria-label="通行碼" autocomplete="current-password"><button type="button" id="eye">顯示</button></div>
+<label><input type="checkbox" id="rem"> 30 天內記住我（自己的手機或電腦才勾）</label>
+<label><input type="checkbox" id="agree"> 本頁僅供芸琪本人使用，我不會轉傳通行碼或內容</label>
+<button class="go" id="go" disabled>進入</button>
+<div class="err" id="err" role="alert"></div>
+<div class="tip">提醒：LINE 內建瀏覽器可能無法記住登入，建議點右上角「⋮」改用 Chrome 開啟。</div>
+<div class="row"><a href="index.html">🏠 回總目錄</a></div>
+</div>
+<div class="box" id="menu" hidden>
+<div class="k">🏺 埃及之旅 2026</div>
+<h1>管理者頁</h1>
+<div id="list"></div>
+<div class="row"><a href="index.html">🏠 回總目錄</a><button type="button" id="outb">登出</button></div>
+</div>
+<script src="eg-gate.js"></script>
+<script>
+var L=[["fitness.html","💪 芸琪健身日記","2027/1/1 起每日打卡：體重趨勢圖、運動、步數、喝水、12 週慢慢來計畫"],
+["admin.html","🔒 群組重點","旅行社群組公告與旅途中重點整理"],
+["fitness-2026.html","📁 出發前的健身日記","10/19–11/27 的打卡紀錄"]];
+var $=function(i){return document.getElementById(i)};
+function show(){var n=new URLSearchParams(location.search).get("next");
+ if(L.some(function(x){return x[0]===n})){location.replace(n);return}
+ $("list").innerHTML=L.map(function(x){return '<a class="c" href="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></a>'}).join("");
+ $("login").hidden=true;$("menu").hidden=false}
+async function go(){var pw=$("pw").value.trim(),e=$("err");if(!pw){e.textContent="請輸入通行碼。";return}
+ e.textContent="解鎖中…";try{if(await EgGate.check(pw)){EgGate.save(pw,$("rem").checked);e.textContent="";show()}else e.textContent="通行碼不正確，請再試一次。"}
+ catch(x){e.textContent="目前連不上，請檢查網路後再試一次。"}}
+$("agree").onchange=function(){$("go").disabled=!this.checked};
+$("eye").onclick=function(){var p=$("pw");p.type=p.type==="password"?"text":"password";this.textContent=p.type==="password"?"顯示":"隱藏"};
+$("go").onclick=go;$("pw").onkeydown=function(ev){if(ev.key==="Enter"&&!$("go").disabled)go()};
+$("outb").onclick=function(){EgGate.clear();location.replace("manager.html")};
+EgGate.saved().then(function(ok){if(ok)show()},function(){});
+</script></body></html>
