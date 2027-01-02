@@ -106,8 +106,11 @@ h1{font-size:1.2rem;margin:4px 0 2px}
 .hx h3{font-size:.86rem;color:var(--g);margin:8px 0 2px}
 .hx .r{display:grid;grid-template-columns:1fr auto;gap:6px;padding:4px 0;border-top:1px dashed var(--line)}
 .hx .r small{display:block;color:var(--m);font-size:.72rem}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#upd{font:inherit;font-size:.85rem;font-weight:700;border:1px solid var(--g);color:var(--g);background:#fff;border-radius:999px;padding:7px 12px;min-height:40px;white-space:nowrap;cursor:pointer}
+.brand{font-size:.8rem;color:var(--g);font-weight:700}
+.hb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 4px}
+.hb a,.hb button{display:flex;align-items:center;justify-content:center;font:inherit;font-size:.82rem;font-weight:700;border:1px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:6px 4px;min-height:42px;white-space:nowrap;text-decoration:none;cursor:pointer}
+.hb a.ln{background:#06a94d;border-color:#06a94d;color:#fff}
+.ut{font-size:.76rem;color:var(--m);margin:0 0 10px}
 #upd:disabled{opacity:.6}
 .about{background:#fff;border:1px solid #cfe0c2;border-radius:14px;padding:14px;margin-top:10px}
 .about h2{font-size:1.05rem;margin:0 0 2px;color:var(--g)}
@@ -123,8 +126,11 @@ h1{font-size:1.2rem;margin:4px 0 2px}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><h1>🌱 綠芽對照月曆</h1><button id="upd" type="button">🔄 手動更新</button></div>
+<div class="brand">金錢好生活芸琪共學圈｜財顧芸</div>
+<h1>🌱 綠芽對照月曆</h1>
 <p class="sub">搭配綠芽使用的月曆對照本・紀錄只存在你自己的手機，別人看不到</p>
+<div class="hb"><a class="ln" href="https://lin.ee/oOvyuwU" target="_blank" rel="noopener">💬 私訊芸琪</a><a href="https://www.allfreedom.info/" target="_blank" rel="noopener">🌐 財顧芸網站</a><button id="upd" type="button">🔄 手動更新</button></div>
+<div class="ut">頁面更新時間：<span id="ver"></span></div>
 <div style="background:var(--gl);border-radius:12px;padding:8px 12px;font-size:.86rem;margin-bottom:10px"><b>綠芽是正式帳本，這裡是對照本</b><br>① 先在綠芽「記錄消費」　② 回這裡記一筆、勾 <b>✓ 已記綠芽</b>　③ 月底「對帳」，以綠芽為準</div>
 
 <div class="nav"><button id="prev">‹ 上個月</button><b id="ym"></b><button id="next">下個月 ›</button></div>
@@ -169,8 +175,7 @@ h1{font-size:1.2rem;margin:4px 0 2px}
 📌 這是芸琪提供給共學圈夥伴的對照工具，不是綠芽官方功能；記錄消費、ABC 可用餘額與健康值，都以綠芽為準。<br>
 帳戶與分類和綠芽「記錄消費」一樣：A 帳戶（每月）、B 帳戶（年度）、C 帳戶（理財），對應五日營的 ABC 帳戶。<br>
 本工具為記帳與理財觀念練習使用，非投資、保險或稅務建議。<br>
-馥芸財富學苑・財顧芸｜家族傳承生活顧問・智慧財產權聲明 reurl.cc/RRZRaG<br>
-版本 <span id="ver"></span>
+馥芸財富學苑・財顧芸｜家族傳承生活顧問・智慧財產權聲明 reurl.cc/RRZRaG
 </div>
 </div>
 
@@ -406,7 +411,7 @@ document.getElementById('imp').onchange=function(){var f=this.files[0];if(!f)ret
 render();
 
 // ===== 手動更新：只重新載入頁面程式，不動任何 localStorage 紀錄 =====
-var VER='2027-01-02';document.getElementById('ver').textContent=VER;
+var VER='2027/1/2 12:17';document.getElementById('ver').textContent=VER;
 document.getElementById('upd').onclick=function(){var b=this;
  if(location.protocol==='file:'){location.reload();return}
  b.disabled=true;b.textContent='更新中…';
