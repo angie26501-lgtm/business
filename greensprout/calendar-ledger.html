@@ -106,13 +106,24 @@ h1{font-size:1.2rem;margin:4px 0 2px}
 .hx h3{font-size:.86rem;color:var(--g);margin:8px 0 2px}
 .hx .r{display:grid;grid-template-columns:1fr auto;gap:6px;padding:4px 0;border-top:1px dashed var(--line)}
 .hx .r small{display:block;color:var(--m);font-size:.72rem}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#upd{font:inherit;font-size:.85rem;font-weight:700;border:1px solid var(--g);color:var(--g);background:#fff;border-radius:999px;padding:7px 12px;min-height:40px;white-space:nowrap;cursor:pointer}
+#upd:disabled{opacity:.6}
+.about{background:#fff;border:1px solid #cfe0c2;border-radius:14px;padding:14px;margin-top:10px}
+.about h2{font-size:1.05rem;margin:0 0 2px;color:var(--g)}
+.about .ro{font-size:.82rem;color:var(--m);margin:0 0 8px}
+.about p{margin:0 0 10px;font-size:.92rem}
+.about .lk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.about a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--g);border-radius:12px;padding:7px 8px;color:var(--g);font-weight:700;font-size:.9rem;text-decoration:none;text-align:center}
+.about a.main{grid-column:1/-1;background:var(--g);color:#fff}
+.about a small{font-weight:400;font-size:.78rem}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2b2f27;color:#fff;padding:8px 16px;border-radius:20px;font-size:.88rem;opacity:0;transition:.3s;pointer-events:none;z-index:10}
 #toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>🌱 綠芽對照月曆</h1>
+<div class="top"><h1>🌱 綠芽對照月曆</h1><button id="upd" type="button">🔄 手動更新</button></div>
 <p class="sub">搭配綠芽使用的月曆對照本・紀錄只存在你自己的手機，別人看不到</p>
 <div style="background:var(--gl);border-radius:12px;padding:8px 12px;font-size:.86rem;margin-bottom:10px"><b>綠芽是正式帳本，這裡是對照本</b><br>① 先在綠芽「記錄消費」　② 回這裡記一筆、勾 <b>✓ 已記綠芽</b>　③ 月底「對帳」，以綠芽為準</div>
 
@@ -143,11 +154,23 @@ h1{font-size:1.2rem;margin:4px 0 2px}
 <div class="row"><button id="exp">匯出備份檔</button><button id="impB">匯入備份檔</button><input type="file" id="imp" accept=".json,application/json" style="display:none"></div>
 </div>
 
+<section class="about" id="about">
+<h2>認識財顧芸</h2>
+<div class="ro">陳芸琪｜家族傳承生活顧問・馥芸財富學苑</div>
+<p>陪 50+ 家庭，以及 45 歲以上想提早準備的你，一起整理退休、長照與傳承，把照顧的安排、家裡的錢和家人的想法，提早說清楚。</p>
+<div class="lk">
+<a class="main" href="https://www.allfreedom.info/" target="_blank" rel="noopener">🌐 財顧芸官方網站<small>www.allfreedom.info</small></a>
+<a href="https://www.allfreedom.info/contact/about-angie.html" target="_blank" rel="noopener">芸琪的故事</a>
+<a href="https://lin.ee/oOvyuwU" target="_blank" rel="noopener">💬 官方 LINE</a>
+</div>
+</section>
+
 <div class="note-box">
 📌 這是芸琪提供給共學圈夥伴的對照工具，不是綠芽官方功能；記錄消費、ABC 可用餘額與健康值，都以綠芽為準。<br>
 帳戶與分類和綠芽「記錄消費」一樣：A 帳戶（每月）、B 帳戶（年度）、C 帳戶（理財），對應五日營的 ABC 帳戶。<br>
 本工具為記帳與理財觀念練習使用，非投資、保險或稅務建議。<br>
-馥芸財富學苑・財顧芸｜家族傳承生活顧問・智慧財產權聲明 reurl.cc/RRZRaG
+馥芸財富學苑・財顧芸｜家族傳承生活顧問・智慧財產權聲明 reurl.cc/RRZRaG<br>
+版本 <span id="ver"></span>
 </div>
 </div>
 
@@ -381,6 +404,18 @@ document.getElementById('imp').onchange=function(){var f=this.files[0];if(!f)ret
   L.forEach(function(r){if(r&&r.id&&r.d&&r.amt&&!have[r.id]){R.push(r);n++}});save();render();toast('已匯入 '+n+' 筆（重複的略過）')}catch(x){toast('檔案格式不對，請選匯出的備份檔')}};
  rd.readAsText(f);this.value=''};
 render();
+
+// ===== 手動更新：只重新載入頁面程式，不動任何 localStorage 紀錄 =====
+var VER='2027-01-02';document.getElementById('ver').textContent=VER;
+document.getElementById('upd').onclick=function(){var b=this;
+ if(location.protocol==='file:'){location.reload();return}
+ b.disabled=true;b.textContent='更新中…';
+ fetch(location.href.split('#')[0],{cache:'reload'}).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(t){
+  if(t.indexOf("'yun_cal_ledger_v1'")<0)throw 0;
+  try{sessionStorage.setItem('yun_cal_upd','1')}catch(e){}
+  location.reload()
+ }).catch(function(){b.disabled=false;b.textContent='🔄 手動更新';toast('目前連不上網路，請稍後再按一次')})};
+try{if(sessionStorage.getItem('yun_cal_upd')){sessionStorage.removeItem('yun_cal_upd');toast('已是最新版，紀錄都還在 ✓')}}catch(e){}
 
 // ===== 教學指引浮動框：可拖曳、可調大小、可放大縮小字、可收合 =====
 (function(){
